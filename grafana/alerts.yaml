@@ -1,0 +1,60 @@
+apiVersion: 1
+groups:
+    - orgId: 1
+      name: food-ordering-alerts
+      folder: Food Ordering Alerts
+      interval: 30s
+      rules:
+        - uid: bg7mxiv0pdk3kd
+          title: High Food Ordering API Latency
+          condition: C
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: prometheus
+              model:
+                editorMode: code
+                expr: "(\r\n  histogram_quantile(\r\n    0.95,\r\n    sum by (le) (\r\n      rate(http_server_requests_seconds_bucket{uri=~\"/api/.*\"}[5m])\r\n    )\r\n  )\r\n  and on()\r\n  (\r\n    sum(rate(http_server_requests_seconds_count{uri=~\"/api/.*\"}[5m])) > 0.01\r\n  )\r\n)\r\nor on() vector(0)"
+                instant: true
+                intervalMs: 1000
+                legendFormat: __auto
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: C
+              queryType: expression
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 1
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          noDataState: NoData
+          execErrState: Error
+          for: 2m
+          annotations:
+            description: The 95th percentile API response latency exceeds 1 second for 2 consecutive minutes. The rule evaluates every 30 seconds and includes a minimum traffic condition to prevent false alerts during idle periods.
+            summary: High Food Ordering API Response Latency
+          isPaused: false
+          notification_settings:
+            receiver: empty
