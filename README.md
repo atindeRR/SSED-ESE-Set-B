@@ -327,9 +327,9 @@ $ curl -s localhost:30080/api/db-check
 
 | # | Query | Result | What it means |
 |---|---|---|---|
-| 1 | `sum(rate(http_server_requests_seconds_count[5m]))` | `2.45` req/s under normal traffic | Total HTTP requests per second handled by the backend, averaged over the last 5 minutes and summed over all endpoints/status codes. It is the throughput / load indicator. |
-| 2 | `histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))` | `0.0017` s normally; `≈1.7` s during the slow-traffic test | 95% of requests in the last 5 minutes finished faster than this. Buckets from all series are summed per `le` and the 95th percentile is interpolated. It is the user-facing (perceived) latency, and much more sensitive to slow outliers than an average. |
-| 3 | `sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))` | empty (no 5xx) normally; `0.138` errors/s during the fault test | Rate of server-error responses (status 500–599). An empty result means no 5xx happened, not that the query is broken; the dashboard uses `... or vector(0)` to show 0 instead of "No data". |
+| 1 | `sum(rate(http_server_requests_seconds_count[5m]))` | `2.45` req/s under normal traffic; `6.45` in `q2-query1.png` (alert-test traffic still in the 5m window) | Total HTTP requests per second handled by the backend, averaged over the last 5 minutes and summed over all endpoints/status codes. It is the throughput / load indicator. |
+| 2 | `histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))` | `≈0.001–0.002` s normally (`q2-query2.png`: 0.00097 s); `≈1.7` s during the slow-traffic test | 95% of requests in the last 5 minutes finished faster than this. Buckets from all series are summed per `le` and the 95th percentile is interpolated. It is the user-facing (perceived) latency, and much more sensitive to slow outliers than an average. |
+| 3 | `sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))` | `0.138` errors/s during the fault test; `0` in `q2-query3.png` (taken >5 min after it) | Rate of server-error responses (status 500–599). An empty result means no 5xx happened, not that the query is broken; the dashboard uses `... or vector(0)` to show 0 instead of "No data". |
 
 5xx fault test (`evidence/q2-5xx-demo.txt`): MySQL scaled to 0 → `/api/db-check` returned 40 × `503` → Query 3 = 0.138/s, all `{uri="/api/db-check", status="503"}` → MySQL scaled back to 1 and the backend reconnected on its own.
 
