@@ -1,0 +1,26 @@
+# Environment / Tooling Status (captured 2026-12-18T13:59:32.0918575+05:30)
+OS: Microsoft Windows NT 10.0.26300.0
+PowerShell: 5.1.26100.10248
+Git: git version 2.51.0.windows.1
+Docker CLI: Docker version 29.9.3, build 5457199
+Docker daemon: UNAVAILABLE (dockerDesktopLinuxEngine pipe not found; Docker Desktop not running)
+kubectl client: {
+kubectl cluster context: error: current-context is not set
+Cluster reachability: UNREACHABLE (no current context / no API server)
+kind: NOT INSTALLED on Windows (found at /home/sakshi/.local/bin/kind in WSL, but no Docker daemon)
+minikube: NOT INSTALLED
+helm: NOT INSTALLED on Windows (found at /home/sakshi/.local/bin/helm in WSL)
+gh: NOT INSTALLED
+Node: v24.13.0
+npm: 11.6.2
+Java: java version "25.0.1" 2025-10-21 LTS
+Maven: NOT INSTALLED (mvn not found on Windows/WSL)
+Python: Python 3.13.2
+
+BLOCKER SUMMARY:
+- Docker daemon is not running; Docker Desktop executable not found. => Cannot build/tag/push images or run containers locally.
+- No reachable Kubernetes cluster and no local cluster tool with working Docker backend. => Cannot deploy/verify workloads on Kubernetes.
+- No registry credentials provided. => Cannot push images to Docker Hub/registry.
+- No GitHub CLI/auth configured. => Cannot create PR programmatically.
+- Frontend npm install failed (no node_modules produced; likely network/registry restriction in this session). => Cannot run local frontend build.
+- Maven not installed. => Cannot run local backend build/test outside Docker.

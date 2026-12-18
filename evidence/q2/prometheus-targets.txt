@@ -1,0 +1,2 @@
+job=food-ordering-backend instance=backend.food-ordering.svc.cluster.local:8080 health=up
+job=kube-state-metrics instance=kube-state-metrics.monitoring.svc.cluster.local:8080 health=up

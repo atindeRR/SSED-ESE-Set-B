@@ -1,0 +1,6 @@
+Captured from Grafana UI after restoring original rule at 2026-12-18T09:59:09.433283+00:00
+URL: http://127.0.0.1:13001/alerting/list
+Header: State | 1 rule | 1 normal | Grafana | Export rules
+Group: Food Ordering  food-ordering-alerts
+Rule row: Next evaluation | Actions | Normal | High Backend P95 Latency | Provisioned | ok | Backend p95 HTTP latency is above 1 second | in a few seconds | More | Mimir / Cortex / Loki | New recording rule
+Note: Original PromQL expressions restored (A=histogram_quantile(...), B=sum(rate(...))); simulated alert was removed.

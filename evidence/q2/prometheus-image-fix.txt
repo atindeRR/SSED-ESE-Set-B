@@ -1,0 +1,4 @@
+namespace/monitoring unchanged
+configmap/prometheus-config unchanged
+deployment.apps/prometheus configured
+service/prometheus unchanged

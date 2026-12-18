@@ -1,0 +1,53 @@
+# Grafana unified alerting rule (provisioning format, Grafana 11.x)
+# Name: High Backend P95 Latency
+# Condition: p95 HTTP latency > 1 second continuously for 2 minutes
+# Evaluation interval: 30 seconds (group interval)
+# Minimum-traffic guard: request rate must be > 0.01 req/s to avoid false alerts during no traffic.
+apiVersion: 1
+
+groups:
+  - orgId: 1
+    name: food-ordering-alerts
+    folder: Food Ordering
+    interval: 30s
+    rules:
+      - uid: high-backend-p95-latency
+        title: High Backend P95 Latency
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: prometheus
+            model:
+              datasource: { type: prometheus, uid: prometheus }
+              editorMode: code
+              expr: histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))
+              instant: true
+              refId: A
+          - refId: B
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: prometheus
+            model:
+              datasource: { type: prometheus, uid: prometheus }
+              editorMode: code
+              expr: sum(rate(http_server_requests_seconds_count[5m]))
+              instant: true
+              refId: B
+          - refId: C
+            relativeTimeRange: { from: 0, to: 0 }
+            datasourceUid: __expr__
+            model:
+              datasource: { name: Expression, type: __expr__, uid: __expr__ }
+              expression: "($A > 1) && ($B > 0.01)"
+              refId: C
+              type: math
+        noDataState: OK
+        execErrState: Error
+        for: 2m
+        annotations:
+          summary: Backend p95 HTTP latency is above 1 second
+          description: "p95 > 1s for 2m AND request rate > 0.01 req/s (minimum-traffic guard)."
+        labels:
+          severity: warning
+          service: food-ordering-backend
+        isPaused: false

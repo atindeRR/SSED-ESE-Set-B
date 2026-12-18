@@ -1,0 +1,29 @@
+Runtime status captured: 2026-12-18T15:30:11.7430047+05:30
+Docker client/server: 29.9.3/29.9.3
+Kubectl context: kind-ssed-setb
+Node: ssed-setb-control-plane   Ready    control-plane   52m   v1.32.2   172.20.0.2    <none>        Debian GNU/Linux 12 (bookworm)   6.6.87.2-microsoft-standard-WSL2   containerd://2.0.2
+Pods:
+NAMESPACE            NAME                                              READY   STATUS    RESTARTS   AGE    IP            NODE                      NOMINATED NODE   READINESS GATES
+food-ordering        backend-597799d6c8-nrvlw                          1/1     Running   0          43m    10.244.0.5    ssed-setb-control-plane   <none>           <none>
+food-ordering        frontend-6678bf9489-sh2sx                         1/1     Running   0          43m    10.244.0.7    ssed-setb-control-plane   <none>           <none>
+food-ordering        mysql-56b8648849-fsmlw                            1/1     Running   0          43m    10.244.0.8    ssed-setb-control-plane   <none>           <none>
+monitoring           grafana-5489d68cc8-j8g5t                          1/1     Running   0          2m9s   10.244.0.16   ssed-setb-control-plane   <none>           <none>
+monitoring           kube-state-metrics-65cf67c89f-4nsql               1/1     Running   0          23m    10.244.0.13   ssed-setb-control-plane   <none>           <none>
+monitoring           prometheus-8668c8f694-td4d7                       1/1     Running   0          22m    10.244.0.14   ssed-setb-control-plane   <none>           <none>
+Services:
+NAME       TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+backend    ClusterIP   10.96.7.43      <none>        8080/TCP       43m
+frontend   NodePort    10.96.232.118   <none>        80:30080/TCP   43m
+mysql      ClusterIP   10.96.34.196    <none>        3306/TCP       43m
+PVC:
+NAME        STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+mysql-pvc   Bound    pvc-5ba8bec1-1889-4477-a25d-bb4c4e2603ba   1Gi        RWO            standard       <unset>                 43m
+http://localhost:30080 => HTTP 200; body: <!doctype html><html lang="en" data-critters-container><head><meta charset="utf-8"><title>Campus Eats</title><base href="/"><style>body{margin:0;background:#fff7ed;color:#292524;font:16px system-ui}</style><link rel="sty...
+http://127.0.0.1:18080/health => HTTP 200; body: {"status":"ok"}
+http://127.0.0.1:18080/api/menu => HTTP 200; body: [{"price":249,"name":"Margherita Pizza","id":1},{"price":129,"name":"Veg Burger","id":2},{"price":199,"name":"Pasta Alfredo","id":3}]
+http://127.0.0.1:19090/api/v1/targets => HTTP 200; targets: food-ordering-backend=up, kube-state-metrics=up
+Alert rule: uid=high-backend-p95-latency; A=histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m]))); B=sum(rate(http_server_requests_seconds_count[5m])); C=($A > 1) && ($B > 0.01); for=2m
+
+NodePort checks 2026-12-18T15:30:32.4243972+05:30
+http://localhost:30090/-/ready => HTTP 200 Prometheus Server is Ready.
+http://localhost:30300/api/health => HTTP 200 Grafana 11.2.0 database ok.

@@ -1,0 +1,11 @@
+namespace/food-ordering created
+configmap/food-ordering-config created
+secret/food-ordering-secret created
+persistentvolumeclaim/mysql-pvc created
+deployment.apps/mysql created
+service/mysql created
+deployment.apps/backend created
+service/backend created
+deployment.apps/frontend created
+service/frontend created
+ingress.networking.k8s.io/food-ordering-ingress created

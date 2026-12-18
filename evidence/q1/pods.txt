@@ -1,0 +1,4 @@
+NAME                        READY   STATUS    RESTARTS   AGE     IP           NODE                      NOMINATED NODE   READINESS GATES
+backend-597799d6c8-nrvlw    1/1     Running   0          3m32s   10.244.0.5   ssed-setb-control-plane   <none>           <none>
+frontend-6678bf9489-sh2sx   1/1     Running   0          3m32s   10.244.0.7   ssed-setb-control-plane   <none>           <none>
+mysql-56b8648849-fsmlw      1/1     Running   0          3m32s   10.244.0.8   ssed-setb-control-plane   <none>           <none>

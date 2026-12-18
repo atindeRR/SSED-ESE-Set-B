@@ -1,0 +1,19 @@
+YAML OK  grafana/alert-rule-high-backend-p95-latency.yaml
+YAML OK  grafana/provisioning\alerting\alert-rules.yaml
+YAML OK  grafana/provisioning\dashboards\dashboards.yaml
+YAML OK  grafana/provisioning\datasources\datasource.yaml
+YAML OK  k8s\00-namespace.yaml
+YAML OK  k8s\01-configmap.yaml
+YAML OK  k8s\02-secret.yaml
+YAML OK  k8s\03-database-pvc.yaml
+YAML OK  k8s\04-database.yaml
+YAML OK  k8s\05-backend.yaml
+YAML OK  k8s\06-frontend.yaml
+YAML OK  k8s\07-ingress.yaml
+YAML OK  k8s\08-monitoring-prometheus.yaml
+YAML OK  k8s\09-monitoring-grafana.yaml
+YAML OK  k8s\10-grafana-dashboard-configmap.yaml
+YAML OK  prometheus\prometheus.yml
+JSON OK  grafana/dashboards\food-ordering-dashboard.json
+---
+Errors: 0
