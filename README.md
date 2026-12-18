@@ -225,7 +225,7 @@ Create one Grafana alert rule:
 
 > Everything above this line is the unchanged exam statement. Everything below is the submission.
 > **Student:** Saumya Sharma · **University roll no.:** 202401100400168 · **Branch/section:** 3rd-AIML-C
-> **Fork:** https://github.com/pseud039/SSED-ESE-Set-B · **Report:** `docs/SSED-ESE-SetB-Report-Saumya-Sharma.docx`
+> **Fork:** https://github.com/pseud039/SSED-ESE-Set-B · **Report:** `docs/SSED-ESE-SetB-Report-Saumya-Sharma.pdf`
 
 ## TL;DR — run it
 
