@@ -12,15 +12,10 @@ jobs:
         with:
           cluster_name: campus
       - run: |
-          docker build -t food-ui:v1 frontend
-          docker build -t food-api:v1 backend
-          mkdir -p evidence
-          docker cp "$(docker create food-api:v1):/app/app.jar" /tmp/app.jar
-      - uses: actions/upload-artifact@v4
-        with:
-          name: backend-jar
-          path: /tmp/app.jar
-      - run: |
+          docker pull tyagi12345/food-api@sha256:2f17afebb96df91943c90bb7813fcbb5f286778d2b8810485d4e734916e49f2d
+          docker tag tyagi12345/food-api@sha256:2f17afebb96df91943c90bb7813fcbb5f286778d2b8810485d4e734916e49f2d food-api:v1
+          docker pull tyagi12345/food-ui@sha256:0a3a3910734c196017812aef5a77f6cb0aea200c9dc50656748d7759b3fd99e6
+          docker tag tyagi12345/food-ui@sha256:0a3a3910734c196017812aef5a77f6cb0aea200c9dc50656748d7759b3fd99e6 food-ui:v1
           kind load docker-image food-ui:v1 food-api:v1 --name campus
           python3 simulate.py
           kubectl apply -k .
@@ -39,6 +34,7 @@ jobs:
         with:
           name: campus-evidence
           path: evidence
+
 
 
 
