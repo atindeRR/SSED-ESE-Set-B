@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campus Eats | Ity Gaur | Set B evidence</title>
+<style>
+body{max-width:1100px;margin:auto;padding:1.5rem;color:#13293d;font:16px/1.5 system-ui}
+small,h2,a{color:#00635d}a{display:inline-block;margin:0 1rem .5rem 0}img{width:100%;border:1px solid #cbd5df}section{margin:2rem 0;border-top:2px solid #ceddda}
+@media print{section{break-before:page}img{max-height:70vh;object-fit:contain}body{font-size:12px}}
+</style>
+<header><small>AI316B · SSED ESE · SET B</small><h1>Campus Eats deployment and monitoring</h1>
+<p>Ity Gaur · 202401100400101</p>
+<p>Q1 covers Kubernetes and ordering. Q2 shows the controlled monitoring exercise. The deployment screenshot shows the cluster after the computer restarted.</p>
+<a href="#cluster">1. Kubernetes deployment</a><a href="#menu">2. Menu retrieval</a><a href="#order">3. Order confirmation</a><a href="#targets">4. Prometheus target</a><a href="#query-1">5. HTTP request rate</a><a href="#query-2">6. 95th percentile latency</a><a href="#query-3">7. HTTP 5xx rate</a><a href="#dashboard">8. Food Ordering Application Performance</a><a href="#alert">9. Grafana latency alert</a></header>
+<section id="cluster"><h2>Q1 · Kubernetes deployment</h2><p>Five workloads are ready. The MySQL claim is bound to a 1 Gi volume.</p><a href="cluster.txt">cluster.txt</a><a href="persistence.txt">persistence.txt</a><a href="docker-hub.json">docker-hub.json</a><img src="cluster.png" alt="Kubernetes deployment"></section>
+<section id="menu"><h2>Q1 · Menu retrieval</h2><p>Angular displays all three items returned by Spring Boot.</p><a href="order.json">order.json</a><img src="menu.png" alt="Menu retrieval"></section>
+<section id="order"><h2>Q1 · Order confirmation</h2><p>The browser received HTTP 200 and displayed the order ID. A separate pizza order survived MySQL pod replacement.</p><a href="order.json">order.json</a><a href="persistence-order.json">persistence-order.json</a><a href="persistence.txt">persistence.txt</a><img src="order.png" alt="Order confirmation"></section>
+<section id="targets"><h2>Q2 · Prometheus target</h2><p>Prometheus successfully scraped the Spring Boot metrics endpoint.</p><a href="targets.json">targets.json</a><a href="metrics.txt">metrics.txt</a><img src="targets.png" alt="Prometheus target"></section>
+<section id="query-1"><h2>Q2 · HTTP request rate</h2><p>Requests per second across all instrumented routes over five minutes.</p><a href="query-1.json">query-1.json</a><img src="query-1.png" alt="HTTP request rate"></section>
+<section id="query-2"><h2>Q2 · 95th percentile latency</h2><p>The estimated p95 exceeded one second during the controlled delay.</p><a href="query-2.json">query-2.json</a><img src="query-2.png" alt="95th percentile latency"></section>
+<section id="query-3"><h2>Q2 · HTTP 5xx rate</h2><p>Two deliberate order failures produced a measurable error rate.</p><a href="query-3.json">query-3.json</a><a href="controlled-test.txt">controlled-test.txt</a><img src="query-3.png" alt="HTTP 5xx rate"></section>
+<section id="dashboard"><h2>Q2 · Food Ordering Application Performance</h2><p>Four Grafana panels show traffic, latency, server errors and backend scrape availability.</p><a href="dashboard-export.json">dashboard-export.json</a><img src="dashboard.png" alt="Food Ordering Application Performance"></section>
+<section id="alert"><h2>Q2 · Grafana latency alert</h2><p>On 18 December 2026 the rule entered Pending at 08:58:30 UTC and Firing at 09:00:30 UTC during the controlled test.</p><a href="rule.json">rule.json</a><a href="alert-pending.json">alert-pending.json</a><a href="alert-firing.json">alert-firing.json</a><img src="alert.png" alt="Grafana latency alert"></section>
+</html>

@@ -1,0 +1,18 @@
+[
+  {
+    "image": "itygaur23/ssed-set-b-frontend:1.0",
+    "author": "Ity Gaur",
+    "publicTag": "https://hub.docker.com/v2/repositories/itygaur23/ssed-set-b-frontend/tags/1.0/",
+    "digest": "sha256:a05e5a2447415d9e0c7b66f5fa10adf3477637b2def28417864dda61eb36f643",
+    "platform": "amd64",
+    "pushReceipt": "1.0: digest: sha256:a05e5a2447415d9e0c7b66f5fa10adf3477637b2def28417864dda61eb36f643 size: 2327"
+  },
+  {
+    "image": "itygaur23/ssed-set-b-backend:1.0",
+    "author": "Ity Gaur",
+    "publicTag": "https://hub.docker.com/v2/repositories/itygaur23/ssed-set-b-backend/tags/1.0/",
+    "digest": "sha256:bd8f01a2f073a0f85b259ff410ca60708bfa8709544fe9f38f8983792dc51d6a",
+    "platform": "amd64",
+    "pushReceipt": "1.0: digest: sha256:bd8f01a2f073a0f85b259ff410ca60708bfa8709544fe9f38f8983792dc51d6a size: 1624"
+  }
+]
