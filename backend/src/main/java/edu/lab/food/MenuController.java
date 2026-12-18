@@ -15,6 +15,10 @@ public class MenuController {
     return Map.of("message","Demo order received","orderId","FOOD-"+System.currentTimeMillis(),"items",body.getOrDefault("items",List.of()));
   }
   @GetMapping("/health") public Map<String,String> health() { return Map.of("status","ok"); }
+  @GetMapping("/slow") public Map<String,Object> slow(@RequestParam(defaultValue = "1500") long delayMs) throws InterruptedException {
+    Thread.sleep(Math.min(delayMs, 10000));
+    return Map.of("status","ok","delayMs",delayMs);
+  }
 }
 
 @RestController
