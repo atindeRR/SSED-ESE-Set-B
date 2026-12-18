@@ -4,6 +4,7 @@
 - **University Roll No.:** `202401100400023`
 - **Class:** AIML-A
 - **Forked GitHub Repository:** https://github.com/akshat-xcode/SSED-ESE-Set-B
+- **Pull Request URL:** https://github.com/atindeRR/SSED-ESE-Set-B/pull/65
 - **Docker Hub Registry:**
   - `akshat1818/food-backend:1.0.0` (https://hub.docker.com/r/akshat1818/food-backend)
   - `akshat1818/food-frontend:1.0.0` (https://hub.docker.com/r/akshat1818/food-frontend)
@@ -124,3 +125,12 @@ Provisioned rule definition: [grafana/alert-rule.yaml](file:///c:/Users/aksha/On
 3. **Prometheus PromQL Graph/Table (Queries 1–3):** `http://localhost:30090/graph`
 4. **Grafana Dashboard (`Food Ordering Application Performance`):** `http://localhost:30030/` (`admin` / `admin`)
 5. **Grafana Alert Rule (`Alerting` / `Normal`):** `http://localhost:30030/alerting/list`
+
+---
+
+## Viva Quick Reference (Q&A)
+1. **Why use multi-stage Docker builds?** Build tools (`maven`, JDK, `node`/Angular CLI) remain in the builder stage only, reducing final image size and attack surface (`eclipse-temurin:17-jre-alpine`, `nginx:1.27-alpine`).
+2. **Difference between `ConfigMap` and `Secret`?** `ConfigMap` stores non-sensitive configuration (`MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_DATABASE`, `SERVER_PORT`), whereas `Secret` stores sensitive credentials (`MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_ROOT_PASSWORD`).
+3. **Difference between `livenessProbe` and `readinessProbe`?** `readinessProbe` checks whether a Pod is ready to receive Service traffic; `livenessProbe` restarts the container if the application becomes unresponsive on `/health`.
+4. **Why use `ClusterIP` vs `NodePort`?** `ClusterIP` restricts `mysql` and `backend` to internal cluster communication, while `NodePort` (`30080`) exposes `frontend` externally on `http://localhost:30080`.
+5. **How are false alerts avoided during zero traffic?** The Grafana alert combines `histogram_quantile(...) > 1` with a minimum-traffic condition (`sum(rate(http_server_requests_seconds_count{uri=~"/api/.*"}[2m])) > 0.05`) and `noDataState: OK`, preventing `NaN` histogram values or stray requests from firing alerts.
