@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>SSED ESE Set B Report — Anushka Jaiswal (202401100400044)</title>
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 14mm 18mm 14mm;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #1e293b;
+    line-height: 1.5;
+    font-size: 10.5pt;
+    margin: 0;
+  }
+  a {
+    color: #9a3412;
+    text-decoration: underline;
+    word-break: break-all;
+  }
+  .cover {
+    min-height: 245mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 24px 28px;
+    background: linear-gradient(180deg, #fff7ed 0%, #ffffff 42%);
+    page-break-after: always;
+  }
+  .cover-tag {
+    display: inline-block;
+    background: #9a3412;
+    color: #fff;
+    font-weight: 700;
+    font-size: 9pt;
+    letter-spacing: 0.06em;
+    padding: 5px 11px;
+    border-radius: 6px;
+    text-transform: uppercase;
+  }
+  .cover h1 {
+    font-size: 22pt;
+    color: #7c2d12;
+    margin: 14px 0 6px 0;
+    line-height: 1.2;
+  }
+  .cover h2 {
+    font-size: 12pt;
+    font-weight: 500;
+    color: #475569;
+    margin: 0 0 16px 0;
+    border: none;
+    padding: 0;
+  }
+  .meta-box {
+    background: #ffffff;
+    border: 1px solid #fed7aa;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 10px 0;
+  }
+  .meta-grid {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5pt;
+  }
+  .meta-grid td {
+    padding: 5px 8px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: top;
+  }
+  .meta-grid td:first-child {
+    width: 31%;
+    font-weight: 700;
+    color: #334155;
+  }
+  table.links-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 12px 0;
+    font-size: 8.6pt;
+    background: #ffffff;
+  }
+  table.links-table th, table.links-table td {
+    border: 1px solid #fed7aa;
+    padding: 4px 6px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.links-table th {
+    background: #7c2d12;
+    color: #ffffff;
+    font-weight: 600;
+  }
+  table.links-table tr:nth-child(even) { background: #fffaf5; }
+  .note-box {
+    background: #f8fafc;
+    border-left: 4px solid #ea580c;
+    padding: 8px 12px;
+    margin: 10px 0;
+    font-size: 9pt;
+  }
+  h2 {
+    color: #9a3412;
+    border-bottom: 2px solid #fed7aa;
+    padding-bottom: 4px;
+    margin-top: 22px;
+    margin-bottom: 10px;
+    font-size: 14pt;
+    page-break-after: avoid;
+  }
+  h3 {
+    color: #334155;
+    margin-top: 14px;
+    margin-bottom: 6px;
+    font-size: 11.5pt;
+    page-break-after: avoid;
+  }
+  p, li { margin: 5px 0; }
+  ul { padding-left: 20px; margin: 6px 0 10px 0; }
+  code {
+    background: #f1f5f9;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-family: Consolas, monospace;
+    font-size: 8.8pt;
+    color: #0f172a;
+  }
+  pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-family: Consolas, monospace;
+    font-size: 8.5pt;
+    line-height: 1.4;
+    white-space: pre-wrap;
+    word-break: break-word;
+    page-break-inside: avoid;
+  }
+  table.data {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 14px 0;
+    font-size: 8.8pt;
+  }
+  table.data th, table.data td {
+    border: 1px solid #cbd5e1;
+    padding: 6px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.data th {
+    background: #9a3412;
+    color: #ffffff;
+    font-weight: 600;
+  }
+  table.data tr:nth-child(even) { background: #f8fafc; }
+  td.num { text-align: right; font-weight: 600; }
+  .badge.pass {
+    display: inline-block;
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-weight: 700;
+    font-size: 8pt;
+  }
+  .shot {
+    margin: 12px 0 16px 0;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    page-break-inside: avoid;
+  }
+  .shot img {
+    width: 100%;
+    max-height: 140mm;
+    object-fit: contain;
+    display: block;
+    border-radius: 4px;
+    border: 1px solid #e2e8f0;
+  }
+  .shot figcaption {
+    margin-top: 7px;
+    font-size: 9pt;
+    color: #334155;
+    font-weight: 600;
+  }
+  .pb { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div>
+    <span class="cover-tag">SSED ESE — Set B (AI316B) Submission Report</span>
+    <h1>Online Food Ordering System ("Campus Eats")</h1>
+    <h2>Containerization, Kubernetes Deployment, Prometheus Monitoring, Grafana Dashboarding &amp; Alerting</h2>
+
+    <div class="meta-box">
+      <table class="meta-grid">
+        <tr><td>Student Name</td><td><strong>Anushka Jaiswal</strong></td></tr>
+        <tr><td>University Roll Number</td><td><strong>202401100400044</strong></td></tr>
+        <tr><td>Course / Paper</td><td>System Software &amp; Engineering DevOps (SSED — AI316B), Set B</td></tr>
+        <tr><td>Maximum Marks</td><td>100 Marks (Q1: 50 Marks + Q2: 50 Marks)</td></tr>
+        <tr><td>Cluster Environment</td><td>Kind Cluster <code>ssed-lab</code> (Kubernetes v1.37.0, WSL2 Ubuntu + Docker Desktop 29.9.3)</td></tr>
+      </table>
+    </div>
+
+    
+<table class="links-table">
+  <thead>
+    <tr><th>Resource</th><th>Clickable URL</th><th>Details</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Student GitHub Fork</td><td><a href="https://github.com/aaaanushka/SSED-ESE-Set-B">https://github.com/aaaanushka/SSED-ESE-Set-B</a></td><td>Completed source, manifests &amp; evidence</td></tr>
+    <tr><td>Upstream Pull Request</td><td><a href="https://github.com/atindeRR/SSED-ESE-Set-B/pull/110">https://github.com/atindeRR/SSED-ESE-Set-B/pull/110</a></td><td>Target: <a href="https://github.com/atindeRR/SSED-ESE-Set-B">atindeRR/SSED-ESE-Set-B</a></td></tr>
+    <tr><td>Docker Hub (Backend)</td><td><a href="https://hub.docker.com/r/anushkajai/food-ordering-backend">https://hub.docker.com/r/anushkajai/food-ordering-backend</a></td><td><code>anushkajai/food-ordering-backend:latest</code></td></tr>
+    <tr><td>Docker Hub (Frontend)</td><td><a href="https://hub.docker.com/r/anushkajai/food-ordering-frontend">https://hub.docker.com/r/anushkajai/food-ordering-frontend</a></td><td><code>anushkajai/food-ordering-frontend:latest</code></td></tr>
+    <tr><td>Frontend App (Campus Eats)</td><td><a href="http://localhost:8088">http://localhost:8088</a></td><td>Kubernetes NodePort <code>30080</code> / port-forward</td></tr>
+    <tr><td>Backend API &amp; Actuator</td><td><a href="http://localhost:8089/actuator/health">http://localhost:8089</a></td><td><code>/api/menu</code>, <code>/api/orders</code>, <code>/health</code>, <code>/actuator/prometheus</code></td></tr>
+    <tr><td>Prometheus UI</td><td><a href="http://localhost:9090">http://localhost:9090</a></td><td>Scrape targets &amp; PromQL graph explorer</td></tr>
+    <tr><td>Grafana UI</td><td><a href="http://localhost:3001">http://localhost:3001</a></td><td>Use locally configured Grafana credentials</td></tr>
+  </tbody>
+</table>
+
+    <div class="note-box">
+      <strong>Upstream Specification Note:</strong> General Instruction #9 in the supplied starter <code>README.md</code> references "Set A", whereas this repository and examination paper are <strong>Set B</strong> (<code>atindeRR/SSED-ESE-Set-B</code>). All implementation, documentation, and Pull Request #110 target the Set B repository.
+    </div>
+  </div>
+  <div style="font-size:8.8pt;color:#64748b;border-top:1px solid #e2e8f0;padding-top:8px;">
+    Submitted for End-Semester Examination Evaluation (Moodle &amp; GitHub Pull Request #110) &bull; All 22 screenshots captured genuinely from live cluster execution.
+  </div>
+</section>
+
+<h2>1. Project Objective</h2>
+<p>The objective of this project is to containerize, deploy, monitor, visualize, and configure alerting for the supplied <strong>Online Food Ordering System ("Campus Eats")</strong> without replacing its baseline Angular frontend, Java Spring Boot REST API, and MySQL database:</p>
+<ul>
+  <li><strong>Question 1 (50 Marks):</strong> Build optimized multi-stage Docker images, publish them to Docker Hub, and deploy the complete 3-tier stack on Kubernetes (<code>food-ordering</code> namespace) with ConfigMap, Secret, persistent MySQL storage (PVC), resource requests/limits, health probes, and service exposure.</li>
+  <li><strong>Question 2 (50 Marks):</strong> Expose Spring Boot Actuator/Micrometer Prometheus metrics at <code>/actuator/prometheus</code>, scrape the backend Service via Prometheus, execute and interpret 3 PromQL queries, build and export the 4-panel <em>Food Ordering Application Performance</em> Grafana dashboard, and configure/demonstrate a p95 latency alert rule (&gt;1s for 2 consecutive minutes with a minimum-traffic guard).</li>
+</ul>
+
+<h2>2. Application &amp; Monitoring Architecture</h2>
+<p>The system operates across two Kubernetes namespaces inside Kind cluster <code>ssed-lab</code>:</p>
+<ul>
+  <li><strong><code>food-ordering</code> namespace:</strong>
+    <ul>
+      <li><code>frontend</code> (Angular 18 + Nginx 1.27 Alpine, NodePort <code>30080</code>): Serves the static SPA and reverse-proxies <code>/api/</code>, <code>/health</code>, and <code>/actuator/</code> to <code>http://backend:8080</code> using relative URLs (no hardcoded <code>localhost</code>).</li>
+      <li><code>backend</code> (Spring Boot 3.3.5, Java 17 JRE Alpine, ClusterIP <code>8080</code>): Serves <code>GET /api/menu</code>, <code>POST /api/orders</code>, <code>GET /health</code>, <code>GET /actuator/health</code>, and <code>GET /actuator/prometheus</code> with histogram buckets enabled.</li>
+      <li><code>mysql</code> (MySQL 8.0, ClusterIP <code>3306</code>): Persists data on <code>mysql-pvc</code> (<code>1Gi</code>, <code>ReadWriteOnce</code>, <code>standard</code> StorageClass); backend connects via Service DNS <code>mysql.food-ordering.svc.cluster.local:3306</code>.</li>
+    </ul>
+  </li>
+  <li><strong><code>monitoring</code> namespace:</strong>
+    <ul>
+      <li><code>prometheus</code> (<code>v2.55.1</code>, ClusterIP <code>9090</code>): Scrapes <code>backend.food-ordering.svc.cluster.local:8080/actuator/prometheus</code> and <code>kube-state-metrics.monitoring.svc.cluster.local:8080/metrics</code> every <code>15s</code>.</li>
+      <li><code>kube-state-metrics</code> (<code>v2.13.0</code>): Exposes Kubernetes Pod readiness metrics (<code>kube_pod_status_ready</code>).</li>
+      <li><code>grafana</code> (<code>11.3.0</code>, ClusterIP <code>3000</code>): Pre-provisioned Prometheus data source, 4-panel dashboard JSON, and Unified Alerting rule (sign in using locally configured credentials).</li>
+    </ul>
+  </li>
+</ul>
+
+<h2>3. Docker Implementation (Q1 — Part A)</h2>
+<ul>
+  <li><strong>Frontend (<code>frontend/Dockerfile</code>):</strong> Stage 1 uses <code>node:20-alpine</code> to run <code>ng build --configuration production</code>. Stage 2 uses <code>nginx:1.27-alpine</code>, copies <code>/app/dist/food-ui/browser</code> and <code>nginx.conf</code>, and defines a container <code>HEALTHCHECK</code>.</li>
+  <li><strong>Backend (<code>backend/Dockerfile</code>):</strong> Stage 1 uses <code>maven:3.9.9-eclipse-temurin-17-alpine</code> to build <code>food-api-1.0.0.jar</code>. Stage 2 uses <code>eclipse-temurin:17-jre-alpine</code> with a non-root user (<code>appuser</code>) and <code>/health</code> <code>HEALTHCHECK</code>.</li>
+  <li><strong>Local Compose &amp; Registry Push:</strong> Verified end-to-end with <code>docker compose up -d</code> (all 3 containers healthy), tagged as <code>anushkajai/food-ordering-backend:latest</code> (376 MB) and <code>anushkajai/food-ordering-frontend:latest</code> (73.9 MB), and pushed to Docker Hub.</li>
+</ul>
+
+<h2>4. Kubernetes Implementation &amp; Application Verification (Q1 — Part B)</h2>
+<ul>
+  <li>Applied manifests <code>k8s/00-namespace.yaml</code> through <code>k8s/07-ingress.yaml</code> on Kind cluster <code>ssed-lab</code>.</li>
+  <li>All 3 application Pods and all 3 monitoring Pods reached <code>1/1 Running</code> with <code>0</code> restarts.</li>
+  <li><code>mysql-pvc</code> bound dynamically via <code>rancher.io/local-path</code> (<code>1Gi</code>).</li>
+  <li>Verified live responses via <code>kubectl port-forward</code>: <code>GET /api/menu</code> returned 3 menu items, <code>POST /api/orders</code> returned <code>FOOD-...</code> confirmation, and <code>GET /actuator/health</code> returned <code>status: UP</code> with <code>db.details.database: MySQL</code>.</li>
+</ul>
+
+<h2>5. Prometheus Monitoring &amp; Three PromQL Queries (Q2 — Part A)</h2>
+<p>Enabled <code>management.metrics.distribution.percentiles-histogram.http.server.requests=true</code> in <code>application.properties</code> so <code>/actuator/prometheus</code> exposes <code>http_server_requests_seconds_bucket</code> time series. Both <code>food-ordering-spring</code> and <code>kube-state-metrics</code> targets were verified <strong>UP</strong> in Prometheus.</p>
+<pre>1. HTTP Request Rate (req/s over 5m):
+sum(rate(http_server_requests_seconds_count[5m]))
+
+2. 95th Percentile HTTP Response Latency (seconds):
+histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))
+
+3. HTTP 5xx Error Rate (req/s):
+sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))</pre>
+<p>Query 1 measures aggregate request throughput, Query 2 computes the 95th percentile response duration across histogram buckets, and Query 3 monitors server errors (returning empty / <code>0</code> during healthy operation).</p>
+
+<h2>6. Grafana Dashboard &amp; Alerting Configuration (Q2 — Parts B &amp; C)</h2>
+<ul>
+  <li><strong>Dashboard (<code>grafana/food-ordering-dashboard.json</code>):</strong> <em>Food Ordering Application Performance</em> with 4 panels: (1) HTTP Request Rate (<code>reqps</code>), (2) 95th Percentile HTTP Response Latency (<code>s</code>, threshold line at <code>1s</code>), (3) HTTP 5xx Response Rate (<code>reqps</code>), and (4) Backend Pod Availability / Readiness (<code>kube_pod_status_ready</code> = <code>1</code>).</li>
+  <li><strong>Alert Rule (<code>grafana/alert-rules.yaml</code>):</strong> <em>High P95 HTTP Latency (&gt;1s for 2m)</em> evaluated every <code>30s</code> with pending duration <code>2m</code>. Uses expression <code>($A &gt; 1) &amp;&amp; ($B &gt; 0.05)</code> and <code>noDataState: OK</code> so idle zero-traffic periods do not trigger false alerts. Under controlled <code>/api/menu?delayMs=1800</code> load, p95 latency rose to ~<code>2.1s</code> and the alert transitioned cleanly through <code>Normal</code> &rarr; <code>Pending</code> &rarr; <code>Firing</code>.</li>
+</ul>
+
+<div class="pb"></div>
+<h2>7. Final 100-Mark Verification Matrix</h2>
+<h3>Question 1 — Containerization &amp; Kubernetes Deployment (50 Marks)</h3>
+<table class="data">
+  <thead><tr><th>Requirement</th><th>Marks</th><th>Implementation</th><th>Actual Verification</th><th>Evidence</th><th>Status</th></tr></thead>
+  <tbody>
+  <tr>
+    <td>Frontend &amp; backend Dockerfiles/builds</td>
+    <td class="num">6</td>
+    <td><code>frontend/Dockerfile, backend/Dockerfile, nginx.conf</code></td>
+    <td>Multi-stage builds &amp; Docker Compose health verified</td>
+    <td>02, 03, 04</td>
+    <td><span class="badge pass">PASS</span></td>
+  </tr>
+
+  <tr>
+    <td>Image tagging and registry push</td>
+    <td class="num">4</td>
+    <td><code>anushkajai/food-ordering-backend &amp; frontend:latest</code></td>
+    <td>Pushed &amp; verified on Docker Hub</td>
+    <td>05</td>
+    <td><span class="badge pass">PASS</span></td>
+  </tr>
+
+  <tr>
+    <td>Namespace, Deployments and Services</td>
+    <td class="num">10</td>
+    <td><code>k8s/00, 04, 05, 06</code></td>
+    <td>All pods 1/1 Running; ClusterIP &amp; NodePort active</td>
+    <td>06, 07, 08</td>
+    <td><span class="badge pass">PASS</span></td>
+  </tr>
+
+  <tr>
+    <td>ConfigMap and Secret</td>
+    <td class="num">4</td>
+    <td><code>k8s/01-configmap.yaml, k8s/02-secret.yaml</code></td>
+    <td>ConfigMap keys &amp; Secret metadata verified</td>
+    <td>09</td>
+    <td><span class="badge pass">PASS</span></td>
+  </tr>
+
+  <tr>
+    <td>MySQL PVC and persistence configuration</td>
+    <td class="num">4</td>
+    <td><code>k8s/03-database-pvc.yaml, k8s/04-database.yaml</code></td>
+    <td>mysql-pvc Bound (1Gi, standard); DB health UP</td>
+    <td>10, 13</td>
+    <td><span class="badge pass">PASS</span></td>
+  </tr>
+
+  <tr>
+    <td>Ingress/NodePort and application connectivity</td>
+    <td class="num">4</td>
+    <td><code>k8s/06-frontend.yaml, k8s/07-ingress.yaml</code></td>
+    <td>NodePort 30080 + Nginx proxy to /api/* verified</td>
+    <td>08, 11</td>
+    <td><span class="badge pass">PASS</span></td>
+  </tr>
+
+  <tr>
+    <td>Resource requests/limits and health probes</td>
+    <td class="num">4</td>
+    <td><code>k8s/05-backend.yaml, k8s/06-frontend.yaml</code></td>
+    <td>CPU/mem requests/limits &amp; /health probes verified</td>
+    <td>07, 13</td>
+    <td><span class="badge pass">PASS</span></td>
+  </tr>
+
+  <tr>
+    <td>Demonstration and deployment evidence</td>
+    <td class="num">4</td>
+    <td><code>submission/evidence/01..13</code></td>
+    <td>Menu load, order submission &amp; health tested live</td>
+    <td>11, 12, 13</td>
+    <td><span class="badge pass">PASS</span></td>
+  </tr>
+
+  <tr>
+    <td>Documentation and submission quality</td>
+    <td class="num">4</td>
+    <td><code>README.md</code></td>
+    <td>Reproducible guide &amp; evidence index completed</td>
+    <td>01</td>
+    <td><span class="badge pass">PASS</span></td>
+  </tr>
+</tbody>
+</table>
+
+<h3>Question 2 — Performance Monitoring, Dashboarding &amp; Alerting (50 Marks)</h3>
+<table class="data">
+  <thead><tr><th>Requirement</th><th>Marks</th><th>Implementation</th><th>Actual Verification</th><th>Evidence</th><th>Status</th></tr></thead>
+  <tbody>
+  <tr>
+    <td>Spring Boot Actuator and Prometheus metrics</td>
+    <td class="num">6</td>
+    <td><code>application.properties, pom.xml</code></td>
+    <td>/actuator/prometheus emits histogram buckets</td>
+    <td>14</td>
+    <td><span class="badge pass">PASS</span></td>
+  </tr>
+
+  <tr>
+    <td>Prometheus scrape configuration and target verification</td>
+    <td class="num">6</td>
+    <td><code>prometheus/prometheus.yml, k8s/monitoring/02</code></td>
+    <td>food-ordering-spring &amp; kube-state-metrics UP</td>
+    <td>15</td>
+    <td><span class="badge pass">PASS</span></td>
+  </tr>
+
+  <tr>
+    <td>Three PromQL queries and interpretation</td>
+    <td class="num">8</td>
+    <td><code>README.md, Prometheus UI</code></td>
+    <td>Request rate, p95 latency &amp; 5xx rate executed</td>
+    <td>16, 17, 18</td>
+    <td><span class="badge pass">PASS</span></td>
+  </tr>
+
+  <tr>
+    <td>Grafana data source and dashboard panels</td>
+    <td class="num">15</td>
+    <td><code>grafana/food-ordering-dashboard.json</code></td>
+    <td>Datasource tested &amp; all 4 panels populated</td>
+    <td>19, 20</td>
+    <td><span class="badge pass">PASS</span></td>
+  </tr>
+
+  <tr>
+    <td>Alert rule configuration and demonstration</td>
+    <td class="num">10</td>
+    <td><code>grafana/alert-rules.yaml, MenuController.java</code></td>
+    <td>p95 &gt; 1s for 2m with traffic guard reached Firing</td>
+    <td>21, 22</td>
+    <td><span class="badge pass">PASS</span></td>
+  </tr>
+
+  <tr>
+    <td>Documentation and evidence</td>
+    <td class="num">5</td>
+    <td><code>README.md, submission/</code></td>
+    <td>Screenshots, verification matrix &amp; PDF report</td>
+    <td>14–22</td>
+    <td><span class="badge pass">PASS</span></td>
+  </tr>
+</tbody>
+</table>
+
+<div class="pb"></div>
+<h2>8. Q1 Verification Screenshots (Containerization &amp; Kubernetes)</h2>
+
+  <figure class="shot">
+    <img src="evidence/01-project-structure.png" alt="Figure 1: Complete SSED-ESE-Set-B repository directory structure showing backend, frontend, Docker, Kubernetes, Prometheus, Grafana, and submission artifacts." />
+    <figcaption>Figure 1: Complete SSED-ESE-Set-B repository directory structure showing backend, frontend, Docker, Kubernetes, Prometheus, Grafana, and submission artifacts.</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <img src="evidence/02-frontend-dockerfile.png" alt="Figure 2: Multi-stage Angular 18 + Nginx Dockerfile and reverse proxy configuration routing /api/, /health, and /actuator/ without hardcoded localhost URLs." />
+    <figcaption>Figure 2: Multi-stage Angular 18 + Nginx Dockerfile and reverse proxy configuration routing /api/, /health, and /actuator/ without hardcoded localhost URLs.</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <img src="evidence/03-backend-dockerfile.png" alt="Figure 3: Multi-stage Spring Boot 3.3.5 Dockerfile using Maven 3.9.9 builder and lightweight eclipse-temurin:17-jre-alpine non-root runtime with /health HEALTHCHECK." />
+    <figcaption>Figure 3: Multi-stage Spring Boot 3.3.5 Dockerfile using Maven 3.9.9 builder and lightweight eclipse-temurin:17-jre-alpine non-root runtime with /health HEALTHCHECK.</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <img src="evidence/04-docker-build-success.png" alt="Figure 4: Successful local Docker image builds for anushkajai/food-ordering-backend:latest (376 MB) and anushkajai/food-ordering-frontend:latest (73.9 MB)." />
+    <figcaption>Figure 4: Successful local Docker image builds for anushkajai/food-ordering-backend:latest (376 MB) and anushkajai/food-ordering-frontend:latest (73.9 MB).</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <img src="evidence/05-dockerhub-images.png" alt="Figure 5: Docker Hub profile (anushkajai) showing both published application repositories (food-ordering-backend and food-ordering-frontend)." />
+    <figcaption>Figure 5: Docker Hub profile (anushkajai) showing both published application repositories (food-ordering-backend and food-ordering-frontend).</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <img src="evidence/06-kubernetes-namespace.png" alt="Figure 6: Kubernetes namespaces (food-ordering, monitoring) and deployed Deployments, Services, ReplicaSets, and Pods." />
+    <figcaption>Figure 6: Kubernetes namespaces (food-ordering, monitoring) and deployed Deployments, Services, ReplicaSets, and Pods.</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <img src="evidence/07-kubernetes-pods.png" alt="Figure 7: All application pods (backend, frontend, mysql) and monitoring pods (grafana, kube-state-metrics, prometheus) Running and 1/1 Ready with 0 restarts." />
+    <figcaption>Figure 7: All application pods (backend, frontend, mysql) and monitoring pods (grafana, kube-state-metrics, prometheus) Running and 1/1 Ready with 0 restarts.</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <img src="evidence/08-kubernetes-services.png" alt="Figure 8: Kubernetes ClusterIP Services (backend, mysql), NodePort Service (frontend:30080), Endpoints, and food-ordering-ingress." />
+    <figcaption>Figure 8: Kubernetes ClusterIP Services (backend, mysql), NodePort Service (frontend:30080), Endpoints, and food-ordering-ingress.</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <img src="evidence/09-configmap-secret.png" alt="Figure 9: food-ordering-config ConfigMap keys (Service DNS URL, DB host/port/name) and mysql-secret metadata without exposing credential values." />
+    <figcaption>Figure 9: food-ordering-config ConfigMap keys (Service DNS URL, DB host/port/name) and mysql-secret metadata without exposing credential values.</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <img src="evidence/10-mysql-pvc-bound.png" alt="Figure 10: MySQL PersistentVolumeClaim (mysql-pvc, 1Gi, RWO, standard StorageClass) Bound to dynamically provisioned PersistentVolume." />
+    <figcaption>Figure 10: MySQL PersistentVolumeClaim (mysql-pvc, 1Gi, RWO, standard StorageClass) Bound to dynamically provisioned PersistentVolume.</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <img src="evidence/11-frontend-running.png" alt="Figure 11: Campus Eats Angular frontend running from Kubernetes and displaying the 3 food items fetched from /api/menu." />
+    <figcaption>Figure 11: Campus Eats Angular frontend running from Kubernetes and displaying the 3 food items fetched from /api/menu.</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <img src="evidence/12-menu-api-and-order-test.png" alt="Figure 12: Live demo order submission in the browser showing confirmation banner ("Demo order received — FOOD-...")." />
+    <figcaption>Figure 12: Live demo order submission in the browser showing confirmation banner ("Demo order received — FOOD-...").</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <img src="evidence/13-backend-health.png" alt="Figure 13: Spring Boot /actuator/health endpoint reporting UP with live MySQL validationQuery ("isValid()") and liveness/readiness probes." />
+    <figcaption>Figure 13: Spring Boot /actuator/health endpoint reporting UP with live MySQL validationQuery ("isValid()") and liveness/readiness probes.</figcaption>
+  </figure>
+
+
+<div class="pb"></div>
+<h2>9. Q2 Verification Screenshots (Prometheus, Grafana Dashboard &amp; Alerting)</h2>
+
+  <figure class="shot">
+    <img src="evidence/14-prometheus-metrics.png" alt="Figure 14: Spring Boot /actuator/prometheus endpoint exposing http_server_requests_seconds_bucket histograms for Micrometer metrics." />
+    <figcaption>Figure 14: Spring Boot /actuator/prometheus endpoint exposing http_server_requests_seconds_bucket histograms for Micrometer metrics.</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <img src="evidence/15-prometheus-target-up.png" alt="Figure 15: Prometheus Targets UI confirming food-ordering-spring (backend.food-ordering.svc.cluster.local:8080) and kube-state-metrics are UP." />
+    <figcaption>Figure 15: Prometheus Targets UI confirming food-ordering-spring (backend.food-ordering.svc.cluster.local:8080) and kube-state-metrics are UP.</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <img src="evidence/16-promql-request-rate.png" alt="Figure 16: PromQL Query 1 — sum(rate(http_server_requests_seconds_count[5m])) graphing live HTTP request rate." />
+    <figcaption>Figure 16: PromQL Query 1 — sum(rate(http_server_requests_seconds_count[5m])) graphing live HTTP request rate.</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <img src="evidence/17-promql-p95-latency.png" alt="Figure 17: PromQL Query 2 — histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m]))) showing baseline and &gt;2s latency spike." />
+    <figcaption>Figure 17: PromQL Query 2 — histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m]))) showing baseline and &gt;2s latency spike.</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <img src="evidence/18-promql-5xx-rate.png" alt="Figure 18: PromQL Query 3 — sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m])) verifying 0 HTTP 5xx server errors." />
+    <figcaption>Figure 18: PromQL Query 3 — sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m])) verifying 0 HTTP 5xx server errors.</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <img src="evidence/19-grafana-datasource.png" alt="Figure 19: Grafana Prometheus data source configured at http://prometheus.monitoring.svc.cluster.local:9090." />
+    <figcaption>Figure 19: Grafana Prometheus data source configured at http://prometheus.monitoring.svc.cluster.local:9090.</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <img src="evidence/20-grafana-dashboard.png" alt="Figure 20: "Food Ordering Application Performance" Grafana dashboard displaying all 4 populated panels (Request Rate, p95 Latency, 5xx Rate, Backend Pod Readiness)." />
+    <figcaption>Figure 20: "Food Ordering Application Performance" Grafana dashboard displaying all 4 populated panels (Request Rate, p95 Latency, 5xx Rate, Backend Pod Readiness).</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <img src="evidence/21-grafana-alert-configuration.png" alt="Figure 21: Grafana alert rule "High P95 HTTP Latency (&gt;1s for 2m)" configured with 30s interval and minimum-traffic guard (($A &gt; 1) &amp;&amp; ($B &gt; 0.05))." />
+    <figcaption>Figure 21: Grafana alert rule "High P95 HTTP Latency (&gt;1s for 2m)" configured with 30s interval and minimum-traffic guard (($A &gt; 1) &amp;&amp; ($B &gt; 0.05)).</figcaption>
+  </figure>
+
+  <figure class="shot">
+    <img src="evidence/22-grafana-alert-evaluation.png" alt="Figure 22: Grafana Alert Rules evaluation status demonstrating the rule transitioning to Firing after controlled latency traffic exceeded 1s for 2 minutes." />
+    <figcaption>Figure 22: Grafana Alert Rules evaluation status demonstrating the rule transitioning to Firing after controlled latency traffic exceeded 1s for 2 minutes.</figcaption>
+  </figure>
+
+
+<div class="pb"></div>
+<h2>10. Submission Links &amp; Conclusion</h2>
+<p><strong>Student Name:</strong> Anushka Jaiswal &nbsp;|&nbsp; <strong>University Roll Number:</strong> 202401100400044</p>
+
+<table class="links-table">
+  <thead>
+    <tr><th>Resource</th><th>Clickable URL</th><th>Details</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Student GitHub Fork</td><td><a href="https://github.com/aaaanushka/SSED-ESE-Set-B">https://github.com/aaaanushka/SSED-ESE-Set-B</a></td><td>Completed source, manifests &amp; evidence</td></tr>
+    <tr><td>Upstream Pull Request</td><td><a href="https://github.com/atindeRR/SSED-ESE-Set-B/pull/110">https://github.com/atindeRR/SSED-ESE-Set-B/pull/110</a></td><td>Target: <a href="https://github.com/atindeRR/SSED-ESE-Set-B">atindeRR/SSED-ESE-Set-B</a></td></tr>
+    <tr><td>Docker Hub (Backend)</td><td><a href="https://hub.docker.com/r/anushkajai/food-ordering-backend">https://hub.docker.com/r/anushkajai/food-ordering-backend</a></td><td><code>anushkajai/food-ordering-backend:latest</code></td></tr>
+    <tr><td>Docker Hub (Frontend)</td><td><a href="https://hub.docker.com/r/anushkajai/food-ordering-frontend">https://hub.docker.com/r/anushkajai/food-ordering-frontend</a></td><td><code>anushkajai/food-ordering-frontend:latest</code></td></tr>
+    <tr><td>Frontend App (Campus Eats)</td><td><a href="http://localhost:8088">http://localhost:8088</a></td><td>Kubernetes NodePort <code>30080</code> / port-forward</td></tr>
+    <tr><td>Backend API &amp; Actuator</td><td><a href="http://localhost:8089/actuator/health">http://localhost:8089</a></td><td><code>/api/menu</code>, <code>/api/orders</code>, <code>/health</code>, <code>/actuator/prometheus</code></td></tr>
+    <tr><td>Prometheus UI</td><td><a href="http://localhost:9090">http://localhost:9090</a></td><td>Scrape targets &amp; PromQL graph explorer</td></tr>
+    <tr><td>Grafana UI</td><td><a href="http://localhost:3001">http://localhost:3001</a></td><td>Use locally configured Grafana credentials</td></tr>
+  </tbody>
+</table>
+<p><strong>Conclusion:</strong> All requirements across Q1 (50 marks) and Q2 (50 marks) of the SSED ESE Set B examination were implemented, deployed on Kind cluster <code>ssed-lab</code>, tested end-to-end with live traffic and controlled latency bursts, verified with genuine cluster evidence, and submitted via Pull Request #110.</p>
+
+</body>
+</html>

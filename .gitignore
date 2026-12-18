@@ -1,0 +1,15 @@
+# Dependencies and build artifacts
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+backend/target/
+
+# Environment and secrets
+.env
+*.pem
+*.key
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+*.log
