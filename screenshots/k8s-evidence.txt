@@ -1,0 +1,49 @@
+﻿$ kubectl get all,pvc,ingress -n food-ordering
+NAME                            READY   STATUS    RESTARTS   AGE
+pod/backend-8b4758766-zkd4z     1/1     Running   0          30m
+pod/frontend-7864769679-ltg8h   1/1     Running   0          30m
+pod/mysql-7ff69b7687-v8x7d      1/1     Running   0          27m
+
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+service/backend    ClusterIP   10.96.252.246   <none>        8080/TCP       42m
+service/frontend   NodePort    10.96.42.177    <none>        80:30081/TCP   42m
+service/mysql      ClusterIP   10.96.68.29     <none>        3306/TCP       42m
+
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/backend    1/1     1            1           42m
+deployment.apps/frontend   1/1     1            1           42m
+deployment.apps/mysql      1/1     1            1           27m
+
+NAME                                  DESIRED   CURRENT   READY   AGE
+replicaset.apps/backend-8b4758766     1         1         1       42m
+replicaset.apps/frontend-7864769679   1         1         1       42m
+replicaset.apps/mysql-7ff69b7687      1         1         1       27m
+
+NAME                              STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/mysql-pvc   Bound    pvc-c148cdaa-4827-4095-bdf5-3753239cef55   1Gi        RWO            standard       <unset>                 27m
+
+NAME                                              CLASS   HOSTS   ADDRESS   PORTS   AGE
+ingress.networking.k8s.io/food-ordering-ingress   nginx   *                 80      42m
+
+$ kubectl get pods,svc -n monitoring
+NAME                                      READY   STATUS    RESTARTS   AGE
+pod/grafana-55dd48788c-wcltk              1/1     Running   0          14m
+pod/kube-state-metrics-8685ff5468-lssjq   1/1     Running   0          42m
+pod/prometheus-778b547b67-mnm9l           1/1     Running   0          42m
+
+NAME                         TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE
+service/grafana              NodePort    10.96.154.213   <none>        3000:30300/TCP   42m
+service/kube-state-metrics   ClusterIP   10.96.43.56     <none>        8080/TCP         42m
+service/prometheus           NodePort    10.96.163.12    <none>        9090:30090/TCP   42m
+
+$ curl /api/health, /api/menu, /api/orders, /actuator/prometheus
+{"status":"ok"}
+[{"price":249,"name":"Margherita Pizza","id":1},{"price":129,"name":"Veg Burger","id":2},{"price":199,"name":"Pasta Alfredo","id":3}]
+{"orderId":"FOOD-1797588701732","message":"Demo order received","items":[{"id":1,"name":"Margherita Pizza","price":249}]}
+--- /actuator/prometheus sample ---
+http_server_requests_seconds_bucket{error="IOException",exception="IOException",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.001"} 0
+http_server_requests_seconds_bucket{error="IOException",exception="IOException",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.001048576"} 0
+http_server_requests_seconds_bucket{error="IOException",exception="IOException",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.001398101"} 0
+http_server_requests_seconds_bucket{error="IOException",exception="IOException",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.001747626"} 0
+http_server_requests_seconds_bucket{error="IOException",exception="IOException",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.002097151"} 0
+http_server_requests_seconds_bucket{error="IOException",exception="IOException",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus",le="0.002446676"} 0
