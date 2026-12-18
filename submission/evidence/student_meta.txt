@@ -1,8 +1,10 @@
-Student Name: Amit Kumar
-University Roll Number: 202401100400030
-Course / Exam: SSED (AI316B) End Semester Examination — Set B
-Task: Deployment and Monitoring of Online Food Ordering System on Kubernetes
-GitHub Fork URL: https://github.com/itsamitashu/SSED-ESE-Set-B
-Pull Request URL: https://github.com/atindeRR/SSED-ESE-Set-B/pull/43
-Upstream Repository: https://github.com/atindeRR/SSED-ESE-Set-B
-Docker Hub Images: itsamitashu/food-backend:1.0, itsamitashu/food-frontend:1.0
+Name: Amit Kumar
+Roll Number: 202401100400030
+Forked Repository: https://github.com/itsamitashu/SSED-ESE-Set-B
+Pull Request: https://github.com/atindeRR/SSED-ESE-Set-B/pull/43
+Kubernetes Cluster: Kind (ssed, Kubernetes v1.37.0)
+Backend Image: itsamitashu/food-backend:1.0 (https://hub.docker.com/r/itsamitashu/food-backend)
+Frontend Image: itsamitashu/food-frontend:1.0 (https://hub.docker.com/r/itsamitashu/food-frontend)
+Application Access URL: http://127.0.0.1:4200 (NodePort 30180)
+Prometheus Access URL: http://127.0.0.1:9090 (NodePort 30900)
+Grafana Access URL: http://127.0.0.1:3000 (NodePort 30300)

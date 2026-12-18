@@ -4,9 +4,17 @@ Deployment and Monitoring of the Online Food Ordering System (Angular + Spring B
 
 ## Student Details
 - **Name:** Amit Kumar
-- **University Roll Number:** 202401100400030
-- **GitHub Repository (Fork):** https://github.com/itsamitashu/SSED-ESE-Set-B
-- **Pull Request URL:** https://github.com/atindeRR/SSED-ESE-Set-B/pull/43
+- **Roll Number:** `202401100400030`
+- **Forked Repository:** https://github.com/itsamitashu/SSED-ESE-Set-B
+- **Pull Request:** https://github.com/atindeRR/SSED-ESE-Set-B/pull/43
+
+## Deployment & Registry Details
+- **Kubernetes Cluster:** Kind (`ssed`, Kubernetes `v1.37.0`)
+- **Backend Image:** `itsamitashu/food-backend:1.0` (https://hub.docker.com/r/itsamitashu/food-backend)
+- **Frontend Image:** `itsamitashu/food-frontend:1.0` (https://hub.docker.com/r/itsamitashu/food-frontend)
+- **Application Access URL:** `http://127.0.0.1:4200` (via `kubectl port-forward -n food-ordering svc/frontend 4200:80`) / NodePort `30180`
+- **Prometheus Access URL:** `http://127.0.0.1:9090` (via `kubectl port-forward -n food-ordering svc/prometheus 9090:9090`) / NodePort `30900`
+- **Grafana Access URL:** `http://127.0.0.1:3000` (via `kubectl port-forward -n food-ordering svc/grafana 3000:3000`) / NodePort `30300`
 
 ---
 
