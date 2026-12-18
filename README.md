@@ -2,7 +2,7 @@
 
 **Danish Ahmad · 202401100400074**
 
-[Student fork](https://github.com/danishmbox/SSED-ESE-Set-B) · [Question paper](QUESTION-PAPER.md) · [Kind run 50256502988](https://github.com/danishmbox/SSED-ESE-Set-B/actions/runs/50256502988)
+[Student fork](https://github.com/danishmbox/SSED-ESE-Set-B) · [Question paper](QUESTION-PAPER.md) · [Kind run 50262585025](https://github.com/danishmbox/SSED-ESE-Set-B/actions/runs/50262585025)
 
 The [cluster output](evidence/cluster.txt) shows seven ready pods in `food-ordering`. Two Angular replicas serve the UI through Nginx. NodePort 30080 exposes the frontend. Nginx forwards same-origin requests to `backend:8080`. Spring Boot stores orders in MySQL through `mysql.food-ordering.svc.cluster.local:3306`. Both internal Services use ClusterIP.
 
@@ -64,7 +64,7 @@ curl -fsS -H 'Content-Type: application/json' -d '{"items":[{"id":1}]}' http://l
 curl -fsS http://localhost:8082/actuator/prometheus | grep '^http_server_requests_seconds_bucket' | head
 ~~~
 
-The [menu](evidence/01-menu.png) showed three items and the [browser order](evidence/02-order.png) succeeded. A separate [API order](https://github.com/danishmbox/SSED-ESE-Set-B/blob/a4bf20e/evidence/order.json) for a ₹249 pizza retained the same UUID after the MySQL pod was replaced. See the [before and after SQL checks](https://github.com/danishmbox/SSED-ESE-Set-B/blob/a4bf20e/evidence/persistence.txt) and [NodePort test](evidence/nodeport.txt).
+The [menu](evidence/01-menu.png) showed three items and the [browser order](evidence/02-order.png) succeeded. A separate [API order](https://github.com/danishmbox/SSED-ESE-Set-B/blob/54446236691a560eabe9263b94cc3e4e46a32b2d/evidence/order.json) for a ₹249 pizza retained the same UUID after the MySQL pod was replaced. See the [before and after SQL checks](https://github.com/danishmbox/SSED-ESE-Set-B/blob/54446236691a560eabe9263b94cc3e4e46a32b2d/evidence/persistence.txt) and [NodePort test](evidence/nodeport.txt).
 
 ## Q2 · Monitoring and alerting
 
@@ -78,13 +78,13 @@ kubectl -n food-ordering get secret food-credentials -o jsonpath='{.data.GF_SECU
 
 ### Measurements during controlled traffic
 
-Run each expression in [Prometheus](http://localhost:9090/graph). The values below are individual [query samples](https://github.com/danishmbox/SSED-ESE-Set-B/blob/a4bf20e/evidence/queries.json) from run 50256502988, taken a few seconds apart. The test intentionally introduced latency and HTTP 503 responses.
+Run each expression in [Prometheus](http://localhost:9090/graph). The values below are individual [query samples](https://github.com/danishmbox/SSED-ESE-Set-B/blob/54446236691a560eabe9263b94cc3e4e46a32b2d/evidence/queries.json) from run 50262585025, taken a few seconds apart. The test intentionally introduced latency and HTTP 503 responses.
 
 | Panel | Observed | Interpretation |
 |---|---:|---|
-| [HTTP request rate](evidence/04-query-1.png) | 4.472 requests/s | Sum of per-second counter increases over five minutes, including probes |
+| [HTTP request rate](evidence/04-query-1.png) | 4.735 requests/s | Sum of per-second counter increases over five minutes, including probes |
 | [P95 latency](evidence/04-query-2.png) | 1.737 s | Estimated 95th percentile from histogram bucket rates grouped by upper bound |
-| [HTTP 5xx rate](evidence/04-query-3.png) | 0.141 errors/s | Server errors per second, not an error percentage |
+| [HTTP 5xx rate](evidence/04-query-3.png) | 0.154 errors/s | Server errors per second, not an error percentage |
 | [Ready backend pods](evidence/04-query-4.png) | 1 | Number of backend pods reporting Ready |
 
 ~~~promql
@@ -100,11 +100,11 @@ sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))
 sum(kube_pod_status_ready{namespace="food-ordering",pod=~"backend-.*",condition="true"})
 ~~~
 
-The 5xx query may have no series until the first server error. The [Grafana export](evidence/dashboard-export.json) contains all four panels. The first run returned a Grafana loading page. The revised browser test checks for rendered panel and rule titles before saving the [dashboard](evidence/05-dashboard.png), [alert details](evidence/06-alert.png) and [rule list](evidence/07-rules.png).
+The 5xx query may have no series until the first server error. The [Grafana export](evidence/dashboard-export.json) contains all four panels. The browser test checks for rendered panel and rule titles before saving the [dashboard](evidence/05-dashboard.png), [alert details](evidence/06-alert.png) and [rule list](evidence/07-rules.png).
 
 ### Alert demonstration
 
-[Food Ordering P95 exceeds 1 second](http://localhost:3000/alerting/grafana/food-p95/view) evaluates every 10 seconds. The rule checks the Spring job at a minimum of one request per second, with a zero fallback when traffic is absent. The [evaluation history](https://github.com/danishmbox/SSED-ESE-Set-B/blob/a4bf20e/evidence/evaluations.json) shows pending at 08:27:20 UTC and firing at 08:29:20 UTC on 18 December 2026. The [rule export](evidence/alert-rule.json) and [firing state](evidence/alert-status.json) record the threshold and result.
+[Food Ordering P95 exceeds 1 second](http://localhost:3000/alerting/grafana/food-p95/view) evaluates every 10 seconds. The rule checks the Spring job at a minimum of one request per second, with a zero fallback when traffic is absent. The [evaluation history](https://github.com/danishmbox/SSED-ESE-Set-B/blob/54446236691a560eabe9263b94cc3e4e46a32b2d/evidence/evaluations.json) shows pending at 09:07:20 UTC and firing at 09:09:20 UTC on 18 December 2026. The [rule export](evidence/alert-rule.json) and [firing state](evidence/alert-status.json) record the threshold and result.
 
 To repeat the test, run **Campus Eats on Kubernetes** in the fork's Actions tab on master. The workflow creates a disposable cluster, replaces its MySQL pod to test persistence and runs [browser checks](scripts/measure.py). Test-only routes return a 1.6-second response and a 503. Nginx blocks both routes and regular deployment disables them. Review the food-ordering-proof artifact, including the dashboard and alert images, before using it.
 
