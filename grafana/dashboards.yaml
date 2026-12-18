@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: food-ordering
+    folder: Food Ordering
+    type: file
+    options:
+      path: /etc/grafana/provisioning/dashboards
