@@ -1,0 +1,16 @@
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+backend/target/
+.env
+*.log
+
+# AI-agent instructions, plans, and local tooling metadata
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.cursor/
+.claude/
+.gemini/
+.windsurf/
+.agent/

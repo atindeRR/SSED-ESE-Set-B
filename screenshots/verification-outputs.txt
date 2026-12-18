@@ -1,0 +1,106 @@
+﻿=== KUBERNETES DEPLOYMENTS, PODS, SERVICES, PVC, INGRESS ===
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/backend      1/1     1            1           17m
+deployment.apps/frontend     1/1     1            1           17m
+deployment.apps/grafana      1/1     1            1           16m
+deployment.apps/mysql        1/1     1            1           17m
+deployment.apps/prometheus   1/1     1            1           16m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/backend-7fcd689cd8-8vmtt      1/1     Running   0          13m
+pod/frontend-5886fdf6fc-qhcbk     1/1     Running   0          17m
+pod/grafana-767d8b4ff8-sn9qq      1/1     Running   0          16m
+pod/mysql-5c66479bd4-wbjkf        1/1     Running   0          17m
+pod/prometheus-68fc644ffc-skb4p   1/1     Running   0          16m
+
+NAME                 TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE
+service/backend      ClusterIP   10.96.138.11    <none>        8080/TCP         17m
+service/frontend     NodePort    10.96.148.50    <none>        80:30080/TCP     17m
+service/grafana      NodePort    10.96.70.92     <none>        3000:30030/TCP   16m
+service/mysql        ClusterIP   10.96.128.153   <none>        3306/TCP         17m
+service/prometheus   NodePort    10.96.109.214   <none>        9090:30090/TCP   16m
+
+NAME                              STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/mysql-pvc   Bound    pvc-11547a33-0357-4573-8563-3e309851fa66   1Gi        RWO            standard       <unset>                 17m
+
+NAME                                              CLASS    HOSTS                 ADDRESS   PORTS   AGE
+ingress.networking.k8s.io/food-ordering-ingress   <none>   food-ordering.local             80      17m
+
+=== BACKEND MYSQL CONNECTIVITY & HEALTH ===
+Database
+food
+information_schema
+performance_schema
+status
+MySQL connection verified
+123
+34
+115
+116
+97
+116
+117
+115
+34
+58
+34
+85
+80
+34
+44
+34
+103
+114
+111
+117
+112
+115
+34
+58
+91
+34
+108
+105
+118
+101
+110
+101
+115
+115
+34
+44
+34
+114
+101
+97
+100
+105
+110
+101
+115
+115
+34
+93
+125
+
+=== FRONTEND API MENU & DEMO ORDER ===
+[{"name":"Margherita Pizza","price":249,"id":1},{"name":"Veg Burger","price":129,"id":2},{"name":"Pasta Alfredo","price":199,"id":3}]
+{"orderId":"FOOD-1797587221312","items":[{"id":1,"name":"Margherita Pizza","price":249}],"message":"Demo order received"}
+
+=== SPRING BOOT /actuator/prometheus SAMPLE ===
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.001"} 0
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.001048576"} 0
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.001398101"} 0
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.001747626"} 0
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.002097151"} 0
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.002446676"} 0
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.002796201"} 0
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.003145726"} 0
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.003495251"} 0
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.003844776"} 0
+
+=== PROMETHEUS TARGETS & PROMQL QUERIES ===
+{"status":"success","data":{"activeTargets":[{"discoveredLabels":{"__address__":"backend.food-ordering.svc.cluster.local:8080","__metrics_path__":"/actuator/prometheus","__scheme__":"http","__scrape_interval__":"15s","__scrape_timeout__":"10s","job":"food-ordering-spring","namespace":"food-ordering","service":"backend"},"labels":{"instance":"backend.food-ordering.svc.cluster.local:8080","job":"food-ordering-spring","namespace":"food-ordering","service":"backend"},"scrapePool":"food-ordering-spring","scrapeUrl":"http://backend.food-ordering.svc.cluster.local:8080/actuator/prometheus","globalUrl":"http://backend.food-ordering.svc.cluster.local:8080/actuator/prometheus","lastError":"","lastScrape":"2026-12-18T09:46:55.466062943Z","lastScrapeDuration":0.013707719,"health":"up","scrapeInterval":"15s","scrapeTimeout":"10s"},{"discoveredLabels":{"__address__":"localhost:9090","__metrics_path__":"/metrics","__scheme__":"http","__scrape_interval__":"15s","__scrape_timeout__":"10s","job":"prometheus"},"labels":{"instance":"localhost:9090","job":"prometheus"},"scrapePool":"prometheus","scrapeUrl":"http://localhost:9090/metrics","globalUrl":"http://prometheus-68fc644ffc-skb4p:9090/metrics","lastError":"","lastScrape":"2026-12-18T09:46:56.523291959Z","lastScrapeDuration":0.006507799,"health":"up","scrapeInterval":"15s","scrapeTimeout":"10s"}],"droppedTargets":[],"droppedTargetCounts":{"food-ordering-spring":0,"prometheus":0}}}
+Q1: {"status":"success","data":{"resultType":"vector","result":[{"metric":{},"value":[1797587221.478,"0.2386090495991017"]}]}}
+Q2: {"status":"success","data":{"resultType":"vector","result":[{"metric":{},"value":[1797587221.494,"0.012303289799999997"]}]}}
+Q3: {"status":"success","data":{"resultType":"vector","result":[]}}
