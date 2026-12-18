@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: food-config
+  namespace: food-ordering
+data:
+  MYSQL_DATABASE: "fooddb"
+  SPRING_DATASOURCE_URL: "jdbc:mysql://mysql:3306/fooddb?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"
