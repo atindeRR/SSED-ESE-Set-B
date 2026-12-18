@@ -12,7 +12,7 @@ spec:
       - name: backend
         image: kastwaru/eats-backend:setb
         ports: [{containerPort: 8080}]
-        imagePullPolicy: Always
+        imagePullPolicy: IfNotPresent
         envFrom:
         - configMapRef: {name: food}
         env:

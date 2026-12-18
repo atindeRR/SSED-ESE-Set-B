@@ -3,7 +3,7 @@ groups:
 - orgId: 1
   name: Food latency
   folder: Campus Eats
-  interval: 15s
+  interval: 20s
   rules:
   - uid: food-latency
     title: Food API p95 above 1 second for 2 minutes
