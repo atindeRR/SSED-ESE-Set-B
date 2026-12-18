@@ -217,3 +217,192 @@ Create one Grafana alert rule:
 5. HPA is not required in this Set B paper.
 6. Use the cluster's default StorageClass for PVC provisioning where available. If dynamic provisioning is unavailable, assess the PVC manifest and documented storage limitation fairly.
 7. Award marks for working, verifiable configurations rather than the mere presence of YAML files.
+
+---
+
+# Project Setup and Verification
+
+The repository includes Dockerfiles, Kubernetes manifests, a Docker Compose setup, Prometheus configuration, and provisioned Grafana dashboards and alert rules. Run commands below from the repository root in PowerShell.
+
+## Local run with Docker Compose
+
+1. Start Docker Desktop and wait until its Linux container engine is running.
+2. Copy the example environment file and replace the demo passwords before sharing the machine or exposing ports:
+
+   ```powershell
+   Copy-Item .env.example .env
+   notepad .env
+   ```
+
+3. Build and start the application and monitoring stack:
+
+   ```powershell
+   docker compose up --build -d
+   docker compose ps
+   ```
+
+4. Open:
+
+   | Service | URL | Demo login |
+   |---|---|---|
+   | Food Ordering UI | http://localhost:8088 | — |
+   | Backend API | http://localhost:8080/api/menu | — |
+   | Prometheus | http://localhost:9090/targets | — |
+   | Grafana | http://localhost:3000 | Values from `.env` |
+
+   The example Grafana login is `admin` / `change-this-grafana-password`. Change it in `.env` before use.
+
+Test menu and order endpoints:
+
+```powershell
+Invoke-RestMethod http://localhost:8080/api/menu
+
+$order = @{ items = @(@{ id = 1; name = "Margherita Pizza"; price = 249 }) } |
+  ConvertTo-Json -Depth 5
+Invoke-RestMethod -Method Post -Uri http://localhost:8080/api/orders `
+  -ContentType "application/json" -Body $order
+
+Invoke-RestMethod http://localhost:8080/health
+Invoke-WebRequest http://localhost:8080/actuator/prometheus
+```
+
+The order endpoint is a demo endpoint and keeps no order history. The datasource is configured for MySQL, and MySQL data is persisted in the `mysql-data` volume.
+
+## Minikube deployment
+
+Start Docker Desktop first, then open a new PowerShell window. Allocate enough memory for the application and monitoring components:
+
+```powershell
+minikube start --driver=docker --cpus=4 --memory=6144
+kubectl config current-context
+```
+
+Build the images and load them into Minikube:
+
+```powershell
+$backendImage = "reddited/food-ordering-backend:1.0.1"
+$frontendImage = "reddited/food-ordering-frontend:1.0.0"
+docker build -t $backendImage -f backend/Dockerfile backend
+docker build -t $frontendImage -f frontend/Dockerfile frontend
+minikube image load $backendImage
+minikube image load $frontendImage
+```
+
+Apply the namespace, application, database, monitoring configuration, Grafana dashboard, and alert rule:
+
+```powershell
+kubectl apply -k .
+kubectl get pods,services,pvc -n food-ordering
+kubectl rollout status deployment/mysql -n food-ordering
+kubectl rollout status deployment/backend -n food-ordering
+kubectl rollout status deployment/frontend -n food-ordering
+kubectl rollout status deployment/prometheus -n food-ordering
+kubectl rollout status deployment/grafana -n food-ordering
+```
+
+The checked-in Secret contains **demo-only credentials** so the local example can start. Replace them before use outside a private local cluster. For example, edit `k8s/02-secret.yaml`, then re-apply with `kubectl apply -k .`. Do not commit real passwords.
+
+Access the frontend through NodePort `30080` or use port forwarding:
+
+```powershell
+minikube service frontend -n food-ordering --url
+# Or, in a separate PowerShell window:
+kubectl port-forward -n food-ordering service/frontend 8088:80
+```
+
+For browser access without port forwarding, the optional Ingress manifest expects an NGINX Ingress controller and the hostname `food-ordering.local`.
+
+### Publish images to Docker Hub
+
+The manifests use the Docker Hub username `reddited`. Log in interactively (do not put a password in shell history), then push the images built above:
+
+| Component | Image | Docker Hub repository |
+|---|---|---|
+| Backend | `reddited/food-ordering-backend:1.0.1` | https://hub.docker.com/r/reddited/food-ordering-backend |
+| Frontend | `reddited/food-ordering-frontend:1.0.0` | https://hub.docker.com/r/reddited/food-ordering-frontend |
+
+```powershell
+docker login --username reddited
+docker push reddited/food-ordering-backend:1.0.1
+docker push reddited/food-ordering-frontend:1.0.0
+```
+
+Create both Docker Hub repositories as public for unauthenticated Kubernetes pulls, or add an `imagePullSecret` if you keep them private. The manifest image names already match the tags above.
+
+### Prometheus and Grafana
+
+Use separate PowerShell windows for the port-forward commands:
+
+```powershell
+kubectl port-forward -n food-ordering service/prometheus 9090:9090
+kubectl port-forward -n food-ordering service/grafana 3000:3000
+```
+
+Prometheus target status is available at http://localhost:9090/targets. The target `food-ordering-backend` should be `UP`; its scrape endpoint is `backend:8080/actuator/prometheus` inside the `food-ordering` namespace. Grafana is at http://localhost:3000. The provisioned dashboard is **Food Ordering Application Performance** and the provisioned alert is **Food Ordering - High P95 API Latency**.
+
+The dashboard includes HTTP request rate, 95th-percentile latency, 5xx rate, and backend scrape availability. The availability panel uses Prometheus `up`, so it works without kube-state-metrics; it indicates scrape reachability rather than Kubernetes Pod readiness.
+
+PromQL queries used by the dashboard:
+
+```promql
+sum(rate(http_server_requests_seconds_count{job="food-ordering-backend"}[5m]))
+```
+
+```promql
+histogram_quantile(
+  0.95,
+  sum by (le) (
+    rate(http_server_requests_seconds_bucket{job="food-ordering-backend"}[5m])
+  )
+)
+```
+
+```promql
+sum(rate(http_server_requests_seconds_count{job="food-ordering-backend",status=~"5.."}[5m]))
+```
+
+The alert evaluates every minute and fires when API p95 latency is above one second continuously for two minutes. It excludes health and actuator probes, and requires at least 20 `/api/*` requests in the preceding five minutes; when traffic is absent or too low, the expression returns no data and the rule treats no data as OK.
+No SMTP/contact-point delivery is configured; verify the firing state and state history in Grafana. Email notification attempts will log that SMTP is not configured, which does not prevent local rule evaluation.
+
+Generate normal sample traffic, then allow Prometheus a few scrape intervals to collect data:
+
+```powershell
+1..30 | ForEach-Object {
+  Invoke-RestMethod http://localhost:8080/api/menu | Out-Null
+  Start-Sleep -Seconds 1
+}
+```
+
+For a controlled alert demonstration, enable the disabled-by-default test endpoint, generate at least 20 slow requests, and wait for the two-minute evaluation period:
+
+```powershell
+kubectl set env deployment/backend APP_TEST_ENDPOINTS_ENABLED=true -n food-ordering
+kubectl rollout status deployment/backend -n food-ordering
+
+1..25 | ForEach-Object {
+  Invoke-RestMethod http://localhost:8080/api/test/slow | Out-Null
+}
+```
+
+Port-forward the backend as shown below if it is not already available at `localhost:8080`. Confirm the rule enters Alerting in Grafana. After capturing evidence, disable the test endpoint and clear the simulated latency history:
+
+```powershell
+kubectl set env deployment/backend APP_TEST_ENDPOINTS_ENABLED=false -n food-ordering
+kubectl rollout status deployment/backend -n food-ordering
+kubectl rollout restart deployment/prometheus -n food-ordering
+kubectl rollout status deployment/prometheus -n food-ordering
+```
+
+## Kubernetes verification
+
+```powershell
+kubectl get pods -n food-ordering
+kubectl get services -n food-ordering
+kubectl get pvc -n food-ordering
+kubectl logs deployment/backend -n food-ordering
+kubectl port-forward -n food-ordering service/backend 8080:8080
+```
+
+With the backend port-forward running, repeat the menu, order, `/health`, and `/actuator/prometheus` requests from the Compose section. Capture screenshots of the running Pods and bound PVC, the Prometheus target, the four Grafana panels, and the alert rule for submission.
+
+`kubectl apply -k .` uses the root Kustomize file to generate ConfigMaps from the Prometheus and Grafana provisioning files. If Minikube has no default StorageClass, the MySQL PVC remains Pending until storage is configured; check `kubectl get storageclass`.
