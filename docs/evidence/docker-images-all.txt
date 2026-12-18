@@ -1,0 +1,15 @@
+﻿REPOSITORY                                  TAG       DIGEST                                                                    IMAGE ID       CREATED          SIZE
+yashvarshney005/food-ordering-backend       v2        sha256:3780ee8a2e3e1828ec437fe56f4f394ff07f7d50b33af1c64329bef15b52d586   3780ee8a2e3e   30 seconds ago   373MB
+yashvarshney005/food-ordering-backend       v1        sha256:e539fdca22f82fa8b415c271efda20565fec3bd50dc5107621ed77ef8de8b846   e539fdca22f8   40 minutes ago   373MB
+yashvarshney005/food-ordering-frontend      v1        sha256:14dd8d5862fd4bc426c55f61788b405b87d2322ef37cc3ab8d2b23866fcf107c   14dd8d5862fd   53 minutes ago   73.9MB
+docker/desktop-containerd-registry-mirror   v0.0.4    sha256:8eff7fdd19395c4b32f66fe7b18a5ef05c1fd11b999323cd192ca1765f705184   8eff7fdd1939   6 months ago     51.1MB
+docker/desktop-cloud-provider-kind          v0.6.0    sha256:46d51b990e97493119aac0907bcf50fd69660dc8637765a517642f1677acdb76   46d51b990e97   6 months ago     613MB
+envoyproxy/envoy                            v1.36.7   sha256:29d778ba078e0404d18fa45ffb834c062071b0f81dc0a6a41501ce8e23a0059f   29d778ba078e   6 months ago     253MB
+kindest/node                                v1.36.1   sha256:3489c7674813ba5d8b1a9977baea8a6e553784dab7b84759d1014dbd78f7ebd5   3489c7674813   6 months ago     1.31GB
+mysql                                       8.0       sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b   7dcddc01f13b   7 months ago     1.1GB
+quay.io/prometheus/prometheus               <none>    sha256:b1935d181b6dd8e9c827705e89438815337e1b10ae35605126f05f44e5c6940f   b1935d181b6d   2 years ago      114MB
+quay.io/prometheus/prometheus               v2.55.1   sha256:2659f4c2ebb718e7695cb9b25ffa7d6be64db013daba13e05c875451cf51b0d3   2659f4c2ebb7   2 years ago      223MB
+mirror.gcr.io/grafana/grafana               <none>    sha256:83c713850a2cf743813febc1bb8fb14e57ae2e76913ba5dea5d423f7c321a2c5   83c713850a2c   2 years ago      133MB
+grafana/grafana-oss                         11.3.0    <none>                                                                    a0f881232a6f   2 years ago      258MB
+grafana/grafana                             11.3.0    <none>                                                                    a0f881232a6f   2 years ago      258MB
+mirror.gcr.io/grafana/grafana               11.3.0    sha256:a0f881232a6fb71a0554a47d0fe2203b6888fe77f4cefb7ea62bed7eb54e13c3   a0f881232a6f   2 years ago      258MB

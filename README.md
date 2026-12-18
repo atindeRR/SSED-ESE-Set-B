@@ -1,3 +1,89 @@
+# Submission — Online Food Ordering System (SSED ESE Set B)
+
+- **Student:** Yash Varshney (`202401100400217`)
+- **GitHub Fork & Branch:** `https://github.com/YashVarshney005/SSED-ESE-Set-B` (`submission/202401100400217`)
+- **Cluster:** Docker Desktop Kubernetes (`kind` mode, Kubernetes `v1.36.1`, node `desktop-control-plane`)
+- **Reports & Evidence:** [Unified Submission Report (PDF)](docs/SSED-ESE-Set-B-Submission.pdf) | [Unified Submission Report (Markdown)](docs/SSED-ESE-Set-B-Submission.md) | [Screenshots](docs/screenshots/) | [CLI Evidence](docs/evidence/)
+
+### Container Images (Docker Hub)
+
+| Component | Image & Tag | Registry Link | Digest |
+|---|---|---|---|
+| Frontend (Angular 18 + Nginx) | `yashvarshney005/food-ordering-frontend:v1` | https://hub.docker.com/r/yashvarshney005/food-ordering-frontend | `sha256:14dd8d5862fd4bc426c55f61788b405b87d2322ef37cc3ab8d2b23866fcf107c` |
+| Backend v1 (Spring Boot 3.3.5 / Java 17) | `yashvarshney005/food-ordering-backend:v1` | https://hub.docker.com/r/yashvarshney005/food-ordering-backend | `sha256:e539fdca22f82fa8b415c271efda20565fec3bd50dc5107621ed77ef8de8b846` |
+| Backend v2 (histogram buckets enabled) | `yashvarshney005/food-ordering-backend:v2` | https://hub.docker.com/r/yashvarshney005/food-ordering-backend | `sha256:3780ee8a2e3e1828ec437fe56f4f394ff07f7d50b33af1c64329bef15b52d586` |
+
+### Prerequisites
+
+- Docker Desktop (with Kubernetes enabled and running) & Docker Hub login
+- `kubectl` configured for your cluster (`docker-desktop`, Minikube, or Kind)
+- Optional local build tools: Java 17, Maven 3.9+, Node.js 20+, `npm`
+
+### Reproduce Q1 (Application Build & Kubernetes Deployment)
+
+```bash
+# 1. Build and push container images (optional; prebuilt images are on Docker Hub)
+docker build -t yashvarshney005/food-ordering-backend:v2 ./backend
+docker build -t yashvarshney005/food-ordering-frontend:v1 ./frontend
+docker push yashvarshney005/food-ordering-backend:v2
+docker push yashvarshney005/food-ordering-frontend:v1
+
+# 2. Deploy namespaces, config, secret, PVC, MySQL, backend, frontend, and ingress
+kubectl apply -f k8s/00-namespace.yaml
+kubectl apply -f k8s/01-configmap.yaml -f k8s/02-secret.yaml -f k8s/03-database-pvc.yaml
+kubectl apply -f k8s/04-database.yaml -f k8s/05-backend.yaml -f k8s/06-frontend.yaml -f k8s/07-ingress.yaml
+
+# 3. Wait for pods and verify
+kubectl rollout status deployment/mysql -n food-ordering
+kubectl rollout status deployment/backend -n food-ordering
+kubectl rollout status deployment/frontend -n food-ordering
+kubectl get pods,svc,pvc -n food-ordering
+```
+
+### Reproduce Q2 (Prometheus, Grafana Dashboard & Alerting)
+
+```bash
+# Deploy lightweight Prometheus + Grafana in the monitoring namespace
+kubectl apply -f k8s/08-monitoring-namespace.yaml
+kubectl apply -f k8s/09-prometheus.yaml -f k8s/10-grafana.yaml
+kubectl rollout status deployment/prometheus -n monitoring
+kubectl rollout status deployment/grafana -n monitoring
+```
+
+### Service URLs & Ports
+
+Because Docker Desktop runs Kubernetes in `kind` mode without a host-bound Ingress controller, access services via `kubectl port-forward` (NodePorts are also exposed on `30080`, `30090`, and `30300`):
+
+| Service | Namespace | Port-Forward Command | Local URL |
+|---|---|---|---|
+| Frontend UI & `/api/` proxy | `food-ordering` | `kubectl port-forward -n food-ordering svc/frontend 8085:80` | http://localhost:8085 |
+| Prometheus UI | `monitoring` | `kubectl port-forward -n monitoring svc/prometheus 9090:9090` | http://localhost:9090 |
+| Grafana UI (`Food Ordering Application Performance`) | `monitoring` | `kubectl port-forward -n monitoring svc/grafana 3000:3000` | http://localhost:3000/d/food-ordering-perf |
+
+### Verification Steps
+
+```bash
+# Q1: Health, menu, order creation, and persistence
+curl http://localhost:8085/health
+curl http://localhost:8085/api/menu
+curl -X POST http://localhost:8085/api/orders -H "Content-Type: application/json" -d '{"items":[{"id":1,"name":"Margherita Pizza","price":249}]}'
+curl http://localhost:8085/api/orders
+kubectl delete pod -n food-ordering -l app=mysql && kubectl rollout status deployment/mysql -n food-ordering
+curl http://localhost:8085/api/orders
+
+# Q2: Metrics & Prometheus target
+curl http://localhost:8085/actuator/prometheus | grep http_server_requests_seconds_bucket
+# Visit http://localhost:9090/targets (food-ordering-spring UP) and http://localhost:3000/alerting/list
+```
+
+### Architecture & Known Limitations
+
+- **Lightweight Monitoring Stack (16 GB RAM budget):** Deployed standalone Prometheus (`quay.io/prometheus/prometheus:v2.55.1`) and Grafana (`mirror.gcr.io/grafana/grafana:11.3.0`) manifests in `monitoring` instead of `kube-prometheus-stack` to minimize memory usage.
+- **No `kube-state-metrics`:** Because `kube-state-metrics` is not deployed, Grafana Panel 4 monitors `up{job="food-ordering-spring"}` (Prometheus scrape target reachability) rather than Kubernetes pod readiness status.
+- **No Ingress Controller:** `kubectl get ingressclass` returned empty on Docker Desktop `kind`, so `frontend` uses `NodePort` (`30080`) + `kubectl port-forward` while `k8s/07-ingress.yaml` remains valid and ready if an Ingress controller is installed.
+
+---
+
 # SET B — ESE Question Paper SSED (AI316B)
 
 ## Task: Deployment of Fullstack Applications in Kubernetes

@@ -1,0 +1,100 @@
+﻿docker : #0 building with "desktop-linux" instance using docker driver
+At line:26 char:7
++ $bb = docker build -t yashvarshney005/food-ordering-backend:v2 ./back ...
++       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (#0 building wit...g docker driver:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 906B 0.1s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/eclipse-temurin:17-jre-alpine
+#2 ...
+
+#3 [auth] library/maven:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#4 [auth] library/eclipse-temurin:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#5 [internal] load metadata for docker.io/library/maven:3.9.9-eclipse-temurin-17-alpine
+#5 ...
+
+#2 [internal] load metadata for docker.io/library/eclipse-temurin:17-jre-alpine
+#2 DONE 2.4s
+
+#5 [internal] load metadata for docker.io/library/maven:3.9.9-eclipse-temurin-17-alpine
+#5 DONE 2.4s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 95B 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 DONE 0.0s
+
+#8 [runtime 1/5] FROM 
+docker.io/library/eclipse-temurin:17-jre-alpine@sha256:2b4113ae80e31f103b284dd3bc3e008add670cf8555417b5b289fa1128f2f0a3
+#8 resolve 
+docker.io/library/eclipse-temurin:17-jre-alpine@sha256:2b4113ae80e31f103b284dd3bc3e008add670cf8555417b5b289fa1128f2f0a3
+#8 ...
+
+#9 [builder 1/6] FROM docker.io/library/maven:3.9.9-eclipse-temurin-17-alpine@sha256:c1b318f88ab1bcf7aae3e0fceff4f5890f
+e6f7c910ead1c538bd5cada01df6c6
+#9 resolve docker.io/library/maven:3.9.9-eclipse-temurin-17-alpine@sha256:c1b318f88ab1bcf7aae3e0fceff4f5890fe6f7c910ead
+1c538bd5cada01df6c6 0.1s done
+#9 DONE 0.1s
+
+#8 [runtime 1/5] FROM 
+docker.io/library/eclipse-temurin:17-jre-alpine@sha256:2b4113ae80e31f103b284dd3bc3e008add670cf8555417b5b289fa1128f2f0a3
+#8 resolve docker.io/library/eclipse-temurin:17-jre-alpine@sha256:2b4113ae80e31f103b284dd3bc3e008add670cf8555417b5b289f
+a1128f2f0a3 0.1s done
+#8 DONE 0.1s
+
+#7 [internal] load build context
+#7 transferring context: 727B 0.0s done
+#7 DONE 0.1s
+
+#10 [builder 3/6] COPY pom.xml .
+#10 CACHED
+
+#11 [builder 5/6] COPY src ./src
+#11 CACHED
+
+#12 [runtime 4/5] COPY --from=builder /build/target/food-api-*.jar /app/app.jar
+#12 CACHED
+
+#13 [runtime 3/5] RUN addgroup -S appgroup && adduser -S appuser -G appgroup
+#13 CACHED
+
+#14 [builder 4/6] RUN mvn -B -q dependency:go-offline
+#14 CACHED
+
+#15 [builder 6/6] RUN mkdir -p /root/.m2 && printf '<settings><mirrors><mirror><id>google-maven-central</id><mirrorOf>c
+entral</mirrorOf><url>https://maven-central.storage-download.googleapis.com/maven2</url></mirror></mirrors></settings>\
+n' > /root/.m2/settings.xml     && mvn -B package -Dmaven.test.skip=true
+#15 CACHED
+
+#16 [runtime 2/5] WORKDIR /app
+#16 CACHED
+
+#17 [builder 2/6] WORKDIR /build
+#17 CACHED
+
+#18 [runtime 5/5] RUN chown appuser:appgroup /app/app.jar
+#18 CACHED
+
+#19 exporting to image
+#19 exporting layers 0.0s done
+#19 exporting manifest sha256:50cb4df4d0fce8b47b3fca4692043c323529e4fa9974d9666e46edc97b19c0fb 0.0s done
+#19 exporting config sha256:065d56bf08741b59d0f8462c617f8c70773539d9ffd634396bb236f61fd53748 done
+#19 exporting attestation manifest sha256:60fc155125a1013b08f83b0c9571fc258e17054255762196227e98f89c8f50b7 0.1s done
+#19 exporting manifest list sha256:492e231af370fe25ad74783c9698046fab874c5627cfc2eaa8104c65d6342f26
+#19 exporting manifest list sha256:492e231af370fe25ad74783c9698046fab874c5627cfc2eaa8104c65d6342f26 0.0s done
+#19 naming to docker.io/yashvarshney005/food-ordering-backend:v2 done
+#19 unpacking to docker.io/yashvarshney005/food-ordering-backend:v2 0.0s done
+#19 DONE 0.4s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/zd01oisot06zny2i1lipthjfq

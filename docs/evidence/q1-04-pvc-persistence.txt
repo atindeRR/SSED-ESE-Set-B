@@ -1,0 +1,19 @@
+﻿=== 1. PVC status ===
+NAME        STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+mysql-pvc   Bound    pvc-4a675556-1306-4b11-a53e-72a38b97bf11   1Gi        RWO            standard       <unset>                 6m3s
+=== 2. MySQL pod & SQL query before pod deletion ===
+NAME                    READY   STATUS    RESTARTS   AGE
+mysql-fc5459686-8s2fm   1/1     Running   0          64s
+order_id	items_json	created_at
+FOOD-1797585857114	[{"id":1,"name":"Margherita Pizza","price":249}]	2026-12-18 09:24:21
+=== 3. Deleting mysql pod ===
+pod "mysql-fc5459686-8s2fm" deleted from food-ordering namespace
+Waiting for deployment "mysql" rollout to finish: 0 of 1 updated replicas are available...
+deployment "mysql" successfully rolled out
+=== 4. New mysql pod & SQL query after recreation ===
+NAME                    READY   STATUS    RESTARTS   AGE
+mysql-fc5459686-xn5dr   1/1     Running   0          22s
+order_id	items_json	created_at
+FOOD-1797585857114	[{"id":1,"name":"Margherita Pizza","price":249}]	2026-12-18 09:24:21
+=== 5. GET /api/orders after mysql pod recreation ===
+[{"orderId":"FOOD-1797585857114","itemsJson":"[{\"id\":1,\"name\":\"Margherita Pizza\",\"price\":249}]","createdAt":"2026-12-18T09:24:21.000+00:00"}]

@@ -1,0 +1,135 @@
+﻿Name:                   backend
+Namespace:              food-ordering
+CreationTimestamp:      Fri, 18 Dec 2026 14:49:39 +0530
+Labels:                 app=backend
+Annotations:            deployment.kubernetes.io/revision: 1
+Selector:               app=backend
+Replicas:               1 desired | 1 updated | 1 total | 1 available | 0 unavailable
+StrategyType:           RollingUpdate
+MinReadySeconds:        0
+RollingUpdateStrategy:  25% max unavailable, 25% max surge
+Pod Template:
+  Labels:       app=backend
+  Annotations:  prometheus.io/path: /actuator/prometheus
+                prometheus.io/port: 8080
+                prometheus.io/scrape: true
+  Containers:
+   backend:
+    Image:      yashvarshney005/food-ordering-backend:v1
+    Port:       8080/TCP (http)
+    Host Port:  0/TCP (http)
+    Limits:
+      cpu:     500m
+      memory:  512Mi
+    Requests:
+      cpu:      100m
+      memory:   256Mi
+    Liveness:   http-get http://:8080/health delay=30s timeout=3s period=10s #success=1 #failure=3
+    Readiness:  http-get http://:8080/health delay=15s timeout=3s period=5s #success=1 #failure=6
+    Environment:
+      APP_PORT:        <set to the key 'APP_PORT' of config map 'food-ordering-config'>        Optional: false
+      MYSQL_HOST:      <set to the key 'MYSQL_HOST' of config map 'food-ordering-config'>      Optional: false
+      MYSQL_PORT:      <set to the key 'MYSQL_PORT' of config map 'food-ordering-config'>      Optional: false
+      MYSQL_DATABASE:  <set to the key 'MYSQL_DATABASE' of config map 'food-ordering-config'>  Optional: false
+      MYSQL_USER:      <set to the key 'MYSQL_USER' in secret 'mysql-secret'>                  Optional: false
+      MYSQL_PASSWORD:  <set to the key 'MYSQL_PASSWORD' in secret 'mysql-secret'>              Optional: false
+    Mounts:            <none>
+  Volumes:             <none>
+  Node-Selectors:      <none>
+  Tolerations:         <none>
+Conditions:
+  Type           Status  Reason
+  ----           ------  ------
+  Available      True    MinimumReplicasAvailable
+  Progressing    True    NewReplicaSetAvailable
+OldReplicaSets:  <none>
+NewReplicaSet:   backend-7b778c6f7f (1/1 replicas created)
+
+
+Name:                   frontend
+Namespace:              food-ordering
+CreationTimestamp:      Fri, 18 Dec 2026 14:49:39 +0530
+Labels:                 app=frontend
+Annotations:            deployment.kubernetes.io/revision: 1
+Selector:               app=frontend
+Replicas:               1 desired | 1 updated | 1 total | 1 available | 0 unavailable
+StrategyType:           RollingUpdate
+MinReadySeconds:        0
+RollingUpdateStrategy:  25% max unavailable, 25% max surge
+Pod Template:
+  Labels:  app=frontend
+  Containers:
+   frontend:
+    Image:      yashvarshney005/food-ordering-frontend:v1
+    Port:       80/TCP (http)
+    Host Port:  0/TCP (http)
+    Limits:
+      cpu:     200m
+      memory:  128Mi
+    Requests:
+      cpu:         50m
+      memory:      64Mi
+    Liveness:      http-get http://:80/ delay=15s timeout=2s period=10s #success=1 #failure=3
+    Readiness:     http-get http://:80/ delay=5s timeout=2s period=5s #success=1 #failure=3
+    Environment:   <none>
+    Mounts:        <none>
+  Volumes:         <none>
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Conditions:
+  Type           Status  Reason
+  ----           ------  ------
+  Available      True    MinimumReplicasAvailable
+  Progressing    True    NewReplicaSetAvailable
+OldReplicaSets:  <none>
+NewReplicaSet:   frontend-f447b6fbc (1/1 replicas created)
+
+
+Name:               mysql
+Namespace:          food-ordering
+CreationTimestamp:  Fri, 18 Dec 2026 14:49:39 +0530
+Labels:             app=mysql
+Annotations:        deployment.kubernetes.io/revision: 1
+Selector:           app=mysql
+Replicas:           1 desired | 1 updated | 1 total | 1 available | 0 unavailable
+StrategyType:       Recreate
+MinReadySeconds:    0
+Pod Template:
+  Labels:  app=mysql
+  Containers:
+   mysql:
+    Image:      mysql:8.0
+    Port:       3306/TCP (mysql)
+    Host Port:  0/TCP (mysql)
+    Args:
+      --max-connections=50
+      --innodb-buffer-pool-size=128M
+    Limits:
+      cpu:     500m
+      memory:  512Mi
+    Requests:
+      cpu:      100m
+      memory:   256Mi
+    Liveness:   exec [mysqladmin ping -h 127.0.0.1] delay=30s timeout=5s period=15s #success=1 #failure=3
+    Readiness:  exec [mysqladmin ping -h 127.0.0.1] delay=20s timeout=5s period=10s #success=1 #failure=6
+    Environment:
+      MYSQL_DATABASE:       <set to the key 'MYSQL_DATABASE' of config map 'food-ordering-config'>  Optional: false
+      MYSQL_USER:           <set to the key 'MYSQL_USER' in secret 'mysql-secret'>                  Optional: false
+      MYSQL_PASSWORD:       <set to the key 'MYSQL_PASSWORD' in secret 'mysql-secret'>              Optional: false
+      MYSQL_ROOT_PASSWORD:  <set to the key 'MYSQL_ROOT_PASSWORD' in secret 'mysql-secret'>         Optional: false
+    Mounts:
+      /var/lib/mysql from mysql-data (rw)
+  Volumes:
+   mysql-data:
+    Type:          PersistentVolumeClaim (a reference to a PersistentVolumeClaim in the same namespace)
+    ClaimName:     mysql-pvc
+    ReadOnly:      false
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Conditions:
+  Type           Status  Reason
+  ----           ------  ------
+  Available      True    MinimumReplicasAvailable
+  Progressing    True    NewReplicaSetAvailable
+OldReplicaSets:  <none>
+NewReplicaSet:   mysql-fc5459686 (1/1 replicas created)

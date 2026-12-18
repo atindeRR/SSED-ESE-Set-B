@@ -1,0 +1,3 @@
+﻿REPOSITORY                               TAG       DIGEST                                                                    IMAGE ID       CREATED          SIZE
+yashvarshney005/food-ordering-backend    v1        sha256:e539fdca22f82fa8b415c271efda20565fec3bd50dc5107621ed77ef8de8b846   e539fdca22f8   4 minutes ago    373MB
+yashvarshney005/food-ordering-frontend   v1        sha256:14dd8d5862fd4bc426c55f61788b405b87d2322ef37cc3ab8d2b23866fcf107c   14dd8d5862fd   17 minutes ago   73.9MB

@@ -1,0 +1,6 @@
+﻿=== Query 1: sum(rate(http_server_requests_seconds_count[5m])) ===
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{},"value":[1797587428.632,"0.5630985571864354"]}]}}
+=== Query 2: histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m]))) ===
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{},"value":[1797587428.676,"0.2175909620624754"]}]}}
+=== Query 3: sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m])) ===
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{},"value":[1797587428.717,"0.010789451759811133"]}]}}

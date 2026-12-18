@@ -1,0 +1,69 @@
+﻿=== git remote -v ===
+origin	https://github.com/YashVarshney005/SSED-ESE-Set-B.git (fetch)
+origin	https://github.com/YashVarshney005/SSED-ESE-Set-B.git (push)
+upstream	https://github.com/atindeRR/SSED-ESE-Set-B.git (fetch)
+upstream	https://github.com/atindeRR/SSED-ESE-Set-B.git (push)
+=== git log --oneline -n 6 ===
+ebc1ca9 docs: add unified submission report, PDF, PR evidence, and full-height PromQL screenshots
+414988e feat: Prometheus/Grafana monitoring, latency alert, evidence, and README
+881d6e1 feat: Kubernetes deployment manifests for food-ordering stack
+6ab60bd feat: multi-stage frontend Dockerfile and docker-compose setup
+8f68185 feat: multi-stage backend Dockerfile, env config, and MySQL order persistence
+6a84d00 init
+=== git diff --stat 6a84d00 HEAD ===
+ .gitignore                                         |    19 +
+ README.md                                          |    86 +
+ backend/.dockerignore                              |     6 +
+ backend/Dockerfile                                 |    24 +
+ backend/pom.xml                                    |     1 +
+ .../src/main/java/edu/lab/food/MenuController.java |    86 +-
+ backend/src/main/resources/application.properties  |    10 +-
+ .../test/java/edu/lab/food/MenuControllerTest.java |    44 +
+ docker-compose.yml                                 |    46 +
+ docs/SSED-ESE-Set-B-Submission.md                  |   Bin 0 -> 29230 bytes
+ docs/SSED-ESE-Set-B-Submission.pdf                 |   Bin 0 -> 772997 bytes
+ docs/evidence/docker-images-all.txt                |    15 +
+ docs/evidence/docker-images-v1.txt                 |     3 +
+ docs/evidence/docker-push-backend-v1.txt           |   Bin 0 -> 25956 bytes
+ docs/evidence/docker-push-backend-v2.txt           |   Bin 0 -> 16216 bytes
+ docs/evidence/q0-repo-and-pr.txt                   |    21 +
+ docs/evidence/q1-00-cluster-info.txt               |    17 +
+ docs/evidence/q1-01-k8s-resources.txt              |    23 +
+ docs/evidence/q1-02-describe-deployments.txt       |   135 +
+ docs/evidence/q1-03-api-tests.txt                  |    22 +
+ docs/evidence/q1-04-pvc-persistence.txt            |    19 +
+ docs/evidence/q1-05-configmap-secret-probes.txt    |    56 +
+ docs/evidence/q2-01-actuator-and-targets.txt       |    23 +
+ docs/evidence/q2-02-promql-results.txt             |     6 +
+ docs/evidence/q2-03-alert-firing-test.txt          |     9 +
+ docs/evidence/q2-04-final-k8s-state.txt            |    20 +
+ docs/screenshots/q1-01-frontend-order.png          |   Bin 0 -> 66965 bytes
+ docs/screenshots/q2-01-prometheus-targets.png      |   Bin 0 -> 101752 bytes
+ docs/screenshots/q2-02-promql-rate.png             |   Bin 0 -> 42908 bytes
+ docs/screenshots/q2-03-promql-p95.png              |   Bin 0 -> 46425 bytes
+ docs/screenshots/q2-04-promql-5xx.png              |   Bin 0 -> 40428 bytes
+ docs/screenshots/q2-05-grafana-dashboard.png       |   Bin 0 -> 258896 bytes
+ docs/screenshots/q2-06-grafana-alert-normal.png    |   Bin 0 -> 145355 bytes
+ docs/screenshots/q2-07-grafana-alert-firing.png    |   Bin 0 -> 144807 bytes
+ frontend/.dockerignore                             |     7 +
+ frontend/Dockerfile                                |    19 +
+ frontend/nginx.conf                                |    23 +-
+ frontend/package-lock.json                         | 13143 +++++++++++++++++++
+ grafana/alert-rule.yaml                            |    69 +
+ grafana/food-ordering-dashboard.json               |   181 +
+ k8s/00-namespace.yaml                              |     6 +
+ k8s/01-configmap.yaml                              |    10 +
+ k8s/02-secret.yaml                                 |    10 +
+ k8s/03-database-pvc.yaml                           |    11 +
+ k8s/04-database.yaml                               |   101 +
+ k8s/05-backend.yaml                                |    98 +
+ k8s/06-frontend.yaml                               |    62 +
+ k8s/07-ingress.yaml                                |    18 +
+ k8s/08-monitoring-namespace.yaml                   |     6 +
+ k8s/09-prometheus.yaml                             |    92 +
+ k8s/10-grafana.yaml                                |   356 +
+ k8s/README.md                                      |    15 +
+ prometheus/prometheus.yml                          |     4 +-
+ 53 files changed, 14904 insertions(+), 18 deletions(-)
+=== gh pr view 130 ===
+{"baseRefName":"master","headRefName":"submission/202401100400217","number":130,"state":"OPEN","title":"SSED ESE Set B – Yash Varshney – 202401100400217","url":"https://github.com/atindeRR/SSED-ESE-Set-B/pull/130"}

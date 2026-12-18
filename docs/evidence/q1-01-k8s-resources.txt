@@ -1,0 +1,23 @@
+﻿=== kubectl get all,pvc,cm,secret,ingress -n food-ordering ===
+NAME                           READY   STATUS    RESTARTS       AGE     IP           NODE                    NOMINATED NODE   READINESS GATES
+pod/backend-7b778c6f7f-f56k4   1/1     Running   2 (115s ago)   4m36s   10.244.0.6   desktop-control-plane   <none>           <none>
+pod/frontend-f447b6fbc-mznts   1/1     Running   0              4m36s   10.244.0.7   desktop-control-plane   <none>           <none>
+pod/mysql-fc5459686-k5mzx      1/1     Running   0              4m36s   10.244.0.8   desktop-control-plane   <none>           <none>
+
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE     SELECTOR
+service/backend    ClusterIP   10.96.45.234    <none>        8080/TCP       4m36s   app=backend
+service/frontend   NodePort    10.96.24.142    <none>        80:30080/TCP   4m36s   app=frontend
+service/mysql      ClusterIP   10.96.119.232   <none>        3306/TCP       4m36s   app=mysql
+
+NAME                              STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE     VOLUMEMODE
+persistentvolumeclaim/mysql-pvc   Bound    pvc-4a675556-1306-4b11-a53e-72a38b97bf11   1Gi        RWO            standard       <unset>                 4m36s   Filesystem
+
+NAME                             DATA   AGE
+configmap/food-ordering-config   4      4m36s
+configmap/kube-root-ca.crt       1      4m38s
+
+NAME                  TYPE     DATA   AGE
+secret/mysql-secret   Opaque   3      4m36s
+
+NAME                                              CLASS    HOSTS   ADDRESS   PORTS   AGE
+ingress.networking.k8s.io/food-ordering-ingress   <none>   *                 80      4m36s

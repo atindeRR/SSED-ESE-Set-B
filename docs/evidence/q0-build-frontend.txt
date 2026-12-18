@@ -1,0 +1,83 @@
+﻿docker : #0 building with "desktop-linux" instance using docker driver
+At line:23 char:7
++ $fb = docker build -t yashvarshney005/food-ordering-frontend:v1 ./fro ...
++       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (#0 building wit...g docker driver:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 509B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/nginx:1.27-alpine
+#2 ...
+
+#3 [auth] library/node:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#4 [auth] library/nginx:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#5 [internal] load metadata for docker.io/library/node:20-alpine
+#5 DONE 2.8s
+
+#2 [internal] load metadata for docker.io/library/nginx:1.27-alpine
+#2 DONE 2.8s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 112B 0.0s done
+#6 DONE 0.1s
+
+#7 [internal] load build context
+#7 DONE 0.0s
+
+#8 [builder 1/6] FROM 
+docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
+#8 resolve docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 
+0.1s done
+#8 DONE 0.1s
+
+#9 [runtime 1/3] FROM 
+docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+#9 resolve docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10 
+0.1s done
+#9 DONE 0.1s
+
+#7 [internal] load build context
+#7 transferring context: 325B 0.0s done
+#7 DONE 0.0s
+
+#10 [builder 2/6] WORKDIR /app
+#10 CACHED
+
+#11 [runtime 2/3] COPY nginx.conf /etc/nginx/conf.d/default.conf
+#11 CACHED
+
+#12 [builder 6/6] RUN npm run build -- --configuration=production
+#12 CACHED
+
+#13 [builder 3/6] COPY package*.json ./
+#13 CACHED
+
+#14 [builder 4/6] RUN npm ci --no-audit --no-fund
+#14 CACHED
+
+#15 [builder 5/6] COPY . .
+#15 CACHED
+
+#16 [runtime 3/3] COPY --from=builder /app/dist/food-ui/browser /usr/share/nginx/html
+#16 CACHED
+
+#17 exporting to image
+#17 exporting layers 0.0s done
+#17 exporting manifest sha256:b9f63f08e865c0342d3b63706395f191f3e231038fdf0c173325dd750c941307
+#17 exporting manifest sha256:b9f63f08e865c0342d3b63706395f191f3e231038fdf0c173325dd750c941307 done
+#17 exporting config sha256:b280d87b73d48ba7ff7ce4c369a9db73a9843a0d7254c862e083a7bab0040c0c done
+#17 exporting attestation manifest sha256:dd4d320af3760b7766b438de6205435311954d5937fe8c792eee0baa4c4a2bc8 0.1s done
+#17 exporting manifest list sha256:dd03023f85534610181d76506f9c0be95396a8618947ff1c94389f127879c06c 0.0s done
+#17 naming to docker.io/yashvarshney005/food-ordering-frontend:v1 0.0s done
+#17 unpacking to docker.io/yashvarshney005/food-ordering-frontend:v1 0.0s done
+#17 DONE 0.4s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/lq2s9o2ufw7hghxw6lrwumvzz

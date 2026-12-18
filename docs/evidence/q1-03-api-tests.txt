@@ -1,0 +1,22 @@
+﻿=== GET http://localhost:8085/health ===
+{"status":"ok"}
+=== GET http://localhost:8085/api/menu ===
+[{"name":"Margherita Pizza","price":249,"id":1},{"name":"Veg Burger","price":129,"id":2},{"name":"Pasta Alfredo","price":199,"id":3}]
+=== POST http://localhost:8085/api/orders ===
+{"orderId":"FOOD-1797585857114","items":[{"id":1,"name":"Margherita Pizza","price":249}],"message":"Demo order received"}
+=== GET http://localhost:8085/api/orders ===
+[{"orderId":"FOOD-1797585857114","itemsJson":"[{\"id\":1,\"name\":\"Margherita Pizza\",\"price\":249}]","createdAt":"2026-12-18T09:24:21.000+00:00"}]
+=== GET http://localhost:8085/actuator/prometheus (http_server_requests_seconds check on v1) ===
+# HELP http_server_requests_seconds  
+# TYPE http_server_requests_seconds summary
+http_server_requests_seconds_count{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/api/menu"} 1
+http_server_requests_seconds_sum{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/api/menu"} 0.041449413
+http_server_requests_seconds_count{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/api/orders"} 1
+http_server_requests_seconds_sum{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/api/orders"} 0.613226995
+http_server_requests_seconds_count{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/health"} 23
+http_server_requests_seconds_sum{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/health"} 1.575009696
+http_server_requests_seconds_count{error="none",exception="none",method="POST",outcome="SUCCESS",status="200",uri="/api/orders"} 1
+http_server_requests_seconds_sum{error="none",exception="none",method="POST",outcome="SUCCESS",status="200",uri="/api/orders"} 4.802210955
+# HELP http_server_requests_seconds_max  
+# TYPE http_server_requests_seconds_max gauge
+v1 _bucket count: 0
