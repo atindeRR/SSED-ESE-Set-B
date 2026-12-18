@@ -1,210 +1,218 @@
-# SET B — ESE Question Paper SSED (AI316B)
+# Online Food Ordering System — Kubernetes Deployment & Monitoring (SET B — SSED AI316B)
 
-## Task: Deployment of Fullstack Applications in Kubernetes
+## Student & Submission Details
 
-| Particular | Details |
+| Field | Details |
 |---|---|
-| Task | Deployment and Monitoring of an Online Food Ordering System |
-| Duration | 3 Hours |
-| Maximum Marks | 100 |
-| Questions | 2 (50 marks each) |
-
-## General Instructions
-
-1. Attempt both questions. Both questions are based on the **same Online Food Ordering application** supplied in the Set B starter project.
-2. Use Minikube, Kind, or any available Kubernetes cluster.
-3. Build and push application images to Docker Hub or another accessible container registry.
-4. Use standard Kubernetes resources and YAML manifests. Do not use cloud-provider-specific services.
-5. Use Ingress where available; otherwise use NodePort or `kubectl port-forward`.
-6. Use the supplied Angular frontend, Java Spring Boot backend, and MySQL database as the application baseline.
-7. You may modify the supplied source code and configuration to complete the tasks.
-8. Submit source code, Dockerfiles, Kubernetes manifests, Prometheus configuration, Grafana dashboard export, screenshots, and a README containing commands and URLs.
-9. **Fork the Repository:** Before cloning the starter project, students must fork the official Set A repository into their own GitHub account.
-
-10. **Clone Your Fork:** Clone the forked repository to your local system. Do not directly clone the instructor's original repository.
-
-11. **Work on Your Fork:** Complete all tasks, including Dockerfiles, Kubernetes manifests, Prometheus configuration, Grafana dashboard exports, and documentation, within your forked repository.
-
-12. **Commit and Push:** Commit your changes regularly with meaningful commit messages and push them to your forked GitHub repository.
-
-13. **Create a Pull Request:** Once all tasks are completed, create a Pull Request (PR) from your forked repository to the original instructor repository.
-
-14. **PR Documentation:** Include your name, university roll number, deployment details, application URL, and a summary of completed tasks in the Pull Request description.
-
-15. **Final Submission:** Submit the following on Moodle:
-    - GitHub repository URL (forked repository).
-    - Pull Request URL.
-    - Completed project source code and configuration files.
-    - Screenshots and evidence of successful deployment and monitoring.
-    - README.md containing setup instructions, application URLs, and verification steps.
-
-**Important:** Submission through a GitHub Pull Request is mandatory. Submissions without a valid Pull Request will be considered incomplete.
+| **Name** | Akeel Ahmad |
+| **University Roll No** | 202401100400020 |
+| **Forked Repository** | https://github.com/akeelsheikh/SSED-ESE-Set-B |
+| **Upstream Repository** | https://github.com/atindeRR/SSED-ESE-Set-B |
+| **Docker Hub Profile** | https://hub.docker.com/u/akeelahmad8639 |
+| **Frontend Image** | `akeelahmad8639/food-frontend:1.0.0` ([Docker Hub](https://hub.docker.com/r/akeelahmad8639/food-frontend)) |
+| **Backend Image** | `akeelahmad8639/food-backend:1.0.1` ([Docker Hub](https://hub.docker.com/r/akeelahmad8639/food-backend)) |
 
 ---
 
-# Q1. Containerization and Kubernetes Deployment of the Online Food Ordering System (50 Marks)
+## Repository Structure
 
-## Scenario
-
-A food delivery company wants to deploy an Online Food Ordering System. Customers can browse a sample menu, select food items, and place demo orders.
-
-The supplied starter application contains:
-
-- **Frontend:** Angular application.
-- **Backend:** Java Spring Boot REST API.
-- **Database:** MySQL configuration and service.
-- **API endpoints:** `/api/menu`, `/api/orders`, `/health`, and `/actuator/prometheus`.
-
-Your task is to containerize the application and deploy it on Kubernetes.
-
-### Part A — Docker Containerization (10 Marks)
-
-1. Review the supplied Angular and Spring Boot source code.
-2. Create or optimize Dockerfiles for the Angular frontend and Spring Boot backend.
-3. Use multi-stage builds to separate build-time and runtime environments.
-4. Build and tag both images.
-5. Push both images to Docker Hub or another accessible registry.
-6. Configure the backend's MySQL connection using environment variables.
-
-### Part B — Kubernetes Deployment (30 Marks)
-
-Create and apply Kubernetes manifests to deploy the application.
-
-1. Create a Namespace named `food-ordering`.
-2. Create Deployments for frontend, backend, and MySQL.
-3. Create ClusterIP Services for backend and MySQL.
-4. Expose the frontend using Ingress or NodePort.
-5. Create a ConfigMap for non-sensitive configuration such as database host, database name, and application port.
-6. Create a Secret for MySQL credentials.
-7. Create a PVC for MySQL data persistence.
-8. Configure CPU and memory requests and limits for frontend and backend.
-9. Configure liveness and readiness probes for the Spring Boot backend using `/health`.
-10. Configure the backend to use Kubernetes Service DNS to connect to MySQL.
-11. Verify that the frontend can retrieve the menu and submit a demo order through the backend.
-
-### Verification
-
-- `kubectl get pods -n food-ordering` shows the application Pods Running/Ready.
-- `kubectl get svc -n food-ordering` shows the expected Services.
-- `kubectl get pvc -n food-ordering` shows the database PVC Bound, where dynamic provisioning is available.
-- The frontend is accessible through the configured URL or port-forward.
-- The menu loads and a demo order request returns a successful response.
-
-### Q1 Deliverables
-
-- Angular and Spring Boot Dockerfiles.
-- Docker image names and registry links.
-- Namespace, Deployment, Service, ConfigMap, Secret, PVC, and Ingress/NodePort manifests.
-- Screenshots or command output showing successful deployment.
-- Application URL and test evidence for menu retrieval and demo order submission.
-
-**Expected Outcome:** The Online Food Ordering frontend, backend, and MySQL database are containerized and deployed on Kubernetes, with working service connectivity, configuration, health probes, and persistent database storage.
-
-### Q1 Marking Scheme
-
-| Component | Marks |
-|---|---:|
-| Frontend and backend Dockerfiles/builds | 6 |
-| Image tagging and registry push | 4 |
-| Namespace, Deployments and Services | 10 |
-| ConfigMap and Secret | 4 |
-| MySQL PVC and persistence configuration | 4 |
-| Ingress/NodePort and application connectivity | 4 |
-| Resource requests/limits and health probes | 4 |
-| Demonstration and deployment evidence | 4 |
-| Documentation and submission quality | 4 |
-| **Total** | **50** |
+```text
+.
+├── backend/
+│   ├── Dockerfile                          # Multi-stage Maven -> JRE 17 Alpine build
+│   ├── .dockerignore
+│   ├── pom.xml                             # Spring Boot 3.3.5 + Actuator + Micrometer Prometheus + JDBC/MySQL
+│   └── src/main/
+│       ├── java/edu/lab/food/
+│       │   ├── FoodApiApplication.java
+│       │   └── MenuController.java         # /api/menu, /api/orders (MySQL persisted), /api/health, /health
+│       └── resources/application.properties # Env-configured MySQL & Prometheus histogram buckets enabled
+├── frontend/
+│   ├── Dockerfile                          # Multi-stage Node 20 -> Nginx 1.27 Alpine build
+│   ├── .dockerignore
+│   ├── nginx.conf                          # Proxies /api/, /actuator/, /health -> http://backend:8080
+│   └── src/
+├── k8s/
+│   ├── 00-namespace.yaml                   # Namespace: food-ordering
+│   ├── 01-configmap.yaml                   # ConfigMap: DB DNS host, port, DB name, Spring datasource URL
+│   ├── 02-secret.yaml                      # Secret: MySQL root/user credentials
+│   ├── 03-database-pvc.yaml                # PVC: mysql-pvc (1Gi, ReadWriteOnce)
+│   ├── 04-database.yaml                    # MySQL 8.0 Deployment (PVC-backed) + ClusterIP Service
+│   ├── 05-backend.yaml                     # Backend Deployment (initContainer, limits, /health probes) + ClusterIP Service
+│   ├── 06-frontend.yaml                    # Frontend Deployment (limits, probes) + NodePort Service (30080)
+│   ├── 07-ingress.yaml                     # Ingress (food-ordering.local -> frontend:80)
+│   └── 08-monitoring.yaml                  # Namespace monitoring: Prometheus, kube-state-metrics, Grafana
+├── prometheus/
+│   └── prometheus.yml                      # Scrape config for backend.food-ordering.svc.cluster.local:8080
+├── grafana/
+│   ├── food-ordering-dashboard.json        # Exported "Food Ordering Application Performance" dashboard
+│   └── alert-rule.yaml                     # Alert rule: High P95 HTTP Response Latency (>1s for 2m, min traffic guard)
+├── evidence/
+│   └── verification-output.txt             # Captured kubectl, API, PromQL, and Grafana alert outputs
+└── docker-compose.yml                      # Local Compose definition
+```
 
 ---
 
-# Q2. Performance Monitoring, Dashboarding and Alerting for the Online Food Ordering System (50 Marks)
+## Q1. Containerization & Kubernetes Deployment
 
-## Scenario
+### Part A — Multi-stage Docker Builds & Registry Push
 
-The Online Food Ordering System has been deployed successfully. The company wants to monitor API traffic, response latency, and server errors to ensure a responsive customer experience.
+1. **Backend (`backend/Dockerfile`)**:
+   - Stage 1 (`maven:3.9.9-eclipse-temurin-17-alpine`) downloads dependencies and builds `food-api-1.0.0.jar`.
+   - Stage 2 (`eclipse-temurin:17-jre-alpine`) runs as non-root `appuser` and exposes port `8080`.
+   - Enabled `management.metrics.distribution.percentiles-histogram.http.server.requests=true` in `backend/src/main/resources/application.properties` so Micrometer publishes `http_server_requests_seconds_bucket`.
+   - Configured MySQL datasource via environment variables (`SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`).
+2. **Frontend (`frontend/Dockerfile`)**:
+   - Stage 1 (`node:20-alpine`) runs `npm install` and `ng build --configuration production`.
+   - Stage 2 (`nginx:1.27-alpine`) copies `/app/dist/food-ui/browser` and `nginx.conf` (which proxies `/api/`, `/actuator/`, and `/health` to `http://backend:8080`).
 
-Continue working with the **same Online Food Ordering deployment from Q1**. Do not create a different application.
+Build and push commands:
+```bash
+docker build -t akeelahmad8639/food-backend:1.0.1 -t akeelahmad8639/food-backend:latest ./backend
+docker build -t akeelahmad8639/food-frontend:1.0.0 -t akeelahmad8639/food-frontend:latest ./frontend
 
-### Part A — Application Metrics and Prometheus (20 Marks)
-
-1. Verify that the Spring Boot application exposes Prometheus-compatible metrics at `/actuator/prometheus`.
-2. Ensure Spring Boot Actuator and the Micrometer Prometheus registry are enabled.
-3. Configure Prometheus to scrape the backend Service in the `food-ordering` Namespace.
-4. Verify that the backend scrape target is `UP`.
-5. Execute and explain these PromQL queries. The metric names below are standard Micrometer HTTP server metric names; adapt them only if the deployed instrumentation differs.
-
-**Query 1 — HTTP request rate**
-```promql
-sum(rate(http_server_requests_seconds_count[5m]))
+docker push akeelahmad8639/food-backend:1.0.1
+docker push akeelahmad8639/food-backend:latest
+docker push akeelahmad8639/food-frontend:1.0.0
+docker push akeelahmad8639/food-frontend:latest
 ```
 
-**Query 2 — 95th percentile HTTP response latency**
-```promql
-histogram_quantile(
-  0.95,
-  sum by (le) (
-    rate(http_server_requests_seconds_bucket[5m])
-  )
-)
+### Part B — Kubernetes Deployment (`food-ordering` Namespace)
+
+Apply the manifests in order:
+```bash
+kubectl apply -f k8s/00-namespace.yaml
+kubectl apply -f k8s/01-configmap.yaml
+kubectl apply -f k8s/02-secret.yaml
+kubectl apply -f k8s/03-database-pvc.yaml
+kubectl apply -f k8s/04-database.yaml
+kubectl apply -f k8s/05-backend.yaml
+kubectl apply -f k8s/06-frontend.yaml
+kubectl apply -f k8s/07-ingress.yaml
 ```
 
-**Query 3 — HTTP 5xx response rate**
-```promql
-sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))
+Key implementation details:
+- **Kubernetes Service DNS**: `backend` connects to `jdbc:mysql://mysql.food-ordering.svc.cluster.local:3306/food?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC` via `ConfigMap` (`food-config`).
+- **Credentials**: Stored in `Secret` (`mysql-secret`).
+- **Persistence**: `mysql-pvc` (`1Gi`, `ReadWriteOnce`, StorageClass `standard`) mounted at `/var/lib/mysql` (verified across `kubectl rollout restart deployment/mysql -n food-ordering` with zero order data loss).
+- **Resource Requests/Limits & Probes**: Configured on `mysql`, `backend` (`200m`/`256Mi` req, `500m`/`512Mi` limit), and `frontend` (`50m`/`64Mi` req, `200m`/`128Mi` limit). `backend` uses HTTP `livenessProbe` and `readinessProbe` on `/health` (`port: 8080`).
+
+### Verification Commands & Access URLs
+
+```bash
+kubectl get pods,svc,pvc,ingress -n food-ordering
+kubectl port-forward -n food-ordering svc/frontend 8088:80
 ```
 
-### Part B — Grafana Dashboard (15 Marks)
-
-Connect Grafana to Prometheus and create a dashboard named **Food Ordering Application Performance**.
-
-Include the following panels:
-
-1. HTTP request rate over time.
-2. 95th percentile HTTP response latency.
-3. HTTP 5xx response rate.
-4. Backend Pod availability or readiness, if kube-state-metrics is available.
-
-For each panel, provide a meaningful title, correct query, and suitable visualization.
-
-### Part C — Alerting (10 Marks)
-
-Create one Grafana alert rule:
-
-- Alert condition: 95th percentile HTTP response latency exceeds 1 second for 2 consecutive minutes.
-- Use a minimum-traffic condition or explain how you avoid false alerts when there are no requests.
-- Configure an alert evaluation interval and a meaningful rule name.
-- Demonstrate the alert rule using a controlled test condition or simulated metric if necessary. External email delivery is not required.
-
-### Part D — Verification and Documentation (5 Marks)
-
-1. Demonstrate the Prometheus target status.
-2. Demonstrate all dashboard panels with collected data.
-3. Show the configured alert rule and its evaluation status.
-4. Submit the Prometheus configuration, Grafana dashboard JSON export, screenshots, and PromQL queries.
-
-### Q2 Deliverables
-
-- Spring Boot metrics endpoint evidence.
-- Prometheus scrape configuration.
-- Three PromQL queries and their output screenshots.
-- Grafana dashboard JSON export.
-- Dashboard screenshots showing the required panels.
-- Alert rule configuration and screenshot.
-- Short README explaining how to reproduce the monitoring setup.
-
-**Expected Outcome:** The deployed Online Food Ordering application is monitored through Prometheus, visualized in Grafana, and protected by a latency alert rule.
-
-### Q2 Marking Scheme
-
-| Component | Marks |
-|---|---:|
-| Spring Boot Actuator and Prometheus metrics | 6 |
-| Prometheus scrape configuration and target verification | 6 |
-| Three PromQL queries and interpretation | 8 |
-| Grafana data source and dashboard panels | 15 |
-| Alert rule configuration and demonstration | 10 |
-| Documentation and evidence | 5 |
-| **Total** | **50** |
+- **Application Frontend URL**: `http://127.0.0.1:8088` (or NodePort `30080` / Ingress host `food-ordering.local`)
+- **Health Check**: `http://127.0.0.1:8088/health` → `{"status":"ok"}`
+- **Menu API**: `http://127.0.0.1:8088/api/menu` → returns Margherita Pizza, Veg Burger, Pasta Alfredo
+- **Demo Order API**: `POST http://127.0.0.1:8088/api/orders` → returns `{"message":"Demo order received","orderId":"FOOD-...","persisted":true}` and persists to MySQL `demo_orders` table.
+- **Prometheus Metrics Endpoint**: `http://127.0.0.1:8088/actuator/prometheus`
 
 ---
 
+## Q2. Performance Monitoring, Dashboarding & Alerting
+
+See the [Question 2 verification report](evidence/question-2-report.md) for recorded query results, dashboard panels and alert evaluation.
+
+### Part A — Prometheus Setup & PromQL Queries
+
+Deploy the monitoring stack (`monitoring` namespace: Prometheus, `kube-state-metrics`, and pre-provisioned Grafana):
+```bash
+kubectl create namespace monitoring --dry-run=client -o yaml | kubectl apply -f -
+kubectl create configmap grafana-dashboard-json -n monitoring \
+  --from-file=food-ordering-dashboard.json=./grafana/food-ordering-dashboard.json \
+  --dry-run=client -o yaml | kubectl apply -f -
+kubectl create configmap grafana-alert-rules -n monitoring \
+  --from-file=alert-rules.yaml=./grafana/alert-rule.yaml \
+  --dry-run=client -o yaml | kubectl apply -f -
+kubectl apply -f k8s/08-monitoring.yaml
+```
+
+Port-forward Prometheus and Grafana:
+```bash
+kubectl port-forward -n monitoring svc/prometheus 9090:9090
+kubectl port-forward -n monitoring svc/grafana 3000:3000
+```
+
+- **Prometheus UI**: `http://127.0.0.1:9090` (`http://127.0.0.1:9090/targets` shows both `food-ordering-spring` at `http://backend.food-ordering.svc.cluster.local:8080/actuator/prometheus` and `kube-state-metrics` as **`UP`**).
+
+#### PromQL Queries & Explanations
+
+1. **Query 1 — HTTP Request Rate**:
+   ```promql
+   sum(rate(http_server_requests_seconds_count[5m]))
+   ```
+   Calculates the total per-second HTTP request rate across all endpoints and status codes over a 5-minute sliding window. Observed live value: **`0.465 req/s`**.
+
+2. **Query 2 — 95th Percentile HTTP Response Latency**:
+   ```promql
+   histogram_quantile(
+     0.95,
+     sum by (le) (
+       rate(http_server_requests_seconds_bucket[5m])
+     )
+   )
+   ```
+   Aggregates cumulative Micrometer histogram bucket rates by `le` across all request labels and computes the 95th percentile latency in seconds. Observed during controlled latency load test: **`1.748 s`**.
+
+3. **Query 3 — HTTP 5xx Response Rate**:
+   ```promql
+   sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))
+   ```
+   Measures server error (`5xx`) requests per second over 5 minutes. Observed value during healthy operation: **empty vector / `0` errors/sec** (rendered with `or vector(0)` in Grafana).
+
+### Part B — Grafana Dashboard (`Food Ordering Application Performance`)
+
+- **Grafana UI**: `http://127.0.0.1:3000` (default credentials: `admin` / `admin`)
+- **Dashboard JSON Export**: [`grafana/food-ordering-dashboard.json`](grafana/food-ordering-dashboard.json)
+- **Panels**:
+  1. **HTTP Request Rate Over Time** (`timeseries`, `reqps`)
+  2. **95th Percentile HTTP Response Latency** (`timeseries`, `s`, with `1s` threshold indicator)
+  3. **HTTP 5xx Response Rate** (`timeseries`, `reqps`)
+  4. **Backend Pod Readiness** (`stat`, `sum(kube_pod_status_ready{namespace="food-ordering", pod=~"backend-.*", condition="true"})` via `kube-state-metrics`, live value = `1`)
+
+### Part C — Grafana Alert Rule
+
+- **Provisioned Rule File**: [`grafana/alert-rule.yaml`](grafana/alert-rule.yaml)
+- **Rule Name**: `High P95 HTTP Response Latency`
+- **Evaluation Interval**: `30s` | **For Duration**: `2m` (2 consecutive minutes)
+- **Condition with Minimum-Traffic Guard**:
+  ```promql
+  (histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{job="food-ordering-spring"}[5m]))) > 1)
+  and
+  (sum(rate(http_server_requests_seconds_count{job="food-ordering-spring"}[5m])) > 0.05)
+  ```
+- **False-Alert Prevention**:
+  1. `sum(rate(http_server_requests_seconds_count{...}[5m])) > 0.05` requires active traffic (> 3 requests/min) before the alert can trigger.
+  2. `noDataState: OK` ensures zero-traffic `NaN` results from `histogram_quantile` resolve as `OK`/`Normal` instead of firing false alerts.
+- **Controlled Firing Demonstration**:
+  Sent controlled delayed requests (`GET /api/menu?delayMs=1600`) for >2 minutes. The rule transitioned `inactive` → `pending` → **`firing`** (`activeAt: 2026-12-18T09:16:40Z`, `health: ok`), recorded in [`evidence/verification-output.txt`](evidence/verification-output.txt).
+
+---
+
+## Pull Request Description Template
+
+```markdown
+**Name:** Akeel Ahmad
+**University Roll Number:** 202401100400020
+**Set:** SET B — Online Food Ordering System (SSED AI316B)
+
+### Docker Images & Deployment Details
+- **Frontend Image:** `akeelahmad8639/food-frontend:1.0.0`
+- **Backend Image:** `akeelahmad8639/food-backend:1.0.1`
+- **Kubernetes Cluster:** Docker Desktop Kubernetes (`v1.36.1`)
+- **Application URL (port-forward / NodePort):** `http://127.0.0.1:8088` (NodePort `30080`, Ingress host `food-ordering.local`)
+- **Prometheus URL:** `http://127.0.0.1:9090` (NodePort `30090`)
+- **Grafana URL:** `http://127.0.0.1:3000` (NodePort `30300`)
+
+### Summary of Completed Tasks
+- **Q1 (Containerization & Kubernetes):** Created multi-stage Dockerfiles for Angular and Spring Boot, enabled Prometheus histogram buckets and env-based MySQL configuration, pushed images to Docker Hub (`akeelahmad8639`), and deployed Namespace `food-ordering`, ConfigMap, Secret, MySQL PVC (`Bound`), MySQL/Backend/Frontend Deployments & Services, resource limits, `/health` probes, and Ingress. Verified menu load, MySQL order persistence across pod restarts, and `/actuator/prometheus`.
+- **Q2 (Monitoring, Dashboarding & Alerting):** Deployed Prometheus, `kube-state-metrics`, and Grafana in `monitoring` namespace. Verified `food-ordering-spring` target `UP`, executed all 3 PromQL queries, exported the `Food Ordering Application Performance` dashboard JSON, and configured & demonstrated the `High P95 HTTP Response Latency` alert rule (`>1s` for `2m` with minimum-traffic guard) firing under controlled latency load.
+```
+
+## Live verification evidence
+
+See [live verification output](evidence/live-verification.txt) for the recorded deployment and monitoring checks.

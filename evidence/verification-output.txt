@@ -1,0 +1,147 @@
+﻿=== kubectl get pods,svc,pvc,cm,secret,ingress -n food-ordering ===
+NAME                            READY   STATUS    RESTARTS   AGE
+pod/backend-68cfc6c997-c5dxb    1/1     Running   0          11m
+pod/frontend-778c8c4cdf-6jhbl   1/1     Running   0          11m
+pod/mysql-55f57c9dc4-wfwrs      1/1     Running   0          55s
+
+NAME               TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)        AGE
+service/backend    ClusterIP   10.96.95.236   <none>        8080/TCP       11m
+service/frontend   NodePort    10.96.21.90    <none>        80:30080/TCP   11m
+service/mysql      ClusterIP   10.96.76.209   <none>        3306/TCP       11m
+
+NAME                              STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/mysql-pvc   Bound    pvc-064cdf2e-dc39-4e2b-84d4-e91f60fca47f   1Gi        RWO            standard       <unset>                 11m
+
+NAME                         DATA   AGE
+configmap/food-config        5      11m
+configmap/kube-root-ca.crt   1      11m
+
+NAME                  TYPE     DATA   AGE
+secret/mysql-secret   Opaque   3      11m
+
+NAME                                              CLASS    HOSTS                 ADDRESS   PORTS   AGE
+ingress.networking.k8s.io/food-ordering-ingress   <none>   food-ordering.local             80      11m
+
+=== kubectl get pods,svc -n monitoring ===
+NAME                                      READY   STATUS    RESTARTS   AGE
+pod/grafana-5bdd7f46fb-82mtc              1/1     Running   0          11m
+pod/kube-state-metrics-6b7d4dc99f-l9gpb   1/1     Running   0          11m
+pod/prometheus-765c5c8c65-76d54           1/1     Running   0          11m
+
+NAME                         TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE
+service/grafana              NodePort    10.96.201.36    <none>        3000:30300/TCP   11m
+service/kube-state-metrics   ClusterIP   10.96.14.238    <none>        8080/TCP         11m
+service/prometheus           NodePort    10.96.139.163   <none>        9090:30090/TCP   11m
+
+=== GET /health ===
+{"status":"ok"}
+=== GET /api/menu ===
+{"value":[{"price":249,"name":"Margherita Pizza","id":1},{"price":129,"name":"Veg Burger","id":2},{"price":199,"name":"Pasta Alfredo","id":3}],"Count":3}
+=== GET /api/orders ===
+{"value":[{"order_id":"FOOD-1797585241962","items_json":"[{id=2, name=Veg Burger, price=129}]","created_at":"2026-12-18T09:14:02.000+00:00"},{"order_id":"FOOD-1797585123877","items_json":"[{id=1, name=Margherita Pizza, price=249}]","created_at":"2026-12-18T09:12:04.000+00:00"}],"Count":2}
+=== Prometheus Targets ===
+
+job                  scrapeUrl                                                               health
+---                  ---------                                                               ------
+food-ordering-spring http://backend.food-ordering.svc.cluster.local:8080/actuator/prometheus up    
+kube-state-metrics   http://kube-state-metrics.monitoring.svc.cluster.local:8080/metrics     up    
+
+
+
+=== PromQL Q1: Request Rate ===
+{
+    "status":  "success",
+    "data":  {
+                 "resultType":  "vector",
+                 "result":  [
+                                {
+                                    "metric":  {
+
+                                               },
+                                    "value":  [
+                                                  1797585508.480,
+                                                  "0.4646593544629355"
+                                              ]
+                                }
+                            ]
+             }
+}
+=== PromQL Q2: P95 Latency ===
+{
+    "status":  "success",
+    "data":  {
+                 "resultType":  "vector",
+                 "result":  [
+                                {
+                                    "metric":  {
+
+                                               },
+                                    "value":  [
+                                                  1797585508.515,
+                                                  "1.7480283014658702"
+                                              ]
+                                }
+                            ]
+             }
+}
+=== PromQL Q3: 5xx Rate ===
+{
+    "status":  "success",
+    "data":  {
+                 "resultType":  "vector",
+                 "result":  [
+
+                            ]
+             }
+}
+=== Grafana Alert Rule Status ===
+{
+    "status":  "success",
+    "data":  {
+                 "groups":  [
+                                {
+                                    "name":  "food-ordering-latency-alerts",
+                                    "file":  "Food Ordering",
+                                    "rules":  [
+                                                  {
+                                                      "state":  "firing",
+                                                      "name":  "High P95 HTTP Response Latency",
+                                                      "query":  "(histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{job=\"food-ordering-spring\"}[5m]))) \u003e 1) and (sum(rate(http_server_requests_seconds_count{job=\"food-ordering-spring\"}[5m])) \u003e 0.05)",
+                                                      "duration":  120,
+                                                      "annotations":  {
+                                                                          "description":  "Triggered only when p95 latency \u003e 1s AND request rate \u003e 0.05 req/s to prevent false alerts during idle periods.",
+                                                                          "summary":  "95th percentile HTTP response latency exceeded 1s for 2 consecutive minutes"
+                                                                      },
+                                                      "activeAt":  "2026-12-18T09:16:40Z",
+                                                      "alerts":  [
+                                                                     "@{labels=; annotations=; state=Alerting; activeAt=2026-12-18T09:16:40Z; value=1e+00}"
+                                                                 ],
+                                                      "totals":  {
+                                                                     "alerting":  1
+                                                                 },
+                                                      "totalsFiltered":  {
+                                                                             "alerting":  1
+                                                                         },
+                                                      "labels":  {
+                                                                     "service":  "food-ordering-backend",
+                                                                     "severity":  "warning"
+                                                                 },
+                                                      "health":  "ok",
+                                                      "type":  "alerting",
+                                                      "lastEvaluation":  "2026-12-18T09:18:10Z",
+                                                      "evaluationTime":  0.069963755
+                                                  }
+                                              ],
+                                    "totals":  {
+                                                   "firing":  1
+                                               },
+                                    "interval":  30,
+                                    "lastEvaluation":  "2026-12-18T09:18:10Z",
+                                    "evaluationTime":  0.069963755
+                                }
+                            ],
+                 "totals":  {
+                                "firing":  1
+                            }
+             }
+}

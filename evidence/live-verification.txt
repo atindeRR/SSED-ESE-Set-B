@@ -1,0 +1,95 @@
+Live verification collected 2026-12-18T15:45:38.6245462+05:30
+
+=== kubectl get pods,svc,pvc -n food-ordering ===
+NAME                            READY   STATUS    RESTARTS   AGE
+pod/backend-6767467545-qkrvn    1/1     Running   0          4m19s
+pod/frontend-778c8c4cdf-6jhbl   1/1     Running   0          68m
+pod/mysql-55f57c9dc4-wfwrs      1/1     Running   0          58m
+
+NAME               TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)        AGE
+service/backend    ClusterIP   10.96.95.236   <none>        8080/TCP       68m
+service/frontend   NodePort    10.96.21.90    <none>        80:30080/TCP   68m
+service/mysql      ClusterIP   10.96.76.209   <none>        3306/TCP       68m
+
+NAME                              STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/mysql-pvc   Bound    pvc-064cdf2e-dc39-4e2b-84d4-e91f60fca47f   1Gi        RWO            standard       <unset>                 68m
+
+
+=== kubectl get pods,svc,pvc -n monitoring ===
+NAME                                      READY   STATUS    RESTARTS   AGE
+pod/grafana-5bdd7f46fb-82mtc              1/1     Running   0          68m
+pod/kube-state-metrics-6b7d4dc99f-l9gpb   1/1     Running   0          68m
+pod/prometheus-765c5c8c65-76d54           1/1     Running   0          68m
+
+NAME                         TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE
+service/grafana              NodePort    10.96.201.36    <none>        3000:30300/TCP   68m
+service/kube-state-metrics   ClusterIP   10.96.14.238    <none>        8080/TCP         68m
+service/prometheus           NodePort    10.96.139.163   <none>        9090:30090/TCP   68m
+
+
+=== Frontend API menu ===
+[
+  {
+    "id": 1,
+    "name": "Margherita Pizza",
+    "price": 249
+  },
+  {
+    "id": 2,
+    "name": "Veg Burger",
+    "price": 129
+  },
+  {
+    "id": 3,
+    "name": "Pasta Alfredo",
+    "price": 199
+  }
+]
+
+=== Frontend API demo order ===
+{
+  "orderId": "FOOD-1797588940735",
+  "persisted": true,
+  "message": "Demo order received",
+  "items": [
+    {
+      "id": 1,
+      "name": "Margherita Pizza",
+      "price": 249
+    }
+  ]
+}
+
+=== Backend Prometheus metrics ===
+HTTP 200
+# HELP http_server_requests_seconds  
+# TYPE http_server_requests_seconds histogram
+# HELP http_server_requests_seconds_max  
+# TYPE http_server_requests_seconds_max gauge
+
+=== Prometheus scrape targets ===
+http://backend.food-ordering.svc.cluster.local:8080/actuator/prometheus up 
+http://kube-state-metrics.monitoring.svc.cluster.local:8080/metrics up 
+
+=== HTTP request rate ===
+sum(rate(http_server_requests_seconds_count[5m]))
+{"metric":{},"value":[1797588943.153,"0.4474283482046262"]}
+
+=== HTTP p95 latency seconds ===
+histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))
+{"metric":{},"value":[1797588943.195,"1.8953677807410019"]}
+
+=== HTTP 5xx rate ===
+sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))
+No matching time series returned.
+
+=== Backend ready pods ===
+sum(kube_pod_status_ready{namespace="food-ordering",pod=~"backend-.*",condition="true"})
+{"metric":{},"value":[1797588943.305,"1"]}
+
+=== Grafana dashboard ===
+Title: Food Ordering Application Performance
+[{"id":1,"title":"HTTP Request Rate Over Time","type":"timeseries"},{"id":2,"title":"95th Percentile HTTP Response Latency","type":"timeseries"},{"id":3,"title":"HTTP 5xx Response Rate","type":"timeseries"},{"id":4,"title":"Backend Pod Readiness","type":"stat"}]
+
+=== Grafana alert evaluation ===
+{"name":"High P95 HTTP Response Latency","state":"firing","health":"ok","query":"(histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{job=\"food-ordering-spring\"}[5m]))) > 1) and (sum(rate(http_server_requests_seconds_count{job=\"food-ordering-spring\"}[5m])) > 0.05)","activeAt":"2026-12-18T10:05:40Z"}
