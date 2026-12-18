@@ -1,0 +1,29 @@
+name: Campus integration
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: helm/kind-action@v1
+        with:
+          cluster_name: campus
+      - run: |
+          docker build -t food-ui:v1 frontend
+          docker build -t food-api:v1 backend
+          kind load docker-image food-ui:v1 food-api:v1 --name campus
+          kubectl apply -k .
+          kubectl -n food-ordering wait --for=condition=Available deployment --all --timeout=600s
+          bash verify.sh
+      - if: always()
+        run: |
+          mkdir -p evidence
+          kubectl -n food-ordering get pods,svc,pvc -o wide | tee evidence/resources.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: campus-evidence
+          path: evidence

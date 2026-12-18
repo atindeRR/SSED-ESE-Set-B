@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: mysql}
+spec:
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: mysql}}
+  template:
+    metadata: {labels: {app: mysql}}
+    spec:
+      containers:
+      - name: mysql
+        image: mysql:8.4
+        ports: [{containerPort: 3306}]
+        resources:
+          requests: {cpu: 50m, memory: 64Mi}
+          limits: {cpu: "1", memory: 1024Mi}
+        envFrom: [{configMapRef: {name: food}}]
+        env:
+        - name: MYSQL_USER
+          valueFrom: {secretKeyRef: {name: credentials, key: MYSQL_USER}}
+        - name: MYSQL_PASSWORD
+          valueFrom: {secretKeyRef: {name: credentials, key: MYSQL_PASSWORD}}
+        - name: MYSQL_ROOT_PASSWORD
+          valueFrom: {secretKeyRef: {name: credentials, key: MYSQL_ROOT_PASSWORD}}
+        readinessProbe:
+          exec: {command: [mysqladmin, ping, -h, 127.0.0.1]}
+        volumeMounts: [{name: data, mountPath: /var/lib/mysql}]
+      volumes: [{name: data, persistentVolumeClaim: {claimName: mysql-data}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: mysql}
+spec:
+  type: ClusterIP
+  selector: {app: mysql}
+  ports: [{port: 3306, targetPort: 3306}]
