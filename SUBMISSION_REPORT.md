@@ -50,7 +50,7 @@
 - **Command to run:** `kubectl get pods,svc,pvc -n food-ordering`
 - **Observed Status:** `backend` (`2/2 Running`), `frontend` (`2/2 Running`), `mysql` (`1/1 Running`), `mysql-pvc` (`Bound`, `1Gi`), `frontend` NodePort (`80:30080`).
 
-[SCREENSHOT-BOX: SCREENSHOT 1 — Paste terminal screenshot of `kubectl get pods,svc,pvc -n food-ordering` here]
+![Screenshot 1: Kubernetes pods, services, PVC, and ingress in food-ordering namespace](./screenshots/01-k8s-status.png)
 
 #### Screenshot 2 — Live Application UI & Demo Order Response
 - **URL:** `http://localhost:30080/`
@@ -60,7 +60,7 @@
   - `GET http://localhost:30080/api/menu` -> Returns Margherita Pizza, Veg Burger, Pasta Alfredo
   - `POST http://localhost:30080/api/orders` -> `{"orderId":"FOOD-1797584750268","message":"Demo order received"}`
 
-[SCREENSHOT-BOX: SCREENSHOT 2 — Paste browser screenshot of `http://localhost:30080/` showing menu items and demo order confirmation here]
+![Screenshot 2: Campus Eats Angular frontend showing menu items and live demo order confirmation](./screenshots/02-frontend-order.png)
 
 ---
 
@@ -76,12 +76,12 @@
 #### Screenshot 3 — Backend `/actuator/prometheus` Endpoint
 - **URL:** `http://localhost:30080/actuator/prometheus`
 
-[SCREENSHOT-BOX: SCREENSHOT 3 — Paste browser/terminal screenshot of `http://localhost:30080/actuator/prometheus` showing `http_server_requests_seconds_bucket` metrics here]
+![Screenshot 3: Spring Boot Actuator Prometheus metrics endpoint (/actuator/prometheus)](./screenshots/03-actuator-prometheus.png)
 
 #### Screenshot 4 — Prometheus Scrape Targets (`UP`)
 - **URL:** `http://localhost:30090/targets`
 
-[SCREENSHOT-BOX: SCREENSHOT 4 — Paste browser screenshot of `http://localhost:30090/targets` showing `food-ordering-spring` target UP here]
+![Screenshot 4: Prometheus /targets showing food-ordering-spring, kube-state-metrics, and prometheus UP](./screenshots/04-prometheus-targets.png)
 
 #### PromQL Queries & Interpretation
 
@@ -106,7 +106,13 @@
 #### Screenshot 5 — Three PromQL Queries Output
 - **URL:** `http://localhost:30090/graph`
 
-[SCREENSHOT-BOX: SCREENSHOT 5 — Paste browser screenshots of Query 1, Query 2, and Query 3 executed in `http://localhost:30090/graph` here]
+![Screenshot 5a: PromQL Query 1 — HTTP Request Rate](./screenshots/05a-promql-rate.png)
+
+![Screenshot 5b: PromQL Query 2 — 95th Percentile HTTP Response Latency (Header)](./screenshots/05b-promql-p95-latency.png)
+
+![Screenshot 5b2: PromQL Query 2 — 95th Percentile HTTP Response Latency (Graph)](./screenshots/05b2-promql-p95-graph.png)
+
+![Screenshot 5c: PromQL Query 3 — HTTP 5xx Response Rate](./screenshots/05c-promql-5xx-rate.png)
 
 ---
 
@@ -121,7 +127,9 @@
 #### Screenshot 6 — Grafana 4-Panel Dashboard
 - **URL:** `http://localhost:30030/` (`admin` / `admin` -> Dashboards -> `Food Ordering` -> **Food Ordering Application Performance**)
 
-[SCREENSHOT-BOX: SCREENSHOT 6 — Paste browser screenshot of the Grafana dashboard showing all 4 panels with live data here]
+![Screenshot 6a: Grafana Dashboard Top Panels — HTTP Request Rate & P95 Response Latency](./screenshots/06a-grafana-dashboard-top.png)
+
+![Screenshot 6b: Grafana Dashboard Bottom Panels — HTTP 5xx Error Rate & Ready Backend Pods](./screenshots/06b-grafana-dashboard-bottom.png)
 
 ---
 
@@ -147,4 +155,6 @@
 #### Screenshot 7 — Grafana Alert Rule & Evaluation Status
 - **URL:** `http://localhost:30030/alerting/list`
 
-[SCREENSHOT-BOX: SCREENSHOT 7 — Paste browser screenshot of `http://localhost:30030/alerting/list` showing `High API P95 Latency (>1s for 2m)` expanded with its expression and evaluation state here]
+![Screenshot 7a: Grafana Alerting List — High API P95 Latency (>1s for 2m)](./screenshots/07a-grafana-alert-list.png)
+
+![Screenshot 7b: Grafana Alert Rule Query and Conditions View](./screenshots/07b-grafana-alert-rule-query.png)
