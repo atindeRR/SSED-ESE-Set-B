@@ -1,0 +1,2 @@
+# Inspection before implementation
+At a29f144 Angular 18 sends items containing the selected menu object to POST /api/orders. Nginx routes /api to backend:8080. Spring Boot 3.3.5 (Maven, Java 17) serves a static GET /api/menu and unconditional /health. Orders are echoed only. JDBC and MySQL are configured but unused. Actuator exposes /actuator/prometheus without histogram configuration. The scrape host assumes the same namespace. Dockerfiles, Compose and k8s files are empty. No Grafana files. No configured cluster or runtime endpoint verification yet.

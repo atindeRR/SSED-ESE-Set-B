@@ -1,0 +1,46 @@
+services:
+  mysql:
+    image: mysql:8.4
+    env_file: .env
+    volumes: [food-data:/var/lib/mysql]
+    healthcheck:
+      test: [CMD, mysqladmin, ping, -h, "127.0.0.1"]
+      interval: 5s
+      retries: 40
+  backend:
+    image: 1sakshi2/food-backend:v1
+    networks:
+      default:
+      metrics:
+        aliases: [backend.food-ordering.svc.cluster.local]
+    environment:
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+    depends_on:
+      mysql: {condition: service_healthy}
+  frontend:
+    image: 1sakshi2/food-frontend:v1
+    ports: ["127.0.0.1:18080:80"]
+    depends_on: [backend]
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    ports: ["127.0.0.1:19090:9090"]
+    volumes: [./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro]
+    depends_on: [backend]
+    networks: [default, metrics]
+  grafana:
+    image: grafana/grafana:11.6.5
+    ports: ["127.0.0.1:13000:3000"]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GF_SECURITY_ADMIN_PASSWORD}
+    volumes:
+      - ./grafana/dashboard.json:/etc/food/dashboard.json:ro
+      - ./grafana/provider.yaml:/etc/grafana/provisioning/dashboards/provider.yaml:ro
+      - ./grafana/source.yaml:/etc/grafana/provisioning/datasources/source.yaml:ro
+      - ./grafana/alert.yaml:/etc/grafana/provisioning/alerting/alert.yaml:ro
+volumes:
+  food-data:
+networks:
+  metrics:
+

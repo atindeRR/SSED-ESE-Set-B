@@ -1,0 +1,27 @@
+apiVersion: 1
+groups:
+- orgId: 1
+  name: Food API
+  folder: Campus Eats
+  interval: 30s
+  rules:
+  - uid: food-latency
+    title: High Backend API Latency
+    condition: A
+    for: 2m
+    noDataState: OK
+    execErrState: Error
+    labels: {severity: warning, service: backend}
+    annotations:
+      summary: API p95 above one second
+      description: Five-minute API p95 exceeded one second for two minutes with at least 0.1 API requests per second. Check backend logs and MySQL response times.
+    data:
+    - refId: A
+      relativeTimeRange: {from: 300, to: 0}
+      datasourceUid: foodprom
+      model:
+        refId: A
+        instant: true
+        range: false
+        datasource: {type: prometheus, uid: foodprom}
+        expr: '(histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{uri=~"/api/.*"}[5m]))) > bool 1) * (sum(rate(http_server_requests_seconds_count{uri=~"/api/.*"}[5m])) >= bool 0.1) or vector(0)'

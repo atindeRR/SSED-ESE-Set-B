@@ -1,0 +1,5 @@
+food-ordering        backend-64bd4779bf-zftkp                     1/1     Running   0          7m57s
+food-ordering        frontend-5cc476699-6g5z4                     1/1     Running   0          7m55s
+food-ordering        mysql-7d496f7559-5q9w2                       1/1     Running   0          7m58s
+monitoring           grafana-65f5f675f6-c7v4n                     1/1     Running   0          8m6s
+monitoring           prometheus-6c649d8bcb-cx2wb                  1/1     Running   0          8m5s

@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: frontend, namespace: food-ordering}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: frontend}}
+  template:
+    metadata: {labels: {app: frontend}}
+    spec:
+      containers:
+      - name: frontend
+        image: 1sakshi2/food-frontend:v1
+        ports: [{containerPort: 80}]
+        resources:
+          requests: {cpu: 50m, memory: 16Mi}
+          limits: {cpu: "1", memory: 64Mi}
+        startupProbe:
+          httpGet: {path: /, port: 80}
+          timeoutSeconds: 4
+          periodSeconds: 5
+          failureThreshold: 60
+        readinessProbe:
+          httpGet: {path: /, port: 80}
+          timeoutSeconds: 4
+          periodSeconds: 5
+          failureThreshold: 2
+        livenessProbe:
+          httpGet: {path: /, port: 80}
+          timeoutSeconds: 4
+          periodSeconds: 5
+          failureThreshold: 12
