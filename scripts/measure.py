@@ -3,6 +3,7 @@ import concurrent.futures as cf
 import json
 import os
 import threading
+import shutil
 import time
 from pathlib import Path
 from urllib.parse import urlencode
@@ -11,7 +12,7 @@ import requests
 from playwright.sync_api import sync_playwright
 
 OUT = Path('evidence')
-G = 'http://127.0.0.1:3000'
+G = 'http://localhost:3000'
 P = 'http://127.0.0.1:9090'
 API = 'http://127.0.0.1:8082'
 auth = ('admin', os.environ['GF_PASSWORD'])
@@ -38,7 +39,20 @@ def traffic(path, delay):
 
 
 def screenshot(page, name, url=None, wait=2200):
-    if url:
+    if url and url.startswith(G + '/'):
+        marker = {'05-dashboard': 'HTTP request rate', '06-alert': 'Food Ordering P95',
+                  '07-rules': 'Food Ordering P95'}[name]
+        for attempt in range(3):
+            page.goto(url, wait_until='domcontentloaded', timeout=60000)
+            try:
+                page.get_by_text(marker, exact=False).first.wait_for(timeout=20000)
+                break
+            except Exception:
+                print(name, page.locator('body').inner_text()[:350])
+                if attempt == 2:
+                    page.screenshot(path=str(OUT / ('debug-' + name + '.png')))
+                    raise
+    elif url:
         page.goto(url, wait_until='domcontentloaded', timeout=45000)
     page.wait_for_timeout(wait)
     page.screenshot(path=str(OUT / (name + '.png')), full_page=True)
@@ -47,6 +61,9 @@ def screenshot(page, name, url=None, wait=2200):
 
 def test(browser):
     page = browser.new_page(viewport={'width': 1550, 'height': 990})
+    page.on('response', lambda r: print('HTTP', r.status, r.url.split('?')[0]) if r.status >= 400 else None)
+    page.on('pageerror', lambda e: print('Browser error', str(e)[:250]))
+    page.on('requestfailed', lambda r: print('Request failed', r.url.split('?')[0], r.failure))
     page.goto('http://127.0.0.1:8080')
     page.locator('article').first.wait_for()
     assert page.locator('article').count() == 3
@@ -123,7 +140,7 @@ def test(browser):
 
 
 with sync_playwright() as playwright:
-    chromium = playwright.chromium.launch(args=['--no-sandbox'])
+    chromium = playwright.chromium.launch(executable_path=shutil.which('google-chrome'), args=['--no-sandbox', '--disable-dev-shm-usage'])
     try:
         test(chromium)
     finally:
