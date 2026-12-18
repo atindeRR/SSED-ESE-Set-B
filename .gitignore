@@ -1,0 +1,8 @@
+backend/target/
+frontend/node_modules/
+frontend/dist/
+.env
+~$*.docx
+~WRL*.tmp
+*_v2.docx
+*_v3.docx
