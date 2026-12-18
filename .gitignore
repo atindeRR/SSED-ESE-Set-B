@@ -1,0 +1,28 @@
+﻿# Java / Spring Boot
+backend/target/
+*.class
+*.jar
+
+# Angular / Node
+frontend/node_modules/
+frontend/dist/
+npm-debug.log*
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+frontend/node_modules/
+frontend/dist/
