@@ -2,9 +2,12 @@
 FROM maven:3.9.9-eclipse-temurin-17-alpine AS build
 WORKDIR /app
 
+# Configure Maven Central mirror to avoid HTTP 429 rate limits on shared networks
+RUN mkdir -p /root/.m2 && printf '<settings><mirrors><mirror><id>google-maven-central</id><name>GCS Maven Central mirror</name><url>https://maven-central.storage-download.googleapis.com/maven2</url><mirrorOf>central</mirrorOf></mirror></mirrors></settings>' > /root/.m2/settings.xml
+
 # Leverage Docker layer caching for Maven dependencies
 COPY pom.xml .
-RUN mvn -B -q dependency:go-offline
+RUN mvn -B dependency:resolve
 
 # Copy application source and build executable JAR
 COPY src ./src
