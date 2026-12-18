@@ -1,136 +1,150 @@
-# SSED (AI316B) End-Semester Examination — Set B Submission Report
+# SSED (AI316B) End-Semester Examination — SET B Report
 
-- **Name:** Akshat Gupta
-- **University Roll No.:** `202401100400023`
-- **Class:** AIML-A
-- **Forked GitHub Repository:** https://github.com/akshat-xcode/SSED-ESE-Set-B
-- **Pull Request URL:** https://github.com/atindeRR/SSED-ESE-Set-B/pull/65
-- **Docker Hub Registry:**
-  - `akshat1818/food-backend:1.0.0` (https://hub.docker.com/r/akshat1818/food-backend)
-  - `akshat1818/food-frontend:1.0.0` (https://hub.docker.com/r/akshat1818/food-frontend)
+**Task:** Deployment and Monitoring of an Online Food Ordering System (`Campus Eats`)
+
+| Particular | Details |
+|---|---|
+| **Student Name** | Akshat Gupta |
+| **University Roll No.** | `202401100400023` |
+| **Class** | AIML-A |
+| **Forked GitHub Repository** | https://github.com/akshat-xcode/SSED-ESE-Set-B |
+| **Pull Request URL** | https://github.com/atindeRR/SSED-ESE-Set-B/pull/65 |
+| **Backend Docker Image** | `akshat1818/food-backend:1.0.0` (https://hub.docker.com/r/akshat1818/food-backend) |
+| **Frontend Docker Image** | `akshat1818/food-frontend:1.0.0` (https://hub.docker.com/r/akshat1818/food-frontend) |
+| **Application URL** | `http://localhost:30080` |
+| **Prometheus URL** | `http://localhost:30090` |
+| **Grafana URL** | `http://localhost:30030` (`admin` / `admin`) |
 
 ---
 
 ## Q1. Containerization and Kubernetes Deployment of the Online Food Ordering System (50 Marks)
 
-### Part A — Docker Containerization
-1. **Backend Multi-Stage Image ([backend/Dockerfile](file:///c:/Users/aksha/OneDrive/Desktop/Docker/SSED-ESE-Set-B/backend/Dockerfile)):**
-   - Builder stage uses `maven:3.9-eclipse-temurin-17` to resolve dependencies (`mvn -B dependency:go-offline`) and package the Spring Boot executable JAR (`mvn -B package -DskipTests`).
-   - Runtime stage uses `eclipse-temurin:17-jre-alpine`, exposing port `8080`.
-   - MySQL connectivity is injected via `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, and `SPRING_DATASOURCE_PASSWORD`.
-   - Enabled Micrometer Prometheus histogram buckets in [application.properties](file:///c:/Users/aksha/OneDrive/Desktop/Docker/SSED-ESE-Set-B/backend/src/main/resources/application.properties):
-     `management.metrics.distribution.percentiles-histogram.http.server.requests=true`
-2. **Frontend Multi-Stage Image ([frontend/Dockerfile](file:///c:/Users/aksha/OneDrive/Desktop/Docker/SSED-ESE-Set-B/frontend/Dockerfile)):**
-   - Builder stage uses `node:20-alpine` to run `npm install` and `npm run build` (Angular 18 application builder outputs to `dist/food-ui/browser`).
-   - Runtime stage uses `nginx:1.27-alpine`, copying [frontend/nginx.conf](file:///c:/Users/aksha/OneDrive/Desktop/Docker/SSED-ESE-Set-B/frontend/nginx.conf) to proxy `/api/`, `/actuator/`, and `/health` to `http://backend:8080` with standard client forwarding headers.
-3. **Registry Push:**
-   - `akshat1818/food-backend:1.0.0` pushed to Docker Hub (`sha256:e6c7da684eec52163126bdb5540b509e447b7d37d9d9304291e1eb12725ea270`).
-   - `akshat1818/food-frontend:1.0.0` pushed to Docker Hub (`sha256:f5d04c42cee0b35522a4cb4b9e25dcf8c40b91da0171a3e35b75e4039e9997de`).
+### Part A — Docker Containerization & Registry Push
+1. **Backend (`backend/Dockerfile`):**
+   - Multi-stage build: Stage 1 (`maven:3.9-eclipse-temurin-17`) compiles and packages the Spring Boot JAR (`mvn -B package -DskipTests`); Stage 2 (`eclipse-temurin:17-jre-alpine`) runs `/app/app.jar` on port `8080`.
+   - MySQL connectivity is injected via environment variables `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, and `SPRING_DATASOURCE_PASSWORD` (`backend/src/main/resources/application.properties`).
+   - Enabled Micrometer Prometheus histogram buckets (`management.metrics.distribution.percentiles-histogram.http.server.requests=true`) for P95 latency monitoring.
+2. **Frontend (`frontend/Dockerfile` & `frontend/nginx.conf`):**
+   - Multi-stage build: Stage 1 (`node:20-alpine`) builds the Angular 18 production bundle (`npm run build` -> `dist/food-ui/browser`); Stage 2 (`nginx:1.27-alpine`) serves static assets on port `80` and reverse-proxies `/api/`, `/actuator/`, and `/health` to `http://backend:8080`.
+3. **Build & Push Commands:**
+   ```bash
+   docker build -t akshat1818/food-backend:1.0.0 ./backend
+   docker build -t akshat1818/food-frontend:1.0.0 ./frontend
+   docker push akshat1818/food-backend:1.0.0
+   docker push akshat1818/food-frontend:1.0.0
+   ```
 
-### Part B — Kubernetes Deployment (`food-ordering` Namespace)
-- [k8s/00-namespace.yaml](file:///c:/Users/aksha/OneDrive/Desktop/Docker/SSED-ESE-Set-B/k8s/00-namespace.yaml): Creates `food-ordering` namespace.
-- [k8s/01-configmap.yaml](file:///c:/Users/aksha/OneDrive/Desktop/Docker/SSED-ESE-Set-B/k8s/01-configmap.yaml): Non-sensitive config (`MYSQL_HOST=mysql`, `MYSQL_PORT=3306`, `MYSQL_DATABASE=food`, `SERVER_PORT=8080`, `SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/food?...`).
-- [k8s/02-secret.yaml](file:///c:/Users/aksha/OneDrive/Desktop/Docker/SSED-ESE-Set-B/k8s/02-secret.yaml): Sensitive MySQL credentials (`MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_ROOT_PASSWORD`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`).
-- [k8s/03-database-pvc.yaml](file:///c:/Users/aksha/OneDrive/Desktop/Docker/SSED-ESE-Set-B/k8s/03-database-pvc.yaml): `1Gi` `ReadWriteOnce` PVC (`mysql-pvc`), dynamically `Bound` via `standard` StorageClass (`pvc-8752b3c0-5983-4a26-af27-2f299545e82d`).
-- [k8s/04-database.yaml](file:///c:/Users/aksha/OneDrive/Desktop/Docker/SSED-ESE-Set-B/k8s/04-database.yaml): `mysql:8.0` Deployment mounting `mysql-pvc` at `/var/lib/mysql` + `ClusterIP` Service `mysql:3306`.
-- [k8s/05-backend.yaml](file:///c:/Users/aksha/OneDrive/Desktop/Docker/SSED-ESE-Set-B/k8s/05-backend.yaml): `backend` Deployment (`2` replicas, CPU/memory requests & limits, `livenessProbe` & `readinessProbe` on `GET /health:8080`) + `ClusterIP` Service `backend:8080`.
-- [k8s/06-frontend.yaml](file:///c:/Users/aksha/OneDrive/Desktop/Docker/SSED-ESE-Set-B/k8s/06-frontend.yaml): `frontend` Deployment (`2` replicas, CPU/memory requests & limits, probes on `/`) + `NodePort` Service `frontend` (`80:30080`).
-- [k8s/07-ingress.yaml](file:///c:/Users/aksha/OneDrive/Desktop/Docker/SSED-ESE-Set-B/k8s/07-ingress.yaml): Ingress `food-ingress` routing `/api`, `/actuator`, and `/`.
+### Part B — Kubernetes Manifests (`food-ordering` Namespace)
+- **`k8s/00-namespace.yaml`:** Creates Namespace `food-ordering`.
+- **`k8s/01-configmap.yaml`:** ConfigMap `food-config` storing `MYSQL_HOST=mysql`, `MYSQL_PORT=3306`, `MYSQL_DATABASE=food`, `SERVER_PORT=8080`, and `SPRING_DATASOURCE_URL`.
+- **`k8s/02-secret.yaml`:** Secret `mysql-secret` storing `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_ROOT_PASSWORD`, `SPRING_DATASOURCE_USERNAME`, and `SPRING_DATASOURCE_PASSWORD`.
+- **`k8s/03-database-pvc.yaml`:** PersistentVolumeClaim `mysql-pvc` (`1Gi`, `ReadWriteOnce`, dynamically `Bound`).
+- **`k8s/04-database.yaml`:** `mysql:8.0` Deployment mounting `mysql-pvc` at `/var/lib/mysql` + `ClusterIP` Service `mysql` on port `3306`.
+- **`k8s/05-backend.yaml`:** `backend` Deployment (`2` replicas, CPU/memory requests & limits, `livenessProbe` and `readinessProbe` on `GET /health:8080`) + `ClusterIP` Service `backend` on port `8080`.
+- **`k8s/06-frontend.yaml`:** `frontend` Deployment (`2` replicas, CPU/memory requests & limits, HTTP probes on `/`) + `NodePort` Service `frontend` (`80:30080`).
+- **`k8s/07-ingress.yaml`:** Ingress `food-ingress` routing `/api`, `/actuator`, and `/`.
 
-### Q1 Observed Verification Output
-```text
-NAME                        READY   STATUS    RESTARTS   AGE
-backend-6bc999d87-9jfw9     1/1     Running   1          2m48s
-backend-6bc999d87-xw4ps     1/1     Running   0          4m13s
-frontend-768bd57757-244np   1/1     Running   1          44m
-frontend-768bd57757-x7qdp   1/1     Running   1          44m
-mysql-64dbc7bc7-65kj9       1/1     Running   3          61m
+### Q1 Verification & Evidence
 
-NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
-service/backend    ClusterIP   10.96.92.3      <none>        8080/TCP       30m
-service/frontend   NodePort    10.96.229.115   <none>        80:30080/TCP   30m
-service/mysql      ClusterIP   10.96.95.98     <none>        3306/TCP       48m
+#### Screenshot 1 — Kubernetes Pods, Services, PVC & Ingress
+- **Command to run:** `kubectl get pods,svc,pvc -n food-ordering`
+- **Observed Status:** `backend` (`2/2 Running`), `frontend` (`2/2 Running`), `mysql` (`1/1 Running`), `mysql-pvc` (`Bound`, `1Gi`), `frontend` NodePort (`80:30080`).
 
-NAME                              STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS
-persistentvolumeclaim/mysql-pvc   Bound    pvc-8752b3c0-5983-4a26-af27-2f299545e82d   1Gi        RWO            standard
-```
-- `GET http://localhost:30080/health`: `{"status":"ok"}`
-- `GET http://localhost:30080/api/menu`: `[{"price":249,"name":"Margherita Pizza","id":1},{"price":129,"name":"Veg Burger","id":2},{"price":199,"name":"Pasta Alfredo","id":3}]`
-- `POST http://localhost:30080/api/orders`: `{"orderId":"FOOD-1797584750268","message":"Demo order received","items":[{"id":1,"name":"Margherita Pizza","price":249}]}`
+[SCREENSHOT-BOX: SCREENSHOT 1 — Paste terminal screenshot of `kubectl get pods,svc,pvc -n food-ordering` here]
+
+#### Screenshot 2 — Live Application UI & Demo Order Response
+- **URL:** `http://localhost:30080/`
+- **Action:** Click **"Place demo order"** so the order confirmation banner (`Demo order received — FOOD-...`) is visible.
+- **API Verification:**
+  - `GET http://localhost:30080/health` -> `{"status":"ok"}`
+  - `GET http://localhost:30080/api/menu` -> Returns Margherita Pizza, Veg Burger, Pasta Alfredo
+  - `POST http://localhost:30080/api/orders` -> `{"orderId":"FOOD-1797584750268","message":"Demo order received"}`
+
+[SCREENSHOT-BOX: SCREENSHOT 2 — Paste browser screenshot of `http://localhost:30080/` showing menu items and demo order confirmation here]
 
 ---
 
 ## Q2. Performance Monitoring, Dashboarding and Alerting (50 Marks)
 
-### Part A — Metrics & Prometheus Scrape
-- Verified `/actuator/prometheus` exposes `http_server_requests_seconds_bucket`, `http_server_requests_seconds_count`, `http_server_requests_seconds_sum`, and JVM/process metrics.
-- Configured Prometheus ([prometheus/prometheus.yml](file:///c:/Users/aksha/OneDrive/Desktop/Docker/SSED-ESE-Set-B/prometheus/prometheus.yml) and [k8s/08-monitoring.yaml](file:///c:/Users/aksha/OneDrive/Desktop/Docker/SSED-ESE-Set-B/k8s/08-monitoring.yaml)) to scrape:
-  - `food-ordering-spring`: `backend.food-ordering.svc.cluster.local:8080/actuator/prometheus` -> **UP**
-  - `kube-state-metrics`: `kube-state-metrics.monitoring.svc.cluster.local:8080/metrics` -> **UP**
-  - `prometheus`: `localhost:9090/metrics` -> **UP**
+### Part A — Spring Boot Metrics & Prometheus Scrape
+- Spring Boot Actuator + Micrometer Prometheus registry exposes `/actuator/prometheus` with `http_server_requests_seconds_bucket`, `http_server_requests_seconds_count`, `http_server_requests_seconds_sum`, and JVM/process metrics.
+- Prometheus (`prometheus/prometheus.yml` and `k8s/08-monitoring.yaml`, `monitoring` namespace) scrapes:
+  - `food-ordering-spring` (`backend.food-ordering.svc.cluster.local:8080/actuator/prometheus`) -> **UP**
+  - `kube-state-metrics` (`kube-state-metrics.monitoring.svc.cluster.local:8080/metrics`) -> **UP**
+  - `prometheus` (`localhost:9090/metrics`) -> **UP**
 
-#### PromQL Queries & Observed Results
-1. **HTTP Request Rate:**
+#### Screenshot 3 — Backend `/actuator/prometheus` Endpoint
+- **URL:** `http://localhost:30080/actuator/prometheus`
+
+[SCREENSHOT-BOX: SCREENSHOT 3 — Paste browser/terminal screenshot of `http://localhost:30080/actuator/prometheus` showing `http_server_requests_seconds_bucket` metrics here]
+
+#### Screenshot 4 — Prometheus Scrape Targets (`UP`)
+- **URL:** `http://localhost:30090/targets`
+
+[SCREENSHOT-BOX: SCREENSHOT 4 — Paste browser screenshot of `http://localhost:30090/targets` showing `food-ordering-spring` target UP here]
+
+#### PromQL Queries & Interpretation
+
+1. **Query 1 — HTTP Request Rate**
    ```promql
    sum(rate(http_server_requests_seconds_count[5m]))
    ```
-   - *Interpretation:* Computes total HTTP requests per second aggregated across all backend Pods, methods, routes, and status codes over a 5-minute rate window. Observed live value: `0.1565 req/s` (baseline).
-2. **95th Percentile HTTP Response Latency:**
+   - *Explanation:* Calculates the total per-second HTTP request rate across all backend Pods, routes, and status codes over a 5-minute sliding window. Observed value: `0.1565 req/s`.
+
+2. **Query 2 — 95th Percentile HTTP Response Latency**
    ```promql
    histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))
    ```
-   - *Interpretation:* Sums per-bucket rates across all backend instances grouped by bucket boundary `le` and interpolates the 95th percentile latency in seconds (95% of requests completed faster than this value). Observed live value: `0.661s` during mixed traffic and `> 1.0s` during the controlled latency simulation.
-3. **HTTP 5xx Response Rate:**
+   - *Explanation:* Aggregates histogram bucket rates by bucket upper bound `le` across backend replicas and computes the 95th percentile response time in seconds (95% of requests finish faster than this value). Observed value: `0.661s` under mixed traffic (`> 1s` during controlled spike).
+
+3. **Query 3 — HTTP 5xx Response Rate**
    ```promql
    sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))
    ```
-   - *Interpretation:* Tracks per-second rate of server-side HTTP 5xx errors; `or vector(0)` prevents blank graphs when zero 5xx responses have occurred. Observed live value: `0`.
+   - *Explanation:* Measures the rate of HTTP `5xx` server errors per second over 5 minutes (`0` during healthy operation).
+
+#### Screenshot 5 — Three PromQL Queries Output
+- **URL:** `http://localhost:30090/graph`
+
+[SCREENSHOT-BOX: SCREENSHOT 5 — Paste browser screenshots of Query 1, Query 2, and Query 3 executed in `http://localhost:30090/graph` here]
+
+---
 
 ### Part B — Grafana Dashboard (`Food Ordering Application Performance`)
-Exported JSON: [grafana/food-ordering-dashboard.json](file:///c:/Users/aksha/OneDrive/Desktop/Docker/SSED-ESE-Set-B/grafana/food-ordering-dashboard.json)
-1. **HTTP Request Rate Over Time** (`timeseries`): `sum(rate(http_server_requests_seconds_count[5m]))` and per-route `sum by (uri, method) (rate(http_server_requests_seconds_count{uri=~"/api/.*"}[5m]))`.
-2. **95th Percentile HTTP Response Latency** (`timeseries`): `histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))` and `/api/*`-scoped P95.
-3. **HTTP 5xx Response Rate** (`timeseries`): `sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m])) or vector(0)`.
-4. **Backend Pod Availability / Readiness** (`stat`, via `kube-state-metrics`): `sum(kube_pod_status_ready{namespace="food-ordering", pod=~"backend-.*", condition="true"})` -> Observed live value: **`2`**.
+- Connected Grafana (`http://localhost:30030`) to Prometheus (`http://prometheus.monitoring.svc.cluster.local:9090`).
+- Created & exported dashboard JSON: `grafana/food-ordering-dashboard.json` with 4 panels:
+  1. **HTTP Request Rate Over Time** (`timeseries`): `sum(rate(http_server_requests_seconds_count[5m]))`
+  2. **95th Percentile HTTP Response Latency** (`timeseries`): `histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))`
+  3. **HTTP 5xx Response Rate** (`timeseries`): `sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m])) or vector(0)`
+  4. **Backend Pod Availability / Readiness** (`stat`, via `kube-state-metrics`): `sum(kube_pod_status_ready{namespace="food-ordering", pod=~"backend-.*", condition="true"})` -> **`2` Ready Pods**
+
+#### Screenshot 6 — Grafana 4-Panel Dashboard
+- **URL:** `http://localhost:30030/` (`admin` / `admin` -> Dashboards -> `Food Ordering` -> **Food Ordering Application Performance**)
+
+[SCREENSHOT-BOX: SCREENSHOT 6 — Paste browser screenshot of the Grafana dashboard showing all 4 panels with live data here]
+
+---
 
 ### Part C — Grafana Alert Rule & Controlled Firing Demonstration
-Provisioned rule definition: [grafana/alert-rule.yaml](file:///c:/Users/aksha/OneDrive/Desktop/Docker/SSED-ESE-Set-B/grafana/alert-rule.yaml)
-- **Rule Name:** `High API P95 Latency (>1s for 2m)`
-- **Folder:** `Food Ordering Alerts`
-- **Evaluation Interval / Pending Period:** Evaluated every `10s`, `for: 2m` (`120s`).
-- **PromQL Condition with Minimum-Traffic Guard:**
+- **Rule Definition:** `grafana/alert-rule.yaml`
+- **Rule Name:** `High API P95 Latency (>1s for 2m)` (`Folder: Food Ordering Alerts`)
+- **Evaluation Interval & Pending Duration:** Evaluated every `10s`, fires after `for: 2m` (`120s`).
+- **Alert Expression (with Minimum-Traffic Guard):**
   ```promql
   (histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{uri=~"/api/.*"}[2m]))) > 1)
   and
   (sum(rate(http_server_requests_seconds_count{uri=~"/api/.*"}[2m])) > 0.05)
   ```
-- **False-Alert Prevention:**
-  - When no `/api/*` requests arrive, `rate(...[2m])` is `0`, which causes `histogram_quantile(...)` to return `NaN` (empty). Combining the threshold with `sum(rate(...)) > 0.05` (minimum 3 API requests/min) AND setting `noDataState: OK` ensures idle periods or single stray cold-start requests never trigger false alerts.
-- **Controlled Latency Test Evidence:**
-  Sent controlled delayed requests (`GET /api/menu?delayMs=1800`) and observed the exact Grafana Unified Alerting state progression:
+- **False-Alert Prevention:** When no API requests arrive, `rate(...[2m])` becomes `0` and `histogram_quantile` evaluates to `NaN`. Pairing the latency threshold with `sum(rate(...)) > 0.05` (minimum 3 API requests/min) and `noDataState: OK` guarantees alerts only trigger under active traffic.
+- **Controlled Latency Test Evidence:** Generated delayed requests (`GET /api/menu?delayMs=1800`) and verified the rule state progression:
   ```text
   t=44s  | rule.state=inactive | alert.state=Normal (NoData)
-  t=54s  | rule.state=pending  | alert.state=Normal (NoData)
   t=65s  | rule.state=pending  | alert.state=Pending
-  ...
   t=160s | rule.state=pending  | alert.state=Pending
   t=170s | rule.state=firing   | alert.state=Alerting
   ```
 
----
+#### Screenshot 7 — Grafana Alert Rule & Evaluation Status
+- **URL:** `http://localhost:30030/alerting/list`
 
-## Moodle Screenshot Checklist (Live URLs)
-1. **Frontend UI (Menu + Demo Order banner):** `http://localhost:30080/`
-2. **Prometheus Targets (`UP`):** `http://localhost:30090/targets`
-3. **Prometheus PromQL Graph/Table (Queries 1–3):** `http://localhost:30090/graph`
-4. **Grafana Dashboard (`Food Ordering Application Performance`):** `http://localhost:30030/` (`admin` / `admin`)
-5. **Grafana Alert Rule (`Alerting` / `Normal`):** `http://localhost:30030/alerting/list`
-
----
-
-## Viva Quick Reference (Q&A)
-1. **Why use multi-stage Docker builds?** Build tools (`maven`, JDK, `node`/Angular CLI) remain in the builder stage only, reducing final image size and attack surface (`eclipse-temurin:17-jre-alpine`, `nginx:1.27-alpine`).
-2. **Difference between `ConfigMap` and `Secret`?** `ConfigMap` stores non-sensitive configuration (`MYSQL_HOST`, `MYSQL_PORT`, `MYSQL_DATABASE`, `SERVER_PORT`), whereas `Secret` stores sensitive credentials (`MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_ROOT_PASSWORD`).
-3. **Difference between `livenessProbe` and `readinessProbe`?** `readinessProbe` checks whether a Pod is ready to receive Service traffic; `livenessProbe` restarts the container if the application becomes unresponsive on `/health`.
-4. **Why use `ClusterIP` vs `NodePort`?** `ClusterIP` restricts `mysql` and `backend` to internal cluster communication, while `NodePort` (`30080`) exposes `frontend` externally on `http://localhost:30080`.
-5. **How are false alerts avoided during zero traffic?** The Grafana alert combines `histogram_quantile(...) > 1` with a minimum-traffic condition (`sum(rate(http_server_requests_seconds_count{uri=~"/api/.*"}[2m])) > 0.05`) and `noDataState: OK`, preventing `NaN` histogram values or stray requests from firing alerts.
+[SCREENSHOT-BOX: SCREENSHOT 7 — Paste browser screenshot of `http://localhost:30030/alerting/list` showing `High API P95 Latency (>1s for 2m)` expanded with its expression and evaluation state here]
