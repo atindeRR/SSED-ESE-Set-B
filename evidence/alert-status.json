@@ -9,7 +9,7 @@
   "annotations": {
     "summary": "P95 latency exceeded 1 s for two minutes at a rate of at least 1 request per second"
   },
-  "activeAt": "2026-12-18T08:29:20Z",
+  "activeAt": "2026-12-18T09:09:20Z",
   "alerts": [
     {
       "labels": {
@@ -21,7 +21,7 @@
         "summary": "P95 latency exceeded 1 s for two minutes at a rate of at least 1 request per second"
       },
       "state": "Alerting",
-      "activeAt": "2026-12-18T08:29:20Z",
+      "activeAt": "2026-12-18T09:09:20Z",
       "value": "1e+00"
     }
   ],
@@ -32,14 +32,14 @@
     "alerting": 1
   },
   "uid": "food-p95",
-  "folderUid": "eg7mnlp208dtse",
+  "folderUid": "bg7mr4r185dkwf",
   "labels": {
     "severity": "warning"
   },
   "health": "ok",
   "type": "alerting",
-  "lastEvaluation": "2026-12-18T08:29:20Z",
-  "evaluationTime": 0.004916129,
+  "lastEvaluation": "2026-12-18T09:09:20Z",
+  "evaluationTime": 0.004867826,
   "isPaused": false,
   "provenance": "file"
 }

@@ -2,7 +2,7 @@
   "id": 1,
   "uid": "food-p95",
   "orgID": 1,
-  "folderUID": "eg7mnlp208dtse",
+  "folderUID": "bg7mr4r185dkwf",
   "ruleGroup": "service-latency",
   "title": "Food Ordering P95 exceeds 1 second",
   "condition": "B",
@@ -72,7 +72,7 @@
       }
     }
   ],
-  "updated": "2026-12-18T08:26:19Z",
+  "updated": "2026-12-18T09:05:53Z",
   "noDataState": "OK",
   "execErrState": "Error",
   "for": "2m",

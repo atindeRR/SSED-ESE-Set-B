@@ -16,8 +16,8 @@
     "scrapeUrl": "http://backend.food-ordering.svc.cluster.local:8080/actuator/prometheus",
     "globalUrl": "http://backend.food-ordering.svc.cluster.local:8080/actuator/prometheus",
     "lastError": "",
-    "lastScrape": "2026-12-18T08:29:22.216163479Z",
-    "lastScrapeDuration": 0.007018072,
+    "lastScrape": "2026-12-18T09:09:23.108438927Z",
+    "lastScrapeDuration": 0.005063399,
     "health": "up",
     "scrapeInterval": "5s",
     "scrapeTimeout": "4s"
@@ -39,8 +39,8 @@
     "scrapeUrl": "http://kube-state-metrics.food-ordering.svc.cluster.local:8080/metrics",
     "globalUrl": "http://kube-state-metrics.food-ordering.svc.cluster.local:8080/metrics",
     "lastError": "",
-    "lastScrape": "2026-12-18T08:29:18.461708363Z",
-    "lastScrapeDuration": 0.001099217,
+    "lastScrape": "2026-12-18T09:09:23.372218808Z",
+    "lastScrapeDuration": 0.001048517,
     "health": "up",
     "scrapeInterval": "5s",
     "scrapeTimeout": "4s"
