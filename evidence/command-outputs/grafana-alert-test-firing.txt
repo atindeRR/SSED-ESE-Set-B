@@ -1,0 +1,89 @@
+﻿{
+    "status":  "success",
+    "data":  {
+                 "groups":  [
+                                {
+                                    "name":  "food-ordering-controlled-test",
+                                    "file":  "Food Ordering Alerts",
+                                    "rules":  [
+                                                  {
+                                                      "state":  "firing",
+                                                      "name":  "Food Ordering - High API Response Latency (Controlled Test)",
+                                                      "query":  "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m]))) | sum(rate(http_server_requests_seconds_count[5m]))",
+                                                      "annotations":  {
+                                                                          "description":  "Controlled threshold test to verify Grafana alert evaluation and firing state.",
+                                                                          "summary":  "Controlled test: p95 latency exceeded 5ms threshold"
+                                                                      },
+                                                      "activeAt":  "2026-12-18T09:00:50Z",
+                                                      "alerts":  [
+                                                                     "@{labels=; annotations=; state=Alerting; activeAt=2026-12-18T09:00:50Z; value=1e+00}"
+                                                                 ],
+                                                      "totals":  {
+                                                                     "alerting":  1
+                                                                 },
+                                                      "totalsFiltered":  {
+                                                                             "alerting":  1
+                                                                         },
+                                                      "labels":  {
+                                                                     "severity":  "warning",
+                                                                     "test":  "controlled"
+                                                                 },
+                                                      "health":  "ok",
+                                                      "type":  "alerting",
+                                                      "lastEvaluation":  "2026-12-18T09:04:50Z",
+                                                      "evaluationTime":  0.013480577
+                                                  }
+                                              ],
+                                    "totals":  {
+                                                   "firing":  1
+                                               },
+                                    "interval":  60,
+                                    "lastEvaluation":  "2026-12-18T09:04:50Z",
+                                    "evaluationTime":  0.013480577
+                                },
+                                {
+                                    "name":  "food-ordering-slo-alerts",
+                                    "file":  "Food Ordering Alerts",
+                                    "rules":  [
+                                                  {
+                                                      "state":  "inactive",
+                                                      "name":  "Food Ordering - High API Response Latency",
+                                                      "query":  "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m]))) | sum(rate(http_server_requests_seconds_count[5m]))",
+                                                      "duration":  120,
+                                                      "annotations":  {
+                                                                          "description":  "The Food Ordering backend p95 HTTP latency is above 1 second with active request traffic (\u003e 0.01 req/s).",
+                                                                          "summary":  "95th percentile API response latency exceeded 1s for 2 consecutive minutes"
+                                                                      },
+                                                      "alerts":  [
+                                                                     "@{labels=; annotations=; state=Normal; activeAt=2026-12-18T08:57:00Z; value=}"
+                                                                 ],
+                                                      "totals":  {
+                                                                     "normal":  1
+                                                                 },
+                                                      "totalsFiltered":  {
+                                                                             "normal":  1
+                                                                         },
+                                                      "labels":  {
+                                                                     "service":  "food-ordering-backend",
+                                                                     "severity":  "warning"
+                                                                 },
+                                                      "health":  "ok",
+                                                      "type":  "alerting",
+                                                      "lastEvaluation":  "2026-12-18T09:04:30Z",
+                                                      "evaluationTime":  0.026613076
+                                                  }
+                                              ],
+                                    "totals":  {
+                                                   "inactive":  1
+                                               },
+                                    "interval":  30,
+                                    "lastEvaluation":  "2026-12-18T09:04:30Z",
+                                    "evaluationTime":  0.026613076
+                                }
+                            ],
+                 "totals":  {
+                                "firing":  1,
+                                "inactive":  1
+                            }
+             }
+}
