@@ -1,0 +1,14 @@
+# NodePort is used instead of Ingress as permitted by Set B.
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend
+  namespace: food-ordering
+spec:
+  type: NodePort
+  selector:
+    app: frontend
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: 30080

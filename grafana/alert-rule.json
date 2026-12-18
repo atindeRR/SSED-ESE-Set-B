@@ -1,0 +1,93 @@
+{
+    "apiVersion":  1,
+    "groups":  [
+                   {
+                       "orgId":  1,
+                       "name":  "Food Ordering Alerts",
+                       "folder":  "",
+                       "interval":  "30s",
+                       "rules":  [
+                                     {
+                                         "uid":  "eg7my0vhk4veob",
+                                         "title":  "Food Ordering - High P95 Latency",
+                                         "condition":  "C",
+                                         "data":  [
+                                                      {
+                                                          "refId":  "A",
+                                                          "relativeTimeRange":  {
+                                                                                    "from":  600,
+                                                                                    "to":  0
+                                                                                },
+                                                          "datasourceUid":  "ag7mvcm4grx1cf",
+                                                          "model":  {
+                                                                        "editorMode":  "code",
+                                                                        "expr":  "(\r\n  histogram_quantile(\r\n    0.95,\r\n    sum by (le) (\r\n      rate(http_server_requests_seconds_bucket[5m])\r\n    )\r\n  )\r\n)\r\nand\r\n(\r\n  sum(rate(http_server_requests_seconds_count[5m])) \u003e 0.1\r\n)",
+                                                                        "instant":  true,
+                                                                        "intervalMs":  1000,
+                                                                        "legendFormat":  "__auto",
+                                                                        "maxDataPoints":  43200,
+                                                                        "range":  false,
+                                                                        "refId":  "A"
+                                                                    }
+                                                      },
+                                                      {
+                                                          "refId":  "C",
+                                                          "relativeTimeRange":  {
+                                                                                    "from":  0,
+                                                                                    "to":  0
+                                                                                },
+                                                          "datasourceUid":  "__expr__",
+                                                          "model":  {
+                                                                        "conditions":  [
+                                                                                           {
+                                                                                               "evaluator":  {
+                                                                                                                 "params":  [
+                                                                                                                                1
+                                                                                                                            ],
+                                                                                                                 "type":  "gt"
+                                                                                                             },
+                                                                                               "operator":  {
+                                                                                                                "type":  "and"
+                                                                                                            },
+                                                                                               "query":  {
+                                                                                                             "params":  [
+                                                                                                                            "C"
+                                                                                                                        ]
+                                                                                                         },
+                                                                                               "reducer":  {
+                                                                                                               "params":  [
+
+                                                                                                                          ],
+                                                                                                               "type":  "last"
+                                                                                                           },
+                                                                                               "type":  "query"
+                                                                                           }
+                                                                                       ],
+                                                                        "datasource":  {
+                                                                                           "type":  "__expr__",
+                                                                                           "uid":  "__expr__"
+                                                                                       },
+                                                                        "expression":  "A",
+                                                                        "intervalMs":  1000,
+                                                                        "maxDataPoints":  43200,
+                                                                        "refId":  "C",
+                                                                        "type":  "threshold"
+                                                                    }
+                                                      }
+                                                  ],
+                                         "noDataState":  "OK",
+                                         "execErrState":  "Error",
+                                         "for":  "2m",
+                                         "annotations":  {
+                                                             "description":  "P95 response latency exceeds 1 second for 2 consecutive minutes with sufficient HTTP traffic.",
+                                                             "summary":  "High response latency detected"
+                                                         },
+                                         "isPaused":  false,
+                                         "notification_settings":  {
+                                                                       "receiver":  "grafana-default-email"
+                                                                   }
+                                     }
+                                 ]
+                   }
+               ]
+}
