@@ -1,0 +1,54 @@
+﻿=== KUBERNETES NODES ===
+NAME                    STATUS   ROLES           AGE   VERSION
+desktop-control-plane   Ready    control-plane   22m   v1.36.1
+
+=== FOOD-ORDERING RESOURCES ===
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/backend-7454f9f786-p7drx      1/1     Running   0          5m28s
+pod/frontend-986b9cd9-bchkh       1/1     Running   0          5m28s
+pod/grafana-7f85f565cc-trql6      1/1     Running   0          55s
+pod/mysql-5f4dcd57cf-tjj95        1/1     Running   0          5m28s
+pod/prometheus-5f879d4b4b-drqkt   1/1     Running   0          85s
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/backend      1/1     1            1           5m28s
+deployment.apps/frontend     1/1     1            1           5m28s
+deployment.apps/grafana      1/1     1            1           55s
+deployment.apps/mysql        1/1     1            1           5m28s
+deployment.apps/prometheus   1/1     1            1           85s
+
+NAME                 TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)        AGE
+service/backend      ClusterIP   10.96.80.92    <none>        8080/TCP       5m28s
+service/frontend     NodePort    10.96.251.23   <none>        80:30080/TCP   5m28s
+service/grafana      ClusterIP   10.96.65.58    <none>        3000/TCP       55s
+service/mysql        ClusterIP   10.96.108.68   <none>        3306/TCP       5m28s
+service/prometheus   ClusterIP   10.96.174.93   <none>        9090/TCP       85s
+
+NAME                              STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/mysql-pvc   Bound    pvc-9107186d-d5e4-4245-8778-f4a6eaca01e8   1Gi        RWO            standard       <unset>                 5m29s
+
+=== MYSQL ORDERS TABLE ===
+kubectl : mysql: [Warning] Using a password on the command line interface can be insecure.
+At line:7 char:10
++ $out += (kubectl exec -n food-ordering deploy/mysql -- mysql -ufood - ...
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (mysql: [Warning...an be insecure.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+id	order_ref	items_summary	created_at
+1	FOOD-1797582964740	[{id=1, name=Margherita Pizza, price=249}]	2026-12-18 08:36:06
+2	FOOD-1797583050596	[{id=2, name=Veg Burger, price=129}]	2026-12-18 08:37:30
+3	FOOD-1797583050616	[{id=2, name=Veg Burger, price=129}]	2026-12-18 08:37:30
+4	FOOD-1797583050637	[{id=2, name=Veg Burger, price=129}]	2026-12-18 08:37:30
+5	FOOD-1797583050654	[{id=2, name=Veg Burger, price=129}]	2026-12-18 08:37:30
+6	FOOD-1797583050737	[{id=2, name=Veg Burger, price=129}]	2026-12-18 08:37:30
+7	FOOD-1797583050823	[{id=2, name=Veg Burger, price=129}]	2026-12-18 08:37:30
+8	FOOD-1797583050918	[{id=2, name=Veg Burger, price=129}]	2026-12-18 08:37:30
+9	FOOD-1797583050942	[{id=2, name=Veg Burger, price=129}]	2026-12-18 08:37:31
+10	FOOD-1797583051039	[{id=2, name=Veg Burger, price=129}]	2026-12-18 08:37:31
+11	FOOD-1797583051128	[{id=2, name=Veg Burger, price=129}]	2026-12-18 08:37:31
+12	FOOD-1797583051231	[{id=2, name=Veg Burger, price=129}]	2026-12-18 08:37:31
+13	FOOD-1797583051324	[{id=2, name=Veg Burger, price=129}]	2026-12-18 08:37:31
+14	FOOD-1797583051417	[{id=2, name=Veg Burger, price=129}]	2026-12-18 08:37:31
+15	FOOD-1797583051436	[{id=2, name=Veg Burger, price=129}]	2026-12-18 08:37:31
+16	FOOD-1797583051453	[{id=2, name=Veg Burger, price=129}]	2026-12-18 08:37:31

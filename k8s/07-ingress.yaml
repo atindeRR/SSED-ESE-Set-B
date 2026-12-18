@@ -1,0 +1,3 @@
+# Ingress is not used because NodePort (port 30080 on frontend Service) and
+# kubectl port-forward are used as permitted by the examination instructions.
+# Keeping this file as comments ensures `kubectl apply -f k8s/` succeeds cleanly.
