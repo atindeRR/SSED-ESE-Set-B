@@ -1,0 +1,4 @@
+# Grafana alert rule state (Grafana API /api/prometheus/grafana/api/v1/rules)
+group food-ordering-latency interval 30 s
+rule: FoodOrdering API p95 latency above 1s | state: firing | health: ok | for: 120 s
+  instance state: Alerting activeAt 2026-12-18T09:22:00Z value 1e+00

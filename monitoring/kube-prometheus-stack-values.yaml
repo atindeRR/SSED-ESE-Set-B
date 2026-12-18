@@ -1,0 +1,42 @@
+# helm install monitoring prometheus-community/kube-prometheus-stack -n monitoring -f this-file
+alertmanager:
+  enabled: false            # alerts are handled by Grafana unified alerting (no email needed)
+nodeExporter:
+  enabled: false            # not needed for this task; saves resources on kind
+kubeStateMetrics:
+  enabled: true             # backend Pod readiness panel
+prometheus:
+  prometheusSpec:
+    scrapeInterval: 15s
+    evaluationInterval: 15s
+    additionalScrapeConfigs:
+      - job_name: food-ordering-backend
+        metrics_path: /actuator/prometheus
+        kubernetes_sd_configs:
+          - role: endpoints
+            namespaces:
+              names: [food-ordering]
+        relabel_configs:
+          - source_labels: [__meta_kubernetes_service_name]
+            regex: backend
+            action: keep
+          - source_labels: [__meta_kubernetes_endpoint_port_name]
+            regex: http
+            action: keep
+          - source_labels: [__meta_kubernetes_namespace]
+            target_label: namespace
+          - source_labels: [__meta_kubernetes_service_name]
+            target_label: service
+          - source_labels: [__meta_kubernetes_pod_name]
+            target_label: pod
+grafana:
+  adminPassword: admin123   # demo only
+  sidecar:
+    dashboards:
+      enabled: true
+      label: grafana_dashboard
+      searchNamespace: ALL
+    alerts:
+      enabled: true
+      label: grafana_alert
+      searchNamespace: ALL

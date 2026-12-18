@@ -1,7 +1,27 @@
+# Standalone Prometheus config (same scrape job is used by kube-prometheus-stack via
+# monitoring/kube-prometheus-stack-values.yaml -> additionalScrapeConfigs).
+# Discovers every endpoint (pod IP) behind the `backend` Service in `food-ordering`,
+# so each backend replica is scraped separately and rate() stays correct.
 global:
   scrape_interval: 15s
+  evaluation_interval: 15s
 scrape_configs:
-  - job_name: food-ordering-spring
+  - job_name: food-ordering-backend
     metrics_path: /actuator/prometheus
-    static_configs:
-      - targets: ['backend:8080']
+    kubernetes_sd_configs:
+      - role: endpoints
+        namespaces:
+          names: [food-ordering]
+    relabel_configs:
+      - source_labels: [__meta_kubernetes_service_name]
+        regex: backend
+        action: keep
+      - source_labels: [__meta_kubernetes_endpoint_port_name]
+        regex: http
+        action: keep
+      - source_labels: [__meta_kubernetes_namespace]
+        target_label: namespace
+      - source_labels: [__meta_kubernetes_service_name]
+        target_label: service
+      - source_labels: [__meta_kubernetes_pod_name]
+        target_label: pod

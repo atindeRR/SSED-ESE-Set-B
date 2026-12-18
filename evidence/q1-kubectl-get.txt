@@ -1,0 +1,28 @@
+$ kubectl get pods -n food-ordering -o wide
+NAME                        READY   STATUS    RESTARTS   AGE     IP            NODE                 NOMINATED NODE   READINESS GATES
+backend-7855f46cf4-72zcf    1/1     Running   0          4m42s   10.244.0.15   food-control-plane   <none>           <none>
+backend-7855f46cf4-vncqq    1/1     Running   0          4m42s   10.244.0.14   food-control-plane   <none>           <none>
+frontend-85cd96d994-kh54s   1/1     Running   0          4m42s   10.244.0.17   food-control-plane   <none>           <none>
+mysql-59fb56b958-rksjv      1/1     Running   0          4m42s   10.244.0.18   food-control-plane   <none>           <none>
+
+$ kubectl get svc -n food-ordering
+NAME       TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+backend    ClusterIP   10.96.62.140    <none>        8080/TCP   4m42s
+frontend   ClusterIP   10.96.198.96    <none>        80/TCP     4m42s
+mysql      ClusterIP   10.96.172.138   <none>        3306/TCP   4m42s
+
+$ kubectl get pvc -n food-ordering
+NAME        STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+mysql-pvc   Bound    pvc-52b38fe3-0127-4731-a5af-15442e6b7de9   1Gi        RWO            standard       <unset>                 4m42s
+
+$ kubectl get ingress -n food-ordering
+NAME            CLASS   HOSTS   ADDRESS     PORTS   AGE
+food-ordering   nginx   *       localhost   80      4m42s
+
+$ kubectl get configmap,secret -n food-ordering
+NAME                         DATA   AGE
+configmap/food-config        4      4m43s
+configmap/kube-root-ca.crt   1      4m43s
+
+NAME                  TYPE     DATA   AGE
+secret/mysql-secret   Opaque   3      4m43s

@@ -1,0 +1,3 @@
+job food-ordering-backend
+backend-7855f46cf4-vncqq http://10.244.0.14:8080/actuator/prometheus UP lastScrape 2026-12-18T09:14:31.845740303Z
+backend-7855f46cf4-72zcf http://10.244.0.15:8080/actuator/prometheus UP lastScrape 2026-12-18T09:14:31.726519011Z

@@ -1,0 +1,44 @@
+# Grafana unified-alerting provisioning file (loaded by the Grafana alerts sidecar).
+apiVersion: 1
+groups:
+  - orgId: 1
+    name: food-ordering-latency
+    folder: Food Ordering
+    interval: 30s                      # evaluation interval
+    rules:
+      - uid: food-p95-latency-high
+        title: FoodOrdering API p95 latency above 1s
+        condition: C
+        for: 2m                         # must stay above 1s for 2 consecutive minutes
+        noDataState: OK                 # no traffic -> no data -> not an alert
+        execErrState: Error
+        data:
+          - refId: A
+            relativeTimeRange: {from: 300, to: 0}
+            datasourceUid: prometheus
+            model:
+              refId: A
+              instant: true
+              # p95 of customer API calls only (probes and scrapes excluded), and only
+              # while there is at least 0.05 req/s (3 req/min) of API traffic.
+              expr: >-
+                histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{namespace="food-ordering", uri=~"/api/.*"}[1m])))
+                and on()
+                sum(rate(http_server_requests_seconds_count{namespace="food-ordering", uri=~"/api/.*"}[1m])) > 0.05
+          - refId: B
+            datasourceUid: __expr__
+            model: {refId: B, type: reduce, expression: A, reducer: last}
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator: {type: gt, params: [1]}
+        annotations:
+          summary: Food Ordering API p95 latency is {{ humanizeDuration $values.B.Value }}
+          description: 95th percentile latency of /api/* requests has been above 1s for 2 minutes.
+        labels:
+          severity: warning
+          team: food-ordering

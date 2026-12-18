@@ -1,0 +1,8 @@
+$ curl http://localhost/api/menu
+[{"id":1,"name":"Margherita Pizza","price":249},{"id":2,"name":"Veg Burger","price":129},{"id":3,"name":"Pasta Alfredo","price":199}]
+
+$ curl -X POST http://localhost/api/orders -d {"items":[{"id":1,"name":"Margherita Pizza","price":249}]}
+{"orderId":"FOOD-1797584934129","items":[{"id":1,"name":"Margherita Pizza","price":249}],"message":"Demo order received"}
+
+$ curl http://localhost/api/orders   (orders stored in MySQL)
+[{"order_id":"FOOD-1797584934129","items":"[{\"id\":1,\"name\":\"Margherita Pizza\",\"price\":249}]","created_at":"2026-12-18T09:08:54.000+00:00"}]
