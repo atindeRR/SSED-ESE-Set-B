@@ -4,9 +4,10 @@ Full-stack containerized **Online Food Ordering System** ("Campus Eats") deploye
 
 ## Submission Links & Details
 
-- **Student Name:** Deepak Varshney
-- **University Roll Number:** *(Editable in submitted PDF / PR description)*
+- **Student Name:** Deepak Kumar Varshney
+- **University Roll Number:** `202501200400003`
 - **Forked GitHub Repository:** https://github.com/deepak-varshney21/SSED-ESE-Set-B
+- **Pull Request URL:** https://github.com/atindeRR/SSED-ESE-Set-B/pull/188
 - **Upstream Instructor Repository:** https://github.com/atindeRR/SSED-ESE-Set-B
 - **Docker Hub Images:**
   - Backend: [`deepak210410/food-backend:v1`](https://hub.docker.com/r/deepak210410/food-backend)
