@@ -1,0 +1,51 @@
+NAME                          READY   STATUS    RESTARTS        AGE
+backend-6c6ffb8d7-t59x5       1/1     Running   2 (95s ago)     2m4s
+frontend-5697f5d569-x7pv6     1/1     Running   3 (5m46s ago)   6m16s
+grafana-7fccc7c4f-k8pq4       1/1     Running   0               5m9s
+mysql-84c574cb49-cd6rz        1/1     Running   0               116s
+prometheus-757496d45c-j6kb7   1/1     Running   0               8m4s
+NAME         TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+backend      ClusterIP   10.96.255.56    <none>        8080/TCP       5m39s
+frontend     NodePort    10.96.36.132    <none>        80:31782/TCP   6m16s
+grafana      ClusterIP   10.96.196.205   <none>        3000/TCP       13m
+mysql        ClusterIP   10.96.41.224    <none>        3306/TCP       116s
+prometheus   ClusterIP   10.96.195.192   <none>        9090/TCP       13m
+NAME         STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+mysql-data   Bound    pvc-7bc202e1-bfa0-4b01-93f2-0d7f02374681   2Gi        RWO            standard       <unset>                 13m
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/backend      1/1     1            1           2m4s
+deployment.apps/frontend     1/1     1            1           6m16s
+deployment.apps/grafana      1/1     1            1           13m
+deployment.apps/mysql        1/1     1            1           116s
+deployment.apps/prometheus   1/1     1            1           13m
+
+NAME                         DATA   AGE
+configmap/alerting           1      13m
+configmap/app-settings       3      13m
+configmap/dashboards         1      13m
+configmap/datasources        1      13m
+configmap/food-dashboard     1      13m
+configmap/kube-root-ca.crt   1      13m
+configmap/prom-config        1      13m
+NAME         ENDPOINTS          AGE
+backend      10.244.0.15:8080   5m39s
+frontend     10.244.0.13:8080   6m16s
+grafana      10.244.0.14:3000   13m
+mysql        10.244.0.17:3306   116s
+prometheus   10.244.0.11:9090   13m
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sde       1007G   19G  938G   2% /var/lib/mysql
+order_id	items
+FOOD-a15b78c4-d1ee-4cfb-9c23-0ae2397c2276	[{"id": 1, "name": "Margherita Pizza", "price": 249}]
+2026-12-18T08:46:44.799Z  INFO 1 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@6eda012b
+2026-12-18T08:46:44.802Z  INFO 1 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-18T08:46:47.301Z  INFO 1 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 3 endpoints beneath base path '/actuator'
+2026-12-18T08:46:47.696Z  INFO 1 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-12-18T08:46:47.726Z  INFO 1 --- [           main] edu.lab.food.FoodApiApplication          : Started FoodApiApplication in 12.816 seconds (process running for 14.153)
+2026-12-18T08:46:52.386Z  INFO 1 --- [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-18T08:46:52.387Z  INFO 1 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-18T08:46:52.390Z  INFO 1 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+{"status":"ok"}
+{"status":"UP","groups":["liveness","readiness"]}
+tanya2807/food-ordering-backend:ese197 7015c88053f8
+tanya2807/food-ordering-frontend:ese197 c09e49568443

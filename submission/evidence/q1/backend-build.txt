@@ -1,0 +1,5 @@
+#14 [build 5/5] RUN --mount=type=cache,target=/root/.m2 mvn -B -ntp package
+#14 90.24 [INFO] No tests to run.
+#14 107.1 [INFO] Building jar: /src/target/food-api-1.0.0.jar
+#14 126.0 [INFO] BUILD SUCCESS
+#16 naming to docker.io/tanya2807/food-ordering-backend:ese197 done

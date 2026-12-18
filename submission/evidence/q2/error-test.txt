@@ -1,0 +1,5 @@
+Controlled POST /api/orders 500 {"timestamp":"2026-12-18T08:48:26.001+00:00","status":500,"error":"Internal Server Error","path":"/api/orders"}
+Controlled POST /api/orders 500 {"timestamp":"2026-12-18T08:48:46.080+00:00","status":500,"error":"Internal Server Error","path":"/api/orders"}
+remaining_test_triggers
+0
+Restored POST /api/orders 200 {"message":"Demo order received","items":[{"price":129,"name":"Veg Burger","id":2}],"orderId":"FOOD-575e5d60-aba6-4b5b-b84d-7ee19d0706ca"}

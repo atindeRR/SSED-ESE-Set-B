@@ -1,0 +1,4 @@
+#11 [build 4/6] RUN npm ci --no-audit --no-fund
+#13 [build 6/6] RUN npm run build -- --configuration production
+#13 10.94 Application bundle generation complete. [9.026 seconds]
+#15 naming to docker.io/tanya2807/food-ordering-frontend:ese197 done

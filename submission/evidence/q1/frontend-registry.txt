@@ -1,0 +1,15 @@
+The push refers to repository [docker.io/tanya2807/food-ordering-frontend]
+48d36bb29dda: Pushed
+44136fa355b3: Mounted from tanya2807/frontend
+f18232174bc9: Mounted from tanya2807/frontend
+576fe098e846: Mounted from nginxinc/nginx-unprivileged
+945f5aaec3d7: Mounted from nginxinc/nginx-unprivileged
+513bae533eb2: Mounted from nginxinc/nginx-unprivileged
+048c29a61317: Mounted from nginxinc/nginx-unprivileged
+b16687ec2b7b: Mounted from nginxinc/nginx-unprivileged
+8f7ead5f2dc0: Mounted from nginxinc/nginx-unprivileged
+f79056b7935e: Mounted from nginxinc/nginx-unprivileged
+400c1de759f4: Mounted from nginxinc/nginx-unprivileged
+813e8b5482cb: Pushed
+bbbc1043fb68: Pushed
+ese197: digest: sha256:c09e495684436e3bfe10fc546a44b63415e5215f7a60d3d7f7ea68b1ff8ee072 size: 856

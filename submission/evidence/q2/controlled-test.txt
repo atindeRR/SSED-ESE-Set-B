@@ -1,0 +1,199 @@
+{
+  "health": {
+    "details": {
+      "application": "Prometheus",
+      "features": {
+        "rulerApiEnabled": false
+      }
+    },
+    "message": "Successfully queried the Prometheus API.",
+    "status": "OK"
+  },
+  "rule": {
+    "id": 1,
+    "uid": "food-p95",
+    "orgID": 1,
+    "folderUID": "bg7mp2sn72sjkc",
+    "ruleGroup": "Food API",
+    "title": "Food API p95 above one second",
+    "condition": "C",
+    "data": [
+      {
+        "refId": "A",
+        "queryType": "",
+        "relativeTimeRange": {
+          "from": 600,
+          "to": 0
+        },
+        "datasourceUid": "foodprom",
+        "model": {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "foodprom"
+          },
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))",
+          "instant": true,
+          "intervalMs": 15000,
+          "maxDataPoints": 43200,
+          "range": false,
+          "refId": "A"
+        }
+      },
+      {
+        "refId": "B",
+        "queryType": "",
+        "relativeTimeRange": {
+          "from": 600,
+          "to": 0
+        },
+        "datasourceUid": "foodprom",
+        "model": {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "foodprom"
+          },
+          "expr": "sum(rate(http_server_requests_seconds_count[5m]))",
+          "instant": true,
+          "intervalMs": 15000,
+          "maxDataPoints": 43200,
+          "range": false,
+          "refId": "B"
+        }
+      },
+      {
+        "refId": "C",
+        "queryType": "",
+        "relativeTimeRange": {
+          "from": 0,
+          "to": 0
+        },
+        "datasourceUid": "__expr__",
+        "model": {
+          "datasource": {
+            "type": "__expr__",
+            "uid": "__expr__"
+          },
+          "expression": "$A > 1 && $B >= 1",
+          "intervalMs": 1000,
+          "maxDataPoints": 43200,
+          "refId": "C",
+          "type": "math"
+        }
+      }
+    ],
+    "updated": "2026-12-18T08:42:51Z",
+    "noDataState": "OK",
+    "execErrState": "Error",
+    "for": "2m",
+    "annotations": {
+      "summary": "HTTP p95 exceeds one second with at least one request per second"
+    },
+    "provenance": "file",
+    "isPaused": false,
+    "notification_settings": null,
+    "record": null
+  },
+  "rules": [
+    {
+      "name": "Controlled test",
+      "file": "Food",
+      "folderUid": "bg7mp2sn72sjkc",
+      "rules": [
+        {
+          "state": "firing",
+          "name": "Controlled test of latency threshold",
+          "query": "vector(1.25) | vector(2)",
+          "duration": 120,
+          "annotations": {
+            "summary": "HTTP p95 exceeds one second with at least one request per second"
+          },
+          "activeAt": "2026-12-18T08:45:20Z",
+          "alerts": [
+            {
+              "labels": {
+                "alertname": "Controlled test of latency threshold",
+                "grafana_folder": "Food"
+              },
+              "annotations": {
+                "summary": "HTTP p95 exceeds one second with at least one request per second"
+              },
+              "state": "Alerting",
+              "activeAt": "2026-12-18T08:45:20Z",
+              "value": "1e+00"
+            }
+          ],
+          "totals": {
+            "alerting": 1
+          },
+          "totalsFiltered": {
+            "alerting": 1
+          },
+          "uid": "food-test",
+          "folderUid": "bg7mp2sn72sjkc",
+          "health": "ok",
+          "type": "alerting",
+          "lastEvaluation": "2026-12-18T08:46:20Z",
+          "evaluationTime": 0.008179015
+        }
+      ],
+      "totals": {
+        "firing": 1
+      },
+      "interval": 60,
+      "lastEvaluation": "2026-12-18T08:46:20Z",
+      "evaluationTime": 0.008179015
+    },
+    {
+      "name": "Food API",
+      "file": "Food",
+      "folderUid": "bg7mp2sn72sjkc",
+      "rules": [
+        {
+          "state": "inactive",
+          "name": "Food API p95 above one second",
+          "query": "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m]))) | sum(rate(http_server_requests_seconds_count[5m]))",
+          "duration": 120,
+          "annotations": {
+            "summary": "HTTP p95 exceeds one second with at least one request per second"
+          },
+          "alerts": [
+            {
+              "labels": {
+                "alertname": "Food API p95 above one second",
+                "datasource_uid": "foodprom",
+                "grafana_folder": "Food",
+                "ref_id": "A,B"
+              },
+              "annotations": {
+                "datasource_uid": "foodprom",
+                "ref_id": "A,B",
+                "summary": "HTTP p95 exceeds one second with at least one request per second"
+              },
+              "state": "Normal (NoData)",
+              "activeAt": "2026-12-18T08:43:00Z",
+              "value": ""
+            }
+          ],
+          "totals": {
+            "normal": 1
+          },
+          "totalsFiltered": {
+            "normal": 1
+          },
+          "uid": "food-p95",
+          "folderUid": "bg7mp2sn72sjkc",
+          "health": "ok",
+          "type": "alerting",
+          "lastEvaluation": "2026-12-18T08:46:00Z",
+          "evaluationTime": 0.01117533
+        }
+      ],
+      "totals": {
+        "inactive": 1
+      },
+      "interval": 30,
+      "lastEvaluation": "2026-12-18T08:46:00Z",
+      "evaluationTime": 0.01117533
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+The push refers to repository [docker.io/tanya2807/food-ordering-backend]
+e90ceadd66e0: Pushed
+44136fa355b3: Mounted from tanya2807/frontend
+e673e7b84c19: Pushed
+f73c2e05602a: Pushed
+03a119f84f61: Pushed
+c9d5474fbbdf: Pushed
+5541ddaf8ed6: Pushed
+f39191638c34: Pushed
+ese197: digest: sha256:7015c88053f8193853eebbfe4a2e0e14b156881750994d6e807c52ca789b7385 size: 856

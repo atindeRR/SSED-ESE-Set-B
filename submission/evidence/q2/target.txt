@@ -1,0 +1,5 @@
+{
+  "scrapeUrl": "http://backend:8080/actuator/prometheus",
+  "health": "up",
+  "lastError": ""
+}
