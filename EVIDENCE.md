@@ -10,7 +10,7 @@ This repository contains a complete solution for **Q1 (Dockerization + Kubernete
 | University registration number | 202401100400216 |
 | University roll number | 2400291530216 |
 | Forked GitHub repository | https://github.com/yjid/SSED-ESE-Set-B |
-| Pull Request | Opened from `yjid/SSED-ESE-Set-B:master` into `atindeRR/SSED-ESE-Set-B:master` |
+| Pull Request | https://github.com/atindeRR/SSED-ESE-Set-B/pull/86 (`yjid:master` → `atindeRR:master`) |
 | Docker Hub frontend image | `gochistuff/food-ordering-frontend:v1` — https://hub.docker.com/r/gochistuff/food-ordering-frontend |
 | Docker Hub backend image | `gochistuff/food-ordering-backend:v1` — https://hub.docker.com/r/gochistuff/food-ordering-backend |
 | Application URL (NodePort) | `http://172.21.0.2:30080` (verified on Kind; on Minikube use `http://$(minikube ip):30080`) |
