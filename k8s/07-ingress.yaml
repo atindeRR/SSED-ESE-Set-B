@@ -1,0 +1,21 @@
+# Ingress for the frontend (the NodePort in 06-frontend.yaml also exposes it).
+# To use: minikube addons enable ingress ; minikube tunnel (keep open)
+# then add "127.0.0.1 food.local" to C:\Windows\System32\drivers\etc\hosts and open http://food.local
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: food-ingress
+  namespace: food-ordering
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: food.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: frontend
+                port:
+                  number: 80
