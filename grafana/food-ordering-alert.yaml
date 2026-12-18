@@ -1,0 +1,91 @@
+
+apiVersion: 1
+
+groups:
+  - orgId: 1
+    name: food-ordering-alerts
+    folder: Food Ordering
+    interval: 30s
+
+    rules:
+      - uid: food-high-p95-latency
+        title: Food Ordering - High P95 Latency
+        condition: E
+
+        for: 2m
+
+        noDataState: OK
+        execErrState: Error
+
+        annotations:
+          summary: "Food Ordering backend latency is high"
+          description: "P95 HTTP latency exceeded 1 second for 2 minutes while request traffic was above the minimum threshold."
+
+        labels:
+          severity: warning
+          application: food-ordering
+
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 600
+              to: 0
+            datasourceUid: prometheus
+            model:
+              datasource:
+                type: prometheus
+                uid: prometheus
+              editorMode: code
+              expr: 'histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{namespace="food-ordering"}[5m])))'
+              instant: true
+              intervalMs: 1000
+              maxDataPoints: 43200
+              refId: A
+
+          - refId: B
+            relativeTimeRange:
+              from: 600
+              to: 0
+            datasourceUid: prometheus
+            model:
+              datasource:
+                type: prometheus
+                uid: prometheus
+              editorMode: code
+              expr: 'sum(rate(http_server_requests_seconds_count{namespace="food-ordering"}[5m]))'
+              instant: true
+              intervalMs: 1000
+              maxDataPoints: 43200
+              refId: B
+
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              type: reduce
+              expression: A
+              reducer: last
+              refId: C
+              datasource:
+                type: __expr__
+                uid: __expr__
+
+          - refId: D
+            datasourceUid: __expr__
+            model:
+              type: reduce
+              expression: B
+              reducer: last
+              refId: D
+              datasource:
+                type: __expr__
+                uid: __expr__
+
+          - refId: E
+            datasourceUid: __expr__
+            model:
+              type: math
+              expression: '($C > 1) && ($D > 0.1)'
+              refId: E
+              datasource:
+                type: __expr__
+                uid: __expr__

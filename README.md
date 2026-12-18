@@ -217,3 +217,499 @@ Create one Grafana alert rule:
 5. HPA is not required in this Set B paper.
 6. Use the cluster's default StorageClass for PVC provisioning where available. If dynamic provisioning is unavailable, assess the PVC manifest and documented storage limitation fairly.
 7. Award marks for working, verifiable configurations rather than the mere presence of YAML files.
+
+# SSED ESE Set B
+# Online Food Ordering System - Campus Eats
+
+## Student Details
+
+- Name: Vedant Kapoor
+- SAP ID: 590016286
+- Enrollment Number: 24010114911
+- Project: SSED End Semester Examination - Set B
+
+## Project Overview
+
+Campus Eats is an online food ordering application developed using Angular, Spring Boot, and MySQL.
+
+The application allows users to view menu items and place demo orders.
+
+This project demonstrates containerization using Docker, deployment using Kubernetes, and application monitoring using Prometheus and Grafana.
+
+## Technologies Used
+
+- Frontend: Angular 18
+- Backend: Java 17, Spring Boot 3.3.5
+- Database: MySQL 8.0
+- Containerization: Docker
+- Orchestration: Kubernetes (Minikube)
+- Monitoring: Prometheus
+- Visualization: Grafana
+- Package Management: Helm
+- Version Control: Git and GitHub
+
+---
+
+# Q1 - Docker and Kubernetes Deployment
+
+## Objective
+
+Containerize the frontend and backend applications and deploy the complete food ordering system on Kubernetes.
+
+## Q1 Implementation
+
+### 1. Docker Containerization
+
+Multi-stage Dockerfiles are created for both applications.
+
+Backend:
+- Maven builds the Spring Boot application.
+- Java 17 JRE runs the executable JAR.
+- Application runs on port 8080.
+
+Frontend:
+- Node.js builds the Angular application.
+- Nginx serves the production build.
+- Application runs on port 80.
+
+### 2. Docker Image Build
+
+Replace YOUR_DOCKERHUB_USERNAME with your actual Docker Hub username.
+
+Backend:
+
+```powershell
+docker build -t YOUR_DOCKERHUB_USERNAME/food-backend:v2 ./backend
+```
+
+Frontend:
+
+```powershell
+docker build -t YOUR_DOCKERHUB_USERNAME/food-frontend:v1 ./frontend
+```
+
+### 3. Push Images to Docker Hub
+
+```powershell
+docker login
+
+docker push YOUR_DOCKERHUB_USERNAME/food-backend:v2
+
+docker push YOUR_DOCKERHUB_USERNAME/food-frontend:v1
+```
+
+### 4. Start Kubernetes
+
+Start Docker Desktop before running Minikube.
+
+```powershell
+minikube start --driver=docker --cpus=4 --memory=6144
+
+kubectl config use-context minikube
+
+kubectl get nodes
+```
+
+### 5. Kubernetes Resources
+
+The following Kubernetes resources are configured:
+
+- Namespace: food-ordering
+- ConfigMap: food-config
+- Secret: food-secret
+- PersistentVolumeClaim: mysql-pvc
+- MySQL Deployment and ClusterIP Service
+- Spring Boot Deployment and ClusterIP Service
+- Angular Deployment and NodePort Service
+
+### 6. Deploy Kubernetes Resources
+
+Before deployment, configure local MySQL credentials in k8s/02-secret.yaml.
+
+Do not commit real credentials to GitHub.
+
+```powershell
+kubectl apply -f k8s/00-namespace.yaml
+
+kubectl apply -f k8s/01-configmap.yaml
+
+kubectl apply -f k8s/02-secret.yaml
+
+kubectl apply -f k8s/03-database-pvc.yaml
+
+kubectl apply -f k8s/04-database.yaml
+
+kubectl apply -f k8s/05-backend.yaml
+
+kubectl apply -f k8s/06-frontend.yaml
+```
+
+The frontend uses NodePort, so Ingress is optional.
+
+### 7. Kubernetes Deployment Verification
+
+```powershell
+kubectl get pods -n food-ordering
+
+kubectl get svc -n food-ordering
+
+kubectl get pvc -n food-ordering
+
+kubectl get deployments -n food-ordering
+```
+
+All application Pods should be Running and Ready.
+
+The MySQL PVC should show Bound.
+
+### 8. Application Access
+
+Start frontend port-forwarding:
+
+```powershell
+kubectl port-forward -n food-ordering svc/frontend 8081:80
+```
+
+Frontend URL:
+
+http://localhost:8081
+
+Alternatively:
+
+```powershell
+minikube service frontend -n food-ordering --url
+```
+
+### 9. Backend API Verification
+
+Start backend port-forwarding:
+
+```powershell
+kubectl port-forward -n food-ordering svc/backend 8080:8080
+```
+
+API endpoints:
+
+- GET /api/menu
+- POST /api/orders
+- GET /health
+- GET /actuator/prometheus
+
+Menu:
+
+http://localhost:8080/api/menu
+
+Health:
+
+http://localhost:8080/health
+
+Expected health response:
+
+```json
+{
+  "status": "ok"
+}
+```
+
+### 10. Kubernetes Features Implemented
+
+- Namespace isolation
+- ConfigMap-based configuration
+- Secret-based database credentials
+- MySQL persistent storage
+- ClusterIP internal networking
+- NodePort frontend exposure
+- CPU and memory requests and limits
+- Backend startup, readiness, and liveness probes
+
+### Q1 Verification
+
+The deployment should be considered successful after:
+
+1. All three application Pods are Ready.
+2. MySQL persistent storage is Bound.
+3. Backend health and menu endpoints respond.
+4. Frontend loads the menu.
+5. Demo order submission succeeds.
+
+The starter application uses demo order processing and does not persist orders to MySQL.
+
+---
+
+# Q2 - Prometheus and Grafana Monitoring
+
+## Objective
+
+Monitor the food ordering application using Prometheus and Grafana.
+
+The monitoring system tracks HTTP request rate, response latency, HTTP server errors, and Kubernetes Pod readiness.
+
+## 1. Spring Boot Metrics
+
+Spring Boot Actuator and Micrometer Prometheus Registry expose application metrics.
+
+Metrics endpoint:
+
+http://localhost:8080/actuator/prometheus
+
+The following properties enable monitoring:
+
+```properties
+management.endpoints.web.exposure.include=health,info,prometheus
+management.prometheus.metrics.export.enabled=true
+management.metrics.distribution.percentiles-histogram.http.server.requests=true
+management.metrics.distribution.slo.http.server.requests=100ms,250ms,500ms,1s,2s,5s
+```
+
+## 2. Prometheus Configuration
+
+Prometheus collects metrics from:
+
+backend.food-ordering.svc.cluster.local:8080
+
+Metrics path:
+
+/actuator/prometheus
+
+Scrape interval:
+
+15 seconds
+
+The standalone Prometheus configuration is located at:
+
+prometheus/prometheus.yml
+
+For the Helm-based deployment, scraping is configured through:
+
+monitoring/servicemonitor.yaml
+
+## 3. Install Monitoring Stack
+
+Install Helm.
+
+Add the Prometheus repository:
+
+```powershell
+helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+
+helm repo update
+```
+
+Create the monitoring Namespace:
+
+```powershell
+kubectl create namespace monitoring
+```
+
+Install Prometheus and Grafana:
+
+```powershell
+helm install monitoring prometheus-community/kube-prometheus-stack -n monitoring -f monitoring/values.yaml --wait --timeout 10m
+```
+
+Apply ServiceMonitor:
+
+```powershell
+kubectl apply -f monitoring/servicemonitor.yaml
+```
+
+## 4. Verify Monitoring Pods
+
+```powershell
+kubectl get pods -n monitoring
+
+kubectl get svc -n monitoring
+
+kubectl get servicemonitor -n monitoring
+```
+
+## 5. Access Prometheus
+
+```powershell
+kubectl port-forward -n monitoring svc/monitoring-kube-prometheus-prometheus 9090:9090
+```
+
+URL:
+
+http://localhost:9090
+
+Verify that the Spring Boot backend target is UP.
+
+## 6. Required PromQL Queries
+
+### Query 1 - HTTP Request Rate
+
+```promql
+sum(rate(http_server_requests_seconds_count{namespace="food-ordering"}[5m]))
+```
+
+This measures the average number of HTTP requests processed per second during the last five minutes.
+
+### Query 2 - P95 HTTP Response Latency
+
+```promql
+histogram_quantile(
+  0.95,
+  sum by (le) (
+    rate(http_server_requests_seconds_bucket{namespace="food-ordering"}[5m])
+  )
+)
+```
+
+This estimates the response time below which 95% of requests fall.
+
+### Query 3 - HTTP 5xx Error Rate
+
+```promql
+sum(rate(http_server_requests_seconds_count{namespace="food-ordering",status=~"5.."}[5m]))
+```
+
+This measures HTTP server-error responses per second.
+
+## 7. Access Grafana
+
+```powershell
+kubectl port-forward -n monitoring svc/monitoring-grafana 3000:80
+```
+
+URL:
+
+http://localhost:3000
+
+Username:
+
+admin
+
+Retrieve the password from the Kubernetes Secret:
+
+```powershell
+$encoded = kubectl get secret monitoring-grafana -n monitoring -o jsonpath="{.data.admin-password}"
+
+[System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String($encoded))
+```
+
+## 8. Grafana Dashboard
+
+Dashboard name:
+
+Food Ordering Application Performance
+
+The dashboard contains four panels:
+
+1. HTTP Request Rate
+2. HTTP P95 Response Latency
+3. HTTP 5xx Error Rate
+4. Backend Pod Readiness
+
+Dashboard configuration:
+
+grafana/food-ordering-dashboard.json
+
+Import this JSON into Grafana and select the Prometheus data source.
+
+## 9. Grafana Alerting
+
+Alert name:
+
+Food Ordering - High P95 Latency
+
+Alert condition:
+
+- P95 HTTP response latency exceeds 1 second.
+- Request rate exceeds 0.1 requests/second.
+- Condition remains true for 2 minutes.
+
+Evaluation interval:
+
+30 seconds
+
+The minimum-traffic condition reduces false alerts when no requests are being received.
+
+Alert configuration:
+
+grafana/food-ordering-alert.yaml
+
+The YAML uses Grafana's alert provisioning format.
+
+## 10. Alert Demonstration
+
+A temporary demonstration alert can be used to verify the Grafana alert evaluation process.
+
+The actual alert remains configured with a 1-second latency threshold and a 2-minute pending period.
+
+A temporary test alert firing does not prove that the production latency threshold was exceeded.
+
+## 11. Monitoring Verification
+
+```powershell
+kubectl get pods -n food-ordering
+
+kubectl get pods -n monitoring
+
+kubectl get servicemonitor -n monitoring
+```
+
+Verify:
+
+- Spring Boot metrics endpoint responds.
+- Prometheus backend target is UP.
+- PromQL queries return data.
+- Grafana dashboard displays four panels.
+- Latency alert is configured.
+- Alert demonstration evidence is captured.
+
+---
+
+# Project Structure
+
+```text
+SSED-ESE-Set-B/
+├── backend/
+├── frontend/
+├── k8s/
+├── monitoring/
+│   ├── values.yaml
+│   └── servicemonitor.yaml
+├── prometheus/
+│   └── prometheus.yml
+├── grafana/
+│   ├── food-ordering-dashboard.json
+│   └── food-ordering-alert.yaml
+├── screenshots/
+├── docker-compose.yml
+└── README.md
+```
+
+# Evidence and Screenshots
+
+Screenshots are stored in the screenshots directory.
+
+Q1 evidence:
+- Docker images
+- Kubernetes Pods and Services
+- MySQL PVC
+- Backend health endpoint
+- Menu API
+- Demo order confirmation
+- Angular frontend
+
+Q2 evidence:
+- Spring Boot metrics
+- Prometheus target UP
+- Three PromQL queries
+- Grafana dashboard
+- Grafana alert configuration
+- Alert demonstration
+- Monitoring Pods
+
+# GitHub Submission
+
+All source code, Dockerfiles, Kubernetes manifests, monitoring configuration, dashboard configuration, and screenshots are included in the GitHub repository.
+
+A Pull Request is created from the student's fork to the instructor's original repository after completing both questions.
+
+# Conclusion
+
+This project demonstrates Docker-based containerization, Kubernetes deployment, persistent database storage, application monitoring using Prometheus, and performance visualization and alerting using Grafana.
+
+The deployment and monitoring configurations provide a foundation for managing and observing a containerized food ordering application.
