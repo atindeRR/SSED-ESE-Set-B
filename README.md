@@ -6,6 +6,26 @@ The original assessment is in ASSIGNMENT.md. Run commands in the project root.
 Use Docker Desktop with Linux containers, kubectl, Kind and PowerShell.
 The local lab uses disposable credentials in k8s/02-secret.yaml. Replace them privately before shared use. MySQL initializes users only on the first run with an empty volume.
 
+## Verified deployment
+
+[Pull request 47](https://github.com/atindeRR/SSED-ESE-Set-B/pull/47) | [Published-image test](https://github.com/garvit-dev07/SSED-ESE-Set-B/actions/runs/50268600777) | [Source build test](https://github.com/garvit-dev07/SSED-ESE-Set-B/actions/runs/50267953501)
+
+The disposable GitHub Actions Kind cluster ran all five pods Ready and bound the 1 GiB claim. The backend restarted three times during startup before becoming ready. The [resource listing](evidence/resources.txt) records the final state. The CI cluster is removed after the run. Local URLs below require port forwarding.
+
+[Demo order](evidence/order.png) | [Prometheus target](evidence/targets.png) | [Metrics](evidence/metrics.txt) | [Grafana dashboard](evidence/dashboard.png)
+
+| Query | Sample result |
+|---|---|
+| [HTTP request rate](evidence/promql-0.png) | 0.202 requests/s |
+| [p95 latency](evidence/promql-1.png) | 2.08 ms |
+| [5xx rate](evidence/promql-2.png) | 0 errors/s |
+| Backend scrape | 1 (UP) |
+
+These samples cover a short smoke test. The [real alert](evidence/latency.png) stayed Normal. CI alone added a [simulated rule](evidence/simulation.png) with vector(1.5) and the same threshold and hold time. [Both rule states](evidence/alert-states.json) confirm healthy evaluations and a firing simulation. The normal deployment contains only the traffic-gated rule.
+
+Published images are [tyagi12345/food-api:v1](https://hub.docker.com/r/tyagi12345/food-api) and [tyagi12345/food-ui:v1](https://hub.docker.com/r/tyagi12345/food-ui). The workflow pins the tested digests. To run those versions without rebuilding, use the pull and tag commands in [.github/workflows/test.yml](.github/workflows/test.yml) in place of the two build commands below.
+
+
 ## Build and deploy
 
 ```powershell
@@ -100,5 +120,6 @@ Under Alerting > Alert rules, inspect Food > Campus API. The rule evaluates ever
 Capture ready pods, services, bound storage, menu and order confirmation, metrics, target UP, each query, dashboard and alert states. Include the real registry links, fork URL, PR URL, name, roll number and reachable deployment details. Localhost URLs require port forwarding. Submit the project and evidence on Moodle.
 
 For a local application-only check use Copy-Item .env.example .env on first run and docker compose up --build. Stop port forwards first.
+
 
 
