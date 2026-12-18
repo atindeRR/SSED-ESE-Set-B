@@ -1,0 +1,19 @@
+# IDE & OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Environment
+.env
+
+# Backend build artifacts
+backend/target/
+
+# Frontend dependencies & build artifacts
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# Logs & temporary files
+*.log
