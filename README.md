@@ -1,10 +1,10 @@
 # Online Food Ordering System — Kubernetes Deployment & Observability (SSED ESE Set B / AI310B)
 
-> **Submission Details (Update before opening PR)**
+> **Submission Details**
 > - **Name:** Prateek (`prateek139004`)
-> - **University Roll Number:** `<YOUR_ROLL_NUMBER>`
+> - **University Roll Number:** `202401100400144`
 > - **Docker Hub Images:** `prateek139004/food-backend:1.0.0`, `prateek139004/food-frontend:1.0.0`
-> - **Forked Repository URL:** `<YOUR_FORK_URL>`
+> - **Forked Repository URL:** `https://github.com/YOUR_GITHUB/SSED-ESE-Set-B`
 
 ---
 
