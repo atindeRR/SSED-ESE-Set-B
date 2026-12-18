@@ -12,6 +12,7 @@ Deployment and monitoring of the supplied Online Food Ordering System (Angular f
 | GitHub username | `gravity0309` |
 | Fork | https://github.com/gravity0309/SSED-ESE-Set-B |
 | Instructor repository (upstream) | https://github.com/atindeRR/SSED-ESE-Set-B |
+| Mandatory Pull Request | https://github.com/atindeRR/SSED-ESE-Set-B/pull/124 (open) |
 
 ## Runtime Status — VERIFIED (do not clean up)
 

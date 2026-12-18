@@ -18,7 +18,7 @@
 | Verified fork (`origin`) | https://github.com/gravity0309/SSED-ESE-Set-B |
 | Verified instructor repo (`upstream`) | https://github.com/atindeRR/SSED-ESE-Set-B |
 | Branch pushed | `master` (fork) |
-| Mandatory Pull Request | **PR_URL_PENDING** |
+| Mandatory Pull Request | **https://github.com/atindeRR/SSED-ESE-Set-B/pull/124** (created, open) |
 | Docker Hub backend | https://hub.docker.com/r/gravity0309/food-ordering-backend |
 | Docker Hub frontend | https://hub.docker.com/r/gravity0309/food-ordering-frontend |
 
