@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+
+backend/target/
+frontend/node_modules/
+frontend/dist/
+
+k8s/02-secret.local.yaml
+k8s/registry-secret.local.yaml

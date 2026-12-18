@@ -1,0 +1,19 @@
+# No Ingress controller is enabled in the existing ssed4 profile.
+# This NodePort is the external access path; see k8s/README.md for access commands.
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend
+  namespace: food-ordering
+  labels:
+    app.kubernetes.io/name: frontend
+    app.kubernetes.io/part-of: food-ordering
+spec:
+  type: NodePort
+  selector:
+    app.kubernetes.io/name: frontend
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      nodePort: 30081
