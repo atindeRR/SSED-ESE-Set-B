@@ -208,3 +208,128 @@ Create one Grafana alert rule:
 
 ---
 
+# Solution & Deployment Documentation
+
+- **Student Name:** Prateek Dubey
+- **Roll Number:** 202401100400143
+- **Section / Branch:** Section B — CSE (AI & ML)
+- **GitHub Fork:** https://github.com/prateekdubey0777/SSED-ESE-Set-B
+- **Solution Branch:** `solution-202401100400143`
+- **Docker Hub Images:**
+  - Backend: `prateekdubey0777/food-ordering-backend:1.0.0` (https://hub.docker.com/r/prateekdubey0777/food-ordering-backend)
+  - Frontend: `prateekdubey0777/food-ordering-frontend:1.0.0` (https://hub.docker.com/r/prateekdubey0777/food-ordering-frontend)
+
+## Repository Implementation Summary
+
+- **Dockerfiles (Multi-stage ARM64/AMD64):**
+  - `backend/Dockerfile`: `maven:3.9.9-eclipse-temurin-17` build stage -> `eclipse-temurin:17-jre` runtime stage running as non-root `appuser`, exposing port `8080` with `/health` check.
+  - `frontend/Dockerfile`: `node:20-alpine` Angular 18 production build (`dist/food-ui/browser`) -> `nginx:1.27-alpine` runtime serving static assets and proxying `/api/` and `/actuator/` to `http://backend:8080`.
+- **Application Metrics Configuration:**
+  - `backend/src/main/resources/application.properties`: Enabled `management.metrics.distribution.percentiles-histogram.http.server.requests=true` and SLO buckets so `/actuator/prometheus` exports `http_server_requests_seconds_bucket` required for `histogram_quantile(0.95, ...)`.
+  - Configured MySQL JDBC connection using environment variables (`SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`).
+- **Docker Compose (`docker-compose.yml`):**
+  - Defines `mysql` (`mysql:8.0`), `backend`, and `frontend` with custom bridge network (`food-net`), named volume (`mysql_data`), health checks, and `.env` support.
+- **Kubernetes Manifests (`k8s/`):**
+  - `k8s/00-namespace.yaml`: `food-ordering` Namespace
+  - `k8s/01-configmap.yaml`: `food-config` (`DB_HOST`, `DB_PORT`, `DB_NAME`, `SERVER_PORT`, `SPRING_DATASOURCE_URL` using `mysql.food-ordering.svc.cluster.local`)
+  - `k8s/02-secret.yaml`: `food-secret` (MySQL credentials)
+  - `k8s/03-database-pvc.yaml`: `mysql-pvc` (`1Gi`, `ReadWriteOnce`, default `standard` StorageClass)
+  - `k8s/04-database.yaml`: `mysql` Deployment (`Recreate` strategy, resource limits, `mysqladmin ping` probes) & ClusterIP Service
+  - `k8s/05-backend.yaml`: `backend` Deployment (`wait-for-mysql` initContainer, resource requests/limits, `/health` liveness & readiness probes) & ClusterIP Service (`backend:8080`)
+  - `k8s/06-frontend.yaml`: `frontend` Deployment (resource requests/limits, `/` probes) & NodePort Service (`nodePort: 30080`)
+  - `k8s/07-ingress.yaml`: `food-ingress` (`ingressClassName: nginx`)
+- **Monitoring & Alerting (`prometheus/`, `grafana/`, `k8s/monitoring/`):**
+  - `prometheus/prometheus.yml` & `k8s/monitoring/02-prometheus.yaml`: Scrapes `backend.food-ordering.svc.cluster.local:8080/actuator/prometheus`, `kube-state-metrics`, and `prometheus`.
+  - `k8s/monitoring/01-kube-state-metrics.yaml`: Deploys `kube-state-metrics` (`v2.13.0`) for backend Pod readiness metrics.
+  - `grafana/dashboards/food-ordering-performance.json` & `k8s/monitoring/03-grafana.yaml`: Auto-provisions Prometheus datasource, dashboard **Food Ordering Application Performance**, and alert rule **High Backend P95 Latency (> 1s for 2m)**.
+  - `grafana/alert-rule.yaml`: Defines the P95 latency > 1s (`for: 2m`, `interval: 30s`) alert rule with a minimum-traffic guard (`sum(rate(http_server_requests_seconds_count[2m])) > 0.05`) and `replaceNN: 0` reducer to prevent false/NaN alerts when traffic is idle.
+
+## Commands to Run & Verify
+
+### 1. Docker Compose (Local Verification)
+
+```bash
+docker compose build
+docker compose up -d
+# Frontend: http://localhost:4200
+# Backend health: http://localhost:18080/health (or port 8080 if free)
+```
+
+### 2. Kubernetes Deployment (Minikube)
+
+```bash
+minikube start --driver=docker --memory=2200 --cpus=2
+minikube addons enable ingress
+
+kubectl apply -f k8s/
+kubectl apply -f k8s/monitoring/
+
+kubectl get pods,svc,pvc,ingress -n food-ordering
+kubectl get pods,svc -n monitoring
+```
+
+### 3. Accessing Applications & Monitoring UIs
+
+```bash
+# Terminal 1 - Frontend (http://localhost:4200)
+kubectl port-forward -n food-ordering svc/frontend 4200:80
+
+# Terminal 2 - Backend API & Actuator (http://localhost:8080/health, /actuator/prometheus)
+kubectl port-forward -n food-ordering svc/backend 8080:8080
+
+# Terminal 3 - Prometheus (http://localhost:9090)
+kubectl port-forward -n monitoring svc/prometheus 9090:9090
+
+# Terminal 4 - Grafana (http://localhost:3000, login: admin / admin)
+kubectl port-forward -n monitoring svc/grafana 3000:3000
+```
+
+Or via Minikube service URLs:
+
+```bash
+minikube service frontend -n food-ordering --url
+minikube service prometheus -n monitoring --url
+minikube service grafana -n monitoring --url
+```
+
+### 4. End-to-End Verification & Alert Demonstration Scripts
+
+```bash
+# Verify frontend, menu/order APIs, health probes, Prometheus targets, PromQL queries, and Grafana
+bash scripts/verify-k8s.sh
+
+# Demonstrate the Grafana latency alert rule transitioning inactive -> pending -> firing (auto-cleans up)
+bash scripts/simulate-latency-alert.sh
+```
+
+## PromQL Queries & Explanation
+
+1. **HTTP Request Rate (`req/s`):**
+   ```promql
+   sum(rate(http_server_requests_seconds_count[5m]))
+   ```
+   Computes the aggregate per-second rate of HTTP requests handled across all Spring Boot endpoints over a 5-minute window.
+
+2. **95th Percentile HTTP Response Latency (`seconds`):**
+   ```promql
+   histogram_quantile(
+     0.95,
+     sum by (le) (
+       rate(http_server_requests_seconds_bucket[5m])
+     )
+   )
+   ```
+   Aggregates histogram request duration buckets (`le`) across backend instances and estimates the 95th percentile response latency.
+
+3. **HTTP 5xx Response Rate (`req/s`):**
+   ```promql
+   sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))
+   ```
+   Measures the rate of server-side `5xx` error responses per second (`or vector(0)` is used in Grafana to display `0` cleanly when no 5xx errors occur).
+
+4. **Backend Pod Availability / Readiness (`kube-state-metrics`):**
+   ```promql
+   sum(kube_pod_status_ready{namespace="food-ordering", pod=~"backend-.*", condition="true"})
+   ```
+   Reports the count of Ready backend Pods in the `food-ordering` namespace.
+
