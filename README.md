@@ -4,7 +4,7 @@
 > - **Name:** Prateek (`prateek139004`)
 > - **University Roll Number:** `202401100400144`
 > - **Docker Hub Images:** `prateek139004/food-backend:1.0.0`, `prateek139004/food-frontend:1.0.0`
-> - **Forked Repository URL:** `https://github.com/YOUR_GITHUB/SSED-ESE-Set-B`
+> - **Forked Repository URL:** `https://github.com/prateek13904-spec/SSED-ESE-Set-B`
 
 ---
 
