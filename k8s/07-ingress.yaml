@@ -1,0 +1,24 @@
+# Requires an ingress controller (minikube: `minikube addons enable ingress`).
+# Frontend ke nginx.conf ne /api/ ko already backend pe proxy kar diya hai,
+# isliye sirf frontend Service tak route karna kaafi hai.
+#
+# Host-based access chahiye to neeche `host: food.local` uncomment karo
+# aur /etc/hosts me  "<minikube ip>  food.local"  add karo.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: food-ordering-ingress
+  namespace: food-ordering
+spec:
+  ingressClassName: nginx
+  rules:
+    - # host: food.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: frontend
+                port:
+                  number: 80

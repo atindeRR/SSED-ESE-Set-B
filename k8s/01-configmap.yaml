@@ -1,0 +1,12 @@
+# Non-sensitive configuration (DB host, DB name, application port)
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: food-config
+  namespace: food-ordering
+data:
+  # Kubernetes Service DNS of the MySQL Service (<service>.<namespace>.svc.cluster.local)
+  DB_HOST: "mysql.food-ordering.svc.cluster.local"
+  DB_PORT: "3306"
+  DB_NAME: "food"
+  SERVER_PORT: "8080"
