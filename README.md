@@ -110,6 +110,3 @@ python scripts/demo_latency.py --context kind-campus-eats
 
 This four-minute test places real demo orders. A MySQL session repeatedly holds the demo order table's write lock for two seconds. Order inserts wait for the lock, and their response times appear in the application histogram. Watch the [Grafana rule](http://127.0.0.1:13000/alerting/grafana/campus-api-latency/view) progress from Normal to Pending to Firing. The rule recovers as slow samples leave the five-minute window or traffic falls below the minimum.
 
-## Evidence
-
-[Deployment, persistence, query results, dashboard and alert screenshots](evidence/README.md).
