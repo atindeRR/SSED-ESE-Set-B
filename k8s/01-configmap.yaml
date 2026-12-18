@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: food-ordering-config
+  namespace: food-ordering
+  labels:
+    app.kubernetes.io/part-of: food-ordering
+data:
+  # Non-sensitive configuration only.
+  DB_HOST: "mysql"
+  DB_NAME: "food"
+  DB_PORT: "3306"
+  SERVER_PORT: "8080"
+  # Kubernetes Service DNS name: mysql.food-ordering.svc.cluster.local
+  SPRING_DATASOURCE_URL: "jdbc:mysql://mysql:3306/food?allowPublicKeyRetrieval=true&useSSL=false"

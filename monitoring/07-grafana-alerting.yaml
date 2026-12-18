@@ -1,0 +1,79 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-alerting
+  namespace: monitoring
+  labels:
+    app: grafana
+data:
+  food-ordering-alerts.yaml: |
+    apiVersion: 1
+    groups:
+      - orgId: 1
+        name: food-ordering-alerts
+        folder: Food Ordering
+        interval: 30s
+        rules:
+          - uid: food-ordering-high-latency
+            title: "Online Food Ordering: p95 HTTP latency above 1s"
+            condition: C
+            data:
+              - refId: A
+                relativeTimeRange:
+                  from: 300
+                  to: 0
+                datasourceUid: prometheus
+                model:
+                  editorMode: code
+                  expr: >-
+                    histogram_quantile(
+                      0.95,
+                      sum by (le) (
+                        rate(http_server_requests_seconds_bucket[2m])
+                      )
+                    )
+                    and
+                    sum(rate(http_server_requests_seconds_count[2m])) > 0.01
+                  instant: true
+                  intervalMs: 1000
+                  maxDataPoints: 43200
+                  range: false
+                  refId: A
+              - refId: B
+                datasourceUid: __expr__
+                model:
+                  datasource:
+                    type: __expr__
+                    uid: __expr__
+                  expression: A
+                  reducer: last
+                  refId: B
+                  settings:
+                    mode: ""
+                  type: reduce
+              - refId: C
+                datasourceUid: __expr__
+                model:
+                  conditions:
+                    - evaluator:
+                        params:
+                          - 1
+                        type: gt
+                  datasource:
+                    type: __expr__
+                    uid: __expr__
+                  expression: B
+                  refId: C
+                  type: threshold
+            noDataState: OK
+            execErrState: Error
+            for: 2m
+            annotations:
+              summary: "Food ordering p95 HTTP latency exceeded 1 second for 2 minutes"
+              description: >-
+                The 95th percentile HTTP response latency stayed above 1 second for
+                the configured pending period. A minimum traffic gate (> 0.01 req/s)
+                and No Data = OK avoid false alerts when no requests are served.
+            labels:
+              severity: warning
+            isPaused: false

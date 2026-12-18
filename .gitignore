@@ -1,0 +1,13 @@
+# Build artifacts / dependencies
+node_modules/
+dist/
+.angular/
+target/
+*.log
+
+# Local environment overrides
+.env
+
+# OS / editor files
+.DS_Store
+*.swp
