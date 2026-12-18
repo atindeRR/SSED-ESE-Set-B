@@ -1,0 +1,34 @@
+$ kubectl get pods,svc,pvc,ingress -n food-ordering
+NAME                            READY   STATUS    RESTARTS   AGE
+pod/backend-669f9d5995-fmrzc    1/1     Running   0          7m47s
+pod/backend-669f9d5995-fvdzf    1/1     Running   0          2m11s
+pod/frontend-764c54b7df-hfk66   1/1     Running   0          3m4s
+pod/frontend-764c54b7df-hl4s8   1/1     Running   0          7m46s
+pod/loadgen                     1/1     Running   0          19m
+pod/mysql-65687d8b7c-6z54n      1/1     Running   0          11m
+
+NAME               TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)        AGE
+service/backend    ClusterIP   10.96.91.54    <none>        8080/TCP       23m
+service/frontend   NodePort    10.96.251.39   <none>        80:30080/TCP   23m
+service/mysql      ClusterIP   10.96.208.88   <none>        3306/TCP       23m
+
+NAME                              STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/mysql-pvc   Bound    pvc-26a210ae-0ade-4312-9fc6-dfde6c8c9621   1Gi        RWO            standard       <unset>                 23m
+
+NAME                                     CLASS   HOSTS   ADDRESS     PORTS   AGE
+ingress.networking.k8s.io/food-ingress   nginx   *       localhost   80      20m
+
+$ kubectl get pods,svc -n monitoring
+NAME                                      READY   STATUS    RESTARTS   AGE
+pod/grafana-5b864b74bc-58d4b              1/1     Running   0          17m
+pod/kube-state-metrics-56cf49cb44-bk5ss   1/1     Running   0          20m
+pod/prometheus-5c4f4d88bb-gjvnm           1/1     Running   0          20m
+
+NAME                         TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE
+service/grafana              NodePort    10.96.107.253   <none>        3000:30030/TCP   20m
+service/kube-state-metrics   ClusterIP   10.96.84.62     <none>        8080/TCP         20m
+service/prometheus           NodePort    10.96.242.219   <none>        9090:30090/TCP   20m
+
+$ kubectl get deploy -n food-ordering backend -o jsonpath={..image}
+backend: harshdubeydev/food-backend:1.0.0
+frontend: harshdubeydev/food-frontend:1.0.0
