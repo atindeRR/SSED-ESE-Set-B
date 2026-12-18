@@ -1,0 +1,28 @@
+﻿{
+    "title":  "Food Ordering Application Performance",
+    "uid":  "ad4rp6g",
+    "version":  9,
+    "refresh":  "10s"
+}
+[
+    {
+        "id":  1,
+        "title":  "Request Rate",
+        "type":  "timeseries"
+    },
+    {
+        "id":  2,
+        "title":  "P95 Response Latency",
+        "type":  "timeseries"
+    },
+    {
+        "id":  3,
+        "title":  "HTTP 5xx Error Rate",
+        "type":  "timeseries"
+    },
+    {
+        "id":  4,
+        "title":  "Pod Availability",
+        "type":  "stat"
+    }
+]

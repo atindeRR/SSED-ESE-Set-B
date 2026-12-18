@@ -1,0 +1,17 @@
+﻿{
+    "uid":  "dg7mzpr6345j4b",
+    "title":  "High P95 API Latency",
+    "ruleGroup":  "food-ordering-alerts",
+    "folderUID":  "food-ordering",
+    "for":  "2m",
+    "noDataState":  "OK",
+    "execErrState":  "OK",
+    "isPaused":  false,
+    "condition":  "E",
+    "annotations":  {
+                        "__dashboardUid__":  "ad4rp6g",
+                        "__panelId__":  "2",
+                        "description":  "The 95th percentile HTTP response latency for /api/* endpoints has exceeded 1 second for 2 consecutive minutes while API traffic is present.",
+                        "summary":  "API p95 latency exceeded 1 second for 2 minutes"
+                    }
+}

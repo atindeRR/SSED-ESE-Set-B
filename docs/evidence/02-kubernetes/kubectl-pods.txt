@@ -1,0 +1,6 @@
+﻿NAME                          READY   STATUS    RESTARTS   AGE    IP            NODE       NOMINATED NODE   READINESS GATES
+backend-575b666dff-q6vzj      1/1     Running   0          10m    10.244.0.10   minikube   <none>           <none>
+frontend-6fd79744c9-4qjc5     1/1     Running   0          10m    10.244.0.11   minikube   <none>           <none>
+grafana-7b9db9f9d6-8z8nh      1/1     Running   0          59m    10.244.0.9    minikube   <none>           <none>
+mysql-bf5c5fdc4-gqpb2         1/1     Running   0          105m   10.244.0.4    minikube   <none>           <none>
+prometheus-5c7b48ccbf-gvdfk   1/1     Running   0          79m    10.244.0.8    minikube   <none>           <none>

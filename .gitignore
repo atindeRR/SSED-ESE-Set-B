@@ -1,0 +1,17 @@
+# Environment secrets
+.env
+
+# Backend build output
+backend/target/
+
+# Frontend dependencies & build output
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# IDE & OS files
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db

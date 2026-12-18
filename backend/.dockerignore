@@ -1,0 +1,4 @@
+target/*
+!target/food-api-1.0.0.jar
+.git/
+*.log
