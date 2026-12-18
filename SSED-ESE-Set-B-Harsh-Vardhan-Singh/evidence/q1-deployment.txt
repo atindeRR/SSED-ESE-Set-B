@@ -1,0 +1,32 @@
+$ kubectl get pods,svc,pvc,ingress -n food-ordering
+NAME                           READY   STATUS    RESTARTS   AGE
+pod/backend-58c97d76fc-6rk4d   1/1     Running   0          3m9s
+pod/backend-58c97d76fc-d9nkd   1/1     Running   0          3m9s
+pod/frontend-57d485bf5-bgk29   1/1     Running   0          3m9s
+pod/frontend-57d485bf5-hrdf8   1/1     Running   0          3m9s
+pod/mysql-65687d8b7c-qwbkv     1/1     Running   0          3m9s
+
+NAME               TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)        AGE
+service/backend    ClusterIP   10.96.91.54    <none>        8080/TCP       3m9s
+service/frontend   NodePort    10.96.251.39   <none>        80:30080/TCP   3m9s
+service/mysql      ClusterIP   10.96.208.88   <none>        3306/TCP       3m9s
+
+NAME                              STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/mysql-pvc   Bound    pvc-26a210ae-0ade-4312-9fc6-dfde6c8c9621   1Gi        RWO            standard       <unset>                 3m9s
+
+NAME                                     CLASS   HOSTS   ADDRESS   PORTS   AGE
+ingress.networking.k8s.io/food-ingress   nginx   *                 80      13s
+
+$ curl http://localhost/api/menu
+[{"id":1,"name":"Margherita Pizza","price":249},{"id":2,"name":"Veg Burger","price":129},{"id":3,"name":"Pasta Alfredo","price":199}]
+
+$ curl -X POST http://localhost/api/orders
+{"message":"Demo order received","items":[{"id":1,"name":"Margherita Pizza","price":249}],"orderId":"FOOD-1797583086466"}
+
+$ curl http://localhost:30080/api/menu (NodePort)
+[{"name":"Margherita Pizza","id":1,"price":249},{"name":"Veg Burger","id":2,"price":129},{"name":"Pasta Alfredo","id":3,"price":199}]
+
+$ curl http://localhost/actuator/health
+{"status":"UP","components":{"db":{"status":"UP","details":{"database":"MySQL","validationQuery":"isValid()"}},"diskSpace":{"status":"UP","details":{"total":1081101176832,"free":1017827880960,"threshold":10485760,"path":"/app/.","exists":true}},"livenessState":{"status":"UP"},"ping":{"status":"UP"},"readinessState":{"status":"UP"}},"groups":["liveness","readiness"]}
+$ curl http://localhost/ (first line)
+<!doctype html><html lang="en" data-critters-container><head><meta charset="utf-8"><title>Campus Eats</title><base href="/"><style>body{margin:0;background:#fff7ed;color:#292524;font:16px system-ui}</
