@@ -1,0 +1,38 @@
+﻿=== kubectl get all -n food-ordering ===
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/backend-7f9fd9f4b5-qtrs6      1/1     Running   0          5m28s
+pod/frontend-658c849d77-hfnpt     1/1     Running   0          5m29s
+pod/grafana-7f7fd97ffd-lkr9b      1/1     Running   0          29m
+pod/mysql-fc69745f8-t7vjh         1/1     Running   0          2m33s
+pod/prometheus-56c8bdbc67-7nq4x   1/1     Running   0          29m
+
+NAME                 TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE
+service/backend      ClusterIP   10.96.211.7     <none>        8080/TCP         12m
+service/frontend     NodePort    10.96.105.109   <none>        80:30180/TCP     28m
+service/grafana      NodePort    10.96.88.222    <none>        3000:30300/TCP   29m
+service/mysql        ClusterIP   10.96.147.235   <none>        3306/TCP         29m
+service/prometheus   NodePort    10.96.251.18    <none>        9090:30900/TCP   29m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/backend      1/1     1            1           12m
+deployment.apps/frontend     1/1     1            1           29m
+deployment.apps/grafana      1/1     1            1           29m
+deployment.apps/mysql        1/1     1            1           2m33s
+deployment.apps/prometheus   1/1     1            1           29m
+
+NAME                                    DESIRED   CURRENT   READY   AGE
+replicaset.apps/backend-7f9fd9f4b5      1         1         1       5m29s
+replicaset.apps/backend-d5dbbf97f       0         0         0       12m
+replicaset.apps/frontend-658c849d77     1         1         1       5m29s
+replicaset.apps/frontend-7677d4b5bc     0         0         0       29m
+replicaset.apps/grafana-7f7fd97ffd      1         1         1       29m
+replicaset.apps/mysql-fc69745f8         1         1         1       2m33s
+replicaset.apps/prometheus-56c8bdbc67   1         1         1       29m
+
+=== kubectl get pvc -n food-ordering ===
+NAME        STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+mysql-pvc   Bound    pvc-1cb8e9c7-f904-472b-b39c-8a1854735443   1Gi        RWO            standard       <unset>                 2m34s
+
+=== kubectl get ingress -n food-ordering ===
+NAME                    CLASS   HOSTS                 ADDRESS   PORTS   AGE
+food-ordering-ingress   nginx   food-ordering.local             80      29m
