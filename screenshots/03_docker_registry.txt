@@ -1,0 +1,10 @@
+v1.0.0: digest: sha256:446a27b0f76d46fdd27a88a19c8dd41c18630500087d07e50269e958f5dae849 size: 856
+v1.0.0: Pulling from ssahu9260/ssed_ese_sneha_backend
+Digest: sha256:446a27b0f76d46fdd27a88a19c8dd41c18630500087d07e50269e958f5dae849
+Status: Image is up to date for ssahu9260/ssed_ese_sneha_backend:v1.0.0
+docker.io/ssahu9260/ssed_ese_sneha_backend:v1.0.0
+v1.0.0: digest: sha256:cf28affbf99f7575b589be3654466683e5af0d7ee72bd2485a009ee8e7c2aa22 size: 856
+v1.0.0: Pulling from ssahu9260/ssed_ese_sneha_frontend
+Digest: sha256:cf28affbf99f7575b589be3654466683e5af0d7ee72bd2485a009ee8e7c2aa22
+Status: Image is up to date for ssahu9260/ssed_ese_sneha_frontend:v1.0.0
+docker.io/ssahu9260/ssed_ese_sneha_frontend:v1.0.0

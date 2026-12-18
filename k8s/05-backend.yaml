@@ -1,0 +1,44 @@
+apiVersion: v1
+kind: Service
+metadata: {name: ssed-ese-sneha-backend, namespace: food-ordering}
+spec:
+  type: ClusterIP
+  selector: {app: ssed-ese-sneha-backend}
+  ports:
+    - port: 8080
+      targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: ssed-ese-sneha-backend, namespace: food-ordering}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: ssed-ese-sneha-backend}
+  template:
+    metadata:
+      labels: {app: ssed-ese-sneha-backend}
+    spec:
+      containers:
+        - name: backend
+          image: ssahu9260/ssed_ese_sneha_backend:v1.0.0
+          ports: [{containerPort: 8080}]
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {cpu: "1", memory: 768Mi}
+          startupProbe:
+            httpGet: {path: /health, port: 8080}
+            periodSeconds: 5
+            failureThreshold: 60
+          readinessProbe:
+            httpGet: {path: /health, port: 8080}
+          livenessProbe:
+            httpGet: {path: /health, port: 8080}
+          envFrom:
+            - configMapRef: {name: ssed-ese-sneha-config}
+          env:
+            - name: MYSQL_USER
+              valueFrom: {secretKeyRef: {name: ssed-ese-sneha-secret, key: MYSQL_USER}}
+            - name: MYSQL_PASSWORD
+              valueFrom: {secretKeyRef: {name: ssed-ese-sneha-secret, key: MYSQL_PASSWORD}}

@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: ssed-ese-sneha-config, namespace: food-ordering}
+data:
+  MYSQL_DATABASE: food
+  DB_HOST: ssed-ese-sneha-mysql
+  SERVER_PORT: "8080"

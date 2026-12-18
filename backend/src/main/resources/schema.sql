@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS demo_orders (order_id VARCHAR(64) PRIMARY KEY, items JSON NOT NULL);

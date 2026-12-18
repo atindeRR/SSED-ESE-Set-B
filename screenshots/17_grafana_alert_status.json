@@ -1,0 +1,106 @@
+{
+  "status": "success",
+  "data": {
+    "groups": [
+      {
+        "name": "Food API",
+        "file": "Campus Eats",
+        "rules": [
+          {
+            "state": "inactive",
+            "name": "High Backend P95 Latency",
+            "query": "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m]))) | sum(rate(http_server_requests_seconds_count[5m]))",
+            "duration": 120,
+            "annotations": {
+              "description": "Five-minute P95 exceeded 1 s for two minutes at >= 1 request/s. Inspect slow API calls and MySQL.",
+              "summary": "Backend P95 exceeds one second"
+            },
+            "alerts": [
+              {
+                "labels": {
+                  "alertname": "High Backend P95 Latency",
+                  "grafana_folder": "Campus Eats"
+                },
+                "annotations": {
+                  "description": "Five-minute P95 exceeded 1 s for two minutes at >= 1 request/s. Inspect slow API calls and MySQL.",
+                  "summary": "Backend P95 exceeds one second"
+                },
+                "state": "Normal",
+                "activeAt": "2026-12-18T08:19:30Z",
+                "value": ""
+              }
+            ],
+            "totals": {
+              "normal": 1
+            },
+            "totalsFiltered": {
+              "normal": 1
+            },
+            "health": "ok",
+            "type": "alerting",
+            "lastEvaluation": "2026-12-18T08:23:00Z",
+            "evaluationTime": 0.04806493
+          }
+        ],
+        "totals": {
+          "inactive": 1
+        },
+        "interval": 30,
+        "lastEvaluation": "2026-12-18T08:23:00Z",
+        "evaluationTime": 0.04806493
+      },
+      {
+        "name": "Simulation",
+        "file": "Campus Eats",
+        "rules": [
+          {
+            "state": "firing",
+            "name": "SIMULATION - High Backend P95 Latency",
+            "query": "vector(1.5) | vector(3)",
+            "duration": 120,
+            "annotations": {
+              "description": "Five-minute P95 exceeded 1 s for two minutes at >= 1 request/s. Inspect slow API calls and MySQL.",
+              "summary": "Backend P95 exceeds one second"
+            },
+            "activeAt": "2026-12-18T08:22:30Z",
+            "alerts": [
+              {
+                "labels": {
+                  "alertname": "SIMULATION - High Backend P95 Latency",
+                  "grafana_folder": "Campus Eats"
+                },
+                "annotations": {
+                  "description": "Five-minute P95 exceeded 1 s for two minutes at >= 1 request/s. Inspect slow API calls and MySQL.",
+                  "summary": "Backend P95 exceeds one second"
+                },
+                "state": "Alerting",
+                "activeAt": "2026-12-18T08:22:30Z",
+                "value": "1e+00"
+              }
+            ],
+            "totals": {
+              "alerting": 1
+            },
+            "totalsFiltered": {
+              "alerting": 1
+            },
+            "health": "ok",
+            "type": "alerting",
+            "lastEvaluation": "2026-12-18T08:23:00Z",
+            "evaluationTime": 5.064188608
+          }
+        ],
+        "totals": {
+          "firing": 1
+        },
+        "interval": 30,
+        "lastEvaluation": "2026-12-18T08:23:00Z",
+        "evaluationTime": 5.064188608
+      }
+    ],
+    "totals": {
+      "firing": 1,
+      "inactive": 1
+    }
+  }
+}

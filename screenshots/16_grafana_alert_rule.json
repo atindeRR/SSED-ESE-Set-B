@@ -1,0 +1,85 @@
+{
+  "id": 1,
+  "uid": "food-p95",
+  "orgID": 1,
+  "folderUID": "cg7mmynm5lm2oe",
+  "ruleGroup": "Food API",
+  "title": "High Backend P95 Latency",
+  "condition": "C",
+  "data": [
+    {
+      "refId": "A",
+      "queryType": "",
+      "relativeTimeRange": {
+        "from": 600,
+        "to": 0
+      },
+      "datasourceUid": "foodprom",
+      "model": {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "foodprom"
+        },
+        "expr": "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))",
+        "instant": true,
+        "intervalMs": 1000,
+        "maxDataPoints": 43200,
+        "range": false,
+        "refId": "A"
+      }
+    },
+    {
+      "refId": "B",
+      "queryType": "",
+      "relativeTimeRange": {
+        "from": 600,
+        "to": 0
+      },
+      "datasourceUid": "foodprom",
+      "model": {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "foodprom"
+        },
+        "expr": "sum(rate(http_server_requests_seconds_count[5m]))",
+        "instant": true,
+        "intervalMs": 1000,
+        "maxDataPoints": 43200,
+        "range": false,
+        "refId": "B"
+      }
+    },
+    {
+      "refId": "C",
+      "queryType": "",
+      "relativeTimeRange": {
+        "from": 0,
+        "to": 0
+      },
+      "datasourceUid": "__expr__",
+      "model": {
+        "datasource": {
+          "type": "__expr__",
+          "uid": "__expr__"
+        },
+        "expression": "$A > 1 && $B >= 1",
+        "intervalMs": 1000,
+        "maxDataPoints": 43200,
+        "refId": "C",
+        "type": "math"
+      }
+    }
+  ],
+  "updated": "2026-12-18T08:19:09Z",
+  "noDataState": "OK",
+  "execErrState": "Error",
+  "for": "2m",
+  "annotations": {
+    "description": "Five-minute P95 exceeded 1 s for two minutes at >= 1 request/s. Inspect slow API calls and MySQL.",
+    "summary": "Backend P95 exceeds one second"
+  },
+  "provenance": "file",
+  "isPaused": false,
+  "notification_settings": null,
+  "record": null
+}

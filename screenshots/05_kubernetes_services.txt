@@ -1,0 +1,15 @@
+NAME                                TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+service/ssed-ese-sneha-backend      ClusterIP   10.96.93.88     <none>        8080/TCP       7m31s
+service/ssed-ese-sneha-frontend     NodePort    10.96.39.24     <none>        80:31621/TCP   3m13s
+service/ssed-ese-sneha-grafana      ClusterIP   10.96.173.75    <none>        3000/TCP       6m47s
+service/ssed-ese-sneha-mysql        ClusterIP   10.96.65.227    <none>        3306/TCP       8m17s
+service/ssed-ese-sneha-prometheus   ClusterIP   10.96.243.106   <none>        9090/TCP       6m47s
+
+NAME                                                 DATA   AGE
+configmap/kube-root-ca.crt                           1      8m18s
+configmap/ssed-ese-sneha-config                      3      8m17s
+configmap/ssed-ese-sneha-grafana-config-mckhf46t58   4      6m47s
+configmap/ssed-ese-sneha-prom-config-7cdb9bk646      1      6m47s
+
+NAME                           TYPE     DATA   AGE
+secret/ssed-ese-sneha-secret   Opaque   4      8m18s

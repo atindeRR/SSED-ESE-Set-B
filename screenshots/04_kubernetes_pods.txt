@@ -1,0 +1,15 @@
+NAME                                            READY   STATUS    RESTARTS   AGE
+pod/ssed-ese-sneha-backend-99845876b-kwt9c      1/1     Running   0          7m29s
+pod/ssed-ese-sneha-frontend-56cbb4866b-kg65m    1/1     Running   0          3m11s
+pod/ssed-ese-sneha-grafana-86c5cfc8dd-4vtqb     1/1     Running   0          6m45s
+pod/ssed-ese-sneha-mysql-7698767c6f-wlqfl       1/1     Running   0          2m52s
+pod/ssed-ese-sneha-prometheus-5f5648b4b-7x7bl   1/1     Running   0          6m45s
+
+NAME                                        READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/ssed-ese-sneha-backend      1/1     1            1           7m30s
+deployment.apps/ssed-ese-sneha-frontend     1/1     1            1           3m11s
+deployment.apps/ssed-ese-sneha-grafana      1/1     1            1           6m46s
+deployment.apps/ssed-ese-sneha-mysql        1/1     1            1           8m16s
+deployment.apps/ssed-ese-sneha-prometheus   1/1     1            1           6m46s
+
+namespace/food-ordering

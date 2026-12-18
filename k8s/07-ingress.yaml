@@ -1,0 +1,1 @@
+# NodePort is configured in 06-frontend.yaml. No Ingress controller required.

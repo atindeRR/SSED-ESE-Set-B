@@ -1,0 +1,2 @@
+NAME                       STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+ssed-ese-sneha-mysql-pvc   Bound    pvc-2593d53c-093f-4356-875f-2e76d27be1fe   1Gi        RWO            standard       <unset>                 8m17s

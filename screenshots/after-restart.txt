@@ -1,0 +1,2 @@
+order_id	items
+FOOD-08c74e9e-1506-493b-822f-2e82211ac5dd	[{"id": 1}]
