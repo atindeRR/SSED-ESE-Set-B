@@ -1,0 +1,54 @@
+apiVersion: 1
+
+groups:
+  - orgId: 1
+    name: food-ordering-latency-alerts
+    folder: Food Ordering
+    interval: 30s
+    rules:
+      - uid: high-p95-http-latency
+        title: High P95 HTTP Response Latency (> 1s for 2m)
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 300
+              to: 0
+            datasourceUid: prometheus
+            model:
+              expr: histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m]))) and (sum(rate(http_server_requests_seconds_count[5m])) > 0.05)
+              instant: true
+              refId: A
+          - refId: B
+            relativeTimeRange:
+              from: 300
+              to: 0
+            datasourceUid: __expr__
+            model:
+              type: reduce
+              expression: A
+              reducer: last
+              refId: B
+          - refId: C
+            relativeTimeRange:
+              from: 300
+              to: 0
+            datasourceUid: __expr__
+            model:
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator:
+                    params:
+                      - 1
+                    type: gt
+              refId: C
+        noDataState: OK
+        execErrState: OK
+        for: 2m
+        annotations:
+          summary: "Backend 95th percentile HTTP response latency exceeded 1 second for 2 consecutive minutes"
+          description: "Triggered only when request rate > 0.05 req/s to avoid false alerts during zero-traffic periods."
+        labels:
+          severity: warning
+          app: food-ordering-backend

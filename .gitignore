@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+node_modules/
+frontend/node_modules/
+.angular/
+.angular/cache/
+frontend/.angular/
+dist/
+frontend/dist/
+target/
+backend/target/
+*.log
+*.pem
+*.key
+.DS_Store
