@@ -1,0 +1,46 @@
+# Grafana-managed alert rule (file provisioning format). Loaded by the Grafana sidecar from a
+# ConfigMap labelled grafana_alert=1 (see scripts/deploy-monitoring.sh).
+apiVersion: 1
+groups:
+  - orgId: 1
+    name: food-ordering-latency
+    folder: Food Ordering
+    interval: 30s                     # evaluation interval
+    rules:
+      - uid: food-p95-latency-high
+        title: Food Ordering - p95 HTTP latency above 1s
+        condition: C
+        data:
+          # A: p95 latency, but ONLY while there is real traffic (> 0.1 req/s over 5m).
+          #    With no/low traffic the "and" returns an empty result -> NoData -> treated as OK,
+          #    so an idle system never fires and a single slow request cannot fire it.
+          - refId: A
+            relativeTimeRange: {from: 600, to: 0}
+            datasourceUid: prometheus
+            model:
+              refId: A
+              instant: true
+              expr: |
+                histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))
+                and on()
+                sum(rate(http_server_requests_seconds_count[5m])) > 0.1
+          - refId: B
+            datasourceUid: __expr__
+            model: {refId: B, type: reduce, expression: A, reducer: last, settings: {mode: dropNN}}
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator: {type: gt, params: [1]}   # p95 > 1 second
+        for: 2m                       # must stay above 1s for 2 consecutive minutes
+        noDataState: OK               # no traffic / below traffic guard -> not an incident
+        execErrState: Error
+        annotations:
+          summary: p95 HTTP latency of the food-ordering backend is above 1s
+          description: 'p95 latency has been above 1s for 2 minutes while traffic > 0.1 req/s. Current value: {{ $values.B }}s'
+        labels:
+          severity: warning
+          app: food-ordering

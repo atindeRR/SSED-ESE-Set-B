@@ -1,7 +1,12 @@
+# Standalone Prometheus equivalent of monitoring/servicemonitor-backend.yaml
+# (the deployed setup uses kube-prometheus-stack + the ServiceMonitor).
+# Validate: promtool check config prometheus/prometheus.yml
 global:
   scrape_interval: 15s
+  evaluation_interval: 15s
 scrape_configs:
   - job_name: food-ordering-spring
     metrics_path: /actuator/prometheus
     static_configs:
-      - targets: ['backend:8080']
+      # Kubernetes Service DNS of the backend in the food-ordering namespace
+      - targets: ['backend.food-ordering.svc.cluster.local:8080']
