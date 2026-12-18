@@ -1,0 +1,33 @@
+2026-12-18T13:55:02.9126462+05:30
+
+kubectl -n food-ordering get nodes
+NAME                        STATUS   ROLES           AGE   VERSION
+campus-eats-control-plane   Ready    control-plane   10m   v1.35.0
+
+kubectl -n food-ordering get deployment
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+backend      1/1     1            1           9m36s
+frontend     1/1     1            1           9m36s
+grafana      1/1     1            1           9m36s
+mysql        1/1     1            1           9m36s
+prometheus   1/1     1            1           9m35s
+
+kubectl -n food-ordering get pods --field-selector=status.phase=Running
+NAME                         READY   STATUS    RESTARTS   AGE
+backend-6b88c567c-htf4m      1/1     Running   0          5m32s
+frontend-5bcf6bffc9-qgs8l    1/1     Running   0          5m32s
+grafana-64d7d6858f-4qmd2     1/1     Running   0          8m55s
+mysql-7d5b995fb-w965z        1/1     Running   0          4m46s
+prometheus-6444d5c4f-zlr7n   1/1     Running   0          9m35s
+
+kubectl -n food-ordering get svc
+NAME         TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+backend      ClusterIP   10.96.115.48    <none>        8080/TCP       9m36s
+frontend     NodePort    10.96.3.177     <none>        80:30080/TCP   9m36s
+grafana      ClusterIP   10.96.197.244   <none>        3000/TCP       9m36s
+mysql        ClusterIP   10.96.25.55     <none>        3306/TCP       9m36s
+prometheus   ClusterIP   10.96.52.14     <none>        9090/TCP       9m36s
+
+kubectl -n food-ordering get pvc
+NAME         STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+mysql-data   Bound    pvc-1094ba13-008e-465f-8f40-5d8b6f87b344   1Gi        RWO            standard       <unset>                 9m36s

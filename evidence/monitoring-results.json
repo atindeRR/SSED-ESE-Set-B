@@ -1,0 +1,100 @@
+{
+  "capturedUTC": "2026-12-18T08:23:14.002189+00:00",
+  "target": {
+    "scrapeUrl": "http://backend:8080/actuator/prometheus",
+    "health": "up",
+    "lastScrape": "2026-12-18T08:23:01.457432217Z",
+    "lastError": ""
+  },
+  "queries": {
+    "API request rate": {
+      "query": "sum(rate(http_server_requests_seconds_count{job=\"food-ordering-spring\",uri=~\"/api/(menu|orders)\"}[5m]))",
+      "sample": [
+        1797582193.945,
+        "0.7662986115355246"
+      ]
+    },
+    "95th percentile API latency": {
+      "query": "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{job=\"food-ordering-spring\",uri=~\"/api/(menu|orders)\"}[5m])))",
+      "sample": [
+        1797582193.975,
+        "2.138788468508835"
+      ]
+    },
+    "HTTP 5xx response rate": {
+      "query": "sum(rate(http_server_requests_seconds_count{job=\"food-ordering-spring\",uri=~\"/api/(menu|orders)\",status=~\"5..\"}[5m])) or (0 * sum(rate(http_server_requests_seconds_count{job=\"food-ordering-spring\",uri=~\"/api/(menu|orders)\"}[5m])))",
+      "sample": [
+        1797582193.983,
+        "0"
+      ]
+    },
+    "Backend scrape target availability": {
+      "query": "up{job=\"food-ordering-spring\"}",
+      "sample": [
+        1797582193.991,
+        "1"
+      ]
+    }
+  },
+  "observedRuleStates": [
+    {
+      "state": "pending",
+      "health": "ok",
+      "lastEvaluation": "2026-12-18T08:22:40Z",
+      "lastError": null
+    },
+    {
+      "state": "pending",
+      "health": "ok",
+      "lastEvaluation": "2026-12-18T08:22:40Z",
+      "lastError": null
+    },
+    {
+      "state": "firing",
+      "health": "ok",
+      "lastEvaluation": "2026-12-18T08:23:10Z",
+      "lastError": null
+    }
+  ],
+  "firingRule": {
+    "state": "firing",
+    "name": "Campus Eats API p95 above one second",
+    "query": "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{job=\"food-ordering-spring\",uri=~\"/api/(menu|orders)\"}[5m]))) and on() (sum(rate(http_server_requests_seconds_count{job=\"food-ordering-spring\",uri=~\"/api/(menu|orders)\"}[5m])) >= 0.1)",
+    "queriedDatasourceUIDs": [
+      "food-prom"
+    ],
+    "duration": 120,
+    "annotations": {
+      "summary": "API p95 exceeded one second for two minutes with at least 0.1 requests per second."
+    },
+    "activeAt": "2026-12-18T08:23:10Z",
+    "alerts": [
+      {
+        "labels": {
+          "alertname": "Campus Eats API p95 above one second",
+          "grafana_folder": "Campus Eats"
+        },
+        "annotations": {
+          "summary": "API p95 exceeded one second for two minutes with at least 0.1 requests per second."
+        },
+        "state": "Alerting",
+        "activeAt": "2026-12-18T08:23:10Z",
+        "value": "1e+00"
+      }
+    ],
+    "totals": {
+      "alerting": 1
+    },
+    "totalsFiltered": {
+      "alerting": 1
+    },
+    "uid": "campus-api-latency",
+    "folderUid": "fg7mmpgdgl4w0a",
+    "health": "ok",
+    "type": "alerting",
+    "lastEvaluation": "2026-12-18T08:23:10Z",
+    "evaluationTime": 0.005516053,
+    "isPaused": false,
+    "provenance": "file"
+  }
+}

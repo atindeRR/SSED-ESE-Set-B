@@ -1,0 +1,29 @@
+name: Publish Campus Eats images
+on:
+  push:
+    branches: [campus-eats-deployment]
+    paths: ['backend/**', 'frontend/**', '.github/workflows/images.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        component: [backend, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: ./${{ matrix.component }}
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository_owner }}/campus-eats-${{ matrix.component }}:set-b-v1
+            ghcr.io/${{ github.repository_owner }}/campus-eats-${{ matrix.component }}:${{ github.sha }}
