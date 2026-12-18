@@ -1,0 +1,49 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: food-mysql
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-food}
+      MYSQL_USER: ${MYSQL_USER:-food}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-change-me}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-change-root-me}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend-service:
+    build:
+      context: ./backend
+    image: shreyagupta9/food-backend:latest
+    container_name: food-backend
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: ${MYSQL_DATABASE:-food}
+      DB_USERNAME: ${MYSQL_USER:-food}
+      DB_PASSWORD: ${MYSQL_PASSWORD:-change-me}
+      APP_PORT: 8080
+    ports:
+      - "8080:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+    image: shreyagupta9/food-frontend:latest
+    container_name: food-frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend-service
+
+volumes:
+  mysql_data:

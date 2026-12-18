@@ -208,3 +208,60 @@ Create one Grafana alert rule:
 
 ---
 
+## Examiner Notes
+
+1. Students may use `kube-prometheus-stack` or manually deployed Prometheus and Grafana.
+2. Prometheus must be able to reach the Spring Boot metrics endpoint through a Kubernetes Service or another documented in-cluster target.
+3. Micrometer metric names and labels may vary with application versions and configuration. Accept equivalent working PromQL queries when students document the metrics exposed by their application.
+4. Pod readiness metrics may require kube-state-metrics. If it is not available in the examination cluster, assess the application metrics panels and allow students to document the missing cluster-level exporter.
+5. HPA is not required in this Set B paper.
+6. Use the cluster's default StorageClass for PVC provisioning where available. If dynamic provisioning is unavailable, assess the PVC manifest and documented storage limitation fairly.
+7. Award marks for working, verifiable configurations rather than the mere presence of YAML files.
+
+---
+
+## Submission Details — SSED ESE Set B (Campus Eats)
+
+- **Name:** Shreya Gupta
+- **Branch:** CSE (AI&ML)
+- **Roll No.:** 202401100400180
+- **GitHub Repository:** https://github.com/Shreyaa9/SSED-ESE-Set-B
+- **Docker Hub Profile:** https://hub.docker.com/u/shreyagupta9
+  - Backend Image: `shreyagupta9/food-backend:latest`
+  - Frontend Image: `shreyagupta9/food-frontend:latest`
+
+### Application URLs & Ports
+- **Frontend (Campus Eats UI):** `http://localhost:8081` (K8s Service NodePort: `80:30081/TCP`)
+- **Backend Service (Internal):** `http://backend-service:8080` (ClusterIP: `8080/TCP`)
+- **MySQL Database (Internal):** `mysql-service:3306` (ClusterIP: `3306/TCP`)
+- **Prometheus Targets:** `http://localhost:9091/targets` (`kubectl port-forward -n food-ordering svc/prometheus-service 9091:9090`)
+- **Grafana Dashboard:** `http://localhost:3001` (`kubectl port-forward -n food-ordering svc/grafana-service 3001:3000`)
+
+### Setup Instructions
+1. Apply Kubernetes manifests:
+   ```bash
+   kubectl apply -f k8s/
+
+### Verification Steps
+1. **Kubernetes & Probes:** Confirm all pods (`food-backend`, `food-frontend`, `mysql`) are `1/1 Running`, `mysql-pvc` is `Bound`, and resource limits/health probes are configured via:
+   ```bash
+   kubectl describe deploy food-backend -n food-ordering | grep -A 6 -E "Limits:|Requests:|Liveness:|Readiness:"
+
+1.Database Persistence: Verify MySQL connectivity and PVC persistence:
+kubectl exec -n food-ordering deploy/mysql -- sh -c 'mysql -u root -p"$MYSQL_ROOT_PASSWORD" -e "SHOW DATABASES; USE $MYSQL_DATABASE; SELECT * FROM demo_persistence;"'
+
+2.Frontend UI: Open http://localhost:8081, browse the Campus Eats menu, and place a demo order.
+
+3.Spring Boot Metrics: Verify Prometheus metrics endpoint:
+kubectl exec -n food-ordering deploy/food-backend -- wget -qO- http://localhost:8080/actuator/prometheus | grep http_server_requests_seconds | head -n 10
+
+4.Prometheus Monitoring: Confirm food-ordering-spring target is UP at http://localhost:9091/targets and run PromQL queries:
+
+rate(http_server_requests_seconds_count[1m])
+
+rate(http_server_requests_seconds_sum[1m]) / rate(http_server_requests_seconds_count[1m])
+
+sum by (uri) (http_server_requests_seconds_count)
+
+5.Grafana Dashboard & Alerting: Verify all 4 panels (Total Requests by URI, Request Rate (RPS), Average Latency, Health Check Count) and confirm the HighAverageLatency alert rule triggers (Pending → Firing when average latency > 0.001).
+
