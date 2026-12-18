@@ -3,7 +3,7 @@
 **Student Name:** Krishnam  
 **University Roll Number:** `202401100400110`  
 **Forked Repository:** https://github.com/xooxanime/SSED-ESE-Set-B  
-**Pull Request:** https://github.com/atindeRR/SSED-ESE-Set-B/pull/58
+**Pull Request:** https://github.com/atindeRR/SSED-ESE-Set-B/pull/175
 
 ---
 
@@ -64,7 +64,7 @@ kubectl port-forward -n monitoring svc/grafana 3003:3000 --address 127.0.0.1
 ## Moodle Submission Checklist
 
 - [x] Forked GitHub Repository URL: https://github.com/xooxanime/SSED-ESE-Set-B
-- [x] Open GitHub Pull Request URL: https://github.com/atindeRR/SSED-ESE-Set-B/pull/58
+- [x] Open GitHub Pull Request URL: https://github.com/atindeRR/SSED-ESE-Set-B/pull/175
 - [x] Docker Hub Frontend URL: https://hub.docker.com/r/xooxanime/food-ordering-frontend
 - [x] Docker Hub Backend URL: https://hub.docker.com/r/xooxanime/food-ordering-backend
 - [x] Completed source code, Dockerfiles, Kubernetes manifests, Prometheus config, Grafana exports
