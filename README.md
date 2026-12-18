@@ -242,28 +242,29 @@ This repository contains the completed solution for both questions:
 - A Kubernetes cluster: Minikube (`minikube start`) or Kind.
 - `kubectl`, Maven/JDK 17 and Node 20 are only needed for local builds outside Docker (optional).
 
-Set your Docker Hub username once (images in this repo default to `atinderr`):
+Set your Docker Hub username once (images in this repo use `radhey777`):
 
 ```bash
-# Linux / macOS / Git Bash
-export DOCKER_USER=atinderr            # change to your username
-
 # PowerShell
-$env:DOCKER_USER = "atinderr"
+$env:DOCKER_USER = "radhey777"
 ```
 
 ## 1. Q1 Part A — Build and push the images
 
-From the repository root:
+Images have been built and pushed to Docker Hub:
+- `radhey777/food-backend:1.0.0` (digest: sha256:15c795bd173c03ebaff4f40abde51187974cf7e1a3cf8c7630a0ecff57ea0940)
+- `radhey777/food-frontend:1.0.0` (digest: sha256:f43e61477148fe8d17eec34d0f087906cb033083f05884a9cadc5d568659694e)
+
+To rebuild from source:
 
 ```bash
 docker login
 
-docker build -t $DOCKER_USER/food-backend:1.0.0 ./backend
-docker build -t $DOCKER_USER/food-frontend:1.0.0 ./frontend
+docker build -t radhey777/food-backend:1.0.0 ./backend
+docker build -t radhey777/food-frontend:1.0.0 ./frontend
 
-docker push $DOCKER_USER/food-backend:1.0.0
-docker push $DOCKER_USER/food-frontend:1.0.0
+docker push radhey777/food-backend:1.0.0
+docker push radhey777/food-frontend:1.0.0
 ```
 
 Both Dockerfiles are multi-stage: the backend builds a Maven fat jar and copies only the JRE
@@ -271,13 +272,6 @@ runtime image; the frontend builds the Angular production bundle with Node and c
 nginx with `dist/food-ui/browser`. MySQL connection settings reach the backend only through
 `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` and `SPRING_DATASOURCE_PASSWORD`
 environment variables (see `application.properties` defaults).
-
-If your Docker Hub username is not `atinderr`, update the image fields in
-`k8s/05-backend.yaml` and `k8s/06-frontend.yaml`:
-
-```bash
-sed -i "s#docker.io/atinderr/#docker.io/$DOCKER_USER/#" k8s/05-backend.yaml k8s/06-frontend.yaml
-```
 
 For Minikube, load the images directly instead of pushing (optional):
 
@@ -373,6 +367,9 @@ kubectl run curl-test --rm -it --image=curlimages/curl:8.10.1 --restart=Never --
 kubectl port-forward svc/backend -n food-ordering 8080:8080
 curl http://localhost:18080/health
 ```
+
+> Note: in the local compose stack the backend host port is `18080` (remapped to avoid
+> conflict with other running containers). In Kubernetes use port `8080` directly.
 
 Expected menu response: three items (Margherita Pizza, Veg Burger, Pasta Alfredo) served from
 MySQL (`schema.sql` seeds the `menu` table and creates the `orders` table; every POST
@@ -520,7 +517,7 @@ docker compose up -d --build
 # Frontend: http://localhost:8081   Backend: http://localhost:18080
 # Prometheus: http://localhost:19090 (target backend:8080)
 # Grafana:    http://localhost:13000  (provisioned dashboard + alert rule)
-docker compose exec mysql mysql -ufood -pfoodpass123 food -e "SELECT * FROM orders;"
+docker compose exec mysql mysql -ufood -pchange-me food -e "SELECT * FROM orders;"
 ```
 
 ## 7. Evidence checklist (screenshots to capture for submission)
@@ -538,8 +535,7 @@ docker compose exec mysql mysql -ufood -pfoodpass123 food -e "SELECT * FROM orde
 
 ## 8. Notes
 
-- Image placeholders use Docker Hub user `atinderr`; replace with your own registry path if
-  different (section 1).
+- Image placeholders: Docker Hub user `radhey777` (images already pushed).
 - PVC uses the cluster default StorageClass; on clusters without dynamic provisioning the
   PVC manifest is still supplied, matching the examiner note.
 - The Ingress uses class `nginx`; on clusters without an ingress controller use the
