@@ -1,0 +1,38 @@
+{
+  "sum(rate(http_server_requests_seconds_count[5m]))": [
+    {
+      "metric": {},
+      "value": [
+        1797584970.01,
+        "4.735153182022498"
+      ]
+    }
+  ],
+  "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))": [
+    {
+      "metric": {},
+      "value": [
+        1797584972.421,
+        "1.7370629600380842"
+      ]
+    }
+  ],
+  "sum(rate(http_server_requests_seconds_count{status=~\"5..\"}[5m]))": [
+    {
+      "metric": {},
+      "value": [
+        1797584974.822,
+        "0.15351416666666667"
+      ]
+    }
+  ],
+  "sum(kube_pod_status_ready{namespace=\"food-ordering\",pod=~\"backend-.*\",condition=\"true\"})": [
+    {
+      "metric": {},
+      "value": [
+        1797584977.205,
+        "1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+name: Campus Eats on Kubernetes
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: ['*.patch', '.github/workflows/main.yml', 'backend/**', 'frontend/**', 'k8s/**', 'grafana/**', 'scripts/**', 'prometheus/**']
+permissions:
+  contents: write
+  packages: write
+concurrency:
+  group: campus-eats
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'danishmbox/SSED-ESE-Set-B' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 27
+    steps:
+      - uses: actions/checkout@v4
+      - name: Commit incoming source changes on the fork
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for file in *.patch; do
+            test -f "$file" || continue
+            git apply --index "$file"
+            git rm -- "$file"
+            git commit -m "Install ${file%.patch} for Campus Eats"
+            git push origin HEAD:master
+          done
+          # Compare Git trees including Dockerfiles and dependencies. Reuse the
+          # tested public release only when both build contexts match exactly.
+          if [[ "$(git rev-parse HEAD:frontend)" == a3c631ef2460a30bafeff50ebd698320c6191bf1 &&
+                "$(git rev-parse HEAD:backend)" == 9eceb1f7fb85355f758a2302b7ad8fa3a73a9efa ]]; then
+            echo "TAG=d8284696f3ac" >> "$GITHUB_ENV"
+          else
+            echo "TAG=$(git rev-parse --short=12 HEAD)" >> "$GITHUB_ENV"
+          fi
+      - name: Sign into GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Pull verified images or build and publish changed application code
+        run: |
+          mkdir -p evidence
+          : > evidence/images.txt
+          for app in frontend backend; do
+            ref="ghcr.io/danishmbox/food-$app:$TAG"
+            if [[ "$TAG" == d8284696f3ac ]]; then
+              if [[ "$app" == frontend ]]; then
+                digest=sha256:70f38b46e926402ed0a14901e59808084121ad9d80326191a77d76952e09a577
+              else
+                digest=sha256:e8800ccfd5ce8f304a7f4d78e5f8c7c975ec94232551b69b07c7317fcbf09ca3
+              fi
+              docker pull "$ref"
+              docker inspect --format '{{json .RepoDigests}}' "$ref" | grep -F "$digest"
+            else
+              docker build --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" -t "$ref" "$app"
+              docker push "$ref"
+              docker pull "$ref"
+            fi
+            docker inspect -f '{{index .RepoDigests 0}}' "$ref" | tee -a evidence/images.txt
+          done
+      - name: Start Kind
+        if: hashFiles('scripts/verify.sh') != ''
+        uses: helm/kind-action@v1
+        with:
+          cluster_name: food
+          wait: 180s
+      - name: Deploy and collect evidence
+        id: tests
+        if: hashFiles('scripts/verify.sh') != ''
+        run: bash scripts/verify.sh
+      - name: Collect diagnostics
+        if: failure()
+        run: |
+          kubectl get pods,svc,pvc -n food-ordering -o wide || true
+          kubectl get events -n food-ordering --sort-by=.metadata.creationTimestamp | tail -30 || true
+          for app in backend grafana prometheus frontend; do
+            kubectl -n food-ordering logs deployment/$app --tail=40 || true
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: food-ordering-proof
+          path: evidence/
+      - name: Save deployment evidence
+        if: always() && hashFiles('scripts/verify.sh') != '' && steps.tests.outcome != 'skipped'
+        run: |
+          if test -d evidence; then
+            git add evidence/
+            git diff --cached --quiet || git commit -m "Record Kind deployment and monitoring run $GITHUB_RUN_ID"
+            git push origin HEAD:master
+          fi

@@ -1,0 +1,20 @@
+Before replacement
+mysql-6bc89bc95c-xwm4p
+FOOD-f44b33fc-f70d-44ae-a964-5882a6f5a16d
+pod "mysql-6bc89bc95c-xwm4p" deleted from food-ordering namespace
+Waiting for deployment "mysql" rollout to finish: 0 of 1 updated replicas are available...
+deployment "mysql" successfully rolled out
+pod/mysql-6bc89bc95c-8lfsr condition met
+After replacement mysql-6bc89bc95c-8lfsr
+FOOD-f44b33fc-f70d-44ae-a964-5882a6f5a16d
+NAME                               STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/mysql-data   Bound    pvc-fb6088f4-7cf4-4db8-bab9-5f95dade131c   1Gi        RWO            standard       <unset>                 51s
+
+NAME                                      READY   STATUS    RESTARTS   AGE
+pod/backend-844bd94755-wdrpj              1/1     Running   0          21s
+pod/frontend-57d65b4c89-p7th8             1/1     Running   0          21s
+pod/frontend-57d65b4c89-vhcd8             1/1     Running   0          21s
+pod/grafana-66d8fb79c9-wbf28              1/1     Running   0          49s
+pod/kube-state-metrics-7d6488c88d-5jc2r   1/1     Running   0          50s
+pod/mysql-6bc89bc95c-8lfsr                1/1     Running   0          12s
+pod/prometheus-5894dd8c58-mrpbs           1/1     Running   0          49s

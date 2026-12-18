@@ -1,0 +1,45 @@
+{
+  "state": "firing",
+  "name": "Food Ordering P95 exceeds 1 second",
+  "query": "(histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{job=\"food-ordering-spring\"}[5m]))) and on() (sum(rate(http_server_requests_seconds_count{job=\"food-ordering-spring\"}[5m])) >= 1)) or vector(0)",
+  "queriedDatasourceUIDs": [
+    "foodprom"
+  ],
+  "duration": 120,
+  "annotations": {
+    "summary": "P95 latency exceeded 1 s for two minutes at a rate of at least 1 request per second"
+  },
+  "activeAt": "2026-12-18T09:09:20Z",
+  "alerts": [
+    {
+      "labels": {
+        "alertname": "Food Ordering P95 exceeds 1 second",
+        "grafana_folder": "Campus Eats",
+        "severity": "warning"
+      },
+      "annotations": {
+        "summary": "P95 latency exceeded 1 s for two minutes at a rate of at least 1 request per second"
+      },
+      "state": "Alerting",
+      "activeAt": "2026-12-18T09:09:20Z",
+      "value": "1e+00"
+    }
+  ],
+  "totals": {
+    "alerting": 1
+  },
+  "totalsFiltered": {
+    "alerting": 1
+  },
+  "uid": "food-p95",
+  "folderUid": "bg7mr4r185dkwf",
+  "labels": {
+    "severity": "warning"
+  },
+  "health": "ok",
+  "type": "alerting",
+  "lastEvaluation": "2026-12-18T09:09:20Z",
+  "evaluationTime": 0.004867826,
+  "isPaused": false,
+  "provenance": "file"
+}
