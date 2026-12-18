@@ -1,0 +1,14 @@
+=== Prometheus Targets ===
+{"status":"success","data":{"activeTargets":[{"discoveredLabels":{"__address__":"backend.food-ordering.svc.cluster.local:8080","__metrics_path__":"/actuator/prometheus","__scheme__":"http","__scrape_interval__":"15s","__scrape_timeout__":"10s","job":"food-ordering-spring"},"labels":{"instance":"backend.food-ordering.svc.cluster.local:8080","job":"food-ordering-spring"},"scrapePool":"food-ordering-spring","scrapeUrl":"http://backend.food-ordering.svc.cluster.local:8080/actuator/prometheus","globalUrl":"http://backend.food-ordering.svc.cluster.local:8080/actuator/prometheus","lastError":"","lastScrape":"2026-12-18T09:04:43.916505042Z","lastScrapeDuration":0.016598833,"health":"up","scrapeInterval":"15s","scrapeTimeout":"10s"},{"discoveredLabels":{"__address__":"localhost:9090","__metrics_path__":"/metrics","__scheme__":"http","__scrape_interval__":"15s","__scrape_timeout__":"10s","job":"prometheus"},"labels":{"instance":"localhost:9090","job":"prometheus"},"scrapePool":"prometheus","scrapeUrl":"http://localhost:9090/metrics","globalUrl":"http://prometheus-56c8bdbc67-7nq4x:9090/metrics","lastError":"","lastScrape":"2026-12-18T09:04:42.362702557Z","lastScrapeDuration":0.017709193,"health":"up","scrapeInterval":"15s","scrapeTimeout":"10s"}],"droppedTargets":[],"droppedTargetCounts":{"food-ordering-spring":0,"prometheus":0}}}
+
+=== Query 1 (HTTP Request Rate): sum(rate(http_server_requests_seconds_count[5m])) ===
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{},"value":[1797584684.480,"0.4562075814681462"]}]}}
+
+=== Query 2 (95th Percentile Latency): histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m]))) ===
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{},"value":[1797584684.496,"1.3874127486781302"]}]}}
+
+=== Query 3 (HTTP 5xx Response Rate): sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m])) ===
+{"status":"success","data":{"resultType":"vector","result":[]}}
+
+=== Query 4 (Backend Availability): up{job="food-ordering-spring"} ===
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"__name__":"up","instance":"backend.food-ordering.svc.cluster.local:8080","job":"food-ordering-spring"},"value":[1797584684.518,"1"]}]}}

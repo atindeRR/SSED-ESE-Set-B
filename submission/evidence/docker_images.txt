@@ -1,0 +1,10 @@
+﻿
+REPOSITORY                                  TAG                            IMAGE ID       SIZE
+itsamitashu/food-backend                    1.0                            d2a3880cb0c8   319MB
+food-backend                                1.0                            d2a3880cb0c8   319MB
+itsamitashu/food-frontend                   1.0                            2cd4a2db6cf5   102MB
+food-frontend                               1.0                            2cd4a2db6cf5   102MB
+prom/prometheus                             v2.55.1                        2659f4c2ebb7   407MB
+grafana/grafana                             11.3.0                         a0f881232a6f   646MB
+
+

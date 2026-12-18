@@ -1,0 +1,65 @@
+=== Grafana Alert Rule Evaluation (FIRING) ===
+{
+  "status": "success",
+  "data": {
+    "groups": [
+      {
+        "name": "food-ordering-alerts",
+        "file": "Food Ordering",
+        "rules": [
+          {
+            "state": "firing",
+            "name": "High HTTP Response Latency",
+            "query": "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m]))) | sum(rate(http_server_requests_seconds_count[5m]))",
+            "duration": 120,
+            "annotations": {
+              "description": "Backend p95 latency is above 1 second with active traffic (>0.01 req/s).",
+              "summary": "95th percentile HTTP response latency exceeded 1s for 2 minutes"
+            },
+            "activeAt": "2026-12-18T09:05:10Z",
+            "alerts": [
+              {
+                "labels": {
+                  "alertname": "High HTTP Response Latency",
+                  "grafana_folder": "Food Ordering",
+                  "service": "food-ordering-backend",
+                  "severity": "warning"
+                },
+                "annotations": {
+                  "description": "Backend p95 latency is above 1 second with active traffic (>0.01 req/s).",
+                  "summary": "95th percentile HTTP response latency exceeded 1s for 2 minutes"
+                },
+                "state": "Alerting",
+                "activeAt": "2026-12-18T09:05:10Z",
+                "value": "1e+00"
+              }
+            ],
+            "totals": {
+              "alerting": 1
+            },
+            "totalsFiltered": {
+              "alerting": 1
+            },
+            "labels": {
+              "service": "food-ordering-backend",
+              "severity": "warning"
+            },
+            "health": "ok",
+            "type": "alerting",
+            "lastEvaluation": "2026-12-18T09:05:10Z",
+            "evaluationTime": 0.122320759
+          }
+        ],
+        "totals": {
+          "firing": 1
+        },
+        "interval": 60,
+        "lastEvaluation": "2026-12-18T09:05:10Z",
+        "evaluationTime": 0.122320759
+      }
+    ],
+    "totals": {
+      "firing": 1
+    }
+  }
+}
