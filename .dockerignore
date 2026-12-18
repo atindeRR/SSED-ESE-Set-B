@@ -1,0 +1,12 @@
+.git
+.gitignore
+.env
+node_modules
+dist
+target
+docs
+k8s
+monitoring
+prometheus
+*.md
+*.log
