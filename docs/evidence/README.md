@@ -1,12 +1,12 @@
-# Submission Evidence Checklist
+# Submission Evidence Index
 
-Place your captured screenshots and command output captures in the corresponding folders below before final Moodle/GitHub submission.
+All required examination evidence has been captured and verified.
 
-| Folder | Required Evidence | Status |
+| Folder | Captured Files | Description |
 |---|---|---|
-| `01-docker/` | `docker build` / `docker compose ps` output, Docker Hub pushed image tags (`backend` & `frontend`) | Pending user capture |
-| `02-kubernetes/` | `kubectl get pods,svc,pvc -n food-ordering` showing all Pods `Running`/`Ready` and PVCs `Bound` | Pending user capture |
-| `03-application/` | Browser screenshot of **Campus Eats** UI showing menu items and `Demo order received — FOOD-...` response | Pending user capture |
-| `04-prometheus/` | Prometheus `/targets` showing `food-ordering-backend` `UP`, plus PromQL query screenshots (Request Rate, P95 Latency, 5xx Rate) | Pending user capture |
-| `05-grafana-dashboard/` | Grafana **Food Ordering Application Performance** dashboard screenshot showing all 4 panels with live data | Pending user capture |
-| `06-grafana-alert/` | Grafana **High P95 API Latency** alert rule configuration and evaluation state screenshot (Normal / Pending / Firing) | Pending user capture |
+| `01-docker/` | `dockerhub-backend.png`, `dockerhub-frontend.png`, `docker-images.txt`, `docker-compose-ps.txt` | Docker Hub repository pages (`ren66612/campus-eats-backend`, `ren66612/campus-eats-frontend`), local image IDs, and running Docker Compose containers. |
+| `02-kubernetes/` | `kubectl-pods.txt`, `kubectl-resources.txt`, `kubectl-deployed-images.txt` | `kubectl get pods`, deployments/services/PVCs/ConfigMap/Secret/Ingress, and published Docker Hub image references in `food-ordering`. |
+| `03-application/` | `campus-eats-homepage.png`, `api-menu-response.txt`, `demo-order-response.txt` | Campus Eats frontend UI showing all 3 menu items, plus `/api/menu` and `POST /api/orders` JSON responses through Nginx proxy. |
+| `04-prometheus/` | `prometheus-targets.png`, `promql-request-rate.png`, `promql-p95-latency.png`, `promql-5xx-rate.png` | Prometheus `/targets` (`food-ordering-backend` `UP`) and all 3 PromQL queries. |
+| `05-grafana-dashboard/` | `grafana-dashboard.png`, `dashboard-summary.txt` | Rendered **Food Ordering Application Performance** dashboard (`ad4rp6g`) showing Request Rate, P95 Response Latency, HTTP 5xx Error Rate (`0 req/s`), and Pod Availability (`UP`), plus API metadata. |
+| `06-grafana-alert/` | `grafana-alert-rule.png`, `alert-rule-verified.txt` | Rendered **High P95 API Latency** alert rule (`dg7mzpr6345j4b`) showing `Every 1m` evaluation, `2m` pending period, P95 latency query `A`, traffic safeguard query `B`, and API verification. |

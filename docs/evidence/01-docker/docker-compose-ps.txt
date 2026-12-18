@@ -1,0 +1,6 @@
+﻿NAMES             IMAGE                                 STATUS                 PORTS
+food-prometheus   prom/prometheus:latest                Up 2 hours             0.0.0.0:9090->9090/tcp, [::]:9090->9090/tcp
+food-frontend     ssed-ese-set-b-frontend               Up 2 hours             0.0.0.0:8081->80/tcp, [::]:8081->80/tcp
+food-backend      592562e793b6                          Up 2 hours (healthy)   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+food-mysql        mysql:8.0                             Up 2 hours (healthy)   3306/tcp, 33060/tcp
+minikube          gcr.io/k8s-minikube/kicbase:v0.0.51   Up 2 hours             127.0.0.1:52106->22/tcp, 127.0.0.1:52107->2376/tcp, 127.0.0.1:52109->5000/tcp, 127.0.0.1:52110->8443/tcp, 127.0.0.1:52108->32443/tcp

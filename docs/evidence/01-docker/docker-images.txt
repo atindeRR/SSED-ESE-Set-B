@@ -1,0 +1,16 @@
+﻿
+REPOSITORY                      TAG           IMAGE ID       SIZE
+ssed-ese-set-b-backend          latest        c743fe4c675f   376MB
+ren66612/campus-eats-backend    latest        c743fe4c675f   376MB
+ssed-ese-set-b-frontend         latest        476cfcb23911   73.9MB
+ren66612/campus-eats-frontend   latest        476cfcb23911   73.9MB
+ren66612/backend                latest        f4e62e40577a   236MB
+ren66612/backend                v1            f4e62e40577a   236MB
+ren66612/taskflow-backend       latest        f4e62e40577a   236MB
+ren66612/taskflow-backend       v1            f4e62e40577a   236MB
+ren66612/frontend               latest        43061bb12ac5   73.8MB
+ren66612/frontend               v1            43061bb12ac5   73.8MB
+ren66612/taskflow-frontend      latest        43061bb12ac5   73.8MB
+ren66612/taskflow-frontend      v1            43061bb12ac5   73.8MB
+
+

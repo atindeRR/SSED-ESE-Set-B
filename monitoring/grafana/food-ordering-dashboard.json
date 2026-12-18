@@ -172,7 +172,7 @@
                                                               "type":  "prometheus",
                                                               "uid":  "fg7mwtl7tpreof"
                                                           },
-                                           "expr":  "sum(rate(http_server_requests_seconds_count{uri=~\"/api/.*\",status=~\"5..\"}[5m]))",
+                                           "expr":  "sum(rate(http_server_requests_seconds_count{uri=~\"/api/.*\",status=~\"5..\"}[5m])) or vector(0)",
                                            "legendFormat":  "5xx Errors/sec",
                                            "range":  true,
                                            "refId":  "A"
@@ -190,6 +190,23 @@
                        "fieldConfig":  {
                                            "defaults":  {
                                                             "decimals":  0,
+                                                            "mappings":  [
+                                                                             {
+                                                                                 "options":  {
+                                                                                                 "0":  {
+                                                                                                           "color":  "red",
+                                                                                                           "index":  0,
+                                                                                                           "text":  "DOWN"
+                                                                                                       },
+                                                                                                 "1":  {
+                                                                                                           "color":  "green",
+                                                                                                           "index":  1,
+                                                                                                           "text":  "UP"
+                                                                                                       }
+                                                                                             },
+                                                                                 "type":  "value"
+                                                                             }
+                                                                         ],
                                                             "min":  0,
                                                             "thresholds":  {
                                                                                "mode":  "absolute",
@@ -253,5 +270,5 @@
     "timezone":  "browser",
     "title":  "Food Ordering Application Performance",
     "uid":  "ad4rp6g",
-    "version":  9
+    "version":  11
 }

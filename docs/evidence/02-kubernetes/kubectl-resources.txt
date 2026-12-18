@@ -1,0 +1,28 @@
+﻿NAME                         READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS   IMAGES                                 SELECTOR
+deployment.apps/backend      1/1     1            1           105m   backend      ren66612/campus-eats-backend:latest    app=backend
+deployment.apps/frontend     1/1     1            1           105m   frontend     ren66612/campus-eats-frontend:latest   app=frontend
+deployment.apps/grafana      1/1     1            1           59m    grafana      grafana/grafana:latest                 app=grafana
+deployment.apps/mysql        1/1     1            1           105m   mysql        mysql:8.0                              app=mysql
+deployment.apps/prometheus   1/1     1            1           86m    prometheus   prom/prometheus:latest                 app=prometheus
+
+NAME                 TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE    SELECTOR
+service/backend      ClusterIP   10.110.236.24    <none>        8080/TCP         105m   app=backend
+service/frontend     NodePort    10.109.226.3     <none>        80:30080/TCP     105m   app=frontend
+service/grafana      NodePort    10.110.20.72     <none>        3000:30030/TCP   59m    app=grafana
+service/mysql        ClusterIP   10.103.57.145    <none>        3306/TCP         105m   app=mysql
+service/prometheus   ClusterIP   10.104.118.240   <none>        9090/TCP         86m    app=prometheus
+
+NAME                                STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE    VOLUMEMODE
+persistentvolumeclaim/grafana-pvc   Bound    pvc-5938a5e7-e0e6-4a10-885b-7827a5b6e2b4   1Gi        RWO            standard       <unset>                 59m    Filesystem
+persistentvolumeclaim/mysql-pvc     Bound    pvc-d05f7cc3-c5f5-4edb-8b73-2311948932f0   1Gi        RWO            standard       <unset>                 105m   Filesystem
+
+NAME                             DATA   AGE
+configmap/food-ordering-config   5      105m
+configmap/kube-root-ca.crt       1      113m
+configmap/prometheus-config      1      86m
+
+NAME                  TYPE     DATA   AGE
+secret/mysql-secret   Opaque   3      105m
+
+NAME                                              CLASS   HOSTS   ADDRESS   PORTS   AGE
+ingress.networking.k8s.io/food-ordering-ingress   nginx   *                 80      105m

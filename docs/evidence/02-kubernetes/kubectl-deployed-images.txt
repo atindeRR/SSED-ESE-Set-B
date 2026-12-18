@@ -1,0 +1,2 @@
+﻿backend: ren66612/campus-eats-backend:latest (pullPolicy=Always)
+frontend: ren66612/campus-eats-frontend:latest (pullPolicy=Always)
