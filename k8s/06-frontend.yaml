@@ -22,7 +22,7 @@ spec:
       containers:
         - name: frontend
           # Replace <dockerhub-user> with your Docker Hub username (see README).
-          image: docker.io/atinderr/food-frontend:1.0.0
+          image: docker.io/radhey777/food-frontend:1.0.0
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 80

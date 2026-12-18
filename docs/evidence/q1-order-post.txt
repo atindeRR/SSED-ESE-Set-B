@@ -1,0 +1,1 @@
+﻿{"orderId":"FOOD-1797583399935","items":[{"id":2,"name":"Veg Burger","price":129}],"message":"Demo order received and stored in MySQL"}

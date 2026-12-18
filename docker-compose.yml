@@ -18,7 +18,7 @@ services:
 
   backend:
     build: ./backend
-    image: atinderr/food-backend:1.0.0
+    image: radhey777/food-backend:1.0.0
     environment:
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/${MYSQL_DATABASE:-food}
       SPRING_DATASOURCE_USERNAME: ${MYSQL_USER:-food}
@@ -27,11 +27,11 @@ services:
       mysql:
         condition: service_healthy
     ports:
-      - "8080:8080"
+      - "18080:8080"
 
   frontend:
     build: ./frontend
-    image: atinderr/food-frontend:1.0.0
+    image: radhey777/food-frontend:1.0.0
     depends_on:
       - backend
     ports:
@@ -42,7 +42,7 @@ services:
     volumes:
       - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
     ports:
-      - "9090:9090"
+      - "19090:9090"
 
   grafana:
     image: grafana/grafana:11.3.0
@@ -56,7 +56,7 @@ services:
     depends_on:
       - prometheus
     ports:
-      - "3000:3000"
+      - "13000:3000"
 
 volumes:
   mysql-data:

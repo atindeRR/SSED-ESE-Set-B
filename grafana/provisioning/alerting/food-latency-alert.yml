@@ -43,7 +43,7 @@ groups:
               reducer: last
               source: A
               settings:
-                mode: dropnn
+                mode: dropNN
           # C: alert when the reduced value is greater than 1 second.
           - refId: C
             datasourceUid: __expr__

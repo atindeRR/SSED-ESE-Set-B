@@ -371,7 +371,7 @@ curl -X POST http://food-ordering.local/api/orders \
 kubectl run curl-test --rm -it --image=curlimages/curl:8.10.1 --restart=Never -- \
   curl -s http://backend.food-ordering.svc.cluster.local:8080/api/menu
 kubectl port-forward svc/backend -n food-ordering 8080:8080
-curl http://localhost:8080/health
+curl http://localhost:18080/health
 ```
 
 Expected menu response: three items (Margherita Pizza, Veg Burger, Pasta Alfredo) served from
@@ -387,7 +387,7 @@ MySQL (`schema.sql` seeds the `menu` table and creates the `orders` table; every
 
 ```bash
 kubectl port-forward svc/backend -n food-ordering 8080:8080
-curl http://localhost:8080/actuator/prometheus | Select-String http_server_requests
+curl http://localhost:18080/actuator/prometheus | Select-String http_server_requests
 ```
 
 3. Deploy Prometheus:
@@ -517,9 +517,9 @@ configured, per the question.
 ```bash
 cp .env.example .env    # edit credentials
 docker compose up -d --build
-# Frontend: http://localhost:8081   Backend: http://localhost:8080
-# Prometheus: http://localhost:9090 (target backend:8080)
-# Grafana:    http://localhost:3000  (provisioned dashboard + alert rule)
+# Frontend: http://localhost:8081   Backend: http://localhost:18080
+# Prometheus: http://localhost:19090 (target backend:8080)
+# Grafana:    http://localhost:13000  (provisioned dashboard + alert rule)
 docker compose exec mysql mysql -ufood -pfoodpass123 food -e "SELECT * FROM orders;"
 ```
 

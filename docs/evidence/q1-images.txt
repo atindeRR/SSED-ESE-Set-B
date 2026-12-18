@@ -1,0 +1,7 @@
+﻿atinderr/food-backend:1.0.0 386a66616d39 481MB
+radhey777/food-backend:1.0.0 386a66616d39 481MB
+atinderr/food-frontend:1.0.0 f43e61477148 73.9MB
+radhey777/food-frontend:1.0.0 f43e61477148 73.9MB
+mysql:8.4 2eefa3710282 1.1GB
+grafana/grafana:11.3.0 a0f881232a6f 646MB
+prom/prometheus:v2.54.1 f6639335d34a 386MB
