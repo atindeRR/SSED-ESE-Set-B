@@ -1,0 +1,22 @@
+# Secrets and environment files
+.env
+*.env
+!.env.example
+k8s/02-secret.generated.yaml
+*.key
+*.pem
+
+# Build artifacts and dependencies
+node_modules/
+dist/
+.angular/
+backend/target/
+*.jar
+*.class
+*.log
+
+# OS / IDE / temp
+.DS_Store
+Thumbs.db
+*.zip
+tmp/
