@@ -1,0 +1,31 @@
+# Optional Helm values for prometheus-community/kube-prometheus-stack
+# Install with:
+#   helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+#   helm repo update
+#   helm upgrade --install monitoring prometheus-community/kube-prometheus-stack \
+#     -n monitoring --create-namespace -f prometheus/helm/kube-prometheus-stack-values.yaml
+
+prometheus:
+  service:
+    type: NodePort
+    nodePort: 30090
+  prometheusSpec:
+    additionalScrapeConfigs:
+      - job_name: food-ordering-spring
+        metrics_path: /actuator/prometheus
+        scrape_interval: 15s
+        static_configs:
+          - targets: ['backend-service.food-ordering.svc.cluster.local:8080']
+            labels:
+              application: food-ordering-backend
+              namespace: food-ordering
+
+grafana:
+  enabled: true
+  adminPassword: admin
+  service:
+    type: NodePort
+    nodePort: 30300
+
+kubeStateMetrics:
+  enabled: true

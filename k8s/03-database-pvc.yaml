@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mysql-pvc
+  namespace: food-ordering
+spec:
+  accessModes:
+    - ReadWriteOnce
+  # Uses the cluster's default StorageClass (e.g., standard on Minikube/Kind)
+  resources:
+    requests:
+      storage: 2Gi

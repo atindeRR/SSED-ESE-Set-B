@@ -1,0 +1,55 @@
+services:
+  mysql-service:
+    image: mysql:8.0
+    container_name: food-ordering-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-food}
+      MYSQL_USER: ${MYSQL_USER:-food}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-replace-with-db-password}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-replace-with-root-password}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  backend-service:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: anushika1234567/food-ordering-backend:latest
+    container_name: food-ordering-backend
+    restart: unless-stopped
+    depends_on:
+      mysql-service:
+        condition: service_healthy
+    environment:
+      SERVER_PORT: ${SERVER_PORT:-8080}
+      DB_HOST: ${DB_HOST:-mysql-service}
+      DB_PORT: ${DB_PORT:-3306}
+      DB_NAME: ${DB_NAME:-food}
+      DB_USER: ${DB_USER:-food}
+      DB_PASSWORD: ${DB_PASSWORD:-replace-with-db-password}
+    ports:
+      - "8080:8080"
+
+  frontend-service:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: anushika1234567/food-ordering-frontend:latest
+    container_name: food-ordering-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend-service
+    ports:
+      - "8081:80"
+
+volumes:
+  mysql_data:
