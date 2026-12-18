@@ -231,3 +231,9 @@ Create one Grafana alert rule:
 - **Dashboard (`grafana/food-ordering-dashboard.json`):** *Food Ordering Application Performance* with 4 panels (Request Rate, P95 Latency, 5xx Rate, and Backend Availability via `up{job="food-ordering-spring"}`, documented in place of `kube-state-metrics`).
 - **Alert Rule (`grafana/alert-rule.json`):** *High P95 HTTP Response Latency (>1s for 2m)* with `20s` evaluation interval and minimum-traffic guard `and (sum(rate(http_server_requests_seconds_count[5m])) > 0.01)` + `noDataState: OK` to prevent false alerts at zero traffic.
 - **Demo:** Verified transition `inactive -> pending -> firing` using `/api/slow?delayMs=1500`.
+
+## Q1: Containerization & Kubernetes Deployment Summary
+- **Multi-stage Docker Images:** `localhost:5000/food-ordering-backend:1.0.0` (Maven -> Temurin 17 JRE Alpine, non-root) and `localhost:5000/food-ordering-frontend:1.0.0` (Node 20 -> Nginx 1.27 Alpine)
+- **Kubernetes (`food-ordering` namespace):** ConfigMap (`food-config`), Secret (`mysql-secret`), 1Gi Bound PVC (`mysql-pvc`), MySQL/Backend/Frontend Deployments & Services (`ClusterIP` + `NodePort 30081`), Ingress (`food-ordering.local`), resource requests/limits, and `/health` probes.
+- **Run Commands:** `kubectl apply -f k8s/` and `kubectl port-forward -n food-ordering svc/frontend 8088:80`
+- **App URLs:** UI `http://localhost:8088` | Menu `/api/menu` | Orders `/api/orders` | Health `/health` | Metrics `/actuator/prometheus`
