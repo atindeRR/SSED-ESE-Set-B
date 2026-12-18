@@ -1,0 +1,2 @@
+monitoring      grafana             ClusterIP   10.96.240.54    <none>        3000/TCP                 86m
+monitoring      prometheus          ClusterIP   10.96.197.36    <none>        9090/TCP                 100m

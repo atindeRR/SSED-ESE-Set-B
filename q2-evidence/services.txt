@@ -1,0 +1,9 @@
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+service/backend    ClusterIP   10.96.104.52    <none>        8080/TCP       179m
+service/frontend   NodePort    10.96.164.170   <none>        80:30080/TCP   179m
+service/mysql      ClusterIP   10.96.81.125    <none>        3306/TCP       179m
+
+NAME                 ENDPOINTS          AGE
+endpoints/backend    10.244.0.56:8080   179m
+endpoints/frontend   10.244.0.67:80     179m
+endpoints/mysql      10.244.0.59:3306   179m

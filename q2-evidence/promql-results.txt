@@ -1,0 +1,6 @@
+=== q1_req_rate ===
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{},"value":[1797596314.684,"0.3674604979964654"]}]}}
+=== q2_p95_latency ===
+{"status":"success","data":{"resultType":"vector","result":[]}}
+=== q3_5xx_rate ===
+{"status":"success","data":{"resultType":"vector","result":[]}}

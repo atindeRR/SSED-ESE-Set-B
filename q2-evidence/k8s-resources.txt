@@ -1,0 +1,10 @@
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+service/backend    ClusterIP   10.96.104.52    <none>        8080/TCP       175m
+service/frontend   NodePort    10.96.164.170   <none>        80:30080/TCP   175m
+service/mysql      ClusterIP   10.96.81.125    <none>        3306/TCP       175m
+
+NAME                           READY   STATUS      RESTARTS   AGE
+pod/backend-5c5dcbb7ff-4769d   1/1     Running     0          175m
+pod/curl-prom                  0/1     Completed   0          95m
+pod/frontend-f555c97f-qkftt    1/1     Running     0          124m
+pod/mysql-747d9c787-r9vxp      1/1     Running     0          175m
