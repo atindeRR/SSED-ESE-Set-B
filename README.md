@@ -217,3 +217,136 @@ Create one Grafana alert rule:
 5. HPA is not required in this Set B paper.
 6. Use the cluster's default StorageClass for PVC provisioning where available. If dynamic provisioning is unavailable, assess the PVC manifest and documented storage limitation fairly.
 7. Award marks for working, verifiable configurations rather than the mere presence of YAML files.
+
+---
+
+# Solution Implementation, Deployment & Verification Guide
+
+- **Student Name:** Devendra Kumar Yadav
+- **University Roll No.:** 202401100400079
+- **Forked Repository:** https://github.com/Devendra4772/SSED-ESE-Set-B
+- **Docker Hub Images:**
+  - `https://hub.docker.com/r/devendra4772/food-backend` (`devendra4772/food-backend:1.0.0`)
+  - `https://hub.docker.com/r/devendra4772/food-frontend` (`devendra4772/food-frontend:1.0.0`)
+
+## 1. Repository & Deliverables Structure
+
+| Component | Path | Purpose |
+|---|---|---|
+| Backend Dockerfile | `backend/Dockerfile` | Multi-stage Maven (`maven:3.9.9-eclipse-temurin-17`) -> JRE (`eclipse-temurin:17-jre-alpine`) build |
+| Frontend Dockerfile | `frontend/Dockerfile` | Multi-stage Node (`node:20-alpine`) Angular 18 build -> Nginx (`nginx:1.27-alpine`) runtime |
+| Docker Compose | `docker-compose.yml` | Local multi-container stack (MySQL 8.0 + Spring Boot + Angular/Nginx) |
+| Kubernetes Manifests | `k8s/00-namespace.yaml` – `k8s/07-ingress.yaml` | Namespace `food-ordering`, ConfigMap, Secret, PVC, MySQL, Backend, Frontend, Ingress |
+| Prometheus Config | `prometheus/prometheus.yml` | Scrape config for `backend.food-ordering.svc.cluster.local:8080/actuator/prometheus` and `kube-state-metrics` |
+| Monitoring Stack | `monitoring/00-namespace.yaml` – `monitoring/03-grafana.yaml` | Prometheus, kube-state-metrics, Grafana datasource, dashboard & alert rule provisioning |
+| Grafana Dashboard Export | `monitoring/food-ordering-dashboard.json` | Exported JSON for **Food Ordering Application Performance** |
+
+---
+
+## 2. Q1 Setup & Verification Commands
+
+### Build & Tag Docker Images
+```bash
+docker build -t food-backend:1.0.0 ./backend
+docker build -t food-frontend:1.0.0 ./frontend
+
+# Tag and push to Docker Hub
+docker tag food-backend:1.0.0 devendra4772/food-backend:1.0.0
+docker tag food-frontend:1.0.0 devendra4772/food-frontend:1.0.0
+docker push devendra4772/food-backend:1.0.0
+docker push devendra4772/food-frontend:1.0.0
+```
+
+### Deploy to Kubernetes (`food-ordering` Namespace)
+```bash
+# If using Kind locally without pulling from registry:
+kind load docker-image food-backend:1.0.0 food-frontend:1.0.0 --name ssed
+
+kubectl apply -f k8s/
+kubectl get pods,svc,pvc,ingress -n food-ordering
+```
+
+### Access & Functional Verification
+```bash
+kubectl port-forward -n food-ordering svc/frontend 8080:80
+```
+- Frontend UI: `http://localhost:8080/`
+- Menu API: `curl http://localhost:8080/api/menu`
+- Demo Order API:
+  ```bash
+  curl -X POST http://localhost:8080/api/orders \
+    -H "Content-Type: application/json" \
+    -d '{"items":[{"id":1,"name":"Margherita Pizza","price":249}]}'
+  ```
+- Health Endpoints: `/health` (`{"status":"ok"}`) and `/actuator/health` (`{"status":"UP","groups":["liveness","readiness"]}`)
+- Prometheus Metrics Endpoint: `http://localhost:8080/actuator/prometheus` (exposes `http_server_requests_seconds_bucket`, `_count`, `_sum` via `management.metrics.distribution.percentiles-histogram.http.server.requests=true`)
+
+---
+
+## 3. Q2 Monitoring, Dashboarding & Alerting Setup
+
+### Deploy Monitoring Stack (`monitoring` Namespace)
+```bash
+kubectl apply -f monitoring/00-namespace.yaml
+kubectl create configmap grafana-dashboard-food \
+  --from-file=food-ordering-dashboard.json=monitoring/food-ordering-dashboard.json \
+  -n monitoring --dry-run=client -o yaml | kubectl apply -f -
+kubectl apply -f monitoring/01-prometheus.yaml -f monitoring/02-kube-state-metrics.yaml -f monitoring/03-grafana.yaml
+kubectl get pods,svc -n monitoring
+```
+
+### Access Prometheus & Grafana
+```bash
+# Prometheus UI
+kubectl port-forward -n monitoring svc/prometheus 9090:9090
+# Open http://localhost:9090/targets  -> food-ordering-spring (UP), kube-state-metrics (UP)
+
+# Grafana UI (credentials: admin / admin)
+kubectl port-forward -n monitoring svc/grafana 3000:3000
+# Open http://localhost:3000 -> Dashboards -> Food Ordering -> Food Ordering Application Performance
+```
+
+### PromQL Queries & Explanations
+
+1. **HTTP Request Rate (`req/s`)**
+   ```promql
+   sum(rate(http_server_requests_seconds_count[5m]))
+   ```
+   Computes the per-second rate of all HTTP requests handled by the Spring Boot backend averaged over a 5-minute window and sums across all endpoints/statuses.
+
+2. **95th Percentile HTTP Response Latency (`s`)**
+   ```promql
+   histogram_quantile(
+     0.95,
+     sum by (le) (
+       rate(http_server_requests_seconds_bucket[5m])
+     )
+   )
+   ```
+   Aggregates Prometheus histogram bucket rates across labels by `le` (upper bound) and estimates the latency below which 95% of requests complete.
+
+3. **HTTP 5xx Response Rate (`req/s`)**
+   ```promql
+   sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))
+   ```
+   Measures the rate of server-side error responses (`500`–`599`). In Grafana, `or vector(0)` is appended so the panel displays `0` when no `5xx` errors have occurred.
+
+4. **Backend Pod Availability / Readiness**
+   ```promql
+   sum(kube_pod_status_ready{namespace="food-ordering", pod=~"backend-.*", condition="true"})
+   ```
+   Uses `kube-state-metrics` to track the number of `backend` Pods currently in `Ready=true` condition.
+
+### Latency Alert Rule & No-Traffic False Alert Prevention
+
+- **Rule Name:** `High 95th Percentile HTTP Latency`
+- **Evaluation Interval:** `30s` | **Pending Duration (`for`):** `2m`
+- **Condition:**
+  ```promql
+  histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[2m])))
+  and
+  (sum(rate(http_server_requests_seconds_count[2m])) > 0.05)
+  ```
+  Threshold: `> 1` second, with `noDataState: OK` and `execErrState: OK`.
+- **Avoiding False Alerts on Zero Traffic:** When there are no incoming requests, `rate(http_server_requests_seconds_bucket[2m])` is `0` and `histogram_quantile` returns `NaN`. Combining the query with `(sum(rate(http_server_requests_seconds_count[2m])) > 0.05)` ensures the rule only evaluates above threshold when there is active traffic (> 0.05 req/s), otherwise returning empty (`NoData` -> `OK`).
+- **Controlled Demonstration:** Generate slow requests via `GET /api/menu?delayMs=1500` every 2 seconds for ~2.5 minutes; the rule transitions `Normal` -> `Pending` -> `Firing` (`state: firing`, `alerting: 1`).
