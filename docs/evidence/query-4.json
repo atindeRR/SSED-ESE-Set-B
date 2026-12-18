@@ -1,0 +1,22 @@
+{
+  "query": "up{job=\"food-api\"}",
+  "response": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "__name__": "up",
+            "instance": "backend.food-ordering.svc.cluster.local:8080",
+            "job": "food-api"
+          },
+          "value": [
+            1797581850.84,
+            "1"
+          ]
+        }
+      ]
+    }
+  }
+}

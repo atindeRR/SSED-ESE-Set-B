@@ -1,0 +1,31 @@
+name: Build and publish Campus Eats
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: ['frontend/**','backend/**','.github/workflows/images.yml']
+permissions:
+  contents: read
+  packages: write
+jobs:
+  publish:
+    if: github.repository == 'Ayush824216/SSED-ESE-Set-B'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        component: [frontend, backend]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and verify registry manifest
+        run: |
+          image=ghcr.io/ayush824216/ese-b-${{ matrix.component }}
+          docker build -t "$image:$GITHUB_SHA" -t "$image:v1" ${{ matrix.component }}
+          docker push "$image:$GITHUB_SHA"
+          docker push "$image:v1"
+          docker buildx imagetools inspect "$image:v1"

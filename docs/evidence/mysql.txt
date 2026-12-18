@@ -1,0 +1,2 @@
+order_id	created_at
+FOOD-e756becb-7a19-4de7-8591-a9802163002f	2026-12-18 08:15:15

@@ -1,0 +1,25 @@
+[
+  {
+    "discoveredLabels": {
+      "__address__": "backend.food-ordering.svc.cluster.local:8080",
+      "__metrics_path__": "/actuator/prometheus",
+      "__scheme__": "http",
+      "__scrape_interval__": "5s",
+      "__scrape_timeout__": "5s",
+      "job": "food-api"
+    },
+    "labels": {
+      "instance": "backend.food-ordering.svc.cluster.local:8080",
+      "job": "food-api"
+    },
+    "scrapePool": "food-api",
+    "scrapeUrl": "http://backend.food-ordering.svc.cluster.local:8080/actuator/prometheus",
+    "globalUrl": "http://backend.food-ordering.svc.cluster.local:8080/actuator/prometheus",
+    "lastError": "",
+    "lastScrape": "2026-12-18T08:15:11.975926504Z",
+    "lastScrapeDuration": 0.009871492,
+    "health": "up",
+    "scrapeInterval": "5s",
+    "scrapeTimeout": "5s"
+  }
+]

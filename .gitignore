@@ -1,0 +1,5 @@
+.env
+/evidence/
+node_modules/
+dist/
+target/

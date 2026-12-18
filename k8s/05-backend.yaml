@@ -1,0 +1,49 @@
+apiVersion: v1
+kind: Service
+metadata: {name: backend, namespace: food-ordering}
+spec:
+  type: ClusterIP
+  selector: {app: backend}
+  ports: [{port: 8080}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: backend, namespace: food-ordering}
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: backend}
+  template:
+    metadata:
+      labels: {app: backend}
+    spec:
+      containers:
+      - name: backend
+        image: ghcr.io/ayush824216/ese-b-backend:v1
+        imagePullPolicy: IfNotPresent
+        ports: [{containerPort: 8080}]
+        envFrom:
+        - configMapRef: {name: settings}
+        env:
+        - name: SPRING_DATASOURCE_URL
+          value: "jdbc:mysql://$(DB_HOST):3306/$(DB_NAME)?allowPublicKeyRetrieval=true&useSSL=false&connectTimeout=3000&socketTimeout=5000"
+        - name: SPRING_DATASOURCE_USERNAME
+          valueFrom: {secretKeyRef: {name: mysql-auth, key: MYSQL_USER}}
+        - name: SPRING_DATASOURCE_PASSWORD
+          valueFrom: {secretKeyRef: {name: mysql-auth, key: MYSQL_PASSWORD}}
+        resources:
+          requests: {cpu: 150m, memory: 256Mi}
+          limits: {cpu: "1", memory: 768Mi}
+        startupProbe:
+          httpGet: {path: /health, port: 8080}
+          periodSeconds: 4
+          failureThreshold: 45
+        livenessProbe:
+          httpGet: {path: /health, port: 8080}
+          periodSeconds: 15
+          timeoutSeconds: 5
+          failureThreshold: 6
+        readinessProbe:
+          httpGet: {path: /health, port: 8080}
+          periodSeconds: 5
+          timeoutSeconds: 3

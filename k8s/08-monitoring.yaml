@@ -1,0 +1,115 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: prometheus
+  namespace: food-ordering
+spec:
+  selector:
+    app: prometheus
+  ports:
+  - port: 9090
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prometheus
+  namespace: food-ordering
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: prometheus
+  template:
+    metadata:
+      labels:
+        app: prometheus
+    spec:
+      containers:
+      - name: prometheus
+        image: prom/prometheus:v2.55.1
+        ports:
+        - containerPort: 9090
+        readinessProbe:
+          httpGet:
+            path: /-/ready
+            port: 9090
+          periodSeconds: 5
+        volumeMounts:
+        - name: prom-config
+          mountPath: /etc/prometheus
+          readOnly: true
+      volumes:
+      - name: prom-config
+        configMap:
+          name: prom-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: grafana
+  namespace: food-ordering
+spec:
+  selector:
+    app: grafana
+  ports:
+  - port: 3000
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grafana
+  namespace: food-ordering
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: grafana
+  template:
+    metadata:
+      labels:
+        app: grafana
+    spec:
+      containers:
+      - name: grafana
+        image: grafana/grafana:11.5.2
+        ports:
+        - containerPort: 3000
+        readinessProbe:
+          httpGet:
+            path: /api/health
+            port: 3000
+          periodSeconds: 5
+        volumeMounts:
+        - name: grafana-source
+          mountPath: /etc/grafana/provisioning/datasources
+          readOnly: true
+        - name: grafana-provider
+          mountPath: /etc/grafana/provisioning/dashboards
+          readOnly: true
+        - name: grafana-alert
+          mountPath: /etc/grafana/provisioning/alerting
+          readOnly: true
+        - name: grafana-dashboard
+          mountPath: /dashboards
+          readOnly: true
+        env:
+        - name: GF_SECURITY_ADMIN_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: grafana-auth
+              key: password
+        - name: GF_ANALYTICS_REPORTING_ENABLED
+          value: 'false'
+      volumes:
+      - name: grafana-source
+        configMap:
+          name: grafana-source
+      - name: grafana-provider
+        configMap:
+          name: grafana-provider
+      - name: grafana-alert
+        configMap:
+          name: grafana-alert
+      - name: grafana-dashboard
+        configMap:
+          name: grafana-dashboard
