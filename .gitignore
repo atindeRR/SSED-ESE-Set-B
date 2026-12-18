@@ -1,0 +1,23 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+.angular/
+target/
+build/
+*.jar
+*.war
+*.class
+
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+
+# Logs, caches & temporary files
+*.log
+npm-debug.log*
+.playwright-mcp/
+tmp/
+*.tmp
+.DS_Store
+Thumbs.db

@@ -1,0 +1,139 @@
+﻿{
+    "value":  [
+                  {
+                      "id":  1,
+                      "uid":  "dg7mnpmyqqxvkc",
+                      "orgID":  1,
+                      "folderUID":  "food-ordering-alerts",
+                      "ruleGroup":  "latency-eval-group",
+                      "title":  "Food Ordering High p95 Latency",
+                      "condition":  "C",
+                      "data":  [
+                                   {
+                                       "refId":  "A",
+                                       "queryType":  "",
+                                       "relativeTimeRange":  {
+                                                                 "from":  300,
+                                                                 "to":  0
+                                                             },
+                                       "datasourceUid":  "prometheus-food-ordering",
+                                       "model":  {
+                                                     "expr":  "histogram_quantile(\n  0.95,\n  sum by (le) (\n    rate(http_server_requests_seconds_bucket[5m])\n  )\n)\nand\n(sum(rate(http_server_requests_seconds_count[5m])) \u003e= 0.05)",
+                                                     "instant":  true,
+                                                     "intervalMs":  15000,
+                                                     "maxDataPoints":  43200,
+                                                     "refId":  "A"
+                                                 }
+                                   },
+                                   {
+                                       "refId":  "B",
+                                       "queryType":  "",
+                                       "relativeTimeRange":  {
+                                                                 "from":  300,
+                                                                 "to":  0
+                                                             },
+                                       "datasourceUid":  "__expr__",
+                                       "model":  {
+                                                     "conditions":  [
+                                                                        {
+                                                                            "evaluator":  {
+                                                                                              "params":  [
+
+                                                                                                         ],
+                                                                                              "type":  "gt"
+                                                                                          },
+                                                                            "operator":  {
+                                                                                             "type":  "and"
+                                                                                         },
+                                                                            "query":  {
+                                                                                          "params":  [
+                                                                                                         "B"
+                                                                                                     ]
+                                                                                      },
+                                                                            "reducer":  {
+                                                                                            "params":  [
+
+                                                                                                       ],
+                                                                                            "type":  "last"
+                                                                                        },
+                                                                            "type":  "query"
+                                                                        }
+                                                                    ],
+                                                     "datasource":  {
+                                                                        "type":  "__expr__",
+                                                                        "uid":  "__expr__"
+                                                                    },
+                                                     "expression":  "A",
+                                                     "intervalMs":  1000,
+                                                     "maxDataPoints":  43200,
+                                                     "reducer":  "last",
+                                                     "refId":  "B",
+                                                     "type":  "reduce"
+                                                 }
+                                   },
+                                   {
+                                       "refId":  "C",
+                                       "queryType":  "",
+                                       "relativeTimeRange":  {
+                                                                 "from":  300,
+                                                                 "to":  0
+                                                             },
+                                       "datasourceUid":  "__expr__",
+                                       "model":  {
+                                                     "conditions":  [
+                                                                        {
+                                                                            "evaluator":  {
+                                                                                              "params":  [
+                                                                                                             1
+                                                                                                         ],
+                                                                                              "type":  "gt"
+                                                                                          },
+                                                                            "operator":  {
+                                                                                             "type":  "and"
+                                                                                         },
+                                                                            "query":  {
+                                                                                          "params":  [
+                                                                                                         "C"
+                                                                                                     ]
+                                                                                      },
+                                                                            "reducer":  {
+                                                                                            "params":  [
+
+                                                                                                       ],
+                                                                                            "type":  "last"
+                                                                                        },
+                                                                            "type":  "query"
+                                                                        }
+                                                                    ],
+                                                     "datasource":  {
+                                                                        "type":  "__expr__",
+                                                                        "uid":  "__expr__"
+                                                                    },
+                                                     "expression":  "B",
+                                                     "intervalMs":  1000,
+                                                     "maxDataPoints":  43200,
+                                                     "refId":  "C",
+                                                     "type":  "threshold"
+                                                 }
+                                   }
+                               ],
+                      "updated":  "2026-12-18T08:27:33Z",
+                      "noDataState":  "OK",
+                      "execErrState":  "OK",
+                      "for":  "2m",
+                      "annotations":  {
+                                          "description":  "95th percentile HTTP response latency is above 1.0 second with active traffic (\u003e= 0.05 req/s).",
+                                          "summary":  "Food Ordering backend p95 HTTP latency exceeded 1s for 2 consecutive minutes"
+                                      },
+                      "labels":  {
+                                     "namespace":  "food-ordering",
+                                     "service":  "food-ordering-backend",
+                                     "severity":  "warning"
+                                 },
+                      "isPaused":  false,
+                      "notification_settings":  null,
+                      "record":  null
+                  }
+              ],
+    "Count":  1
+}
