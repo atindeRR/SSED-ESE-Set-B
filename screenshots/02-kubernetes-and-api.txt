@@ -1,0 +1,94 @@
+Captured: 2026-12-18T14:03:51.3168300+05:30
+
+kubectl get nodes
+NAME                      STATUS   ROLES           AGE   VERSION
+ssed-labs-control-plane   Ready    control-plane   15h   v1.35.0
+kubectl get namespaces
+NAME                 STATUS   AGE
+default              Active   15h
+food-ordering        Active   18m
+kube-node-lease      Active   15h
+kube-public          Active   15h
+kube-system          Active   15h
+local-path-storage   Active   15h
+ssed-release         Active   15h
+kubectl -n food-ordering get pods,deployments,svc,pvc
+NAME                             READY   STATUS    RESTARTS   AGE
+pod/backend-76bd8b8c8b-htwp6     1/1     Running   0          4m54s
+pod/frontend-555ddd6b8d-pr7bx    1/1     Running   0          11m
+pod/grafana-c57675968-njzxg      1/1     Running   0          15m
+pod/mysql-547d8cd668-h9rcz       1/1     Running   0          4m28s
+pod/prometheus-7bdbb9c7d-lvpjj   1/1     Running   0          13m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/backend      1/1     1            1           17m
+deployment.apps/frontend     1/1     1            1           17m
+deployment.apps/grafana      1/1     1            1           17m
+deployment.apps/mysql        1/1     1            1           17m
+deployment.apps/prometheus   1/1     1            1           17m
+
+NAME                 TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+service/backend      ClusterIP   10.96.157.217   <none>        8080/TCP       17m
+service/frontend     NodePort    10.96.100.148   <none>        80:30949/TCP   17m
+service/grafana      ClusterIP   10.96.15.213    <none>        3000/TCP       17m
+service/mysql        ClusterIP   10.96.189.168   <none>        3306/TCP       17m
+service/prometheus   ClusterIP   10.96.92.157    <none>        9090/TCP       17m
+
+NAME                               STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/mysql-data   Bound    pvc-c8959f0e-57d8-4b74-bd2c-5d54ce95882d   1Gi        RWO            standard       <unset>                 17m
+GET frontend / -> HTTP 200
+GET frontend /api/menu
+[
+  {
+    "price": 249,
+    "name": "Margherita Pizza",
+    "id": 1
+  },
+  {
+    "price": 129,
+    "name": "Veg Burger",
+    "id": 2
+  },
+  {
+    "price": 199,
+    "name": "Pasta Alfredo",
+    "id": 3
+  }
+]
+POST frontend /api/orders
+{
+  "message": "Demo order received",
+  "items": [
+    {
+      "id": 1,
+      "name": "Margherita Pizza",
+      "price": 249
+    }
+  ],
+  "orderId": "FOOD-1797582832161"
+}
+GET backend /health
+{
+  "status": "ok"
+}
+GET backend /health?readiness=true
+{
+  "status": "ok"
+}
+GET backend /actuator/health
+{
+  "status": "UP",
+  "groups": [
+    "liveness",
+    "readiness"
+  ]
+}
+GET backend /actuator/prometheus (menu count and selected buckets)
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/api/menu",le="14.316557651"} 3
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/api/menu",le="15.748213416"} 3
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/api/menu",le="17.179869184"} 3
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/api/menu",le="22.906492245"} 3
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/api/menu",le="28.633115306"} 3
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/api/menu",le="30.0"} 3
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/api/menu",le="+Inf"} 3
+http_server_requests_seconds_count{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/api/menu"} 3

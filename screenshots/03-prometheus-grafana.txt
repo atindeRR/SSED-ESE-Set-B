@@ -1,0 +1,75 @@
+Captured: 2026-12-18T13:58:57.2139521+05:30
+
+Prometheus /api/v1/targets
+{
+  "scrapeUrl": "http://backend.food-ordering.svc.cluster.local:8080/actuator/prometheus",
+  "health": "up",
+  "lastError": "",
+  "lastScrape": "2026-12-18T08:28:49.810132845Z"
+}
+PromQL: sum(rate(http_server_requests_seconds_count[5m]))
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {},
+        "value": [
+          1797582537.227,
+          "0.8438027552140337"
+        ]
+      }
+    ]
+  }
+}
+PromQL: histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {},
+        "value": [
+          1797582537.244,
+          "1.7604678099915243"
+        ]
+      }
+    ]
+  }
+}
+PromQL: sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": []
+  }
+}
+Grafana dashboard and datasource
+{
+  "panels": [
+    "HTTP Request Rate",
+    "95th Percentile HTTP Response Latency",
+    "HTTP 5xx Response Rate",
+    "Backend Scrape Availability"
+  ],
+  "title": "Food Ordering Application Performance",
+  "datasource": "OK"
+}
+Grafana alert configuration and state
+{
+  "title": "Food Ordering API p95 exceeds 1 second",
+  "condition": "B",
+  "for": "2m",
+  "noDataState": "NoData",
+  "isPaused": false
+}
+{
+  "name": "Food Ordering API p95 exceeds 1 second",
+  "state": "firing",
+  "health": "ok",
+  "lastEvaluation": "2026-12-18T08:28:50Z",
+  "duration": 120
+}

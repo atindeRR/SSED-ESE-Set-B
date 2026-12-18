@@ -1,0 +1,8 @@
+Captured: 2026-12-18T13:59:29.6346438+05:30
+
+Wrote and committed a marker using the MySQL application user.
+Old MySQL pod: mysql-6c6546b9bb-9g2x9
+Replacement MySQL pod: mysql-547d8cd668-h9rcz
+Marker read from the replacement pod: pvc-marker-ok
+NAME         STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+mysql-data   Bound    pvc-c8959f0e-57d8-4b74-bd2c-5d54ce95882d   1Gi        RWO            standard       <unset>                 13m

@@ -1,0 +1,18 @@
+Captured: 2026-12-18T13:54:36.1677777+05:30
+
+Build output for harshitx1/food-ordering-frontend:latest
+#13 11.19 Application bundle generation complete. [9.095 seconds]
+#13 11.20 Output location: /app/dist/food-ui
+#15 exporting manifest list sha256:3c6024ce3f59095eecb0f3bbd3767a0a53a78e611e395f9935d7eba55612321c 0.0s done
+#15 naming to docker.io/harshitx1/food-ordering-frontend:latest done
+harshitx1/food-ordering-frontend:latest ID=sha256:3c6024ce3f59095eecb0f3bbd3767a0a53a78e611e395f9935d7eba55612321c OS=linux Arch=amd64
+latest: digest: sha256:3c6024ce3f59095eecb0f3bbd3767a0a53a78e611e395f9935d7eba55612321c size: 856
+Registry frontend verified digest=sha256:3c6024ce3f59095eecb0f3bbd3767a0a53a78e611e395f9935d7eba55612321c
+Build output for harshitx1/food-ordering-backend:latest
+#15 98.71 [INFO] BUILD SUCCESS
+#17 exporting manifest list sha256:99e33ba760097ded9b643d3562477ab3854375d038cc4436c14fa5558b7e1287 0.0s done
+#17 naming to docker.io/harshitx1/food-ordering-backend:latest done
+harshitx1/food-ordering-backend:latest ID=sha256:99e33ba760097ded9b643d3562477ab3854375d038cc4436c14fa5558b7e1287 OS=linux Arch=amd64
+latest: digest: sha256:99e33ba760097ded9b643d3562477ab3854375d038cc4436c14fa5558b7e1287 size: 856
+Registry backend verified digest=sha256:99e33ba760097ded9b643d3562477ab3854375d038cc4436c14fa5558b7e1287
+Compose configuration validated.

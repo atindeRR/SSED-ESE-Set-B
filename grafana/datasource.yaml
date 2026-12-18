@@ -1,0 +1,9 @@
+apiVersion: 1
+datasources:
+  - name: Prometheus
+    uid: food-prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus.food-ordering.svc.cluster.local:9090
+    isDefault: true
+    editable: false
