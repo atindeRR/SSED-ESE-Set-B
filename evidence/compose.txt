@@ -1,0 +1,63 @@
+[
+  {
+    "price": 249,
+    "id": 1,
+    "name": "Margherita Pizza"
+  },
+  {
+    "price": 129,
+    "id": 2,
+    "name": "Veg Burger"
+  },
+  {
+    "price": 199,
+    "id": 3,
+    "name": "Pasta Alfredo"
+  }
+]
+{
+  "orderId": "FOOD-c8eb10d9-0874-43f2-8587-3f28a999c0ee",
+  "items": [
+    {
+      "price": 249,
+      "id": 1,
+      "name": "Margherita Pizza"
+    }
+  ],
+  "message": "Demo order received"
+}
+{
+  "scrapeUrl": "http://backend.food-ordering.svc.cluster.local:8080/actuator/prometheus",
+  "health": "up",
+  "lastError": ""
+}
+sum(rate(http_server_requests_seconds_count[5m]))
+{
+  "metric": {},
+  "value": [
+    1797586275.887,
+    "0.1566572690128641"
+  ]
+}
+histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))
+{
+  "metric": {},
+  "value": [
+    1797586275.904,
+    "0.0030886048742518684"
+  ]
+}
+sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))
+No series
+up{job="food-ordering-spring"}
+{
+  "metric": {
+    "__name__": "up",
+    "instance": "backend.food-ordering.svc.cluster.local:8080",
+    "job": "food-ordering-spring"
+  },
+  "value": [
+    1797586275.962,
+    "1"
+  ]
+}
