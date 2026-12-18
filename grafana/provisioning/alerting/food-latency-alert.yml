@@ -1,0 +1,56 @@
+apiVersion: 1
+groups:
+  - orgId: 1
+    name: Food Ordering Alerts
+    folder: Food Ordering
+    interval: 30s
+    rules:
+      - uid: food-p95-latency
+        title: Food Ordering p95 HTTP latency above 1s
+        condition: C
+        for: 2m
+        noDataState: OK
+        execErrState: Error
+        annotations:
+          summary: 95th percentile HTTP response latency exceeded 1 second for 2 consecutive minutes.
+          description: >-
+            The p95 latency of the food-ordering backend stayed above 1s for 2
+            minutes. Inspect the slow endpoints in the Food Ordering dashboard.
+        data:
+          # A: p95 latency, gated by a minimum-traffic condition so that an
+          # idle application (no requests) cannot trigger a false alert.
+          - refId: A
+            relativeTimeRange:
+              from: 300
+              to: 0
+            datasourceUid: prometheus
+            model:
+              editorMode: code
+              expr: >-
+                histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))
+                and on() sum(rate(http_server_requests_seconds_count[5m])) > 0.01
+              instant: true
+              intervalMs: 15000
+              maxDataPoints: 1
+              legendFormat: p95-latency
+              range: false
+          # B: reduce the series to its last value.
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              type: reduce
+              expression: A
+              reducer: last
+              source: A
+              settings:
+                mode: dropnn
+          # C: alert when the reduced value is greater than 1 second.
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator:
+                    type: gt
+                    params: [1]

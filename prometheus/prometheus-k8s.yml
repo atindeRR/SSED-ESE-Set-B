@@ -1,0 +1,14 @@
+# Prometheus scrape configuration (in-cluster Kubernetes deployment).
+# Scrapes the backend Service in the food-ordering Namespace using Service DNS.
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: food-ordering-spring
+    metrics_path: /actuator/prometheus
+    scrape_interval: 15s
+    static_configs:
+      - targets: ['backend.food-ordering.svc.cluster.local:8080']
+        labels:
+          app: food-backend
