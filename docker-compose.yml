@@ -1,0 +1,44 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-food}
+      MYSQL_USER: ${MYSQL_USER:-food}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-change-me}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-change-root-me}
+    volumes:
+      - food-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysql -h 127.0.0.1 -u\"$$MYSQL_USER\" -p\"$$MYSQL_PASSWORD\" \"$$MYSQL_DATABASE\" -e 'SELECT 1' >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      retries: 25
+
+  backend:
+    image: ${DOCKERHUB_USERNAME:-ankit7985605}/ssed-set-b-backend:${IMAGE_TAG:-1.0.0}
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/${MYSQL_DATABASE:-food}
+      SPRING_DATASOURCE_USERNAME: ${MYSQL_USER:-food}
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD:-change-me}
+      LAB_DEMO_DELAY_ENABLED: "false"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/health"]
+      interval: 5s
+      timeout: 4s
+      retries: 25
+    restart: unless-stopped
+
+  frontend:
+    image: ${DOCKERHUB_USERNAME:-ankit7985605}/ssed-set-b-frontend:${IMAGE_TAG:-1.0.0}
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-8086}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  food-data:

@@ -1,0 +1,47 @@
+name: Set B Docker CI/CD
+on:
+  push:
+    branches: [set-b-implementation]
+    paths-ignore: ['submission/**', 'evidence/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  container-delivery:
+    runs-on: ubuntu-latest
+    env:
+      DOCKERHUB_USERNAME: ankit7985605
+      IMAGE_TAG: 1.0.0
+      FRONTEND_PORT: 8086
+    steps:
+      - uses: actions/checkout@v4
+      - name: Docker Hub authentication
+        uses: docker/login-action@v3
+        with:
+          username: ${{ env.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Build backend Docker image
+        run: docker build -t "$DOCKERHUB_USERNAME/ssed-set-b-backend:$IMAGE_TAG" ./backend
+      - name: Publish backend Docker image
+        run: docker push "$DOCKERHUB_USERNAME/ssed-set-b-backend:$IMAGE_TAG"
+      - name: Build frontend Docker image
+        run: docker build -t "$DOCKERHUB_USERNAME/ssed-set-b-frontend:$IMAGE_TAG" ./frontend
+      - name: Publish frontend Docker image
+        run: docker push "$DOCKERHUB_USERNAME/ssed-set-b-frontend:$IMAGE_TAG"
+      - name: Docker Compose image pull
+        run: docker compose --env-file .env.example pull
+      - name: Application deployment
+        run: |
+          docker compose --env-file .env.example up -d --wait --wait-timeout 180
+          docker compose --env-file .env.example ps
+      - name: Backend health check
+        run: |
+          curl --fail --show-error --silent http://127.0.0.1:8086/health | tee /tmp/health.json
+          jq -e '.status == "ok" and .mysql == "ok"' /tmp/health.json
+      - name: Frontend accessibility verification
+        run: |
+          curl -fsS http://127.0.0.1:8086/ | grep '<app-root>'
+          curl -fsS http://127.0.0.1:8086/api/menu | jq -e 'length > 0'
+      - name: Clean up CI deployment
+        if: always()
+        run: docker compose --env-file .env.example down -v

@@ -208,3 +208,50 @@ Create one Grafana alert rule:
 
 ---
 
+
+## Implementation and verification
+
+Student: Ankit Jaiswal | Roll: 202401100400037 | CSE-AIML, Section A
+
+- Fork: https://github.com/ankit7985605/SSED-ESE-Set-B
+- Branch: `set-b-implementation`
+- Frontend image: https://hub.docker.com/r/ankit7985605/ssed-set-b-frontend
+- Backend image: https://hub.docker.com/r/ankit7985605/ssed-set-b-backend
+- Both images use tag `1.0.0`.
+
+### Docker and CI/CD
+
+```powershell
+docker build -t ankit7985605/ssed-set-b-backend:1.0.0 ./backend
+docker build -t ankit7985605/ssed-set-b-frontend:1.0.0 ./frontend
+docker compose --env-file .env.example pull
+docker compose --env-file .env.example up -d --wait
+curl.exe -fsS http://127.0.0.1:8086/health
+curl.exe -fsS http://127.0.0.1:8086/api/menu
+```
+
+The GitHub Actions workflow authenticates with the repository secret `DOCKERHUB_TOKEN`, builds and publishes both images, pulls images with Compose, deploys the application, and verifies the backend and frontend.
+
+### Kubernetes and monitoring
+
+```powershell
+kubectl apply -f k8s/00-namespace.yaml
+kubectl apply -k .
+kubectl -n food-ordering get pods,svc,pvc
+kubectl -n food-ordering port-forward svc/frontend 8087:80
+kubectl -n food-ordering port-forward svc/prometheus 9091:9090
+kubectl -n food-ordering port-forward svc/grafana 3002:3000
+```
+
+Run each port-forward in its own terminal. URLs:
+
+- Frontend: http://127.0.0.1:8087/
+- Backend health: http://127.0.0.1:8087/health
+- Actuator metrics: http://127.0.0.1:8087/actuator/prometheus
+- Prometheus targets: http://127.0.0.1:9091/targets
+- Grafana dashboard: http://127.0.0.1:3002/d/food-ordering-performance/food-ordering-application-performance
+
+The three PromQL queries in Q2 measure request throughput (requests/s), 95th percentile response latency (seconds), and HTTP 5xx error throughput (errors/s). A healthy service may have no 5xx series. The dashboard displays zero in that case. The readiness panel uses kube-state-metrics. Configuration and dashboard export are under `prometheus/` and `grafana/`.
+
+The provisioned Grafana alert evaluates every 10 seconds and triggers after two minutes with p95 above one second and an aggregate rate of at least 0.1 requests/s. The controlled lab delay can be exercised with `/api/menu?delayMs=1500` while the Kubernetes ConfigMap enables it. The demo database credentials are supplied in the starter sample and should be replaced for production.
+
