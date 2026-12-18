@@ -97,3 +97,22 @@ For Pending PVCs check kubectl get storageclass. For failed pulls preload local 
 
 Stop port forwards with Ctrl+C. docker compose down preserves its volume. kubectl delete namespace food-ordering monitoring removes the deployments and database claim. Only use this on a dedicated lab cluster after saving required data.
 
+
+## Verified Minikube run
+
+Minikube v1.39.0 with Kubernetes v1.37.0 ran all five workloads Ready. See [resources, health, orders and PromQL](evidence/minikube.txt), [pod replacement](evidence/pod-restart.txt), [Grafana checks](evidence/grafana-minikube.txt), [dashboard](evidence/minikube-dashboard.png), [alert](evidence/minikube-alert.png), [targets](evidence/minikube-targets.png) and [registry digests](evidence/push.txt). Screenshots prefixed minikube- are from Kubernetes. The earlier Compose captures document the controlled alert firing. The Minikube rule was healthy and inactive.
+
+Run ./check-minikube.ps1 to start missing loopback forwards and repeat the API and metrics checks. It also forwards http://127.0.0.1:18082/health and http://127.0.0.1:18082/api/menu directly. Local URLs only work on the host while forwarding. capture-minikube.cjs requires Chrome and the Playwright Node module.
+
+The five-minute sample had 0.328 requests/s, 259 ms p95 and 0.011 errors/s. The metrics endpoint identified five HTTP 500 responses on /health from JDBC connection failures during the database interruption. The order ID matched after kubectl -n food-ordering rollout restart deployment/mysql and SQL lookup on the replacement pod. The backend originally restarted twice waiting for MySQL. deploy.ps1 now waits for MySQL before applying the backend.
+
+Registry pulls stalled and Kind's multi-platform import failed on a missing digest. For Docker Desktop with this containerd-based Minikube node, the following binary pipeline worked in PowerShell 7.7. Use PowerShell 7.4 or later for binary pipes.
+
+~~~powershell
+foreach ($image in 'mysql:8.4','1sakshi2/food-backend:v1','1sakshi2/food-frontend:v1','prom/prometheus:v3.5.0','grafana/grafana:11.6.5') {
+  docker image save --platform linux/amd64 $image | docker exec -i minikube ctr -n k8s.io images import --platform linux/amd64 -
+}
+~~~
+
+Kind was also verified Ready and stopped to conserve memory. The Minikube cluster remains active.
+

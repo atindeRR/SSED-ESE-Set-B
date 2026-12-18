@@ -1,0 +1,19 @@
+Successfully queried the Prometheus API.
+{
+  "name": "High Backend API Latency",
+  "state": "inactive",
+  "health": "ok",
+  "lastError": null
+}
+HTTP Request Rate
+1797587004.042
+0.25723368888888887
+95th Percentile HTTP Response Latency
+1797587004.072
+0.41186063323322303
+HTTP 5XX Response Rate
+1797587004.095
+0.011326799999999998
+Backend Pod Availability
+1797587004.116
+1

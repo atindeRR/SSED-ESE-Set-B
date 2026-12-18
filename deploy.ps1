@@ -12,6 +12,7 @@ if (!(Invoke-Kube get secret food-db --ignore-not-found -o name)) {
   $s | ConvertTo-Json -Depth 10 | kubectl --context $Context create -f -
   if ($LASTEXITCODE) {throw 'Secret creation failed'}
 }
-Get-ChildItem k8s/0[3-7]*.yaml | Sort-Object Name | ForEach-Object { Invoke-Kube apply -f $_.FullName }
+Get-ChildItem k8s/0[3-7]*.yaml | Sort-Object Name | ForEach-Object { Invoke-Kube apply -f $_.FullName; if ($_.Name -like "04-*") { Invoke-Kube rollout status deployment/mysql --timeout=300s } }
 foreach ($app in 'mysql','backend','frontend') { Invoke-Kube rollout status deployment/$app --timeout=300s }
+
 
