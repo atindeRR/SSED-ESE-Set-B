@@ -1,0 +1,153 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-dashboards
+  namespace: monitoring
+data:
+  food-ordering-dashboard.json: "{\n  \"annotations\": {\n    \"list\": [\n      {\n\
+    \        \"builtIn\": 1,\n        \"datasource\": {\n          \"type\": \"grafana\"\
+    ,\n          \"uid\": \"-- Grafana --\"\n        },\n        \"enable\": true,\n\
+    \        \"hide\": true,\n        \"iconColor\": \"rgba(0, 211, 255, 1)\",\n \
+    \       \"name\": \"Annotations & Alerts\",\n        \"type\": \"dashboard\"\n\
+    \      }\n    ]\n  },\n  \"editable\": true,\n  \"fiscalYearStartMonth\": 0,\n\
+    \  \"graphTooltip\": 0,\n  \"id\": null,\n  \"links\": [],\n  \"panels\": [\n\
+    \    {\n      \"datasource\": {\n        \"type\": \"prometheus\",\n        \"\
+    uid\": \"prometheus\"\n      },\n      \"fieldConfig\": {\n        \"defaults\"\
+    : {\n          \"color\": {\n            \"mode\": \"palette-classic\"\n     \
+    \     },\n          \"custom\": {\n            \"axisBorderShow\": false,\n  \
+    \          \"axisCenteredZero\": false,\n            \"axisColorMode\": \"text\"\
+    ,\n            \"axisLabel\": \"req/s\",\n            \"axisPlacement\": \"auto\"\
+    ,\n            \"barAlignment\": 0,\n            \"drawStyle\": \"line\",\n  \
+    \          \"fillOpacity\": 20,\n            \"gradientMode\": \"none\",\n   \
+    \         \"lineInterpolation\": \"smooth\",\n            \"lineWidth\": 2,\n\
+    \            \"pointSize\": 5,\n            \"showPoints\": \"auto\",\n      \
+    \      \"spanNulls\": false,\n            \"stacking\": {\n              \"group\"\
+    : \"A\",\n              \"mode\": \"none\"\n            }\n          },\n    \
+    \      \"unit\": \"reqps\"\n        },\n        \"overrides\": []\n      },\n\
+    \      \"gridPos\": {\n        \"h\": 9,\n        \"w\": 12,\n        \"x\": 0,\n\
+    \        \"y\": 0\n      },\n      \"id\": 1,\n      \"options\": {\n        \"\
+    legend\": {\n          \"calcs\": [\"mean\", \"max\", \"lastNotNull\"],\n    \
+    \      \"displayMode\": \"table\",\n          \"placement\": \"bottom\",\n   \
+    \       \"showLegend\": true\n        },\n        \"tooltip\": {\n          \"\
+    mode\": \"single\",\n          \"sort\": \"none\"\n        }\n      },\n     \
+    \ \"targets\": [\n        {\n          \"datasource\": {\n            \"type\"\
+    : \"prometheus\",\n            \"uid\": \"prometheus\"\n          },\n       \
+    \   \"expr\": \"sum(rate(http_server_requests_seconds_count[5m]))\",\n       \
+    \   \"legendFormat\": \"Total HTTP Request Rate\",\n          \"refId\": \"A\"\
+    \n        }\n      ],\n      \"title\": \"HTTP Request Rate Over Time\",\n   \
+    \   \"type\": \"timeseries\"\n    },\n    {\n      \"datasource\": {\n       \
+    \ \"type\": \"prometheus\",\n        \"uid\": \"prometheus\"\n      },\n     \
+    \ \"fieldConfig\": {\n        \"defaults\": {\n          \"color\": {\n      \
+    \      \"mode\": \"palette-classic\"\n          },\n          \"custom\": {\n\
+    \            \"axisBorderShow\": false,\n            \"axisCenteredZero\": false,\n\
+    \            \"axisColorMode\": \"text\",\n            \"axisLabel\": \"seconds\"\
+    ,\n            \"axisPlacement\": \"auto\",\n            \"drawStyle\": \"line\"\
+    ,\n            \"fillOpacity\": 20,\n            \"lineInterpolation\": \"smooth\"\
+    ,\n            \"lineWidth\": 2,\n            \"showPoints\": \"auto\",\n    \
+    \        \"thresholdsStyle\": {\n              \"mode\": \"line\"\n          \
+    \  }\n          },\n          \"thresholds\": {\n            \"mode\": \"absolute\"\
+    ,\n            \"steps\": [\n              {\n                \"color\": \"green\"\
+    ,\n                \"value\": null\n              },\n              {\n      \
+    \          \"color\": \"red\",\n                \"value\": 1\n              }\n\
+    \            ]\n          },\n          \"unit\": \"s\"\n        },\n        \"\
+    overrides\": []\n      },\n      \"gridPos\": {\n        \"h\": 9,\n        \"\
+    w\": 12,\n        \"x\": 12,\n        \"y\": 0\n      },\n      \"id\": 2,\n \
+    \     \"options\": {\n        \"legend\": {\n          \"calcs\": [\"mean\", \"\
+    max\", \"lastNotNull\"],\n          \"displayMode\": \"table\",\n          \"\
+    placement\": \"bottom\",\n          \"showLegend\": true\n        },\n       \
+    \ \"tooltip\": {\n          \"mode\": \"single\",\n          \"sort\": \"none\"\
+    \n        }\n      },\n      \"targets\": [\n        {\n          \"datasource\"\
+    : {\n            \"type\": \"prometheus\",\n            \"uid\": \"prometheus\"\
+    \n          },\n          \"expr\": \"histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))\"\
+    ,\n          \"legendFormat\": \"P95 Latency (s)\",\n          \"refId\": \"A\"\
+    \n        }\n      ],\n      \"title\": \"95th Percentile HTTP Response Latency\"\
+    ,\n      \"type\": \"timeseries\"\n    },\n    {\n      \"datasource\": {\n  \
+    \      \"type\": \"prometheus\",\n        \"uid\": \"prometheus\"\n      },\n\
+    \      \"fieldConfig\": {\n        \"defaults\": {\n          \"color\": {\n \
+    \           \"mode\": \"thresholds\"\n          },\n          \"custom\": {\n\
+    \            \"axisLabel\": \"errors/s\",\n            \"drawStyle\": \"line\"\
+    ,\n            \"fillOpacity\": 20,\n            \"lineWidth\": 2,\n         \
+    \   \"showPoints\": \"auto\"\n          },\n          \"thresholds\": {\n    \
+    \        \"mode\": \"absolute\",\n            \"steps\": [\n              {\n\
+    \                \"color\": \"green\",\n                \"value\": null\n    \
+    \          },\n              {\n                \"color\": \"red\",\n        \
+    \        \"value\": 0.01\n              }\n            ]\n          },\n     \
+    \     \"unit\": \"reqps\"\n        },\n        \"overrides\": []\n      },\n \
+    \     \"gridPos\": {\n        \"h\": 9,\n        \"w\": 12,\n        \"x\": 0,\n\
+    \        \"y\": 9\n      },\n      \"id\": 3,\n      \"options\": {\n        \"\
+    legend\": {\n          \"calcs\": [\"mean\", \"max\", \"lastNotNull\"],\n    \
+    \      \"displayMode\": \"table\",\n          \"placement\": \"bottom\",\n   \
+    \       \"showLegend\": true\n        },\n        \"tooltip\": {\n          \"\
+    mode\": \"single\",\n          \"sort\": \"none\"\n        }\n      },\n     \
+    \ \"targets\": [\n        {\n          \"datasource\": {\n            \"type\"\
+    : \"prometheus\",\n            \"uid\": \"prometheus\"\n          },\n       \
+    \   \"expr\": \"sum(rate(http_server_requests_seconds_count{status=~\\\"5..\\\"\
+    }[5m])) or vector(0)\",\n          \"legendFormat\": \"HTTP 5xx Rate\",\n    \
+    \      \"refId\": \"A\"\n        }\n      ],\n      \"title\": \"HTTP 5xx Response\
+    \ Rate\",\n      \"type\": \"timeseries\"\n    },\n    {\n      \"datasource\"\
+    : {\n        \"type\": \"prometheus\",\n        \"uid\": \"prometheus\"\n    \
+    \  },\n      \"fieldConfig\": {\n        \"defaults\": {\n          \"color\"\
+    : {\n            \"mode\": \"thresholds\"\n          },\n          \"mappings\"\
+    : [\n            {\n              \"options\": {\n                \"0\": {\n \
+    \                 \"color\": \"red\",\n                  \"text\": \"Unavailable\
+    \ (0)\"\n                },\n                \"1\": {\n                  \"color\"\
+    : \"green\",\n                  \"text\": \"Ready (1)\"\n                }\n \
+    \             },\n              \"type\": \"value\"\n            }\n         \
+    \ ],\n          \"thresholds\": {\n            \"mode\": \"absolute\",\n     \
+    \       \"steps\": [\n              {\n                \"color\": \"red\",\n \
+    \               \"value\": null\n              },\n              {\n         \
+    \       \"color\": \"green\",\n                \"value\": 1\n              }\n\
+    \            ]\n          }\n        },\n        \"overrides\": []\n      },\n\
+    \      \"gridPos\": {\n        \"h\": 9,\n        \"w\": 12,\n        \"x\": 12,\n\
+    \        \"y\": 9\n      },\n      \"id\": 4,\n      \"options\": {\n        \"\
+    colorMode\": \"background\",\n        \"graphMode\": \"area\",\n        \"justifyMode\"\
+    : \"auto\",\n        \"orientation\": \"auto\",\n        \"reduceOptions\": {\n\
+    \          \"calcs\": [\"lastNotNull\"],\n          \"fields\": \"\",\n      \
+    \    \"values\": false\n        },\n        \"textMode\": \"auto\"\n      },\n\
+    \      \"targets\": [\n        {\n          \"datasource\": {\n            \"\
+    type\": \"prometheus\",\n            \"uid\": \"prometheus\"\n          },\n \
+    \         \"expr\": \"sum(kube_pod_status_ready{namespace=\\\"food-ordering\\\"\
+    , pod=~\\\"backend-.*\\\", condition=\\\"true\\\"})\",\n          \"legendFormat\"\
+    : \"Ready Backend Pods\",\n          \"refId\": \"A\"\n        }\n      ],\n \
+    \     \"title\": \"Backend Pod Availability / Readiness\",\n      \"type\": \"\
+    stat\"\n    }\n  ],\n  \"refresh\": \"10s\",\n  \"schemaVersion\": 39,\n  \"tags\"\
+    : [\"food-ordering\", \"spring-boot\", \"prometheus\"],\n  \"templating\": {\n\
+    \    \"list\": []\n  },\n  \"time\": {\n    \"from\": \"now-15m\",\n    \"to\"\
+    : \"now\"\n  },\n  \"timepicker\": {},\n  \"timezone\": \"browser\",\n  \"title\"\
+    : \"Food Ordering Application Performance\",\n  \"uid\": \"food-ordering-perf\"\
+    ,\n  \"version\": 1\n}\n"
+
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-alerting
+  namespace: monitoring
+data:
+  alert-rules.yaml: "apiVersion: 1\ngroups:\n  - orgId: 1\n    name: food-ordering-latency-alerts\n\
+    \    folder: Food Ordering Alerts\n    interval: 30s\n    rules:\n      - uid:\
+    \ high-backend-p95-latency\n        title: High Backend P95 Latency (>1s)\n  \
+    \      condition: C\n        data:\n          - refId: A\n            relativeTimeRange:\n\
+    \              from: 300\n              to: 0\n            datasourceUid: prometheus\n\
+    \            model:\n              editorMode: code\n              expr: histogram_quantile(0.95,\
+    \ sum by (le) (rate(http_server_requests_seconds_bucket[2m])))\n             \
+    \ instant: true\n              range: false\n              refId: A\n        \
+    \  - refId: B\n            relativeTimeRange:\n              from: 300\n     \
+    \         to: 0\n            datasourceUid: prometheus\n            model:\n \
+    \             editorMode: code\n              expr: sum(rate(http_server_requests_seconds_count[2m]))\n\
+    \              instant: true\n              range: false\n              refId:\
+    \ B\n          - refId: C\n            relativeTimeRange:\n              from:\
+    \ 300\n              to: 0\n            datasourceUid: __expr__\n            model:\n\
+    \              conditions:\n                - evaluator:\n                   \
+    \ params:\n                      - 0\n                    type: gt\n         \
+    \         operator:\n                    type: and\n                  query:\n\
+    \                    params:\n                      - C\n                  reducer:\n\
+    \                    params: []\n                    type: last\n            \
+    \      type: query\n              datasource:\n                type: __expr__\n\
+    \                uid: __expr__\n              expression: \"$A > 1 && $B > 0.05\"\
+    \n              refId: C\n              type: math\n        noDataState: OK\n\
+    \        execErrState: OK\n        for: 2m\n        annotations:\n          summary:\
+    \ \"Backend 95th percentile HTTP response latency exceeded 1s for 2 consecutive\
+    \ minutes\"\n          description: \"P95 latency is {{ $values.A.Value }}s with\
+    \ request rate {{ $values.B.Value }} req/s.\"\n        labels:\n          severity:\
+    \ warning\n          service: backend\n"
