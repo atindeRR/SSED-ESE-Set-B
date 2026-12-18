@@ -1,0 +1,9 @@
+NAME                                     READY   STATUS    RESTARTS   AGE   IP            NODE                     NOMINATED NODE   READINESS GATES
+pod/grafana-84794bbcb5-pvbff             1/1     Running   0          16m   10.244.0.13   ssed-ese-control-plane   <none>           <none>
+pod/kube-state-metrics-578b6cf76-58fdj   1/1     Running   0          20m   10.244.0.11   ssed-ese-control-plane   <none>           <none>
+pod/prometheus-8d59c9bbf-4pr7s           1/1     Running   0          20m   10.244.0.12   ssed-ese-control-plane   <none>           <none>
+
+NAME                         TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/grafana              ClusterIP   10.96.89.159   <none>        3000/TCP   16m   app=grafana
+service/kube-state-metrics   ClusterIP   10.96.58.117   <none>        8080/TCP   20m   app=kube-state-metrics
+service/prometheus           ClusterIP   10.96.24.139   <none>        9090/TCP   20m   app=prometheus

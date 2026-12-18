@@ -1,7 +1,12 @@
 global:
-  scrape_interval: 15s
+  scrape_interval: 5s
+  scrape_timeout: 4s
+  evaluation_interval: 15s
 scrape_configs:
   - job_name: food-ordering-spring
     metrics_path: /actuator/prometheus
     static_configs:
-      - targets: ['backend:8080']
+      - targets: ["backend.food-ordering.svc:8080"]
+  - job_name: kube-state-metrics
+    static_configs:
+      - targets: ["kube-state-metrics.monitoring.svc:8080"]

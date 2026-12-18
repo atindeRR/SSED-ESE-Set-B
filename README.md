@@ -1,3 +1,122 @@
+# Food Ordering · Set B deployment
+
+Aditi Verma · 202401100400014
+
+Angular → Nginx → Spring Boot 3 / Java 17 → MySQL 8.0. The starter serves a fixed menu and acknowledges demo orders in memory. The database has a PVC and Actuator checks the connection. A successful order alone does not prove database persistence.
+
+## Verified run on 18 December 2026
+
+[Docker Hub](evidence/q1-public-tags.txt) returned all three pushed digests publicly. [Compose](evidence/q1-compose.txt) and [Kind](evidence/q1-kind.txt) returned three menu items, Demo order received and UP. The [three application pods](evidence/q1-kubernetes.txt) were Ready and the MySQL PVC was Bound.
+
+[Both targets](evidence/q2-targets.png) were UP. During the controlled test, the API measured [0.810 requests/s](evidence/q2-query-1.txt), [1.741 s p95](evidence/q2-query-2.txt), [0.00787 server errors/s](evidence/q2-query-3.txt) and [readiness 1](evidence/q2-query-4.txt). Three malformed orders deliberately returned 500. All 80 delayed requests returned 200. Screenshot samples differ slightly because the five-minute window moves. [Grafana reached Pending](evidence/q2-alert-test.png) and [Firing](evidence/q2-alert-firing.png) two minutes later at the original threshold.
+
+[Application](evidence/q1-app.png) · [Dashboard](evidence/q2-dashboard.png) · [Request rate](evidence/q2-query-1.png) · [Latency](evidence/q2-query-2.png) · [Server errors](evidence/q2-query-3.png)
+
+## Run on the existing Windows lab host
+
+Use PowerShell 7.4+, Python 3, Docker Desktop in Linux mode, kubectl, Kind and the existing ssed-ese cluster. Start in the project directory.
+
+```powershell
+Set-Location D:\ese\SSED-ESE-Set-B-master
+$env:TEMP='D:\ese\tmp'
+$env:TMP=$env:TEMP
+$env:VBOX_USER_HOME='D:\ese\vbox-home'
+$env:DOCKER_CONFIG='D:\ese\.docker'
+$env:KUBECONFIG='D:\ese\.kube\config'
+$env:MINIKUBE_HOME='D:\ese\.minikube'
+$env:MAVEN_OPTS='-Dmaven.repo.local=D:\ese\.m2'
+$env:npm_config_cache='D:\ese\.npm-cache'
+docker start ssed-ese-control-plane
+kubectl --cache-dir=D:/ese/.kube/cache --context kind-ssed-ese get nodes
+python -B scripts/credentials.py
+docker build -t aditi9569/food-frontend:1.0.0 frontend
+docker build -t aditi9569/food-backend:1.0.1 backend
+.\scripts\deploy.ps1 -LoadImages
+.\scripts\forward.ps1
+```
+
+Use the existing local mysql:8.0 image for Compose. If absent, pull it once. Skip builds for tags already present. The Docker build uses the D-hosted Docker engine. For a warm Maven build add `--build-context mvncache=D:\ese\.m2\repository` to the backend build. Backend 1.0.0 is the baseline without the histogram property. Deploy 1.0.1 for the latency panel. The frontend copies dist/food-ui/browser and proxies /api/ and /actuator/ to backend:8080.
+
+[Frontend tags](https://hub.docker.com/r/aditi9569/food-frontend/tags) · [Backend tags](https://hub.docker.com/r/aditi9569/food-backend/tags)
+
+Publish from the authenticated owner account with both repositories set to Public.
+
+```powershell
+docker login -u aditi9569
+docker push aditi9569/food-frontend:1.0.0
+docker push aditi9569/food-backend:1.0.0
+docker push aditi9569/food-backend:1.0.1
+```
+
+## Deployment order
+
+1. The deploy script starts Compose on http://127.0.0.1:8088, waits for MySQL, checks the menu, order and Actuator health, then runs `docker compose down` preserving the named volume. Use -SkipCompose for cluster-only deployment.
+2. Apply k8s/00 and monitoring/00. Run `python -B scripts/credentials.py --apply` to create both Secrets from the private .env. Keep that file for the lifetime of the database. The 02-secret template only illustrates the fields. Applying the template directly would replace real credentials.
+3. Apply k8s/01 and 03, then 04 through 07. MySQL uses mysql-data. Spring expands the ConfigMap fields into the JDBC URL with hostname mysql. Both probes call /health. The NodePort is 30081. Use the loopback forward on Docker Desktop. Omit -LoadImages when Kind can pull the published tags. The flag streams local linux/amd64 images into Kind under their original names.
+4. Create prom-config from prometheus/prometheus.yml, grafana-config from datasource.yaml, dashboard-provider.yaml and grafana-alert-rule.yaml, and food-dashboard from grafana-dashboard.json. Apply monitoring/01 through 03. See [all exact commands](scripts/deploy.ps1). If provisioning files change, restart the corresponding deployment to reload. Prometheus stores up to six hours of samples in emptyDir, which resets on pod replacement.
+
+## Verification
+
+[Menu UI](http://127.0.0.1:8081/) · [Scrape targets](http://127.0.0.1:9090/targets) · [Dashboard](http://127.0.0.1:3000/d/food-ordering/food-ordering-application-performance) · [Alert](http://127.0.0.1:3000/alerting/grafana/food-p95/view)
+
+Sign in to Grafana as admin using GRAFANA_PASSWORD from .env. The forward script runs these commands in separate hidden processes and prints their IDs. For manual use, run each in a separate terminal with the Kind context.
+
+```powershell
+kubectl --cache-dir=D:/ese/.kube/cache -n food-ordering port-forward svc/frontend 8081:80
+kubectl --cache-dir=D:/ese/.kube/cache -n food-ordering port-forward svc/backend 18080:8080
+kubectl --cache-dir=D:/ese/.kube/cache -n monitoring port-forward svc/prometheus 9090:9090
+kubectl --cache-dir=D:/ese/.kube/cache -n monitoring port-forward svc/grafana 3000:3000
+```
+
+```powershell
+kubectl --cache-dir=D:/ese/.kube/cache -n food-ordering get pods,svc,pvc
+curl.exe -fsS http://127.0.0.1:8081/api/menu
+curl.exe -fsS -H 'Content-Type: application/json' -d '{"items":[1,2]}' http://127.0.0.1:8081/api/orders
+curl.exe -fsS http://127.0.0.1:18080/health
+python -B scripts/check.py kind
+python -B scripts/check.py traffic
+python -B scripts/check.py queries
+python -B scripts/check.py alert
+```
+
+## Monitoring interpretation
+
+```promql
+sum(rate(http_server_requests_seconds_count[5m]))
+```
+
+Mean HTTP requests per second across endpoints over five minutes. Probes and scrapes also generate traffic.
+
+```promql
+histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))
+```
+
+Estimated response time in seconds below which 95% of requests completed. The histogram setting exposes the cumulative buckets grouped by le.
+
+```promql
+sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))
+```
+
+Server errors per second over five minutes. An absent series before the first 5xx differs from a measured zero.
+
+```promql
+max(kube_pod_status_ready{namespace="food-ordering",pod=~"backend-.*",condition="true"})
+```
+
+One means at least one backend pod is Ready. Zero means no observed backend pod is Ready. Missing data warrants checking the exporter.
+
+Prometheus scrapes backend.food-ordering.svc:8080/actuator/prometheus every five seconds. The alert evaluates every minute and requires p95 above one second for two minutes while traffic exceeds 0.05 requests/s. No data is treated as OK. Health checks alone can exceed this floor.
+
+For the local test, the traffic script deliberately sends null items to the starter to exercise 5xx counters, then delays completing order bodies by 1.6 seconds directly on the backend to bypass Nginx buffering. Inspect the rule after the next evaluation and again two minutes later. Stop sending slow traffic to let the five-minute window clear. The production threshold stays at one second.
+
+## Evidence and shutdown
+
+See [evidence](evidence/) for q1-compose and q1-kind HTTP results, q1-kubernetes resources, q2-actuator, q2-kubernetes, q2-targets, q2-query-1 through 4, q2-controlled-test, dashboard and alert captures. The original assignment follows below.
+
+To stop the entire shared cluster after the lab use `docker stop ssed-ese-control-plane`. This interrupts all workloads on that node. To resume, run `docker start ssed-ese-control-plane`, wait for pods to become Ready and run `.\scripts\forward.ps1` again.
+
+---
+
 # SET B — ESE Question Paper SSED (AI316B)
 
 ## Task: Deployment of Fullstack Applications in Kubernetes

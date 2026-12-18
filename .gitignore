@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+**/node_modules/
+**/target/
+**/dist/
+**/.angular/
+*.log
+*.key
+*.pem
+**/secret.local.yaml
+*.local
+__pycache__/

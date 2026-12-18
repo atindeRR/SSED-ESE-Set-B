@@ -1,0 +1,33 @@
+name: food-setb
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:?}
+      MYSQL_USER: ${MYSQL_USER:?}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?}
+    volumes:
+      - food-db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h 127.0.0.1 -u$$MYSQL_USER $$MYSQL_DATABASE -e 'SELECT 1'"]
+      interval: 5s
+      timeout: 4s
+      retries: 40
+  backend:
+    image: aditi9569/food-backend:${BACKEND_TAG:-1.0.1}
+    build: ./backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/${MYSQL_DATABASE}?allowPublicKeyRetrieval=true&useSSL=false
+      SPRING_DATASOURCE_USERNAME: ${MYSQL_USER:?}
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD:?}
+    depends_on:
+      mysql:
+        condition: service_healthy
+  frontend:
+    image: aditi9569/food-frontend:1.0.0
+    build: ./frontend
+    ports: ["127.0.0.1:8088:80"]
+    depends_on: [backend]
+volumes:
+  food-db:

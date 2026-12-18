@@ -1,0 +1,18 @@
+{
+  "query": "max(kube_pod_status_ready{namespace=\"food-ordering\",pod=~\"backend-.*\",condition=\"true\"})",
+  "response": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {},
+          "value": [
+            1797582907.193,
+            "1"
+          ]
+        }
+      ]
+    }
+  }
+}

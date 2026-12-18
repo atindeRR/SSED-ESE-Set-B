@@ -1,0 +1,35 @@
+{
+  "state": "pending",
+  "name": "High p95 latency",
+  "query": "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m]))) and on() (sum(rate(http_server_requests_seconds_count[5m])) > 0.05)",
+  "duration": 120,
+  "annotations": {
+    "summary": "API p95 exceeds one second under sustained traffic"
+  },
+  "alerts": [
+    {
+      "labels": {
+        "alertname": "High p95 latency",
+        "grafana_folder": "Food Ordering"
+      },
+      "annotations": {
+        "summary": "API p95 exceeds one second under sustained traffic"
+      },
+      "state": "Pending",
+      "activeAt": "2026-12-18T08:35:10Z",
+      "value": "1e+00"
+    }
+  ],
+  "totals": {
+    "pending": 1
+  },
+  "totalsFiltered": {
+    "pending": 1
+  },
+  "uid": "food-p95",
+  "folderUid": "fg7mmvwus17ggb",
+  "health": "ok",
+  "type": "alerting",
+  "lastEvaluation": "2026-12-18T08:35:10Z",
+  "evaluationTime": 0.007175083
+}

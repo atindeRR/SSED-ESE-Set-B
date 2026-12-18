@@ -1,0 +1,34 @@
+{
+  "GET /api/menu": [
+    {
+      "name": "Margherita Pizza",
+      "price": 249,
+      "id": 1
+    },
+    {
+      "name": "Veg Burger",
+      "price": 129,
+      "id": 2
+    },
+    {
+      "name": "Pasta Alfredo",
+      "price": 199,
+      "id": 3
+    }
+  ],
+  "POST /api/orders": {
+    "orderId": "FOOD-1797582692447",
+    "items": [
+      1,
+      2
+    ],
+    "message": "Demo order received"
+  },
+  "GET /actuator/health": {
+    "status": "UP",
+    "groups": [
+      "liveness",
+      "readiness"
+    ]
+  }
+}

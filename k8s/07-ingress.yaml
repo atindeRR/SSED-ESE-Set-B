@@ -1,0 +1,9 @@
+# Kind fallback permitted by Set B. Use port-forward on Docker Desktop.
+apiVersion: v1
+kind: Service
+metadata: {name: frontend, namespace: food-ordering}
+spec:
+  type: NodePort
+  selector: {app: frontend}
+  ports:
+    - {name: http, port: 80, targetPort: 80, nodePort: 30081}

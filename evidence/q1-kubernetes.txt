@@ -1,0 +1,12 @@
+NAME                            READY   STATUS    RESTARTS   AGE     IP            NODE                     NOMINATED NODE   READINESS GATES
+pod/backend-6b77b7644d-47nch    1/1     Running   0          2m41s   10.244.0.14   ssed-ese-control-plane   <none>           <none>
+pod/frontend-65fd447f54-n8sw5   1/1     Running   0          2m41s   10.244.0.15   ssed-ese-control-plane   <none>           <none>
+pod/mysql-55fb68574b-pr7jr      1/1     Running   0          2m41s   10.244.0.17   ssed-ese-control-plane   <none>           <none>
+
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE     SELECTOR
+service/backend    ClusterIP   10.96.201.25    <none>        8080/TCP       2m41s   app=backend
+service/frontend   NodePort    10.96.51.3      <none>        80:30081/TCP   2m41s   app=frontend
+service/mysql      ClusterIP   10.96.170.169   <none>        3306/TCP       2m41s   app=mysql
+
+NAME                               STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+persistentvolumeclaim/mysql-data   Bound    pvc-825a0242-1e4c-4f3f-bfc1-3072e82b7f5c   1Gi        RWO            standard       <unset>                 23m   Filesystem

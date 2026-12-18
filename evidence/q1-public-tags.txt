@@ -1,0 +1,3 @@
+https://hub.docker.com/v2/repositories/aditi9569/food-frontend/tags/1.0.0 sha256:985d0e0b29c68f258026da68604a531e2375a741e0cde4592f7094cdf0296c9c
+https://hub.docker.com/v2/repositories/aditi9569/food-backend/tags/1.0.0 sha256:400a809708d8b2424424d43d375cb6a6321dca31d30e79d0cb935f6b76db9bb2
+https://hub.docker.com/v2/repositories/aditi9569/food-backend/tags/1.0.1 sha256:ce4df0d70c0d2c205abfd1e22b32442e16a4e253a94fd7903ec9f2ef3602043d

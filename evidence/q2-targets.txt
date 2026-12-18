@@ -1,0 +1,48 @@
+[
+  {
+    "discoveredLabels": {
+      "__address__": "backend.food-ordering.svc:8080",
+      "__metrics_path__": "/actuator/prometheus",
+      "__scheme__": "http",
+      "__scrape_interval__": "5s",
+      "__scrape_timeout__": "4s",
+      "job": "food-ordering-spring"
+    },
+    "labels": {
+      "instance": "backend.food-ordering.svc:8080",
+      "job": "food-ordering-spring"
+    },
+    "scrapePool": "food-ordering-spring",
+    "scrapeUrl": "http://backend.food-ordering.svc:8080/actuator/prometheus",
+    "globalUrl": "http://backend.food-ordering.svc:8080/actuator/prometheus",
+    "lastError": "",
+    "lastScrape": "2026-12-18T08:35:02.477908111Z",
+    "lastScrapeDuration": 0.0147561,
+    "health": "up",
+    "scrapeInterval": "5s",
+    "scrapeTimeout": "4s"
+  },
+  {
+    "discoveredLabels": {
+      "__address__": "kube-state-metrics.monitoring.svc:8080",
+      "__metrics_path__": "/metrics",
+      "__scheme__": "http",
+      "__scrape_interval__": "5s",
+      "__scrape_timeout__": "4s",
+      "job": "kube-state-metrics"
+    },
+    "labels": {
+      "instance": "kube-state-metrics.monitoring.svc:8080",
+      "job": "kube-state-metrics"
+    },
+    "scrapePool": "kube-state-metrics",
+    "scrapeUrl": "http://kube-state-metrics.monitoring.svc:8080/metrics",
+    "globalUrl": "http://kube-state-metrics.monitoring.svc:8080/metrics",
+    "lastError": "",
+    "lastScrape": "2026-12-18T08:35:02.189255807Z",
+    "lastScrapeDuration": 0.001323611,
+    "health": "up",
+    "scrapeInterval": "5s",
+    "scrapeTimeout": "4s"
+  }
+]

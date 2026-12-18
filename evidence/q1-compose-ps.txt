@@ -1,0 +1,4 @@
+NAME                   IMAGE                           COMMAND                  SERVICE    CREATED         STATUS                   PORTS
+food-setb-backend-1    aditi9569/food-backend:1.0.1    "java -XX:MaxRAMPerc…"   backend    9 seconds ago   Up 7 seconds             8080/tcp
+food-setb-frontend-1   aditi9569/food-frontend:1.0.0   "/docker-entrypoint.…"   frontend   8 seconds ago   Up 7 seconds             127.0.0.1:8088->80/tcp
+food-setb-mysql-1      mysql:8.0                       "docker-entrypoint.s…"   mysql      7 minutes ago   Up 7 minutes (healthy)   3306/tcp, 33060/tcp
