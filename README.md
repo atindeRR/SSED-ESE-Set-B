@@ -155,6 +155,13 @@ kubectl get pods,svc -n monitoring
 
 ---
 
-## Verification Evidence
+## Verification Evidence & Screenshots
 
 Full CLI outputs and test results from the live cluster are recorded in [`docs/verification-evidence.md`](docs/verification-evidence.md).
+
+- **Frontend UI & Demo Order:** [`screenshots/01-frontend-ui.png`](screenshots/01-frontend-ui.png)
+- **Prometheus Targets (`UP`):** [`screenshots/02-prometheus-targets.png`](screenshots/02-prometheus-targets.png)
+- **PromQL Query 1 (Request Rate):** [`screenshots/03-promql-query1-rate.png`](screenshots/03-promql-query1-rate.png)
+- **PromQL Query 2 (p95 Latency):** [`screenshots/04-promql-query2-p95.png`](screenshots/04-promql-query2-p95.png)
+- **PromQL Query 3 (HTTP 5xx Rate):** [`screenshots/05-promql-query3-5xx.png`](screenshots/05-promql-query3-5xx.png)
+
