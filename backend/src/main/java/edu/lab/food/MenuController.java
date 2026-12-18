@@ -15,9 +15,19 @@ public class MenuController {
     return Map.of("message","Demo order received","orderId","FOOD-"+System.currentTimeMillis(),"items",body.getOrDefault("items",List.of()));
   }
   @GetMapping("/health") public Map<String,String> health() { return Map.of("status","ok"); }
+  @GetMapping("/simulate-latency") public Map<String,Object> simulateLatency(@RequestParam(defaultValue = "1500") long ms) throws InterruptedException {
+    long bounded = Math.max(0, Math.min(ms, 10000));
+    Thread.sleep(bounded);
+    return Map.of("status","ok","delayedMs",bounded);
+  }
 }
 
 @RestController
 class HealthController {
   @GetMapping("/health") public Map<String,String> health() { return Map.of("status","ok"); }
+  @GetMapping("/simulate-latency") public Map<String,Object> simulateLatency(@RequestParam(defaultValue = "1500") long ms) throws InterruptedException {
+    long bounded = Math.max(0, Math.min(ms, 10000));
+    Thread.sleep(bounded);
+    return Map.of("status","ok","delayedMs",bounded);
+  }
 }
