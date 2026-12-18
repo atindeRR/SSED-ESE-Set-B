@@ -17,7 +17,8 @@ jobs:
           kind load docker-image food-ui:v1 food-api:v1 --name campus
           kubectl apply -k .
           kubectl -n food-ordering wait --for=condition=Available deployment --all --timeout=600s
-          bash verify.sh
+          python3 -m pip install playwright
+          CAPTURE=1 bash verify.sh
       - if: always()
         run: |
           mkdir -p evidence
@@ -27,3 +28,4 @@ jobs:
         with:
           name: campus-evidence
           path: evidence
+

@@ -32,3 +32,4 @@ password=$(kubectl -n food-ordering get secret credentials -o jsonpath='{.data.G
 for route in dashboards/uid/campus v1/provisioning/alert-rules/campus-latency; do
   get -u "admin:$password" "http://127.0.0.1:3000/api/$route" > "evidence/${route##*/}.json"
 done
+if [[ "${CAPTURE:-}" == 1 ]]; then GRAFANA_PASS="$password" python3 capture.py; fi
