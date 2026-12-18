@@ -1,11 +1,11 @@
 {
-  "message": "Demo order received",
-  "orderId": "FOOD-07640e32-24ad-4817-bace-ea9b441b0990",
   "items": [
     {
-      "id": 1,
+      "price": 249,
       "name": "Margherita Pizza",
-      "price": 249
+      "id": 1
     }
-  ]
+  ],
+  "orderId": "FOOD-7b5b6d62-498b-45a0-954c-25a81578a65f",
+  "message": "Demo order received"
 }

@@ -1,17 +1,17 @@
 [
   {
-    "id": 1,
+    "price": 249,
     "name": "Margherita Pizza",
-    "price": 249
+    "id": 1
   },
   {
-    "id": 2,
+    "price": 129,
     "name": "Veg Burger",
-    "price": 129
+    "id": 2
   },
   {
-    "id": 3,
+    "price": 199,
     "name": "Pasta Alfredo",
-    "price": 199
+    "id": 3
   }
 ]

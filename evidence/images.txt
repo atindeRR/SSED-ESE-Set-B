@@ -1,3 +1,2 @@
 ghcr.io/danishmbox/food-frontend@sha256:70f38b46e926402ed0a14901e59808084121ad9d80326191a77d76952e09a577
 ghcr.io/danishmbox/food-backend@sha256:e8800ccfd5ce8f304a7f4d78e5f8c7c975ec94232551b69b07c7317fcbf09ca3
-ghcr.io/danishmbox/food-frontend@sha256:b7a760e23fabf15b9d6eebef86e2fdf9e124dfbdb8c0619b145aeadecdf688d3
