@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: backend, namespace: food-ordering}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: backend}}
+  template:
+    metadata: {labels: {app: backend}}
+    spec:
+      containers:
+      - name: backend
+        image: kastwaru/eats-backend:setb
+        ports: [{containerPort: 8080}]
+        imagePullPolicy: IfNotPresent
+        envFrom:
+        - configMapRef: {name: food}
+        env:
+        - name: MYSQL_USER
+          valueFrom: {secretKeyRef: {name: database, key: MYSQL_USER}}
+        - name: MYSQL_PASSWORD
+          valueFrom: {secretKeyRef: {name: database, key: MYSQL_PASSWORD}}
+        resources:
+          requests: {cpu: 200m, memory: 256Mi}
+          limits: {cpu: "1", memory: 640Mi}
+        startupProbe:
+          httpGet: {path: /health, port: 8080}
+          failureThreshold: 40
+          periodSeconds: 5
+        readinessProbe:
+          httpGet: {path: /health, port: 8080}
+        livenessProbe:
+          httpGet: {path: /health, port: 8080}
+
+---
+apiVersion: v1
+kind: Service
+metadata: {name: backend, namespace: food-ordering}
+spec:
+  type: ClusterIP
+  selector: {app: backend}
+  ports: [{port: 8080, targetPort: 8080}]

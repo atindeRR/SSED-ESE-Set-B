@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: prometheus, namespace: food-ordering}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: prometheus}}
+  template:
+    metadata: {labels: {app: prometheus}}
+    spec:
+      containers:
+      - name: prometheus
+        image: prom/prometheus:v2.55.1
+        ports: [{containerPort: 9090}]
+        volumeMounts:
+        - {name: config, mountPath: /etc/prometheus}
+      volumes:
+      - name: config
+        configMap: {name: scrape}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: prometheus, namespace: food-ordering}
+spec:
+  type: ClusterIP
+  selector: {app: prometheus}
+  ports: [{port: 9090, targetPort: 9090}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: grafana, namespace: food-ordering}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector: {matchLabels: {app: grafana}}
+  template:
+    metadata: {labels: {app: grafana}}
+    spec:
+      containers:
+      - name: grafana
+        image: grafana/grafana:11.6.0
+        ports: [{containerPort: 3000}]
+        env:
+        - name: GF_SECURITY_ADMIN_PASSWORD
+          valueFrom: {secretKeyRef: {name: grafana-admin, key: password}}
+        - {name: GF_ANALYTICS_REPORTING_ENABLED, value: "false"}
+        - {name: GF_PLUGINS_PREINSTALL_DISABLED, value: "true"}
+        volumeMounts:
+        - {name: config, mountPath: /dashboards/dashboard.json, subPath: dashboard.json}
+        - {name: config, mountPath: /etc/grafana/provisioning/datasources/source.yaml, subPath: source.yaml}
+        - {name: config, mountPath: /etc/grafana/provisioning/dashboards/provider.yaml, subPath: provider.yaml}
+        - {name: config, mountPath: /etc/grafana/provisioning/alerting/alert.yaml, subPath: alert.yaml}
+      volumes:
+      - name: config
+        configMap: {name: charts}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: grafana, namespace: food-ordering}
+spec:
+  type: ClusterIP
+  selector: {app: grafana}
+  ports: [{port: 3000, targetPort: 3000}]
