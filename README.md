@@ -208,3 +208,75 @@ Create one Grafana alert rule:
 
 ---
 
+## Solution Implementation, Setup & Verification Guide
+
+### 1. Container Images & Registry Links (Q1 Part A)
+- **Backend Image:** `santoshkumar9771/food-ordering-backend:1.0.0` ([Docker Hub](https://hub.docker.com/r/santoshkumar9771/food-ordering-backend))
+- **Frontend Image:** `santoshkumar9771/food-ordering-frontend:1.0.0` ([Docker Hub](https://hub.docker.com/r/santoshkumar9771/food-ordering-frontend))
+
+```bash
+# Multi-stage builds
+docker build -t santoshkumar9771/food-ordering-backend:1.0.0 ./backend
+docker build -t santoshkumar9771/food-ordering-frontend:1.0.0 ./frontend
+
+# Push to Docker Hub
+docker push santoshkumar9771/food-ordering-backend:1.0.0
+docker push santoshkumar9771/food-ordering-frontend:1.0.0
+```
+
+### 2. Kubernetes Deployment (`food-ordering` Namespace) (Q1 Part B)
+Cluster created with `kind` (`food-ordering`) exposing NodePorts `30080` (Frontend), `30090` (Prometheus), and `30030` (Grafana).
+
+```bash
+kubectl apply -f k8s/
+kubectl get all,pvc,configmap,secret,ingress -n food-ordering
+```
+
+**Manifests Included:**
+- `k8s/00-namespace.yaml` — `food-ordering` Namespace
+- `k8s/01-configmap.yaml` — Non-sensitive DB & server config (`MYSQL_HOST=mysql`, `MYSQL_DATABASE=food`, `SERVER_PORT=8080`, `SPRING_DATASOURCE_URL`)
+- `k8s/02-secret.yaml` — MySQL credentials (`mysql-secret`)
+- `k8s/03-database-pvc.yaml` — `1Gi` `ReadWriteOnce` PVC (`mysql-pvc`)
+- `k8s/04-database.yaml` — MySQL 8.0 Deployment & `ClusterIP` Service (`mysql:3306`)
+- `k8s/05-backend.yaml` — Spring Boot Deployment (CPU/memory requests & limits, `/health` liveness & readiness probes) & `ClusterIP` Service (`backend:8080`)
+- `k8s/06-frontend.yaml` — Angular + Nginx Deployment & `NodePort` Service (`30080`)
+- `k8s/07-ingress.yaml` — Ingress routing `/api` to `backend:8080` and `/` to `frontend:80`
+
+**Application URLs & Verification:**
+- **Frontend UI (Campus Eats):** `http://localhost:30080`
+- **Health Check:** `http://localhost:30080/health` and `http://localhost:30080/actuator/health`
+- **Prometheus Metrics:** `http://localhost:30080/actuator/prometheus`
+
+```bash
+curl -s http://localhost:30080/health
+curl -s http://localhost:30080/api/menu
+curl -s -X POST http://localhost:30080/api/orders -H "Content-Type: application/json" -d '{"items":[{"id":1,"name":"Margherita Pizza","price":249}]}'
+```
+
+### 3. Monitoring, PromQL & Grafana Alerting (Q2)
+Deployed in the `monitoring` namespace via `monitoring/k8s-monitoring.yaml` (Prometheus `v2.55.1`, Grafana `11.3.0`, and `kube-state-metrics v2.13.0`):
+
+```bash
+kubectl apply -f monitoring/k8s-monitoring.yaml
+kubectl get pods,svc -n monitoring
+```
+
+- **Prometheus UI:** `http://localhost:30090` (`http://localhost:30090/targets` shows `food-ordering-spring`, `kube-state-metrics`, and `prometheus` all `UP`)
+- **Grafana UI:** `http://localhost:30030` (`admin` / `admin`)
+- **Exported Dashboard:** `monitoring/grafana-dashboard.json` (**Food Ordering Application Performance** — 4 panels: Request Rate, p95 Latency, 5xx Rate, Backend Pod Readiness)
+- **Exported Alert Rule:** `monitoring/grafana-alert-rule.json`
+
+#### PromQL Queries Explained
+1. **HTTP Request Rate (`sum(rate(http_server_requests_seconds_count[5m]))`):** Computes the per-second rate of incoming HTTP requests averaged over a 5-minute window across all endpoints and status codes.
+2. **95th Percentile Latency (`histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))`):** Estimates the 95th percentile response time (in seconds) across Micrometer histogram buckets (`management.metrics.distribution.percentiles-histogram.http.server.requests=true` enabled in `application.properties`).
+3. **HTTP 5xx Response Rate (`sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))`):** Measures per-second server-side error responses (`500–599`) to detect backend failures.
+
+#### Alert Rule & False-Alert Prevention
+- **Rule:** `High 95th Percentile HTTP Latency (>1s for 2m)` (evaluation interval `30s`, pending period `2m`, `noDataState: OK`).
+- **Condition:**
+  ```promql
+  histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[1m])))
+    and (sum(rate(http_server_requests_seconds_count[1m])) > 0.05)
+  ```
+- **False-Alert Prevention:** Combining the p95 latency check with `sum(rate(http_server_requests_seconds_count[1m])) > 0.05` ensures the rule evaluates only when meaningful traffic is present; during idle periods (`NaN`/zero traffic), `noDataState: OK` prevents spurious alerts.
+- **Controlled Latency Simulation:** Verified by sending `/api/menu?delayMs=1500` requests for 3 minutes, driving p95 latency to `~1.76s` and transitioning the alert state through `Pending` to `Firing`.
