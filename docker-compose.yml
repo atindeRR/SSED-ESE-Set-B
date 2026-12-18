@@ -1,0 +1,36 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: food-mysql
+    env_file:
+      - .env.example
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pchange-root-me"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    image: abhay936/food-ordering-backend:latest
+    container_name: food-backend
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/food?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: food
+      SPRING_DATASOURCE_PASSWORD: change-me
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build: ./frontend
+    image: abhay936/food-ordering-frontend:latest
+    container_name: food-frontend
+    depends_on:
+      - backend
+    ports:
+      - "4200:80"
