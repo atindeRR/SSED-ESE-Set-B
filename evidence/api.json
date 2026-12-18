@@ -1,0 +1,30 @@
+{
+  "menu": [
+    {
+      "price": 249,
+      "name": "Margherita Pizza",
+      "id": 1
+    },
+    {
+      "price": 129,
+      "name": "Veg Burger",
+      "id": 2
+    },
+    {
+      "price": 199,
+      "name": "Pasta Alfredo",
+      "id": 3
+    }
+  ],
+  "order": {
+    "items": [
+      {
+        "price": 129,
+        "name": "Veg Burger",
+        "id": 2
+      }
+    ],
+    "orderId": "FOOD-155ba7f7-2512-464f-a9c8-6083b75cd28e",
+    "message": "Demo order received"
+  }
+}

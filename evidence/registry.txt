@@ -1,0 +1,6 @@
+Name:      docker.io/sarthaksharma9456/food-frontend:set-b-v1
+MediaType: application/vnd.oci.image.index.v1+json
+Digest:    sha256:9e9c717aaf10d390a7534d4fd77b81e442329e84e151a43edf0b331a4ddfe821
+Name:      docker.io/sarthaksharma9456/food-backend:set-b-v1
+MediaType: application/vnd.oci.image.index.v1+json
+Digest:    sha256:a4e216af656267afe01eed2d758885bca2d62b9ab040a2e0a3af2d87b452977a
