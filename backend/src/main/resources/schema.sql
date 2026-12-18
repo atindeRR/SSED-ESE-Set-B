@@ -1,0 +1,17 @@
+CREATE TABLE IF NOT EXISTS menu_items (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(120) NOT NULL,
+    category VARCHAR(60) NOT NULL,
+    description VARCHAR(255) NOT NULL,
+    price INT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS orders (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    order_code VARCHAR(64) NOT NULL UNIQUE,
+    customer_name VARCHAR(120) NOT NULL,
+    items_json TEXT NOT NULL,
+    total_amount INT NOT NULL,
+    status VARCHAR(40) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

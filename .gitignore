@@ -1,0 +1,24 @@
+# Dependencies & build outputs
+node_modules/
+frontend/dist/
+frontend/.angular/
+backend/target/
+backend/build/
+*.jar
+*.war
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs & temp caches
+*.log
+npm-debug.log*
+.playwright/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
