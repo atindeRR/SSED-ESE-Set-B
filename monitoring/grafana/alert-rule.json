@@ -1,0 +1,205 @@
+{
+    "id":  1,
+    "uid":  "eg7mnb8i6ehvka",
+    "orgID":  1,
+    "folderUID":  "food-ordering-alerts",
+    "ruleGroup":  "food-ordering-latency-alerts",
+    "title":  "High p95 HTTP Response Latency (\u003e1s)",
+    "condition":  "C",
+    "data":  [
+                 {
+                     "refId":  "A",
+                     "queryType":  "",
+                     "relativeTimeRange":  {
+                                               "from":  300,
+                                               "to":  0
+                                           },
+                     "datasourceUid":  "prometheus-ds",
+                     "model":  {
+                                   "editorMode":  "code",
+                                   "expr":  "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))",
+                                   "instant":  true,
+                                   "intervalMs":  1000,
+                                   "maxDataPoints":  43200,
+                                   "range":  false,
+                                   "refId":  "A"
+                               }
+                 },
+                 {
+                     "refId":  "B",
+                     "queryType":  "",
+                     "relativeTimeRange":  {
+                                               "from":  300,
+                                               "to":  0
+                                           },
+                     "datasourceUid":  "prometheus-ds",
+                     "model":  {
+                                   "editorMode":  "code",
+                                   "expr":  "sum(rate(http_server_requests_seconds_count[5m]))",
+                                   "instant":  true,
+                                   "intervalMs":  1000,
+                                   "maxDataPoints":  43200,
+                                   "range":  false,
+                                   "refId":  "B"
+                               }
+                 },
+                 {
+                     "refId":  "A_val",
+                     "queryType":  "",
+                     "relativeTimeRange":  {
+                                               "from":  300,
+                                               "to":  0
+                                           },
+                     "datasourceUid":  "__expr__",
+                     "model":  {
+                                   "conditions":  [
+                                                      {
+                                                          "evaluator":  {
+                                                                            "params":  [
+
+                                                                                       ],
+                                                                            "type":  "gt"
+                                                                        },
+                                                          "operator":  {
+                                                                           "type":  "and"
+                                                                       },
+                                                          "query":  {
+                                                                        "params":  [
+                                                                                       "A_val"
+                                                                                   ]
+                                                                    },
+                                                          "reducer":  {
+                                                                          "params":  [
+
+                                                                                     ],
+                                                                          "type":  "last"
+                                                                      },
+                                                          "type":  "query"
+                                                      }
+                                                  ],
+                                   "datasource":  {
+                                                      "type":  "__expr__",
+                                                      "uid":  "__expr__"
+                                                  },
+                                   "expression":  "A",
+                                   "intervalMs":  1000,
+                                   "maxDataPoints":  43200,
+                                   "reducer":  "last",
+                                   "refId":  "A_val",
+                                   "settings":  {
+                                                    "mode":  "dropNN"
+                                                },
+                                   "type":  "reduce"
+                               }
+                 },
+                 {
+                     "refId":  "B_val",
+                     "queryType":  "",
+                     "relativeTimeRange":  {
+                                               "from":  300,
+                                               "to":  0
+                                           },
+                     "datasourceUid":  "__expr__",
+                     "model":  {
+                                   "conditions":  [
+                                                      {
+                                                          "evaluator":  {
+                                                                            "params":  [
+
+                                                                                       ],
+                                                                            "type":  "gt"
+                                                                        },
+                                                          "operator":  {
+                                                                           "type":  "and"
+                                                                       },
+                                                          "query":  {
+                                                                        "params":  [
+                                                                                       "B_val"
+                                                                                   ]
+                                                                    },
+                                                          "reducer":  {
+                                                                          "params":  [
+
+                                                                                     ],
+                                                                          "type":  "last"
+                                                                      },
+                                                          "type":  "query"
+                                                      }
+                                                  ],
+                                   "datasource":  {
+                                                      "type":  "__expr__",
+                                                      "uid":  "__expr__"
+                                                  },
+                                   "expression":  "B",
+                                   "intervalMs":  1000,
+                                   "maxDataPoints":  43200,
+                                   "reducer":  "last",
+                                   "refId":  "B_val",
+                                   "settings":  {
+                                                    "mode":  "dropNN"
+                                                },
+                                   "type":  "reduce"
+                               }
+                 },
+                 {
+                     "refId":  "C",
+                     "queryType":  "",
+                     "relativeTimeRange":  {
+                                               "from":  300,
+                                               "to":  0
+                                           },
+                     "datasourceUid":  "__expr__",
+                     "model":  {
+                                   "conditions":  [
+                                                      {
+                                                          "evaluator":  {
+                                                                            "params":  [
+
+                                                                                       ],
+                                                                            "type":  "gt"
+                                                                        },
+                                                          "operator":  {
+                                                                           "type":  "and"
+                                                                       },
+                                                          "query":  {
+                                                                        "params":  [
+                                                                                       "C"
+                                                                                   ]
+                                                                    },
+                                                          "reducer":  {
+                                                                          "params":  [
+
+                                                                                     ],
+                                                                          "type":  "last"
+                                                                      },
+                                                          "type":  "query"
+                                                      }
+                                                  ],
+                                   "datasource":  {
+                                                      "type":  "__expr__",
+                                                      "uid":  "__expr__"
+                                                  },
+                                   "expression":  "$A_val \u003e 1 \u0026\u0026 $B_val \u003e 0.01",
+                                   "intervalMs":  1000,
+                                   "maxDataPoints":  43200,
+                                   "refId":  "C",
+                                   "type":  "math"
+                               }
+                 }
+             ],
+    "updated":  "2026-12-18T08:23:04.123723287Z",
+    "noDataState":  "OK",
+    "execErrState":  "Error",
+    "for":  "2m",
+    "annotations":  {
+                        "description":  "The 95th percentile HTTP response latency for the Food Ordering backend exceeded 1 second with active traffic (\u003e0.01 req/s).",
+                        "summary":  "p95 HTTP latency exceeded 1s for 2 consecutive minutes"
+                    },
+    "labels":  {
+                   "service":  "food-ordering-backend",
+                   "severity":  "warning"
+               },
+    "isPaused":  false,
+    "notification_settings":  null,
+    "record":  null
+}
