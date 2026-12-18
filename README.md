@@ -208,3 +208,145 @@ Create one Grafana alert rule:
 
 ---
 
+# Solution Guide — Set B (Online Food Ordering System)
+
+## Implemented Components
+- **Frontend:** Angular 18 multi-stage Dockerfile (`node:22-alpine` build → `nginx:1.27-alpine` serve) with `/api/`, `/actuator/`, and `/health` proxy to backend Service.
+- **Backend:** Spring Boot 3.3.5 (Java 17) multi-stage Dockerfile (`maven:3.9.9-eclipse-temurin-17` → `eclipse-temurin:17-jre-alpine`), non-root runtime, MySQL datasource configured via environment variables, Actuator health + Prometheus metrics enabled.
+- **Database:** MySQL 8.0 Deployment + ClusterIP Service (`mysql:3306`) + PVC (`mysql-pvc`, 1Gi).
+- **Kubernetes (`k8s/`):** Namespace `food-ordering`, ConfigMap, Secret, PVC, Deployments/Services for MySQL/backend/frontend, NodePort 30080, Ingress `food-ordering.local`, requests/limits, liveness/readiness/startup probes using `/health`.
+- **Monitoring (`prometheus/`, `monitoring/`, `grafana/`):**
+  - Prometheus scrapes `backend.food-ordering.svc.cluster.local:8080/actuator/prometheus` (job `food-ordering-spring`).
+  - kube-state-metrics for backend pod readiness panel.
+  - Grafana auto-provisioned with datasource `Prometheus`, dashboard **Food Ordering Application Performance**, and alert rule **Online Food Ordering: p95 HTTP latency above 1s**.
+- **Helper scripts (`scripts/`):** `configure-images.sh`, `build-images.sh`, `deploy.sh`, `deploy-monitoring.sh`, `smoke-test.sh`, `verify-monitoring.sh`, `generate-traffic.sh`.
+- **Demo support in backend:** `GET /api/menu?delay=1500` (delay in ms, capped at 5000ms) and `GET /api/error-test` (returns 500) are provided for latency-alert and 5xx-panel demonstrations; normal endpoints are unchanged.
+
+## 1. Container Images
+The Kubernetes manifests are configured for Docker Hub user `gochistuff`:
+- `gochistuff/food-ordering-frontend:v1` — https://hub.docker.com/r/gochistuff/food-ordering-frontend
+- `gochistuff/food-ordering-backend:v1` — https://hub.docker.com/r/gochistuff/food-ordering-backend
+
+Image references can be updated with `bash scripts/configure-images.sh gochistuff` (optionally pass another Docker Hub username).
+
+## 2. Build and Push Images
+```bash
+docker login
+DOCKERHUB_USER=gochistuff PUSH=1 bash scripts/build-images.sh
+```
+Optional local verification without Kubernetes (uses `.env.example` defaults; `cp .env.example .env` to customize):
+```bash
+cp .env.example .env    # optional
+docker compose up -d --build
+# Frontend: http://localhost:8088
+# Backend:  http://localhost:8080
+docker compose down -v
+```
+
+## 3. Deploy on Kubernetes
+The solution was verified live on a Kind v1.31.0 cluster (`kind create cluster --name food-ordering`) and is compatible with Minikube. Game plan for Minikube:
+```bash
+minikube start --driver=docker --cpus=2 --memory=4096
+minikube addons enable ingress
+bash scripts/deploy.sh
+```
+For the verified Kind setup, the images were pushed to Docker Hub and loaded into the Kind node (or pulled directly by the cluster), then deployed with `bash scripts/deploy.sh`.
+Expected verification:
+```bash
+kubectl get pods -n food-ordering
+kubectl get svc,pvc,ingress -n food-ordering
+kubectl get pvc -n food-ordering              # mysql-pvc should be Bound
+kubectl describe deployment backend -n food-ordering
+```
+Application URLs:
+- NodePort (verified on Kind): `http://172.21.0.2:30080` (on Minikube: `http://$(minikube ip):30080`)
+- Ingress: `http://food-ordering.local` (add the node IP and `food-ordering.local` to `/etc/hosts`; requires ingress controller)
+- Port-forward fallback: `kubectl port-forward -n food-ordering svc/frontend 8080:80`
+
+Smoke test and demo traffic:
+```bash
+bash scripts/smoke-test.sh
+APP="http://172.21.0.2:30080"   # or http://$(minikube ip):30080
+bash scripts/generate-traffic.sh normal "$APP" 60
+```
+
+## 4. Deploy Monitoring Stack
+```bash
+bash scripts/deploy-monitoring.sh
+```
+- Prometheus: `http://172.21.0.2:30090` on the verified Kind cluster (Minikube: `http://$(minikube ip):30090`) — target `food-ordering-spring` must be `UP`.
+- Grafana: `http://172.21.0.2:30030` on the verified Kind cluster (Minikube: `http://$(minikube ip):30030`) — login `admin` / `admin`.
+- Dashboard folder `Food Ordering` → **Food Ordering Application Performance** (4 panels: HTTP Request Rate, 95th Percentile HTTP Response Latency, HTTP 5xx Response Rate, Backend Pods Ready).
+- Standalone dashboard export: `grafana/grafana-dashboard.json`.
+- Alert provisioning: `grafana/alerting-provisioning.yaml` (also ConfigMap `monitoring/07-grafana-alerting.yaml`).
+- One-shot Q2 verification (Prometheus target `UP`, three PromQL queries, Grafana dashboard/alert check):
+  ```bash
+  bash scripts/verify-monitoring.sh
+  ```
+
+## 5. PromQL Queries (Q2 Part A)
+1. HTTP request rate:
+   ```promql
+   sum(rate(http_server_requests_seconds_count[5m]))
+   ```
+   Per-second HTTP request rate over the last 5 minutes across all endpoints/statuses.
+
+2. 95th percentile HTTP response latency:
+   ```promql
+   histogram_quantile(
+     0.95,
+     sum by (le) (
+       rate(http_server_requests_seconds_bucket[5m])
+     )
+   )
+   ```
+   95% of HTTP requests completed at or below this latency (seconds), computed from Micrometer histogram buckets.
+
+3. HTTP 5xx response rate:
+   ```promql
+   sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))
+   ```
+   Per-second rate of HTTP responses with 5xx status over the last 5 minutes.
+
+## 6. Alert Rule (Q2 Part C)
+- Name: `Online Food Ordering: p95 HTTP latency above 1s`
+- Evaluation interval: `30s`; pending period: `2m`; no-data state: `OK` (avoids false alerts when traffic is zero).
+- Expression (PromQL):
+  ```promql
+  histogram_quantile(
+    0.95,
+    sum by (le) (
+      rate(http_server_requests_seconds_bucket[2m])
+    )
+  )
+  and
+  sum(rate(http_server_requests_seconds_count[2m])) > 0.01
+  ```
+- Threshold: `> 1` second. The `and ... > 0.01` clause is the minimum-traffic gate (> 0.01 req/s).
+
+### Controlled alert demonstration
+Generate slow requests (~1.5s each) for at least 3 minutes so the condition holds for the 2-minute pending period:
+```bash
+APP="http://172.21.0.2:30080"   # or http://$(minikube ip):30080
+bash scripts/generate-traffic.sh slow "$APP" 150
+```
+In Grafana → Alerting → Alert rules, observe the rule move Normal → Pending → Firing; take a screenshot of the rule configuration and evaluation state. Stop the loop and wait ~2 minutes for it to return to Normal. When traffic is idle, the `No Data = OK` state plus the `> 0.01 req/s` traffic gate keep the rule from firing falsely.
+For the 5xx panel:
+```bash
+bash scripts/generate-traffic.sh errors "$APP" 20
+```
+
+## 7. Configuration Files
+- `k8s/01-configmap.yaml`: `DB_HOST=mysql`, `DB_NAME=food`, `DB_PORT=3306`, `SERVER_PORT=8080`, `SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/food?allowPublicKeyRetrieval=true&useSSL=false`.
+- `k8s/02-secret.yaml`: MySQL and Spring datasource credentials (`food` / `foodpass`, root password `rootpass`).
+- `backend/src/main/resources/application.properties`: actuator exposure (`health,info,prometheus`), Prometheus export, HTTP server histogram buckets enabled (`management.metrics.distribution.percentiles-histogram.http.server.requests=true`), environment-based datasource settings.
+
+## 8. Evidence and Screenshots
+All required evidence is captured in [`EVIDENCE.md`](EVIDENCE.md) and [`screenshots/`](screenshots/):
+- **Q1:** `q1-frontend-menu.png` (menu loaded through nginx/NodePort), `q1-demo-order.png` (successful demo order `FOOD-1797585727057`).
+- **Q2:** `q2-prometheus-target.png` (scrape target UP), `q2-promql-query1.png`, `q2-promql-query2.png`, `q2-promql-query3.png` (three PromQL queries), `q2-grafana-dashboard.png` (all 4 panels populated), `q2-alert-rule.png` (rule Firing with p95 = 1.74423s during controlled slow traffic).
+- **Cluster outputs and verification log:** `kubectl get pods,svc,pvc,ingress -n food-ordering`, Prometheus target status, PromQL results, Grafana dashboard/rule provisioning, and alert state transitions are recorded in `EVIDENCE.md`.
+- **Dashboard export:** `grafana/grafana-dashboard.json` (title **Food Ordering Application Performance**).
+
+The solution was verified end-to-end on a live Kind v1.31.0 cluster and with Docker Compose; see [`EVIDENCE.md`](EVIDENCE.md) for details.
+
