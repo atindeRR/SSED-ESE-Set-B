@@ -1,0 +1,45 @@
+rule_files:
+  - /tmp/food-ordering-alert-simulation.rules.yaml
+evaluation_interval: 30s
+tests:
+  - interval: 30s
+    input_series:
+      - series: 'http_server_requests_seconds_count{uri="/api/menu",status="200"}'
+        values: '0+50x6'
+      - series: 'http_server_requests_seconds_bucket{uri="/api/menu",le="0.5"}'
+        values: '0+0x6'
+      - series: 'http_server_requests_seconds_bucket{uri="/api/menu",le="1"}'
+        values: '0+0x6'
+      - series: 'http_server_requests_seconds_bucket{uri="/api/menu",le="2"}'
+        values: '0+50x6'
+      - series: 'http_server_requests_seconds_bucket{uri="/api/menu",le="+Inf"}'
+        values: '0+50x6'
+    alert_rule_test:
+      - eval_time: 2m
+        alertname: FoodOrderingApiHighP95Latency
+        exp_alerts: []
+      - eval_time: 2m30s
+        alertname: FoodOrderingApiHighP95Latency
+        exp_alerts:
+          - exp_labels:
+              application: food-ordering
+              severity: warning
+            exp_annotations:
+              summary: Food Ordering API p95 latency exceeds 1 second
+              description: The p95 of /api requests exceeded 1 second for 2 minutes with more than 0.1 API requests per second over 5 minutes.
+  - interval: 30s
+    input_series:
+      - series: 'http_server_requests_seconds_count{uri="/api/menu",status="200"}'
+        values: '0+1x6'
+      - series: 'http_server_requests_seconds_bucket{uri="/api/menu",le="0.5"}'
+        values: '0+0x6'
+      - series: 'http_server_requests_seconds_bucket{uri="/api/menu",le="1"}'
+        values: '0+0x6'
+      - series: 'http_server_requests_seconds_bucket{uri="/api/menu",le="2"}'
+        values: '0+1x6'
+      - series: 'http_server_requests_seconds_bucket{uri="/api/menu",le="+Inf"}'
+        values: '0+1x6'
+    alert_rule_test:
+      - eval_time: 3m
+        alertname: FoodOrderingApiHighP95Latency
+        exp_alerts: []

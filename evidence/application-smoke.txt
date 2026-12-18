@@ -1,0 +1,7 @@
+Captured: 2026-12-18T10:06:14Z
+GET /api/menu HTTP 200
+POST /api/orders HTTP 200
+GET /health HTTP 200
+GET /actuator/prometheus HTTP 200
+http_server_requests_seconds_bucket series: 345
+Routing: frontend service /api/* reverse-proxy to backend service

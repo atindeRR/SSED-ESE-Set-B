@@ -1,0 +1,22 @@
+groups:
+  - name: food-ordering-alert-simulation
+    rules:
+      - alert: FoodOrderingApiHighP95Latency
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum by (le) (
+              rate(http_server_requests_seconds_bucket{uri=~"/api/.*"}[5m])
+            )
+          )
+          and
+          (
+            sum(rate(http_server_requests_seconds_count{uri=~"/api/.*"}[5m])) > 0.1
+          )
+        for: 2m
+        labels:
+          application: food-ordering
+          severity: warning
+        annotations:
+          summary: Food Ordering API p95 latency exceeds 1 second
+          description: The p95 of /api requests exceeded 1 second for 2 minutes with more than 0.1 API requests per second over 5 minutes.

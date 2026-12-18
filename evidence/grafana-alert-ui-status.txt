@@ -1,0 +1,5 @@
+Captured: 2026-12-18T10:06:13Z
+Observed at Grafana Alerting > Alert rules.
+Rule group: Food Ordering / food-ordering
+Evaluation interval: 30s
+Visible state: 1 rule, 1 normal

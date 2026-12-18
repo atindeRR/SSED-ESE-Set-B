@@ -1,0 +1,12 @@
+{
+  "captured_utc": "2026-12-18T10:06:14.183291+00:00",
+  "targets": [
+    {
+      "scrapePool": "food-ordering-backend",
+      "scrapeUrl": "http://backend.food-ordering.svc.cluster.local:8080/actuator/prometheus",
+      "health": "up",
+      "lastScrape": "2026-12-18T10:06:08.985400475Z",
+      "lastError": ""
+    }
+  ]
+}

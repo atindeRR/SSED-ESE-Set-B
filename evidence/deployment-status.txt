@@ -1,0 +1,31 @@
+Captured: 2026-12-18T10:06:13Z
+Context: docker-desktop
+
+Q1 deployments, Pods, and Services:
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                         SELECTOR
+deployment.apps/backend    1/1     1            1           29m   backend      prajwalpathak27/food-ordering-backend:1.0.0    app=backend
+deployment.apps/frontend   1/1     1            1           29m   frontend     prajwalpathak27/food-ordering-frontend:1.0.0   app=frontend
+deployment.apps/mysql      1/1     1            1           29m   mysql        mysql:8.4                                      app=mysql
+
+NAME                            READY   STATUS    RESTARTS   AGE   IP           NODE                    NOMINATED NODE   READINESS GATES
+pod/backend-5c57cff478-tjrlt    1/1     Running   0          20m   10.244.0.9   desktop-control-plane   <none>           <none>
+pod/frontend-8445fd5cf7-lsbzs   1/1     Running   0          29m   10.244.0.7   desktop-control-plane   <none>           <none>
+pod/mysql-796657c8f8-r8g4p      1/1     Running   0          29m   10.244.0.8   desktop-control-plane   <none>           <none>
+
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE   SELECTOR
+service/backend    ClusterIP   10.96.135.2     <none>        8080/TCP       29m   app=backend
+service/frontend   NodePort    10.96.116.167   <none>        80:30080/TCP   29m   app=frontend
+service/mysql      ClusterIP   10.96.201.197   <none>        3306/TCP       29m   app=mysql
+
+Q2 deployments, Pods, and Services:
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                    SELECTOR
+deployment.apps/grafana      1/1     1            1           18m   grafana      grafana/grafana:12.4.0    app=grafana
+deployment.apps/prometheus   1/1     1            1           18m   prometheus   prom/prometheus:v3.17.0   app=prometheus
+
+NAME                              READY   STATUS    RESTARTS   AGE   IP            NODE                    NOMINATED NODE   READINESS GATES
+pod/grafana-59686b75d-ft84d       1/1     Running   0          18m   10.244.0.11   desktop-control-plane   <none>           <none>
+pod/prometheus-5499d54c48-zhkgr   1/1     Running   0          18m   10.244.0.10   desktop-control-plane   <none>           <none>
+
+NAME                 TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)          AGE   SELECTOR
+service/grafana      NodePort    10.96.217.98   <none>        3000:30030/TCP   18m   app=grafana
+service/prometheus   ClusterIP   10.96.17.210   <none>        9090/TCP         18m   app=prometheus

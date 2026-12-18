@@ -1,0 +1,4 @@
+Captured: 2026-12-18T10:06:13Z
+
+NAME        STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+mysql-pvc   Bound    pvc-0a6a7032-783c-4d5e-956d-4e59e3ae1c3a   1Gi        RWO            standard       <unset>                 29m

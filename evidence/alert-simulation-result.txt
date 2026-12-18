@@ -1,0 +1,2 @@
+Processing test file: /tmp/food-ordering-alert-simulation.test.yaml
+  SUCCESS
