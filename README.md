@@ -51,4 +51,4 @@ Alert condition: maximum observed latency above 1 second, pending for 2 minutes,
 - Demo order: `POST /api/orders`
 
 ## Author
-Mahim Bhat
+Mahima Bhat
