@@ -1,0 +1,51 @@
+namespace/food-ordering created
+configmap/food-config created
+secret/food-credentials created
+persistentvolumeclaim/mysql-data created
+deployment.apps/mysql created
+service/mysql created
+configmap/prometheus-config created
+configmap/grafana-ds created
+configmap/grafana-provider created
+configmap/grafana-alert created
+configmap/grafana-panels created
+serviceaccount/kube-state-metrics created
+role.rbac.authorization.k8s.io/read-pods created
+rolebinding.rbac.authorization.k8s.io/metrics-read-pods created
+deployment.apps/kube-state-metrics created
+service/kube-state-metrics created
+deployment.apps/prometheus created
+service/prometheus created
+deployment.apps/grafana created
+service/grafana created
+Waiting for deployment "mysql" rollout to finish: 0 of 1 updated replicas are available...
+deployment "mysql" successfully rolled out
+deployment.apps/backend created
+service/backend created
+deployment.apps/frontend created
+service/frontend created
+Waiting for deployment "backend" rollout to finish: 0 of 1 updated replicas are available...
+deployment "backend" successfully rolled out
+deployment "frontend" successfully rolled out
+deployment "prometheus" successfully rolled out
+deployment "grafana" successfully rolled out
+deployment "kube-state-metrics" successfully rolled out
+NAME                                      READY   STATUS    RESTARTS   AGE
+pod/backend-844bd94755-8jf5p              1/1     Running   0          7s
+pod/frontend-57d65b4c89-98rfv             1/1     Running   0          7s
+pod/frontend-57d65b4c89-nb8ww             1/1     Running   0          7s
+pod/grafana-66d8fb79c9-sx5pq              1/1     Running   0          37s
+pod/kube-state-metrics-7d6488c88d-xlw28   1/1     Running   0          37s
+pod/mysql-6bc89bc95c-gvfwd                1/1     Running   0          38s
+pod/prometheus-5894dd8c58-gkrtm           1/1     Running   0          37s
+
+NAME                         TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+service/backend              ClusterIP   10.96.209.219   <none>        8080/TCP       7s
+service/frontend             NodePort    10.96.103.188   <none>        80:30080/TCP   7s
+service/grafana              ClusterIP   10.96.126.230   <none>        3000/TCP       37s
+service/kube-state-metrics   ClusterIP   10.96.1.116     <none>        8080/TCP       37s
+service/mysql                ClusterIP   10.96.19.200    <none>        3306/TCP       38s
+service/prometheus           ClusterIP   10.96.148.224   <none>        9090/TCP       37s
+
+NAME                               STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/mysql-data   Bound    pvc-f1506526-2bfc-473b-a3a6-7f7a064cd561   1Gi        RWO            standard       <unset>                 38s

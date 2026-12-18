@@ -1,0 +1,2 @@
+Before replacement
+mysql-6bc89bc95c-gvfwd
