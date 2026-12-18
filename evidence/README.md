@@ -1,4 +1,4 @@
-﻿# Genuine examination evidence
+# Genuine examination evidence
 
 All logs, metric results and screenshots in this directory came from execution
 against the local food-exam Kind cluster. Credentials and kubeconfig are excluded.
@@ -10,6 +10,7 @@ against the local food-exam Kind cluster. Credentials and kubeconfig are exclude
 | Image tags and IDs | images.txt |
 | Both registry pushes and digests | registry-push.txt |
 | Remote registry manifests | frontend-registry.txt, backend-registry.txt |
+| Anonymous public registry access | frontend-public-manifest.json, backend-public-manifest.json (captured using a clean Docker configuration with no registry login) |
 | Running Pods, Deployments, Services, PVC | kubernetes.txt, kubernetes-final.txt |
 | MySQL PVC persistence after Pod replacement | mysql-persistence.txt (different Pod UIDs, same retained row) |
 | Frontend menu accessible | frontend-menu.png |

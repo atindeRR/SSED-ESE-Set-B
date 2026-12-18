@@ -154,8 +154,8 @@ in evidence/. Git push and examiner PR are verified. Moodle submission remains w
 |---|---|---|
 | E1 | kube-prometheus-stack OR manual Prometheus/Grafana | Manual standard manifests/provisioning |
 | E2 | In-cluster backend Service or documented in-cluster target | Fully qualified backend Service DNS |
-| E3 | Equivalent working metric names allowed if documented | Original metric names retained pending inspection |
-| E4 | Readiness exporter optional if unavailable; document absence | Deploy kube-state-metrics for required fourth panel |
+| E3 | Equivalent working metric names allowed if documented | Verified: actual counter/bucket names match the paper; see evidence/metrics.txt and queries.json |
+| E4 | Readiness exporter optional if unavailable; document absence | Verified: namespace-scoped kube-state-metrics and one Ready backend Pod in panel four |
 | E5 | HPA is not required | No HPA requirement added |
 | E6 | Default StorageClass; document missing provisioning fairly | PVC omits storageClassName |
 | E7 | Working verifiable configuration, not file presence | Implementation and runtime statuses kept separate |
