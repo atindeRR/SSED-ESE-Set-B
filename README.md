@@ -412,3 +412,5 @@ Create one Grafana alert rule:
 5. HPA is not required in this Set B paper.
 6. Use the cluster's default StorageClass for PVC provisioning where available. If dynamic provisioning is unavailable, assess the PVC manifest and documented storage limitation fairly.
 7. Award marks for working, verifiable configurations rather than the mere presence of YAML files.
+
+> **Final note on the run environment:** Docker Desktop Kubernetes (kubeadm) did not finish starting within the exam time because of the network and disk problems described above. The Kubernetes manifests in `k8s/` and `monitoring/` are complete. The application, Prometheus, Grafana and the alert were demonstrated with the same images as plain Docker containers on a user-defined network (`food-net`), using network aliases that match the Kubernetes Service DNS names (`backend.food-ordering.svc.cluster.local`, `prometheus.monitoring.svc.cluster.local`). The screenshots in `screenshots/` show this run.
