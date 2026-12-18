@@ -1,0 +1,98 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: food-backend
+  namespace: food-ordering
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: food-backend
+
+  template:
+    metadata:
+      labels:
+        app: food-backend
+
+    spec:
+      containers:
+
+        - name: backend
+          image: hemangsingh/food-backend:latest
+
+          ports:
+            - containerPort: 8080
+
+          env:
+
+            - name: SPRING_DATASOURCE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: food-config
+                  key: SPRING_DATASOURCE_URL
+
+            - name: SPRING_DATASOURCE_USERNAME
+              valueFrom:
+                configMapKeyRef:
+                  name: food-config
+                  key: SPRING_DATASOURCE_USERNAME
+
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: food-secret
+                  key: MYSQL_PASSWORD
+
+
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8080
+
+            initialDelaySeconds: 20
+            periodSeconds: 10
+
+
+          livenessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8080
+
+            initialDelaySeconds: 40
+            periodSeconds: 20
+
+
+          resources:
+
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+
+
+
+---
+
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: food-backend
+  namespace: food-ordering
+
+
+spec:
+
+  selector:
+    app: food-backend
+
+  ports:
+
+    - port: 8080
+      targetPort: 8080

@@ -1,0 +1,25 @@
+# Kubernetes secrets
+k8s/02-secret.yaml
+
+# Environment files
+.env
+*.env
+
+# Node
+node_modules/
+frontend/node_modules/
+
+# Java build
+target/
+backend/target/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
