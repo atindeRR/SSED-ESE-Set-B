@@ -93,11 +93,12 @@ One indicates a successful service scrape. Zero indicates failure. This is a ser
 
 Sign in at http://localhost:3000/d/campus with admin and GF_SECURITY_ADMIN_PASSWORD from the Secret. The dashboard export is grafana/dashboard.json. Monitoring history is ephemeral.
 
-Under Alerting > Alert rules, inspect Food > Campus API. The rule evaluates every 15 seconds and requires p95 above one second continuously for two minutes. Below one request per second the expression returns zero. For an isolated simulation, temporarily replace the entire expr value in grafana/alert.yaml with vector(1.5), apply with kubectl apply -k . and wait for Grafana to restart. Reconnect the forward and capture Pending then Firing after two minutes. Restore the original expression, reapply and confirm Normal. Label simulation screenshots.
+Under Alerting > Alert rules, inspect Food > Campus API. The rule evaluates every 30 seconds and requires p95 above one second continuously for two minutes. Below one request per second the expression returns zero. For an isolated simulation, temporarily replace the entire expr value in grafana/alert.yaml with vector(1.5), apply with kubectl apply -k . and wait for Grafana to restart. Reconnect the forward and capture Pending then Firing after two minutes. Restore the original expression, reapply and confirm Normal. Label simulation screenshots.
 
 ## Submission checklist
 
 Capture ready pods, services, bound storage, menu and order confirmation, metrics, target UP, each query, dashboard and alert states. Include the real registry links, fork URL, PR URL, name, roll number and reachable deployment details. Localhost URLs require port forwarding. Submit the project and evidence on Moodle.
 
 For a local application-only check use Copy-Item .env.example .env on first run and docker compose up --build. Stop port forwards first.
+
 

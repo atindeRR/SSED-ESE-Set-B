@@ -3,7 +3,7 @@ groups:
 - orgId: 1
   name: Campus API
   folder: Food
-  interval: 15s
+  interval: 30s
   rules:
   - uid: campus-latency
     title: HTTP p95 exceeds one second with active traffic
@@ -29,5 +29,6 @@ groups:
         refId: B
         datasource: {type: __expr__, uid: __expr__}
         type: math
-        expression: "$$A > 1"
+        expression: "$A > 1"
+
 
