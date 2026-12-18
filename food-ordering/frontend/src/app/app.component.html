@@ -1,0 +1,67 @@
+<header class="top">
+  <h1>🍽️ Online Food Ordering</h1>
+  <span class="badge">Cart: {{ cartCount }}</span>
+</header>
+
+<div class="banner ok" *ngIf="lastOrder">
+  ✅ Order #{{ lastOrder.id }} placed for {{ lastOrder.customerName }} — total ₹{{ lastOrder.total | number:'1.2-2' }}
+  ({{ lastOrder.status }})
+  <button class="link" (click)="dismissConfirmation()">dismiss</button>
+</div>
+<div class="banner err" *ngIf="error">⚠️ {{ error }}</div>
+
+<main class="layout">
+  <section class="menu">
+    <div class="chips">
+      <button *ngFor="let c of categories" [class.active]="c === selectedCategory" (click)="selectedCategory = c">
+        {{ c }}
+      </button>
+    </div>
+
+    <p *ngIf="loading">Loading menu…</p>
+
+    <div class="grid">
+      <article class="card" *ngFor="let m of visibleMenu">
+        <div class="emoji">{{ m.emoji }}</div>
+        <h3>{{ m.name }}</h3>
+        <p class="desc">{{ m.description }}</p>
+        <div class="row">
+          <strong>₹{{ m.price | number:'1.2-2' }}</strong>
+          <div class="qty">
+            <button (click)="remove(m)" [disabled]="qty(m.id) === 0">−</button>
+            <span>{{ qty(m.id) }}</span>
+            <button (click)="add(m)">+</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <aside class="side">
+    <h2>Your Order</h2>
+    <p *ngIf="cartLines.length === 0" class="muted">Cart is empty. Add something tasty!</p>
+    <ul>
+      <li *ngFor="let l of cartLines">
+        <span>{{ l.item.name }} × {{ l.qty }}</span>
+        <span>₹{{ l.item.price * l.qty | number:'1.2-2' }}</span>
+      </li>
+    </ul>
+    <div class="total">Total: ₹{{ total | number:'1.2-2' }}</div>
+
+    <input placeholder="Your name *" [(ngModel)]="customerName" name="customerName">
+    <input placeholder="Phone" [(ngModel)]="phone" name="phone">
+    <textarea placeholder="Delivery address" [(ngModel)]="address" name="address" rows="2"></textarea>
+    <button class="primary" [disabled]="!canOrder" (click)="placeOrder()">
+      {{ placing ? 'Placing…' : 'Place Demo Order' }}
+    </button>
+
+    <h2>Recent Orders</h2>
+    <p *ngIf="orders.length === 0" class="muted">No orders yet.</p>
+    <ul class="orders">
+      <li *ngFor="let o of orders">
+        <div><strong>#{{ o.id }}</strong> {{ o.customerName }} — ₹{{ o.total | number:'1.2-2' }}</div>
+        <small>{{ o.items.length }} item(s) · {{ o.status }}</small>
+      </li>
+    </ul>
+  </aside>
+</main>

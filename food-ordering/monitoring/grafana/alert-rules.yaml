@@ -1,0 +1,48 @@
+apiVersion: 1
+groups:
+  - orgId: 1
+    name: food-ordering-latency
+    folder: Food Ordering
+    interval: 1m                       # evaluation interval
+    rules:
+      - uid: food-p95-latency-high
+        title: Food Ordering - P95 latency above 1s
+        condition: C
+        for: 2m                        # must stay above threshold for 2 consecutive minutes
+        noDataState: OK                # no traffic => no data => no false alert
+        execErrState: Error
+        annotations:
+          summary: "95th percentile HTTP latency has been above 1 second for 2 minutes"
+          description: "p95 latency is {{ $values.B.Value }}s. The rule only evaluates when the backend receives more than 0.05 requests/second."
+        labels:
+          severity: warning
+          app: food-ordering
+        data:
+          - refId: A
+            relativeTimeRange: { from: 600, to: 0 }
+            datasourceUid: prometheus
+            model:
+              refId: A
+              instant: true
+              editorMode: code
+              expr: |
+                histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{job="food-ordering-backend"}[2m])))
+                and on()
+                (sum(rate(http_server_requests_seconds_count{job="food-ordering-backend"}[2m])) > 0.05)
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              refId: B
+              type: reduce
+              expression: A
+              reducer: last
+              datasource: { type: __expr__, uid: __expr__ }
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              datasource: { type: __expr__, uid: __expr__ }
+              conditions:
+                - evaluator: { type: gt, params: [1] }

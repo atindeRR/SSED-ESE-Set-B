@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: food-config
+  namespace: food-ordering
+data:
+  DB_HOST: mysql            # Kubernetes Service DNS name of MySQL
+  DB_PORT: "3306"
+  DB_NAME: foodordering
+  APP_PORT: "8080"
