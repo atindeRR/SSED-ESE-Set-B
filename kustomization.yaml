@@ -1,0 +1,10 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: food-ordering
+resources:
+- k8s/08-monitoring.yaml
+configMapGenerator:
+- name: prometheus-config
+  files: [prometheus/prometheus.yml]
+- name: grafana-config
+  files: [grafana/source.yaml, grafana/provider.yaml, grafana/alert.yaml, grafana/dashboard.json]

@@ -1,0 +1,16 @@
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/backend-674757885b-c4kwl      1/1     Running   0          116s
+pod/frontend-7d865dcb56-hkqb4     1/1     Running   0          89s
+pod/grafana-7d9857b7f8-s4vkq      1/1     Running   0          69s
+pod/mysql-76c6b9549-8sfc2         1/1     Running   0          4m38s
+pod/prometheus-7d477d968d-gvvrv   1/1     Running   0          2m17s
+
+NAME                 TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
+service/backend      ClusterIP   10.100.20.170    <none>        8080/TCP       116s
+service/frontend     NodePort    10.102.207.205   <none>        80:30185/TCP   89s
+service/grafana      ClusterIP   10.97.110.155    <none>        3000/TCP       2m17s
+service/mysql        ClusterIP   10.101.203.205   <none>        3306/TCP       4m38s
+service/prometheus   ClusterIP   10.99.134.134    <none>        9090/TCP       2m17s
+
+NAME                               STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/mysql-data   Bound    pvc-bd6bfef0-3156-44f6-a0d9-29e48ef9abe9   1Gi        RWO            hostpath       <unset>                 4m38s

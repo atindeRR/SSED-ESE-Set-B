@@ -1,0 +1,65 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: prometheus}
+spec:
+  selector:
+    matchLabels: {app: prometheus}
+  template:
+    metadata:
+      labels: {app: prometheus}
+    spec:
+      containers:
+      - name: prometheus
+        image: prom/prometheus:v3.2.1
+        readinessProbe:
+          httpGet: {path: /-/ready, port: 9090}
+
+        volumeMounts:
+        - {name: config, subPath: prometheus.yml, mountPath: /etc/prometheus/prometheus.yml}
+      volumes:
+      - name: config
+        configMap: {name: prometheus-config}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: prometheus}
+spec:
+  selector: {app: prometheus}
+  ports: [{port: 9090}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: grafana}
+spec:
+  selector:
+    matchLabels: {app: grafana}
+  template:
+    metadata:
+      labels: {app: grafana}
+    spec:
+      containers:
+      - name: grafana
+        image: grafana/grafana:11.6.0
+        readinessProbe:
+          httpGet: {path: /api/health, port: 3000}
+        env:
+        - {name: GF_AUTH_ANONYMOUS_ENABLED, value: "true"}
+        - {name: GF_AUTH_ANONYMOUS_ORG_ROLE, value: Viewer}
+        - name: GF_SECURITY_ADMIN_PASSWORD
+          valueFrom:
+            secretKeyRef: {name: grafana-admin, key: password}
+        volumeMounts:
+        - {name: config, subPath: source.yaml, mountPath: /etc/grafana/provisioning/datasources/source.yaml}
+        - {name: config, subPath: provider.yaml, mountPath: /etc/grafana/provisioning/dashboards/provider.yaml}
+        - {name: config, subPath: alert.yaml, mountPath: /etc/grafana/provisioning/alerting/alert.yaml}
+        - {name: config, subPath: dashboard.json, mountPath: /var/lib/grafana/dashboards/dashboard.json}
+      volumes:
+      - name: config
+        configMap: {name: grafana-config}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: grafana}
+spec:
+  selector: {app: grafana}
+  ports: [{port: 3000}]
