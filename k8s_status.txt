@@ -1,0 +1,39 @@
+NAME                              READY   STATUS    RESTARTS        AGE
+pod/backend-64969cfbd-bq7bf       1/1     Running   4 (5m17s ago)   36m
+pod/frontend-5b6487d679-7pw6s     1/1     Running   0               40m
+pod/grafana-7cd8ff4df6-67xsh      1/1     Running   0               15m
+pod/mysql-c4c6f7-p22mr            1/1     Running   0               76m
+pod/prometheus-85d65cbb78-tc2xc   1/1     Running   0               15m
+
+NAME                         TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE
+service/backend-service      ClusterIP   10.99.240.119    <none>        8080/TCP         76m
+service/frontend-service     NodePort    10.104.167.183   <none>        80:30080/TCP     76m
+service/grafana-service      NodePort    10.96.81.66      <none>        3000:30300/TCP   30m
+service/mysql-service        ClusterIP   10.104.171.228   <none>        3306/TCP         76m
+service/prometheus-service   NodePort    10.110.123.133   <none>        9090:30090/TCP   30m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/backend      1/1     1            1           76m
+deployment.apps/frontend     1/1     1            1           76m
+deployment.apps/grafana      1/1     1            1           30m
+deployment.apps/mysql        1/1     1            1           76m
+deployment.apps/prometheus   1/1     1            1           30m
+
+NAME                                    DESIRED   CURRENT   READY   AGE
+replicaset.apps/backend-64969cfbd       1         1         1       36m
+replicaset.apps/backend-65d8474564      0         0         0       76m
+replicaset.apps/frontend-5b6487d679     1         1         1       40m
+replicaset.apps/frontend-85f5bdc7d5     0         0         0       76m
+replicaset.apps/frontend-985448798      0         0         0       65m
+replicaset.apps/grafana-5ff7df756d      0         0         0       30m
+replicaset.apps/grafana-7cd8ff4df6      1         1         1       15m
+replicaset.apps/mysql-c4c6f7            1         1         1       76m
+replicaset.apps/prometheus-5f7d75f5c8   0         0         0       30m
+replicaset.apps/prometheus-68c5988cf4   0         0         0       22m
+replicaset.apps/prometheus-85d65cbb78   1         1         1       15m
+
+NAME                              STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/mysql-pvc   Bound    pvc-0b164395-24e3-4ff6-9885-5f43013b1585   1Gi        RWO            hostpath       <unset>                 76m
+
+NAME                                              CLASS    HOSTS   ADDRESS   PORTS   AGE
+ingress.networking.k8s.io/food-ordering-ingress   <none>   *                 80      76m
