@@ -1,3 +1,17 @@
-body{margin:0;background:#fff7ed;color:#292524;font:16px system-ui}main{max-width:900px;margin:32px auto;padding:24px}
-header{background:#9a3412;color:white;padding:24px;border-radius:16px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:24px}
-article{background:white;padding:20px;border-radius:12px;border:1px solid #fed7aa}button{display:block;margin-top:16px;background:#ea580c;color:white;border:0;padding:10px;border-radius:8px}
+body { margin:0; background:#fcf9f3; color:#25372e; font:16px system-ui,sans-serif }
+main { max-width:960px; margin:auto; padding:24px }
+header { display:flex; align-items:center; justify-content:space-between; padding-bottom:20px; border-bottom:1px solid #d7d9ce }
+header strong { font: bold 26px Georgia,serif; color:#a4391b }
+header span { background:#f9e3cd; color:#73331c; padding:6px 12px; border-radius:18px; font-size:14px }
+h1 { font: bold clamp(36px,5vw,54px) Georgia,serif; margin:40px 0 0; letter-spacing:-1px }
+p { margin:10px 0 28px; color:#525e55 }
+section { display:grid; grid-template-columns:repeat(auto-fit,minmax(225px,1fr)); gap:20px }
+article { background:white; padding:20px; border-radius:18px; border:1px solid #deddd3 }
+article div { font-size:70px; text-align:center; padding:14px; background:#ffedd4; border-radius:10px }
+article:nth-child(2) div { background:#e6eed9 }
+article:nth-child(3) div { background:#fee3d9 }
+h2 { font-size:20px; margin:18px 0 6px }
+button { display:block; margin-top:20px; width:100%; background:#a4391b; color:white; font:600 15px system-ui; border:0; padding:12px; border-radius:9px; cursor:pointer }
+button:hover { background:#812b14 }
+button:disabled { opacity:0.6 }
+[role=status] { background:#e3efdf; color:#204b30; margin-top:24px; padding:16px; border-radius:10px; overflow-wrap:anywhere }

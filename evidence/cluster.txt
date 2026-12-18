@@ -1,0 +1,32 @@
+$ kubectl -n food-ordering get pods
+NAME                          READY   STATUS    RESTARTS   AGE
+backend-5bf4f47895-mrt76      1/1     Running   0          3m49s
+frontend-d9b99d564-v56wf      1/1     Running   0          3m49s
+grafana-7c7499f48c-9drmj      1/1     Running   0          2m36s
+mysql-546796c7cf-vwjlw        1/1     Running   0          9s
+prometheus-647cc7f9c6-54mnj   1/1     Running   0          10m
+
+$ kubectl -n food-ordering get svc
+NAME         TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
+backend      ClusterIP   10.107.156.129   <none>        8080/TCP       3m50s
+frontend     NodePort    10.108.192.206   <none>        80:30180/TCP   3m50s
+grafana      ClusterIP   10.111.11.128    <none>        3000/TCP       10m
+mysql        ClusterIP   10.107.250.184   <none>        3306/TCP       11m
+prometheus   ClusterIP   10.111.101.73    <none>        9090/TCP       10m
+
+$ kubectl -n food-ordering get pvc
+NAME         STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+mysql-data   Bound    pvc-04b0e0f2-d61f-4580-9a7a-2f61d3be2c55   1Gi        RWO            standard       <unset>                 11m
+
+$ kubectl -n food-ordering get deployment
+NAME         READY   UP-TO-DATE   AVAILABLE   AGE
+backend      1/1     1            1           3m51s
+frontend     1/1     1            1           3m50s
+grafana      1/1     1            1           10m
+mysql        1/1     1            1           11m
+prometheus   1/1     1            1           10m
+
+$ kubectl -n food-ordering get secret food-credentials grafana-admin
+NAME               TYPE     DATA   AGE
+food-credentials   Opaque   3      11m
+grafana-admin      Opaque   1      10m

@@ -1,0 +1,24 @@
+{
+  "url": "http://127.0.0.1:18080/api/orders",
+  "status": 201,
+  "request": {
+    "items": [
+      {
+        "id": 1,
+        "name": "Margherita Pizza",
+        "price": 249
+      }
+    ]
+  },
+  "response": {
+    "message": "Demo order received",
+    "orderId": "FOOD-7c2dd807-66d7-47b6-9aea-f2f9e1e35ae5",
+    "items": [
+      {
+        "id": 1,
+        "name": "Margherita Pizza",
+        "price": 249
+      }
+    ]
+  }
+}

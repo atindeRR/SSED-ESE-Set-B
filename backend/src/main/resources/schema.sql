@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS demo_orders (
+    order_id VARCHAR(41) PRIMARY KEY,
+    items JSON NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

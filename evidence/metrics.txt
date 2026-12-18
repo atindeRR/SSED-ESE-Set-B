@@ -1,0 +1,12 @@
+GET http://127.0.0.1:18081/actuator/prometheus
+HTTP 200  |  Selected menu samples from the response
+
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/api/menu",le="0.1"} 162
+
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/api/menu",le="0.5"} 162
+
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/api/menu",le="1.0"} 162
+
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/api/menu",le="+Inf"} 162
+
+http_server_requests_seconds_count{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/api/menu"} 162

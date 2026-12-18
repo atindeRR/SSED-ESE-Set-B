@@ -1,0 +1,24 @@
+$ docker build -t vishalprajapati214/food-ui:set-b-v1 frontend
+#14 13.19 Output location: /src/dist/food-ui
+#16 exporting manifest list sha256:c3dffd4ed5cd28fb0a3417c3923e88be26bfaa6088975c123a19b5a6906170c4 0.0s done
+#16 naming to docker.io/vishalprajapati214/food-ui:set-b-v1 done
+#16 unpacking to docker.io/vishalprajapati214/food-ui:set-b-v1 0.1s done
+$ docker push vishalprajapati214/food-ui:set-b-v1
+set-b-v1: digest: sha256:c3dffd4ed5cd28fb0a3417c3923e88be26bfaa6088975c123a19b5a6906170c4 size: 856
+$ docker buildx imagetools inspect vishalprajapati214/food-ui:set-b-v1
+Name:      docker.io/vishalprajapati214/food-ui:set-b-v1
+MediaType: application/vnd.oci.image.index.v1+json
+Digest:    sha256:c3dffd4ed5cd28fb0a3417c3923e88be26bfaa6088975c123a19b5a6906170c4
+$ docker build -t vishalprajapati214/food-api:set-b-v1 backend
+#17 245.5 [INFO] BUILD SUCCESS
+#19 exporting manifest list sha256:ccfbed75dc5537c399ca4e7b6152f4ebdfaf746e9060ed8e06d37cba66f728b8
+#19 exporting manifest list sha256:ccfbed75dc5537c399ca4e7b6152f4ebdfaf746e9060ed8e06d37cba66f728b8 0.0s done
+#19 naming to docker.io/vishalprajapati214/food-api:set-b-v1 done
+#19 unpacking to docker.io/vishalprajapati214/food-api:set-b-v1
+#19 unpacking to docker.io/vishalprajapati214/food-api:set-b-v1 1.7s done
+$ docker push vishalprajapati214/food-api:set-b-v1
+set-b-v1: digest: sha256:ccfbed75dc5537c399ca4e7b6152f4ebdfaf746e9060ed8e06d37cba66f728b8 size: 856
+$ docker buildx imagetools inspect vishalprajapati214/food-api:set-b-v1
+Name:      docker.io/vishalprajapati214/food-api:set-b-v1
+MediaType: application/vnd.oci.image.index.v1+json
+Digest:    sha256:ccfbed75dc5537c399ca4e7b6152f4ebdfaf746e9060ed8e06d37cba66f728b8

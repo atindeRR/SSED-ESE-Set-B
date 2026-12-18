@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Food API latency",
+    "file": "Food Ordering",
+    "folderUid": "ag7mnsii0tmo0b",
+    "rules": [
+      {
+        "state": "inactive",
+        "name": "Food API p95 above 1 second for 2 minutes",
+        "query": "(histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m]))) and on() (sum(rate(http_server_requests_seconds_count[5m])) >= 0.5)) or on() vector(0)",
+        "duration": 120,
+        "annotations": {
+          "__dashboardUid__": "food-performance",
+          "__panelId__": "2",
+          "description": "Check slow endpoints, database latency and resource use in food-ordering.",
+          "summary": "HTTP p95 exceeded 1 second for two minutes at 0.5 requests/s or more."
+        },
+        "alerts": [
+          {
+            "labels": {
+              "alertname": "Food API p95 above 1 second for 2 minutes",
+              "grafana_folder": "Food Ordering",
+              "service": "backend",
+              "severity": "warning"
+            },
+            "annotations": {
+              "__dashboardUid__": "food-performance",
+              "__panelId__": "2",
+              "description": "Check slow endpoints, database latency and resource use in food-ordering.",
+              "summary": "HTTP p95 exceeded 1 second for two minutes at 0.5 requests/s or more."
+            },
+            "state": "Normal",
+            "activeAt": "2026-12-18T08:39:10Z",
+            "value": ""
+          }
+        ],
+        "totals": {
+          "normal": 1
+        },
+        "totalsFiltered": {
+          "normal": 1
+        },
+        "uid": "food-latency",
+        "folderUid": "ag7mnsii0tmo0b",
+        "labels": {
+          "service": "backend",
+          "severity": "warning"
+        },
+        "health": "ok",
+        "type": "alerting",
+        "lastEvaluation": "2026-12-18T08:39:10Z",
+        "evaluationTime": 0.013725754
+      }
+    ],
+    "totals": {
+      "inactive": 1
+    },
+    "interval": 20,
+    "lastEvaluation": "2026-12-18T08:39:10Z",
+    "evaluationTime": 0.013725754
+  }
+]

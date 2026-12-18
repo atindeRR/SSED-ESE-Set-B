@@ -1,0 +1,11 @@
+/.work/
+/.env
+/k8s/credentials.env
+/node_modules/
+**/node_modules/
+**/dist/
+**/target/
+**/.angular/
+*.log
+*.zip
+__pycache__/

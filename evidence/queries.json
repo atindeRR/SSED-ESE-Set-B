@@ -1,0 +1,78 @@
+[
+  {
+    "query": "sum(rate(http_server_requests_seconds_count[5m]))",
+    "response": {
+      "status": "success",
+      "data": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {},
+            "value": [
+              1797582856.278,
+              "1.6117493591739451"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "query": "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))",
+    "response": {
+      "status": "success",
+      "data": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {},
+            "value": [
+              1797582856.302,
+              "1.7626498790462832"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "query": "sum(rate(http_server_requests_seconds_count{status=~\"5..\"}[5m]))",
+    "response": {
+      "status": "success",
+      "data": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {},
+            "value": [
+              1797582856.334,
+              "0.04513304049676879"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "query": "up{job=\"food-ordering-spring\"}",
+    "response": {
+      "status": "success",
+      "data": {
+        "resultType": "vector",
+        "result": [
+          {
+            "metric": {
+              "__name__": "up",
+              "instance": "backend.food-ordering.svc.cluster.local:8080",
+              "job": "food-ordering-spring"
+            },
+            "value": [
+              1797582856.349,
+              "1"
+            ]
+          }
+        ]
+      }
+    }
+  }
+]
