@@ -208,3 +208,157 @@ Create one Grafana alert rule:
 
 ---
 
+## Examiner Notes
+
+1. Students may use `kube-prometheus-stack` or manually deployed Prometheus and Grafana.
+2. Prometheus must be able to reach the Spring Boot metrics endpoint through a Kubernetes Service or another documented in-cluster target.
+3. Micrometer metric names and labels may vary with application versions and configuration. Accept equivalent working PromQL queries when students document the metrics exposed by their application.
+4. Pod readiness metrics may require kube-state-metrics. If it is not available in the examination cluster, assess the application metrics panels and allow students to document the missing cluster-level exporter.
+5. HPA is not required in this Set B paper.
+6. Use the cluster's default StorageClass for PVC provisioning where available. If dynamic provisioning is unavailable, assess the PVC manifest and documented storage limitation fairly.
+7. Award marks for working, verifiable configurations rather than the mere presence of YAML files.
+
+---
+
+# Implementation Documentation
+
+## Project Overview
+
+The Online Food Ordering System is deployed on a local Kubernetes cluster using Kind.
+
+The application consists of:
+- Angular frontend
+- Spring Boot REST API backend
+- MySQL database
+- Prometheus for metrics collection
+- Grafana for monitoring and alerting
+
+## Technology Stack
+
+| Component | Technology |
+|---|---|
+| Frontend | Angular, Nginx |
+| Backend | Java, Spring Boot |
+| Database | MySQL 8.0 |
+| Containerization | Docker |
+| Orchestration | Kubernetes (Kind) |
+| Monitoring | Prometheus |
+| Visualization and Alerting | Grafana |
+
+## Kubernetes Deployment
+
+Namespace: `food-ordering`
+
+Kubernetes resources include:
+- Frontend, backend and MySQL Deployments
+- Frontend NodePort Service
+- Backend and MySQL ClusterIP Services
+- ConfigMap for application configuration
+- Secret for database credentials
+- PersistentVolumeClaim for MySQL storage
+- Resource requests and limits
+- Backend health probes
+
+### Application URLs
+
+| Service | URL |
+|---|---|
+| Frontend | http://localhost:8081 |
+| Prometheus | http://localhost:9090 |
+| Prometheus Targets | http://localhost:9090/targets |
+| Grafana | http://localhost:3000 |
+
+These URLs require the corresponding kubectl port-forward sessions to remain active.
+
+### Backend API Endpoints
+
+- `GET /api/menu` - Retrieves the food menu.
+- `POST /api/orders` - Submits a demo food order.
+- `GET /actuator/health` - Spring Boot health endpoint.
+- `GET /actuator/prometheus` - Prometheus metrics endpoint.
+
+### Deployment Commands
+
+```bash
+kubectl apply -f k8s/00-namespace.yaml
+kubectl apply -f k8s/01-configmap.yaml
+kubectl apply -f k8s/02-secret.yaml
+kubectl apply -f k8s/03-database-pvc.yaml
+kubectl apply -f k8s/04-database.yaml
+kubectl apply -f k8s/05-backend.yaml
+kubectl apply -f k8s/06-frontend.yaml
+kubectl apply -f k8s/08-prometheus.yaml
+kubectl apply -f k8s/09-grafana.yaml
+### Verification Commands
+
+```bash
+kubectl get pods -n food-ordering
+kubectl get deployments -n food-ordering
+kubectl get services -n food-ordering
+kubectl get pvc -n food-ordering
+Test menu API:
+
+curl http://localhost:8081/api/menu
+
+Test demo order:
+
+curl -X POST http://localhost:8081/api/orders \
+  -H "Content-Type: application/json" \
+  -d '{"items":[{"id":1,"quantity":2}]}'
+
+## Prometheus Monitoring
+
+Prometheus scrapes the Spring Boot backend through the Kubernetes Service.
+
+- Configuration: `prometheus/prometheus.yml`
+- Scrape target: `backend:8080`
+- Metrics endpoint: `/actuator/prometheus`
+
+### PromQL Queries
+
+1. HTTP Request Rate
+
+`sum(rate(http_server_requests_seconds_count[5m]))`
+
+2. 95th Percentile HTTP Response Latency
+
+`histogram_quantile(0.95, sum(rate(http_server_requests_seconds_bucket[5m])) by (le))`
+
+3. HTTP 5xx Error Rate
+
+`sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m])) or vector(0)`
+
+## Grafana Dashboard
+
+Dashboard name: `Food Ordering Application Performance`
+
+Export file: `grafana/food-ordering-dashboard.json`
+
+Panels:
+1. HTTP Request Rate
+2. P95 Latency
+3. HTTP 5xx Error Rate
+
+Prometheus data source: `http://prometheus:9090`
+
+## Grafana Alerting
+
+Alert rule: `High P95 Latency Alert`
+
+- Threshold: Greater than 1 second
+- Pending period: 2 minutes
+- Evaluation interval: 1 minute
+- No-traffic fallback: `or vector(0)` returns zero when the latency series is absent.
+
+## Repository Structure
+
+- `backend/` - Spring Boot backend and Dockerfile
+- `frontend/` - Angular frontend and Dockerfile
+- `k8s/` - Kubernetes manifests
+- `prometheus/` - Prometheus configuration
+- `grafana/` - Exported dashboard
+- `kind-config.yaml` - Kind cluster configuration
+
+## Local Environment
+
+The application was deployed and tested on a local Kind Kubernetes cluster. Frontend, backend, MySQL, Prometheus and Grafana workloads were verified.
