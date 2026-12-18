@@ -12,12 +12,25 @@ public class MenuController {
     Map.of("id",3,"name","Pasta Alfredo","price",199)));
   @GetMapping("/menu") public List<Map<String,Object>> menu() { return menu; }
   @PostMapping("/orders") public Map<String,Object> order(@RequestBody Map<String,Object> body) {
+    if (Boolean.TRUE.equals(body.get("simulateError"))) {
+      throw new IllegalStateException("Simulated server error for monitoring verification");
+    }
     return Map.of("message","Demo order received","orderId","FOOD-"+System.currentTimeMillis(),"items",body.getOrDefault("items",List.of()));
   }
   @GetMapping("/health") public Map<String,String> health() { return Map.of("status","ok"); }
+  @GetMapping("/slow") public Map<String,Object> slow(@RequestParam(defaultValue = "1500") long delayMs) throws InterruptedException {
+    long bounded = Math.max(0, Math.min(delayMs, 5000));
+    Thread.sleep(bounded);
+    return Map.of("status", "delayed", "delayMs", bounded);
+  }
 }
 
 @RestController
 class HealthController {
   @GetMapping("/health") public Map<String,String> health() { return Map.of("status","ok"); }
+  @GetMapping("/slow") public Map<String,Object> slow(@RequestParam(defaultValue = "1500") long delayMs) throws InterruptedException {
+    long bounded = Math.max(0, Math.min(delayMs, 5000));
+    Thread.sleep(bounded);
+    return Map.of("status", "delayed", "delayMs", bounded);
+  }
 }

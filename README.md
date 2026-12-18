@@ -1,3 +1,91 @@
+# Online Food Ordering System — Kubernetes Deployment & Observability (Set B)
+
+**Student Name:** Rahul Prajapati  
+**Roll No:** 202401100400150  
+**Section:** CSE AIML C  
+
+## 1. Container Images (Docker Hub)
+
+- **Backend (`food-ordering-backend`):** `rahul1069/food-ordering-backend:1.0.0` ([Docker Hub](https://hub.docker.com/r/rahul1069/food-ordering-backend))
+- **Frontend (`food-ordering-frontend`):** `rahul1069/food-ordering-frontend:1.0.0` ([Docker Hub](https://hub.docker.com/r/rahul1069/food-ordering-frontend))
+
+Both images use multi-stage builds ([`backend/Dockerfile`](backend/Dockerfile), [`frontend/Dockerfile`](frontend/Dockerfile)).
+
+## 2. Quick Start — Local Build & Docker Compose
+
+```bash
+docker build -t rahul1069/food-ordering-backend:1.0.0 ./backend
+docker build -t rahul1069/food-ordering-frontend:1.0.0 ./frontend
+docker compose up -d
+```
+
+## 3. Kubernetes Deployment (Q1)
+
+Manifests are located under [`k8s/`](k8s/):
+
+- `k8s/00-namespace.yaml` — `food-ordering` Namespace
+- `k8s/01-configmap.yaml` — `food-config` ConfigMap (`DB_HOST`, `DB_PORT`, `DB_NAME`, `SERVER_PORT`, `SPRING_DATASOURCE_URL` using Kubernetes Service DNS `mysql.food-ordering.svc.cluster.local`)
+- `k8s/02-secret.yaml` — `mysql-secret` Secret for MySQL credentials
+- `k8s/03-database-pvc.yaml` — `mysql-pvc` 1Gi `ReadWriteOnce` PersistentVolumeClaim
+- `k8s/04-database.yaml` — MySQL 8.0 Deployment & ClusterIP Service (`mysql`)
+- `k8s/05-backend.yaml` — Spring Boot Deployment & ClusterIP Service (`backend`) with CPU/memory requests & limits and `/health` readiness/liveness probes
+- `k8s/06-frontend.yaml` — Angular/Nginx Deployment & NodePort Service (`frontend` on port `30080`) with resource requests & limits
+- `k8s/07-ingress.yaml` — Ingress (`food.local`) routing `/` to `frontend:80`
+
+Deploy & verify:
+
+```bash
+kubectl apply -f k8s/
+kubectl get pods,svc,pvc,ingress -n food-ordering
+```
+
+### Application URLs & API Verification
+
+- **Frontend UI (NodePort):** `http://localhost:30080` (or `kubectl port-forward -n food-ordering svc/frontend 8081:80`)
+- **Health Endpoint:** `http://localhost:30080/api/health`
+- **Menu API:** `http://localhost:30080/api/menu`
+- **Orders API:** `POST http://localhost:30080/api/orders`
+- **Prometheus Metrics:** `http://localhost:30080/actuator/prometheus`
+
+## 4. Monitoring, Dashboarding & Alerting Setup (Q2)
+
+Monitoring manifests are located under [`k8s/monitoring/`](k8s/monitoring/), along with standalone configuration exports:
+
+- [`prometheus/prometheus.yml`](prometheus/prometheus.yml) — Prometheus scrape config targeting `backend.food-ordering.svc.cluster.local:8080` at `/actuator/prometheus` and `kube-state-metrics.monitoring.svc.cluster.local:8080`
+- [`monitoring/food-ordering-dashboard.json`](monitoring/food-ordering-dashboard.json) — Exported Grafana dashboard **Food Ordering Application Performance**
+- [`k8s/monitoring/00-namespace.yaml`](k8s/monitoring/00-namespace.yaml) — `monitoring` Namespace
+- [`k8s/monitoring/01-prometheus.yaml`](k8s/monitoring/01-prometheus.yaml) — Prometheus v2.55.1 Deployment & NodePort Service (`30090`)
+- [`k8s/monitoring/02-kube-state-metrics.yaml`](k8s/monitoring/02-kube-state-metrics.yaml) — kube-state-metrics RBAC, Deployment & ClusterIP Service
+- [`k8s/monitoring/03-grafana.yaml`](k8s/monitoring/03-grafana.yaml) & [`k8s/monitoring/04-grafana-dashboard-cm.yaml`](k8s/monitoring/04-grafana-dashboard-cm.yaml) — Grafana v11.3.0 with provisioned Prometheus datasource, dashboard, and latency alert rule (`NodePort 30300`, credentials `admin` / `admin`)
+
+Deploy & access:
+
+```bash
+kubectl apply -f k8s/monitoring/
+kubectl get pods,svc -n monitoring
+```
+
+- **Prometheus UI:** `http://localhost:30090` (Targets: `http://localhost:30090/targets`)
+- **Grafana UI:** `http://localhost:30300` (Dashboard: **Food Ordering Application Performance**)
+
+### PromQL Queries
+
+1. **HTTP request rate:** `sum(rate(http_server_requests_seconds_count[5m]))`
+2. **95th percentile HTTP response latency:** `histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))`
+3. **HTTP 5xx response rate:** `sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))`
+
+### Alert Rule & Controlled Test
+
+- **Rule Name:** `High 95th Percentile HTTP Response Latency`
+- **Condition:** `$A > 1 && $B > 0.05` (p95 latency > 1s AND minimum non-scrape request rate > 0.05 req/s to prevent false alerts during idle periods, with `noDataState: OK`) evaluated every `30s` for `2m`.
+- **Controlled Trigger:** Sending repeated requests to `/api/slow?delayMs=1500` for >2 minutes causes p95 latency to exceed 1s and transitions the alert rule to `Firing`.
+
+## 5. Evidence & Screenshots
+
+All deployment, verification, PromQL, dashboard, and alerting screenshots are saved in [`screenshots/`](screenshots/).
+
+---
+
 # SET B — ESE Question Paper SSED (AI316B)
 
 ## Task: Deployment of Fullstack Applications in Kubernetes
