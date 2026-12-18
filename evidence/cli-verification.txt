@@ -1,0 +1,152 @@
+=== 1. Kubernetes Pods, Services, PVC, Ingress (food-ordering) ===
+NAME                            READY   STATUS    RESTARTS   AGE   IP            NODE                         NOMINATED NODE   READINESS GATES
+pod/backend-cf87d767-2mtc2      1/1     Running   0          14m   10.244.0.6    food-cluster-control-plane   <none>           <none>
+pod/frontend-678ccdcff4-z4xgh   1/1     Running   0          14m   10.244.0.7    food-cluster-control-plane   <none>           <none>
+pod/mysql-68ddfc645b-cjfmp      1/1     Running   0          14m   10.244.0.12   food-cluster-control-plane   <none>           <none>
+
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE   SELECTOR
+service/backend    ClusterIP   10.96.143.228   <none>        8080/TCP       14m   app=backend
+service/frontend   NodePort    10.96.99.161    <none>        80:30080/TCP   14m   app=frontend
+service/mysql      ClusterIP   10.96.98.128    <none>        3306/TCP       14m   app=mysql
+
+NAME                              STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+persistentvolumeclaim/mysql-pvc   Bound    pvc-91d59b39-b87d-4d73-bfd7-bdfe7347cb74   1Gi        RWO            standard       <unset>                 14m   Filesystem
+
+NAME                                              CLASS   HOSTS                 ADDRESS     PORTS   AGE
+ingress.networking.k8s.io/food-ordering-ingress   nginx   food-ordering.local   localhost   80      13m
+
+=== 2. Kubernetes Pods & Services (monitoring) ===
+NAME                                     READY   STATUS    RESTARTS   AGE   IP            NODE                         NOMINATED NODE   READINESS GATES
+pod/grafana-85cd8fcc66-4k9x9             1/1     Running   0          13m   10.244.0.11   food-cluster-control-plane   <none>           <none>
+pod/kube-state-metrics-bc6778746-k6r2q   1/1     Running   0          13m   10.244.0.8    food-cluster-control-plane   <none>           <none>
+pod/prometheus-865cd8fcf6-mrrqc          1/1     Running   0          13m   10.244.0.10   food-cluster-control-plane   <none>           <none>
+
+NAME                         TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE   SELECTOR
+service/grafana              NodePort    10.96.143.188   <none>        3000:30300/TCP   13m   app=grafana
+service/kube-state-metrics   ClusterIP   10.96.33.138    <none>        8080/TCP         13m   app=kube-state-metrics
+service/prometheus           NodePort    10.96.241.216   <none>        9090:30090/TCP   13m   app=prometheus
+
+=== 3. Backend Health & API Endpoints ===
+GET /health:
+{"status":"ok"}
+GET /api/menu:
+[{"id":1,"name":"Margherita Pizza","price":249},{"id":2,"name":"Veg Burger","price":129},{"id":3,"name":"Pasta Alfredo","price":199}]
+POST /api/orders:
+{"totalAmount":199,"orderId":"FOOD-1797586643932","items":[{"id":3,"name":"Pasta Alfredo","price":199}],"message":"Demo order received"}
+GET /api/orders:
+[{"orderId":"FOOD-1797586643932","itemsSummary":"Pasta Alfredo","totalAmount":199,"createdAt":"2026-12-18T09:37:24.000+00:00"},{"orderId":"FOOD-1797586160529","itemsSummary":"Veg Burger","totalAmount":129,"createdAt":"2026-12-18T09:29:21.000+00:00"},{"orderId":"FOOD-1797586160464","itemsSummary":"Margherita Pizza","totalAmount":249,"createdAt":"2026-12-18T09:29:20.000+00:00"}]
+
+=== 4. Spring Boot Actuator /actuator/prometheus (sample) ===
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SERVER_ERROR",status="500",uri="/api/menu",le="0.001"} 5
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SERVER_ERROR",status="500",uri="/api/menu",le="0.001048576"} 5
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SERVER_ERROR",status="500",uri="/api/menu",le="0.001398101"} 13
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SERVER_ERROR",status="500",uri="/api/menu",le="0.001747626"} 14
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SERVER_ERROR",status="500",uri="/api/menu",le="0.002097151"} 15
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SERVER_ERROR",status="500",uri="/api/menu",le="0.002446676"} 15
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SERVER_ERROR",status="500",uri="/api/menu",le="0.002796201"} 15
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SERVER_ERROR",status="500",uri="/api/menu",le="0.003145726"} 15
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SERVER_ERROR",status="500",uri="/api/menu",le="0.003495251"} 15
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SERVER_ERROR",status="500",uri="/api/menu",le="0.003844776"} 15
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SERVER_ERROR",status="500",uri="/api/menu",le="0.004194304"} 15
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SERVER_ERROR",status="500",uri="/api/menu",le="0.005592405"} 16
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SERVER_ERROR",status="500",uri="/api/menu",le="0.006990506"} 16
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SERVER_ERROR",status="500",uri="/api/menu",le="0.008388607"} 16
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SERVER_ERROR",status="500",uri="/api/menu",le="0.009786708"} 16
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SERVER_ERROR",status="500",uri="/api/menu",le="0.011184809"} 16
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SERVER_ERROR",status="500",uri="/api/menu",le="0.01258291"} 16
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SERVER_ERROR",status="500",uri="/api/menu",le="0.013981011"} 16
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SERVER_ERROR",status="500",uri="/api/menu",le="0.015379112"} 16
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SERVER_ERROR",status="500",uri="/api/menu",le="0.016777216"} 16
+
+=== 5. Prometheus Targets ===
+{
+  "job": "food-ordering-spring",
+  "scrapeUrl": "http://backend.food-ordering.svc.cluster.local:8080/actuator/prometheus",
+  "health": "up",
+  "lastError": ""
+}
+{
+  "job": "kube-state-metrics",
+  "scrapeUrl": "http://kube-state-metrics.monitoring.svc.cluster.local:8080/metrics",
+  "health": "up",
+  "lastError": ""
+}
+
+=== 6. PromQL Queries ===
+Query 1: sum(rate(http_server_requests_seconds_count[5m]))
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {},
+        "value": [
+          1797586643.981,
+          "1.087707848689312"
+        ]
+      }
+    ]
+  }
+}
+Query 2: histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {},
+        "value": [
+          1797586643.986,
+          "1.7656573521831895"
+        ]
+      }
+    ]
+  }
+}
+Query 3: sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {},
+        "value": [
+          1797586643.993,
+          "0.04210481994926368"
+        ]
+      }
+    ]
+  }
+}
+Query 4 (Pod Readiness): sum(kube_pod_status_ready{namespace="food-ordering", pod=~"backend-.*", condition="true"})
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {},
+        "value": [
+          1797586643.999,
+          "1"
+        ]
+      }
+    ]
+  }
+}
+
+=== 7. Grafana Alert Rules State ===
+{
+  "name": "High Backend P95 Latency (> 1s for 2m)",
+  "state": "firing",
+  "duration": 120,
+  "health": "ok",
+  "lastEvaluation": "2026-12-18T09:37:00Z",
+  "annotations": {
+    "description": "P95 HTTP latency is above 1s with active traffic (> 0.05 req/s).",
+    "summary": "Backend 95th percentile HTTP latency exceeded 1s for 2 consecutive minutes"
+  }
+}

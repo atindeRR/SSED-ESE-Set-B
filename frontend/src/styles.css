@@ -1,3 +1,11 @@
-body{margin:0;background:#fff7ed;color:#292524;font:16px system-ui}main{max-width:900px;margin:32px auto;padding:24px}
-header{background:#9a3412;color:white;padding:24px;border-radius:16px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:24px}
-article{background:white;padding:20px;border-radius:12px;border:1px solid #fed7aa}button{display:block;margin-top:16px;background:#ea580c;color:white;border:0;padding:10px;border-radius:8px}
+body{margin:0;background:#fff7ed;color:#292524;font:16px system-ui}
+main{max-width:900px;margin:32px auto;padding:24px}
+header{background:#9a3412;color:white;padding:24px;border-radius:16px}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:24px}
+article{background:white;padding:20px;border-radius:12px;border:1px solid #fed7aa}
+button{display:block;margin-top:16px;background:#ea580c;color:white;border:0;padding:10px 14px;border-radius:8px;cursor:pointer}
+button:hover{background:#c2410c}
+.status{margin-top:16px;padding:12px 16px;background:#ffedd5;border:1px solid #fdba74;border-radius:8px;font-weight:600}
+.orders{grid-template-columns:1fr}
+.orders-card ul{margin:12px 0 0;padding-left:20px}
+.orders-card li{margin:6px 0}
