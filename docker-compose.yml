@@ -1,0 +1,52 @@
+services:
+  mysql:
+    image: mysql:8.4
+    env_file:
+      - .env
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u$$MYSQL_USER -p$$MYSQL_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - food-net
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: naitik4141/food-backend:1.0
+    environment:
+      SERVER_PORT: "8080"
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/${MYSQL_DATABASE:-food}
+      SPRING_DATASOURCE_USERNAME: ${MYSQL_USER:-food}
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD:-change-me}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - food-net
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: naitik4141/food-frontend:1.0
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    networks:
+      - food-net
+    restart: unless-stopped
+
+networks:
+  food-net:
+    driver: bridge
+
+volumes:
+  mysql_data:

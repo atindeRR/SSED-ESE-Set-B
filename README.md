@@ -217,3 +217,50 @@ Create one Grafana alert rule:
 5. HPA is not required in this Set B paper.
 6. Use the cluster's default StorageClass for PVC provisioning where available. If dynamic provisioning is unavailable, assess the PVC manifest and documented storage limitation fairly.
 7. Award marks for working, verifiable configurations rather than the mere presence of YAML files.
+
+---
+
+## Submission Details, Setup Instructions & Verification
+
+- **Student Name:** Naitik Kukreja
+- **University Roll Number:** 202401100400120
+- **Course / Branch / Section:** B.Tech CSE (AI & ML) — Section B
+- **Forked Repository:** https://github.com/Naitik4141/SSED-ESE-Set-B
+- **Docker Hub Images:**
+  - `naitik4141/food-backend:1.0`
+  - `naitik4141/food-frontend:1.0`
+
+### Q1 — Build, Push & Deploy Commands
+```bash
+# Build & push multi-stage Docker images
+docker build -t naitik4141/food-backend:1.0 ./backend
+docker build -t naitik4141/food-frontend:1.0 ./frontend
+docker push naitik4141/food-backend:1.0
+docker push naitik4141/food-frontend:1.0
+
+# Deploy Kubernetes manifests to food-ordering namespace
+kubectl apply -f ./k8s/
+kubectl get deployments,pods,svc,pvc,cm,secret,ingress -n food-ordering
+
+# Verify endpoints (NodePort 30080 or port-forward)
+curl -s http://localhost:30080/health
+curl -s http://localhost:30080/actuator/health
+curl -s http://localhost:30080/api/menu
+curl -s -X POST -H 'Content-Type: application/json' \
+  -d '{"items":[{"id":1,"name":"Margherita Pizza","price":249}]}' \
+  http://localhost:30080/api/orders
+```
+
+### Q2 — Monitoring, Dashboarding & Alerting Commands
+```bash
+# Deploy Prometheus, kube-state-metrics, and Grafana in monitoring namespace
+kubectl apply -f ./prometheus/monitoring-k8s.yaml
+kubectl get pods,svc -n monitoring
+```
+
+- **Application URL (Campus Eats UI):** `http://localhost:30080`
+- **Prometheus UI & Targets:** `http://localhost:30090` (`/targets`)
+- **Grafana UI:** `http://localhost:30030` (Dashboard: `Food Ordering Application Performance` — exported at `prometheus/food-ordering-dashboard.json`)
+- **Grafana Alert Rule:** `High HTTP 95th Percentile Latency (> 1s)` (`for: 2m`, minimum-traffic guard `sum(rate(http_server_requests_seconds_count[5m])) > 0.05`, exported at `prometheus/latency-alert-rule.json`)
+- **Screenshots & Verification Evidence:** Stored in `screenshots/` (`Q1_*` and `Q2_*`)
+
