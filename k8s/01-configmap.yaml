@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: backend-config
+  namespace: food-ordering
+data:
+  SERVER_PORT: "8080"
+  DB_HOST: "mysql"
+  DB_NAME: "food"
+  SPRING_DATASOURCE_URL: "jdbc:mysql://mysql:3306/food?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false"
+  SPRING_DATASOURCE_USERNAME: "food"

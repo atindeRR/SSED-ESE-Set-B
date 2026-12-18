@@ -208,3 +208,25 @@ Create one Grafana alert rule:
 
 ---
 
+
+## Q2 Monitoring Setup (Prometheus + Grafana)
+
+**Manifests/config:** `k8s/08-monitoring.yaml`, `prometheus/prometheus.yml`, `grafana/food-ordering-dashboard.json`
+
+**Reproduce**
+- Prometheus: http://localhost:9090/targets (job `food-ordering-spring` is UP)
+- Grafana: http://localhost:3000 (admin/admin). Data source URL: `http://prometheus.monitoring.svc.cluster.local:9090`
+- Import `grafana/food-ordering-dashboard.json` (dashboard: Food Ordering Application Performance)
+
+**PromQL queries used**
+1. Request rate: `sum(rate(http_server_requests_seconds_count[5m]))`
+2. p95 latency: `histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))`
+3. 5xx rate: `sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))` (empty/0 means no server errors occurred)
+
+**Alert rule:** "High API Latency p95 > 1s". Evaluated every 1m, pending period 2m. A minimum-traffic condition (`and on() (sum(rate(http_server_requests_seconds_count[1m])) > 0.05)`) prevents false alerts when there are no requests. For the demo the threshold was temporarily lowered to 0.001s with continuous traffic to force a Firing state, then reverted to 1s.
+
+**Limitations:** kube-state-metrics is not installed, so pod readiness is shown using the `up` metric for the backend target.
+
+## Known Issues and Workarounds
+- `food-backend:1.0.1` rebuilds failed repeatedly with Maven Central HTTP 429 (`org.slf4j:slf4j-api:2.0.16`). The deployment uses the working image `preetitiwari236/food-backend:1.0.0`.
+- Docker Hub anonymous pulls inside Kind returned HTTP 429. Workaround: `docker pull` on the host, `kind load docker-image <image> --name ssed`, with pinned tags (`prom/prometheus:v3.1.0`, `grafana/grafana:11.4.0`) and `imagePullPolicy: IfNotPresent`.
