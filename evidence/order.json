@@ -1,0 +1,42 @@
+{
+  "url": "http://localhost:30081/api/orders",
+  "menuStatus": 200,
+  "menu": [
+    {
+      "price": 249,
+      "name": "Margherita Pizza",
+      "id": 1
+    },
+    {
+      "price": 129,
+      "name": "Veg Burger",
+      "id": 2
+    },
+    {
+      "price": 199,
+      "name": "Pasta Alfredo",
+      "id": 3
+    }
+  ],
+  "orderStatus": 200,
+  "request": {
+    "items": [
+      {
+        "price": 249,
+        "name": "Margherita Pizza",
+        "id": 1
+      }
+    ]
+  },
+  "response": {
+    "items": [
+      {
+        "price": 249,
+        "name": "Margherita Pizza",
+        "id": 1
+      }
+    ],
+    "orderId": "FOOD-6fc687d3-7447-4473-822b-c420624b60fe",
+    "message": "Demo order received"
+  }
+}

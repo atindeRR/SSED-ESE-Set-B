@@ -1,0 +1,83 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: prometheus, namespace: food-ordering}
+spec:
+  replicas: 1
+  revisionHistoryLimit: 2
+  selector:
+    matchLabels: {app: prometheus}
+  template:
+    metadata:
+      labels: {app: prometheus}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: prometheus
+          image: prom/prometheus:v2.55.1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 9090
+          volumeMounts:
+            - {name: config, mountPath: /etc/prometheus}
+          readinessProbe:
+            httpGet: {path: /-/ready, port: 9090}
+      volumes:
+        - name: config
+          configMap: {name: food-prometheus}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: prometheus, namespace: food-ordering}
+spec:
+  type: ClusterIP
+  selector: {app: prometheus}
+  ports:
+    - port: 9090
+      targetPort: 9090
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: grafana, namespace: food-ordering}
+spec:
+  replicas: 1
+  revisionHistoryLimit: 2
+  selector:
+    matchLabels: {app: grafana}
+  template:
+    metadata:
+      labels: {app: grafana}
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: grafana
+          image: grafana/grafana:11.3.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          env:
+            - name: GF_SECURITY_ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: food-dashboard, key: password}
+            - {name: GF_AUTH_ANONYMOUS_ENABLED, value: "true"}
+            - {name: GF_AUTH_ANONYMOUS_ORG_ROLE, value: Viewer}
+          readinessProbe:
+            httpGet: {path: /api/health, port: 3000}
+            periodSeconds: 5
+          volumeMounts:
+            - {name: config, mountPath: /etc/grafana/provisioning/datasources/source.yaml, subPath: source.yaml}
+            - {name: config, mountPath: /etc/grafana/provisioning/dashboards/provider.yaml, subPath: provider.yaml}
+            - {name: config, mountPath: /etc/grafana/provisioning/alerting/alert.yaml, subPath: alert.yaml}
+            - {name: config, mountPath: /var/lib/grafana/dashboards/dashboard.json, subPath: dashboard.json}
+      volumes:
+        - name: config
+          configMap: {name: food-grafana}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: grafana, namespace: food-ordering}
+spec:
+  type: ClusterIP
+  selector: {app: grafana}
+  ports:
+    - port: 3000
+      targetPort: 3000

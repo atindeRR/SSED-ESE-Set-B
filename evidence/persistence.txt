@@ -1,0 +1,18 @@
+NAME                     READY   STATUS    RESTARTS   AGE
+mysql-684764b8d8-7z9bm   1/1     Running   0          102s
+NAME         STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+mysql-data   Bound    pvc-7c551fa1-5110-4cd3-a88b-230ac9abb15f   1Gi        RWO            hostpath       <unset>                 103s
+id	items	placed_at
+FOOD-6fc687d3-7447-4473-822b-c420624b60fe	[{"id": 1, "name": "Margherita Pizza", "price": 249}]	2026-12-18 08:07:45
+deployment.apps/mysql restarted
+Waiting for deployment "mysql" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "mysql" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "mysql" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "mysql" rollout to finish: 0 of 1 updated replicas are available...
+deployment "mysql" successfully rolled out
+NAME                     READY   STATUS    RESTARTS   AGE
+mysql-567c44f9d6-46rtt   1/1     Running   0          6s
+NAME         STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+mysql-data   Bound    pvc-7c551fa1-5110-4cd3-a88b-230ac9abb15f   1Gi        RWO            hostpath       <unset>                 114s
+id	items	placed_at
+FOOD-6fc687d3-7447-4473-822b-c420624b60fe	[{"id": 1, "name": "Margherita Pizza", "price": 249}]	2026-12-18 08:07:45

@@ -1,0 +1,4 @@
+1.0.0: digest: sha256:6370e98e95b666b54e5d6ec1e6b6fd226099689365e2ba94d5a27cffd3019a6c size: 856
+{"name":"abhaygupta-here/food-ui","tags":["1.0.0"]}
+1.0.0: digest: sha256:e90dedfa87680daeca224e4c2f9d3a823a7030097975650b2f4b4b49e1394951 size: 856
+{"name":"abhaygupta-here/food-api","tags":["1.0.0"]}

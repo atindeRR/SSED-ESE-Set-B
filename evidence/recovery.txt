@@ -1,0 +1,10 @@
+NAME                          READY   STATUS    RESTARTS   AGE
+backend-57d87c98f5-fglhx      1/1     Running   0          38s
+frontend-7f8fc4bd4b-lrj4s     1/1     Running   0          4m7s
+grafana-67c656f94d-r22pj      1/1     Running   0          4m11s
+mysql-567c44f9d6-46rtt        1/1     Running   0          3m9s
+prometheus-5798c6d47c-4mm28   1/1     Running   0          4m11s
+{"status":"ok"}
+Exercise route after removal HTTP 404
+[{"price":249,"name":"Margherita Pizza","id":1},{"price":129,"name":"Veg Burger","id":2},{"price":199,"name":"Pasta Alfredo","id":3}]
+http://backend.food-ordering.svc.cluster.local:8080/actuator/prometheus	up
