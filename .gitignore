@@ -1,0 +1,38 @@
+# Maven / Java
+backend/target/
+target/
+build/
+*.jar
+*.war
+*.log
+
+# Node / Angular
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+frontend/.angular/
+.angular/
+frontend/package-lock.json
+scripts/node_modules/
+scripts/package-lock.json
+
+# Playwright & Test Artifacts
+.playwright/
+playwright-report/
+test-results/
+
+# Environment & Local Secrets
+.env
+.env.*
+!.env.example
+*.secret.yaml
+k8s/02-secret.local.yaml
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.iml
+*.tmp
