@@ -1,0 +1,26 @@
+MySQL before replacement
+NAME                    READY   STATUS    RESTARTS   AGE
+mysql-76689f6cf-7rrk5   1/1     Running   0          64s
+NAME         STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+mysql-data   Bound    pvc-f7a70ad8-0d2b-46e4-91aa-ae33678dd714   1Gi        RWO            standard       <unset>                 64s
+deployment.apps/mysql restarted
+Waiting for deployment "mysql" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "mysql" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "mysql" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "mysql" rollout to finish: 0 of 1 updated replicas are available...
+deployment "mysql" successfully rolled out
+MySQL after replacement
+NAME                     READY   STATUS    RESTARTS   AGE
+mysql-5f7d68879f-949gs   1/1     Running   0          6s
+NAME         STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+mysql-data   Bound    pvc-f7a70ad8-0d2b-46e4-91aa-ae33678dd714   1Gi        RWO            standard       <unset>                 73s
+{
+    "items": [
+        {
+            "id": 1,
+            "name": "Margherita Pizza",
+            "price": 249
+        }
+    ],
+    "orderId": "FOOD-91762e09-615b-429d-abe2-bbfd1afd300a"
+}

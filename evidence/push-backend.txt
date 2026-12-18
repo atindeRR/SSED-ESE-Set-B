@@ -1,0 +1,90 @@
+The push refers to repository [ghcr.io/arpit-1028/food-backend]
+f73c2e05602a: Waiting
+83285e1e0f2d: Waiting
+e673e7b84c19: Waiting
+c9d5474fbbdf: Waiting
+03a119f84f61: Waiting
+a9bbee32b3b9: Waiting
+153e41280964: Waiting
+f39191638c34: Waiting
+f39191638c34: Waiting
+f73c2e05602a: Waiting
+83285e1e0f2d: Waiting
+e673e7b84c19: Waiting
+c9d5474fbbdf: Waiting
+03a119f84f61: Waiting
+a9bbee32b3b9: Waiting
+153e41280964: Waiting
+a9bbee32b3b9: Waiting
+153e41280964: Waiting
+f39191638c34: Waiting
+f73c2e05602a: Waiting
+83285e1e0f2d: Waiting
+e673e7b84c19: Waiting
+c9d5474fbbdf: Waiting
+03a119f84f61: Waiting
+153e41280964: Waiting
+f39191638c34: Layer already exists
+f73c2e05602a: Layer already exists
+83285e1e0f2d: Waiting
+e673e7b84c19: Layer already exists
+c9d5474fbbdf: Layer already exists
+03a119f84f61: Layer already exists
+a9bbee32b3b9: Waiting
+a9bbee32b3b9: Waiting
+153e41280964: Waiting
+83285e1e0f2d: Waiting
+83285e1e0f2d: Pushed
+a9bbee32b3b9: Pushed
+153e41280964: Pushed
+17c68567cad98b2bc066bb27b681ababe5cca6e9: digest: sha256:4f4876dc849b8b91b4db64a588c0d8e8ff6d01744363292257cfa3476815378d size: 856
+The push refers to repository [ghcr.io/arpit-1028/food-backend]
+f39191638c34: Waiting
+c9d5474fbbdf: Waiting
+03a119f84f61: Waiting
+e673e7b84c19: Waiting
+83285e1e0f2d: Waiting
+f73c2e05602a: Waiting
+a9bbee32b3b9: Waiting
+153e41280964: Waiting
+83285e1e0f2d: Waiting
+f73c2e05602a: Waiting
+a9bbee32b3b9: Waiting
+153e41280964: Waiting
+f39191638c34: Waiting
+c9d5474fbbdf: Waiting
+03a119f84f61: Waiting
+e673e7b84c19: Waiting
+c9d5474fbbdf: Waiting
+03a119f84f61: Waiting
+e673e7b84c19: Waiting
+83285e1e0f2d: Waiting
+f73c2e05602a: Waiting
+a9bbee32b3b9: Waiting
+153e41280964: Waiting
+f39191638c34: Layer already exists
+c9d5474fbbdf: Layer already exists
+03a119f84f61: Layer already exists
+e673e7b84c19: Layer already exists
+83285e1e0f2d: Layer already exists
+f73c2e05602a: Layer already exists
+a9bbee32b3b9: Waiting
+153e41280964: Waiting
+a9bbee32b3b9: Waiting
+153e41280964: Waiting
+a9bbee32b3b9: Already exists
+153e41280964: Waiting
+153e41280964: Waiting
+153e41280964: Waiting
+153e41280964: Waiting
+153e41280964: Waiting
+153e41280964: Waiting
+153e41280964: Layer already exists
+ese-b: digest: sha256:4f4876dc849b8b91b4db64a588c0d8e8ff6d01744363292257cfa3476815378d size: 856
+ghcr.io/arpit-1028/food-backend@sha256:4f4876dc849b8b91b4db64a588c0d8e8ff6d01744363292257cfa3476815378d: Pulling from arpit-1028/food-backend
+Digest: sha256:4f4876dc849b8b91b4db64a588c0d8e8ff6d01744363292257cfa3476815378d
+Status: Image is up to date for ghcr.io/arpit-1028/food-backend@sha256:4f4876dc849b8b91b4db64a588c0d8e8ff6d01744363292257cfa3476815378d
+ghcr.io/arpit-1028/food-backend@sha256:4f4876dc849b8b91b4db64a588c0d8e8ff6d01744363292257cfa3476815378d
+REPOSITORY                        TAG                                        DIGEST                                                                    IMAGE ID       CREATED         SIZE
+ghcr.io/arpit-1028/food-backend   17c68567cad98b2bc066bb27b681ababe5cca6e9   sha256:4f4876dc849b8b91b4db64a588c0d8e8ff6d01744363292257cfa3476815378d   4f4876dc849b   8 seconds ago   429MB
+ghcr.io/arpit-1028/food-backend   ese-b                                      sha256:4f4876dc849b8b91b4db64a588c0d8e8ff6d01744363292257cfa3476815378d   4f4876dc849b   8 seconds ago   429MB

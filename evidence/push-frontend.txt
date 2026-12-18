@@ -1,0 +1,151 @@
+The push refers to repository [ghcr.io/arpit-1028/food-frontend]
+98d091ac7577: Waiting
+7069fe5ce3c2: Waiting
+5fdbf3e52c3f: Waiting
+2cdef6949a34: Waiting
+22ee3e48cf91: Waiting
+4b28009d642c: Waiting
+7bff903f3e4b: Waiting
+bc3bb88a6392: Waiting
+a56f67403765: Waiting
+23989ee5bbc8: Waiting
+de3f5433cf84: Waiting
+589002ba0eae: Waiting
+de3f5433cf84: Waiting
+589002ba0eae: Waiting
+98d091ac7577: Waiting
+7069fe5ce3c2: Waiting
+5fdbf3e52c3f: Waiting
+2cdef6949a34: Waiting
+22ee3e48cf91: Waiting
+4b28009d642c: Waiting
+7bff903f3e4b: Waiting
+bc3bb88a6392: Waiting
+a56f67403765: Waiting
+23989ee5bbc8: Waiting
+98d091ac7577: Waiting
+7069fe5ce3c2: Waiting
+5fdbf3e52c3f: Waiting
+2cdef6949a34: Waiting
+22ee3e48cf91: Waiting
+4b28009d642c: Waiting
+7bff903f3e4b: Waiting
+bc3bb88a6392: Waiting
+a56f67403765: Waiting
+23989ee5bbc8: Waiting
+de3f5433cf84: Waiting
+589002ba0eae: Waiting
+5fdbf3e52c3f: Waiting
+2cdef6949a34: Waiting
+22ee3e48cf91: Waiting
+4b28009d642c: Waiting
+7bff903f3e4b: Waiting
+bc3bb88a6392: Waiting
+a56f67403765: Waiting
+23989ee5bbc8: Waiting
+de3f5433cf84: Waiting
+589002ba0eae: Waiting
+98d091ac7577: Waiting
+7069fe5ce3c2: Waiting
+2cdef6949a34: Waiting
+22ee3e48cf91: Layer already exists
+4b28009d642c: Layer already exists
+7bff903f3e4b: Layer already exists
+bc3bb88a6392: Layer already exists
+a56f67403765: Layer already exists
+23989ee5bbc8: Layer already exists
+de3f5433cf84: Layer already exists
+589002ba0eae: Layer already exists
+98d091ac7577: Waiting
+7069fe5ce3c2: Layer already exists
+5fdbf3e52c3f: Waiting
+98d091ac7577: Waiting
+5fdbf3e52c3f: Waiting
+2cdef6949a34: Waiting
+98d091ac7577: Waiting
+5fdbf3e52c3f: Waiting
+2cdef6949a34: Waiting
+2cdef6949a34: Waiting
+98d091ac7577: Waiting
+2cdef6949a34: Waiting
+2cdef6949a34: Waiting
+2cdef6949a34: Waiting
+2cdef6949a34: Waiting
+2cdef6949a34: Waiting
+2cdef6949a34: Waiting
+2cdef6949a34: Waiting
+2cdef6949a34: Waiting
+2cdef6949a34: Waiting
+5fdbf3e52c3f: Pushed
+98d091ac7577: Pushed
+2cdef6949a34: Pushed
+17c68567cad98b2bc066bb27b681ababe5cca6e9: digest: sha256:cfe6c7865c85c7f3f7ff6667ff83740d9aa910dd0f29ec851ba15935d21f9c7e size: 856
+The push refers to repository [ghcr.io/arpit-1028/food-frontend]
+2cdef6949a34: Waiting
+a56f67403765: Waiting
+589002ba0eae: Waiting
+22ee3e48cf91: Waiting
+23989ee5bbc8: Waiting
+7bff903f3e4b: Waiting
+bc3bb88a6392: Waiting
+7069fe5ce3c2: Waiting
+4b28009d642c: Waiting
+de3f5433cf84: Waiting
+98d091ac7577: Waiting
+5fdbf3e52c3f: Waiting
+2cdef6949a34: Waiting
+a56f67403765: Waiting
+589002ba0eae: Waiting
+22ee3e48cf91: Waiting
+23989ee5bbc8: Waiting
+7bff903f3e4b: Waiting
+bc3bb88a6392: Waiting
+7069fe5ce3c2: Waiting
+4b28009d642c: Waiting
+de3f5433cf84: Waiting
+98d091ac7577: Waiting
+5fdbf3e52c3f: Waiting
+de3f5433cf84: Waiting
+98d091ac7577: Waiting
+5fdbf3e52c3f: Waiting
+2cdef6949a34: Waiting
+a56f67403765: Waiting
+589002ba0eae: Waiting
+22ee3e48cf91: Waiting
+23989ee5bbc8: Waiting
+7bff903f3e4b: Waiting
+bc3bb88a6392: Waiting
+7069fe5ce3c2: Waiting
+4b28009d642c: Waiting
+a56f67403765: Waiting
+589002ba0eae: Waiting
+22ee3e48cf91: Waiting
+23989ee5bbc8: Waiting
+7bff903f3e4b: Waiting
+bc3bb88a6392: Waiting
+7069fe5ce3c2: Waiting
+4b28009d642c: Waiting
+de3f5433cf84: Waiting
+98d091ac7577: Waiting
+5fdbf3e52c3f: Waiting
+2cdef6949a34: Waiting
+98d091ac7577: Layer already exists
+5fdbf3e52c3f: Already exists
+2cdef6949a34: Layer already exists
+a56f67403765: Layer already exists
+589002ba0eae: Layer already exists
+22ee3e48cf91: Layer already exists
+23989ee5bbc8: Layer already exists
+7bff903f3e4b: Layer already exists
+bc3bb88a6392: Layer already exists
+7069fe5ce3c2: Layer already exists
+4b28009d642c: Layer already exists
+de3f5433cf84: Layer already exists
+ese-b: digest: sha256:cfe6c7865c85c7f3f7ff6667ff83740d9aa910dd0f29ec851ba15935d21f9c7e size: 856
+ghcr.io/arpit-1028/food-frontend@sha256:cfe6c7865c85c7f3f7ff6667ff83740d9aa910dd0f29ec851ba15935d21f9c7e: Pulling from arpit-1028/food-frontend
+Digest: sha256:cfe6c7865c85c7f3f7ff6667ff83740d9aa910dd0f29ec851ba15935d21f9c7e
+Status: Image is up to date for ghcr.io/arpit-1028/food-frontend@sha256:cfe6c7865c85c7f3f7ff6667ff83740d9aa910dd0f29ec851ba15935d21f9c7e
+ghcr.io/arpit-1028/food-frontend@sha256:cfe6c7865c85c7f3f7ff6667ff83740d9aa910dd0f29ec851ba15935d21f9c7e
+REPOSITORY                         TAG                                        DIGEST                                                                    IMAGE ID       CREATED         SIZE
+ghcr.io/arpit-1028/food-frontend   17c68567cad98b2bc066bb27b681ababe5cca6e9   sha256:cfe6c7865c85c7f3f7ff6667ff83740d9aa910dd0f29ec851ba15935d21f9c7e   cfe6c7865c85   6 seconds ago   81.7MB
+ghcr.io/arpit-1028/food-frontend   ese-b                                      sha256:cfe6c7865c85c7f3f7ff6667ff83740d9aa910dd0f29ec851ba15935d21f9c7e   cfe6c7865c85   6 seconds ago   81.7MB
