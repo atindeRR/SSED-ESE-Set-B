@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS orders (
+  id          BIGINT AUTO_INCREMENT PRIMARY KEY,
+  order_ref   VARCHAR(40)   NOT NULL,
+  items_json  TEXT          NOT NULL,
+  total       DECIMAL(10,2) NOT NULL DEFAULT 0,
+  created_at  TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

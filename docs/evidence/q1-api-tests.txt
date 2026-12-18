@@ -1,0 +1,14 @@
+# Through the frontend port-forward: kubectl port-forward -n food-ordering svc/frontend 8081:80
+
+$ curl -s http://localhost:8081/api/menu
+[{"price":249,"name":"Margherita Pizza","id":1},{"price":129,"name":"Veg Burger","id":2},{"price":199,"name":"Pasta Alfredo","id":3}]
+
+$ curl -s -X POST -H "Content-Type: application/json" -d {"items":[{"id":1,"name":"Margherita Pizza","price":249}]} http://localhost:8081/api/orders
+{"items":[{"id":1,"name":"Margherita Pizza","price":249}],"orderId":"FOOD-1797585695408","total":249,"message":"Demo order received"}
+HTTP 200
+
+$ curl -s http://localhost:8081/api/orders   # orders read back from MySQL
+[{"id":1,"orderId":"FOOD-1797585695408","total":249.00,"createdAt":"2026-12-18T09:21:35.000+00:00"}]
+
+$ kubectl exec -n food-ordering deploy/backend -c backend -- wget -qO- localhost:8080/health
+{"status":"ok"}

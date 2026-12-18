@@ -1,0 +1,9 @@
+# Persistence test: delete the MySQL pod, wait for the new one, read orders again
+$ kubectl delete pod -n food-ordering -l app=mysql
+pod "mysql-794d648797-rn2gj" deleted from food-ordering namespace
+pod/mysql-794d648797-m96kv condition met
+$ kubectl get pods -n food-ordering -l app=mysql
+NAME                     READY   STATUS    RESTARTS   AGE
+mysql-794d648797-m96kv   1/1     Running   0          21s
+$ curl -s http://localhost:8081/api/orders   # same order still present after MySQL pod restart
+[{"id":1,"orderId":"FOOD-1797585695408","total":249.00,"createdAt":"2026-12-18T09:21:35.000+00:00"}]

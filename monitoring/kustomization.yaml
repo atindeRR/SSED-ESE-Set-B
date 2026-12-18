@@ -1,0 +1,31 @@
+# kubectl apply -k monitoring/
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - 00-namespace.yaml
+  - prometheus.yaml
+  - kube-state-metrics.yaml
+  - grafana.yaml
+generatorOptions:
+  disableNameSuffixHash: true
+configMapGenerator:
+  - name: prometheus-config
+    namespace: food-monitoring
+    files:
+      - prometheus.yml
+  - name: grafana-datasources
+    namespace: food-monitoring
+    files:
+      - grafana/datasources.yaml
+  - name: grafana-dashboard-provider
+    namespace: food-monitoring
+    files:
+      - grafana/dashboards.yaml
+  - name: grafana-dashboards
+    namespace: food-monitoring
+    files:
+      - grafana/food-ordering-dashboard.json
+  - name: grafana-alerting
+    namespace: food-monitoring
+    files:
+      - grafana/alert-rules.yaml

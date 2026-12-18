@@ -1,0 +1,21 @@
+$ kubectl exec -n food-ordering deploy/backend -c backend -- curl -s localhost:8080/actuator/prometheus | grep -E "http_server_requests_seconds_(count|sum)|^# (HELP|TYPE) http_server_requests" | head -30
+# HELP http_server_requests_seconds  
+# TYPE http_server_requests_seconds histogram
+http_server_requests_seconds_count{application="food-api",error="none",exception="none",method="GET",outcome="SERVER_ERROR",status="500",uri="/api/test/error"} 6
+http_server_requests_seconds_sum{application="food-api",error="none",exception="none",method="GET",outcome="SERVER_ERROR",status="500",uri="/api/test/error"} 0.025938542
+http_server_requests_seconds_count{application="food-api",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus"} 4
+http_server_requests_seconds_sum{application="food-api",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/prometheus"} 0.179761751
+http_server_requests_seconds_count{application="food-api",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/api/menu"} 25
+http_server_requests_seconds_sum{application="food-api",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/api/menu"} 0.06377521
+http_server_requests_seconds_count{application="food-api",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/api/orders"} 2
+http_server_requests_seconds_sum{application="food-api",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/api/orders"} 0.163947084
+http_server_requests_seconds_count{application="food-api",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/health"} 30
+http_server_requests_seconds_sum{application="food-api",error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/health"} 0.301759207
+http_server_requests_seconds_count{application="food-api",error="none",exception="none",method="POST",outcome="SUCCESS",status="200",uri="/api/orders"} 6
+http_server_requests_seconds_sum{application="food-api",error="none",exception="none",method="POST",outcome="SUCCESS",status="200",uri="/api/orders"} 0.061746751
+
+$ ... | grep -c http_server_requests_seconds_bucket
+366
+
+$ kubectl exec ... -- curl -s localhost:8080/actuator/health
+{"status":"UP","components":{"db":{"status":"UP","details":{"database":"MySQL","validationQuery":"isValid()"}},"diskSpace":{"status":"UP","details":{"total":485473984512,"free":422814908416,"threshold":10485760,"path":"/app/.","exists":true}},"livenessState":{"status":"UP"},"ping":{"status":"UP"},"readinessState":{"status":"UP"}},"groups":["liveness","readiness"]}

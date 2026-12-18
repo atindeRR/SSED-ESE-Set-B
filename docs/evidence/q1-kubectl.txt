@@ -1,0 +1,54 @@
+$ kubectl get pods -n food-ordering -o wide
+NAME                       READY   STATUS    RESTARTS   AGE   IP            NODE                    NOMINATED NODE   READINESS GATES
+backend-7d8b9d9db-cbfft    1/1     Running   0          35s   10.244.0.28   desktop-control-plane   <none>           <none>
+backend-7d8b9d9db-d4qr9    1/1     Running   0          35s   10.244.0.26   desktop-control-plane   <none>           <none>
+frontend-59f64679d-2rmnp   1/1     Running   0          35s   10.244.0.29   desktop-control-plane   <none>           <none>
+frontend-59f64679d-zz58m   1/1     Running   0          35s   10.244.0.27   desktop-control-plane   <none>           <none>
+mysql-794d648797-rn2gj     1/1     Running   0          34m   10.244.0.25   desktop-control-plane   <none>           <none>
+
+$ kubectl get svc -n food-ordering
+NAME       TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+backend    ClusterIP   10.96.128.221   <none>        8080/TCP       35s
+frontend   NodePort    10.96.150.159   <none>        80:30081/TCP   35s
+mysql      ClusterIP   10.96.2.133     <none>        3306/TCP       34m
+
+$ kubectl get pvc -n food-ordering
+NAME        STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+mysql-pvc   Bound    pvc-80975c73-7ebc-49b9-90cc-8759b8075039   1Gi        RWO            standard       <unset>                 34m
+
+$ kubectl get deploy,configmap,secret,ingress -n food-ordering
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/backend    2/2     2            2           35s
+deployment.apps/frontend   2/2     2            2           35s
+deployment.apps/mysql      1/1     1            1           34m
+
+NAME                         DATA   AGE
+configmap/food-config        5      34m
+configmap/kube-root-ca.crt   1      34m
+
+NAME                  TYPE     DATA   AGE
+secret/mysql-secret   Opaque   3      34m
+
+NAME                                      CLASS   HOSTS        ADDRESS   PORTS   AGE
+ingress.networking.k8s.io/food-ordering   nginx   food.local             80      35s
+
+$ kubectl describe deploy backend -n food-ordering | grep -A3 -E "Limits|Requests|Liveness|Readiness|Startup|Environment"
+    Image:      busybox:1.36
+      until nc -z -w 2 $DB_HOST $DB_PORT; do echo waiting for mysql; sleep 3; done
+    Image:      upwan/food-ordering-backend:1.0.0
+    Limits:
+      cpu:     1
+      memory:  768Mi
+    Requests:
+      cpu:      250m
+      memory:   384Mi
+    Liveness:   http-get http://:http/health delay=0s timeout=3s period=15s successThreshold=1 failureThreshold=3
+    Readiness:  http-get http://:http/health delay=0s timeout=3s period=10s successThreshold=1 failureThreshold=3
+    Startup:    http-get http://:http/health delay=0s timeout=1s period=5s successThreshold=1 failureThreshold=30
+      DB_USER:      <set to the key 'MYSQL_USER' in secret 'mysql-secret'>      Optional: false
+      DB_PASSWORD:  <set to the key 'MYSQL_PASSWORD' in secret 'mysql-secret'>  Optional: false
+
+$ kubectl exec -n food-ordering deploy/backend -- printenv DB_HOST DB_PORT DB_NAME
+mysql.food-ordering.svc.cluster.local
+3306
+food

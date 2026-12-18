@@ -1,0 +1,37 @@
+# Prometheus configuration for the Online Food Ordering System.
+# Deployed in-cluster from monitoring/prometheus.yaml (mounted from a ConfigMap built from this file).
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  # Spring Boot backend: discover the endpoint slices (pods) behind the `backend` Service
+  # in the food-ordering namespace and scrape /actuator/prometheus on each pod.
+  - job_name: food-ordering-backend
+    metrics_path: /actuator/prometheus
+    kubernetes_sd_configs:
+      - role: endpointslice
+        namespaces:
+          names: [food-ordering]
+    relabel_configs:
+      - source_labels: [__meta_kubernetes_service_name]
+        regex: backend
+        action: keep
+      - source_labels: [__meta_kubernetes_endpointslice_port_name]
+        regex: http
+        action: keep
+      - source_labels: [__meta_kubernetes_namespace]
+        target_label: namespace
+      - source_labels: [__meta_kubernetes_service_name]
+        target_label: service
+      - source_labels: [__meta_kubernetes_pod_name]
+        target_label: pod
+
+  # kube-state-metrics: pod readiness / availability (kube_pod_status_ready, kube_deployment_*)
+  - job_name: kube-state-metrics
+    static_configs:
+      - targets: ['kube-state-metrics.food-monitoring.svc.cluster.local:8080']
+
+  - job_name: prometheus
+    static_configs:
+      - targets: ['localhost:9090']

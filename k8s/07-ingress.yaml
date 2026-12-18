@@ -1,0 +1,19 @@
+# Ingress for clusters with an NGINX Ingress controller (e.g. `minikube addons enable ingress`).
+# Add "127.0.0.1 food.local" (or the minikube IP) to /etc/hosts, then open http://food.local
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: food-ordering
+  namespace: food-ordering
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: food.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: frontend
+                port: { number: 80 }

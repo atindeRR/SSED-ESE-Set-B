@@ -1,0 +1,37 @@
+# Alert state timeline during controlled slow-traffic test (scripts/generate-traffic.sh slow), started 14:55:13
+14:55:56  state=inactive  p95_api_latency=1.6449642999141787s
+14:56:12  state=pending  p95_api_latency=1.68180541897064s
+14:56:36  state=pending  p95_api_latency=1.6992253366642454s
+14:56:51  state=pending  p95_api_latency=1.708520941739757s
+14:57:06  state=pending  p95_api_latency=1.7144787086925586s
+14:57:22  state=pending  p95_api_latency=1.7195434478316127s
+14:57:37  state=pending  p95_api_latency=1.7236007343317539s
+14:57:52  state=pending  p95_api_latency=1.7266553003662664s
+14:58:07  state=pending  p95_api_latency=1.728930021405552s
+14:58:22  state=firing  p95_api_latency=1.731209354398564s
+# --- after the slow traffic stopped (generate-traffic.sh slow finished at about 15:03:13) ---
+15:00:10  state=firing  p95_api_latency=1.7498703504000275s
+15:00:30  state=firing  p95_api_latency=1.7519370578713898s
+15:00:50  state=firing  p95_api_latency=1.753039351339587s
+15:01:11  state=firing  p95_api_latency=1.7540344192730513s
+15:01:31  state=firing  p95_api_latency=1.754327456112964s
+15:01:51  state=firing  p95_api_latency=1.7543244987432935s
+15:02:11  state=firing  p95_api_latency=1.7544243646137507s
+15:02:31  state=firing  p95_api_latency=1.754326468386216s
+15:02:51  state=firing  p95_api_latency=1.754387661536818s
+15:03:12  state=firing  p95_api_latency=1.7544826130566304s
+15:03:32  state=firing  p95_api_latency=1.7535768563223142s
+15:03:52  state=firing  p95_api_latency=1.752717298258357s
+15:04:12  state=firing  p95_api_latency=1.7506660276038783s
+15:04:32  state=firing  p95_api_latency=1.7486284728942592s
+15:04:52  state=firing  p95_api_latency=1.7466479951066405s
+15:05:13  state=firing  p95_api_latency=1.742573104760364s
+15:05:33  state=firing  p95_api_latency=1.7395214065834999s
+15:05:53  state=firing  p95_api_latency=1.7358158443126734s
+15:06:13  state=firing  p95_api_latency=1.7263438706676888s
+15:06:33  state=firing  p95_api_latency=1.7189701893840654s
+15:06:53  state=firing  p95_api_latency=1.708332660180921s
+15:07:14  state=firing  p95_api_latency=1.6707046024363155s
+15:07:34  state=firing  p95_api_latency=1.6235527010592306s
+15:07:54  state=firing  p95_api_latency=1.5108295316078872s
+15:08:14  state=inactive  p95_api_latency=0.011200615505293878s
