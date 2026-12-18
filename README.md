@@ -164,4 +164,6 @@ Full CLI outputs and test results from the live cluster are recorded in [`docs/v
 - **PromQL Query 1 (Request Rate):** [`screenshots/03-promql-query1-rate.png`](screenshots/03-promql-query1-rate.png)
 - **PromQL Query 2 (p95 Latency):** [`screenshots/04-promql-query2-p95.png`](screenshots/04-promql-query2-p95.png)
 - **PromQL Query 3 (HTTP 5xx Rate):** [`screenshots/05-promql-query3-5xx.png`](screenshots/05-promql-query3-5xx.png)
+- **Grafana Alert Rule:** [`screenshots/06-grafana-alert-rule.jpg`](screenshots/06-grafana-alert-rule.jpg)
+- **Grafana Dashboards:** [`screenshots/07-grafana-dashboards.png`](screenshots/07-grafana-dashboards.png)
 
