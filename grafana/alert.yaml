@@ -29,4 +29,5 @@ groups:
         refId: B
         datasource: {type: __expr__, uid: __expr__}
         type: math
-        expression: "$A > 1"
+        expression: "$$A > 1"
+
