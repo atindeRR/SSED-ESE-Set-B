@@ -383,7 +383,7 @@ Email delivery was not configured (not required). Alertmanager is disabled; aler
 | Q | Component | Marks | Evidence |
 |---|---|---:|---|
 | Q1 | Frontend and backend Dockerfiles/builds | 6 | `backend/Dockerfile`, `frontend/Dockerfile`, `evidence/q1-docker-images.txt` |
-| Q1 | Image tagging and registry push | 4 | `evidence/q1-docker-push.txt`, Docker Hub links above |
+| Q1 | Image tagging and registry push | 4 | `evidence/q1-docker-push.txt`, `evidence/q1-dockerhub-backend.png`, `evidence/q1-dockerhub-frontend.png`, Docker Hub links above |
 | Q1 | Namespace, Deployments and Services | 10 | `k8s/00,04,05,06`, `evidence/q1-get-all.txt`, `evidence/q1-cold-start.txt` |
 | Q1 | ConfigMap and Secret | 4 | `k8s/01,02`, `evidence/q1-config.txt` |
 | Q1 | MySQL PVC and persistence configuration | 4 | `k8s/03,04`, `evidence/q1-pvc.txt`, `evidence/q1-persistence.txt` |
