@@ -1,0 +1,107 @@
+{
+  "title": "latency-eval-group",
+  "folderUid": "food-ordering-alerts",
+  "interval": 30,
+  "rules": [
+    {
+      "id": 1,
+      "uid": "saffronbite-p95-alert",
+      "orgID": 1,
+      "folderUID": "food-ordering-alerts",
+      "ruleGroup": "latency-eval-group",
+      "title": "SaffronBite API Latency Alert (p95)",
+      "condition": "C",
+      "data": [
+        {
+          "refId": "A",
+          "queryType": "",
+          "relativeTimeRange": {
+            "from": 300,
+            "to": 0
+          },
+          "datasourceUid": "prometheus-ds",
+          "model": {
+            "expr": "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m]))) and (sum(rate(http_server_requests_seconds_count[5m])) >= 0.05)",
+            "instant": true,
+            "intervalMs": 15000,
+            "maxDataPoints": 43200,
+            "refId": "A"
+          }
+        },
+        {
+          "refId": "B",
+          "queryType": "",
+          "relativeTimeRange": {
+            "from": 300,
+            "to": 0
+          },
+          "datasourceUid": "__expr__",
+          "model": {
+            "expression": "A",
+            "intervalMs": 1000,
+            "maxDataPoints": 43200,
+            "reducer": "last",
+            "refId": "B",
+            "settings": {
+              "mode": "dropNN"
+            },
+            "type": "reduce"
+          }
+        },
+        {
+          "refId": "C",
+          "queryType": "",
+          "relativeTimeRange": {
+            "from": 300,
+            "to": 0
+          },
+          "datasourceUid": "__expr__",
+          "model": {
+            "conditions": [
+              {
+                "evaluator": {
+                  "params": [
+                    1
+                  ],
+                  "type": "gt"
+                },
+                "operator": {
+                  "type": "and"
+                },
+                "query": {
+                  "params": [
+                    "C"
+                  ]
+                },
+                "reducer": {
+                  "params": [],
+                  "type": "last"
+                },
+                "type": "query"
+              }
+            ],
+            "expression": "B",
+            "intervalMs": 1000,
+            "maxDataPoints": 43200,
+            "refId": "C",
+            "type": "threshold"
+          }
+        }
+      ],
+      "updated": "2026-12-18T10:44:07Z",
+      "noDataState": "OK",
+      "execErrState": "Error",
+      "for": "2m",
+      "annotations": {
+        "summary": "SaffronBite backend p95 HTTP latency exceeded 1s for 2m"
+      },
+      "labels": {
+        "service": "saffronbite-backend",
+        "severity": "warning"
+      },
+      "isPaused": false,
+      "notification_settings": null,
+      "record": null
+    }
+  ]
+}

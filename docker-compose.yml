@@ -1,0 +1,39 @@
+services:
+  mysql:
+    container_name: saffronbite-mysql
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-food_ordering}
+      MYSQL_USER: ${MYSQL_USER:-saffronbite}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-change-me}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-change-root-me}
+    ports:
+      - "3306:3306"
+    volumes:
+      - saffronbite_mysql_data:/var/lib/mysql
+
+  backend:
+    container_name: saffronbite-backend
+    build: ./backend
+    image: arafey07/saffronbite-backend:1.0
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/${MYSQL_DATABASE:-food_ordering}?useSSL=false&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true
+      SPRING_DATASOURCE_USERNAME: ${MYSQL_USER:-saffronbite}
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD:-change-me}
+      ENABLE_ALERT_TEST: "false"
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mysql
+
+  frontend:
+    container_name: saffronbite-frontend
+    build: ./frontend
+    image: arafey07/saffronbite-frontend:1.0
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+
+volumes:
+  saffronbite_mysql_data:
