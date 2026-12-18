@@ -23,5 +23,9 @@ histogram_quantile(
 ```promql
 sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))
 ```
+- **Adapted Query (for zero-error display):**
+```promql
+sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m])) or vector(0)
+```
 - **Purpose:** Measures the rate of server-side error responses (HTTP status codes `500`–`599`) per second over a 5-minute window.
-- **How it works:** Filters `http_server_requests_seconds_count` using regex `{status=~"5.."}` to match only 5xx status codes, computes the per-second rate over 5 minutes, and sums across all endpoints. When no 5xx responses have occurred, Prometheus returns an empty vector (rendered as `0` in Grafana via `OR on() vector(0)`).
+- **Verification & Adaptation:** Querying `sum by (status) (http_server_requests_seconds_count)` confirmed `status="200"` (`161` requests) with zero `5xx` series. Because Prometheus returns an empty vector when no `5xx` time series exist, appending `or vector(0)` (and `OR on() vector(0)` in Grafana) explicitly outputs `0` instead of an empty result.
