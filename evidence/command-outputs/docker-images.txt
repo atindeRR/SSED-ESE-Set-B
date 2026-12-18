@@ -1,0 +1,40 @@
+﻿IMAGE                                              ID             DISK USAGE   CONTENT SIZE   EXTRA
+campushub-api:latest                               02b060deaa0d        227MB         52.3MB   U    
+campushub-frontend:latest                          dd0901dc75d7       91.3MB         25.9MB   U    
+docker/desktop-cloud-provider-kind:v0.8.0          c6b5ce52a4af        551MB          151MB   U    
+docker/desktop-containerd-registry-mirror:v0.0.5   8cc4ac9320da       62.4MB         19.8MB   U    
+envoyproxy/envoy:v1.36.7                           29d778ba078e        253MB         63.9MB        
+food-ordering-backend:v1                           69e5a6cb29ec        319MB         96.2MB        
+food-ordering-frontend:v1                          500d65e55f86       73.9MB           21MB        
+gcr.io/cadvisor/cadvisor:v0.49.1                   3cde6faf0791        115MB         32.8MB   U    
+ghcr.io/coollabsio/minio:latest                    69b55a1c1c5d        233MB         59.9MB   U    
+grafana/grafana:11.3.0                             a0f881232a6f        646MB          133MB   U    
+hadolint/hadolint:latest                           32dac94127fd       67.9MB         12.2MB        
+kindest/node:v1.36.1                               3489c7674813       1.31GB          383MB   U    
+localhost:5000/ssed-backend:1.0.0                  8be5f8b20d1a        223MB         52.6MB   U    
+localhost:5000/ssed-frontend:1.0.0                 1dfd11c4bd79       73.8MB           21MB   U    
+localhost:5000/ssed-frontend:2.0.0                 1dfd11c4bd79       73.8MB           21MB   U    
+mailhog/mailhog:latest                             8d76a3d4ffa3        572MB          146MB   U    
+minio/minio:latest                                 69b55a1c1c5d        233MB         59.9MB   U    
+minio:latest                                       69b55a1c1c5d        233MB         59.9MB   U    
+nginx:1.27-alpine                                  65645c7bb6a0       74.5MB         21.9MB   U    
+nginxinc/nginx-unprivileged:alpine                 b5047b9b7684       91.1MB         25.9MB   U    
+node:20-alpine                                     fb4cd12c85ee        194MB         48.8MB        
+postgres:16-alpine                                 f377d590e547        420MB          117MB   U    
+prom/node-exporter:v1.8.2                          4032c6d5bfd7       38.2MB           12MB   U    
+prom/prometheus:v2.55.1                            2659f4c2ebb7        407MB          114MB   U    
+rabbitmq:3-management-alpine                       606d8c0d6b3c        277MB         87.7MB   U    
+redis:7-alpine                                     7f7d30b7fdd0       58.5MB         16.9MB   U    
+registry:2                                         a3d8aaa63ed8       37.4MB         10.3MB   U    
+ssed_mse2-backend:latest                           d891a5ff68cc        223MB         52.5MB   U    
+ssed_mse2-frontend:latest                          9cb023787ae6       93.9MB         26.4MB   U    
+vanshikaa34/backend:latest                         d891a5ff68cc        223MB         52.5MB   U    
+vanshikaa34/backend:v1                             d891a5ff68cc        223MB         52.5MB   U    
+vanshikaa34/food-ordering-backend:v1               69e5a6cb29ec        319MB         96.2MB        
+vanshikaa34/food-ordering-frontend:v1              500d65e55f86       73.9MB           21MB        
+vanshikaa34/frontend:latest                        9cb023787ae6       93.9MB         26.4MB   U    
+vanshikaa34/frontend:v1                            9cb023787ae6       93.9MB         26.4MB   U    
+vanshikaa34/taskflow-backend:latest                d891a5ff68cc        223MB         52.5MB   U    
+vanshikaa34/taskflow-backend:v1                    d891a5ff68cc        223MB         52.5MB   U    
+vanshikaa34/taskflow-frontend:latest               9cb023787ae6       93.9MB         26.4MB   U    
+vanshikaa34/taskflow-frontend:v1                   9cb023787ae6       93.9MB         26.4MB   U    

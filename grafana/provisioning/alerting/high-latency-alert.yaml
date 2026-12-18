@@ -1,0 +1,47 @@
+apiVersion: 1
+groups:
+  - orgId: 1
+    name: food-ordering-slo-alerts
+    folder: Food Ordering Alerts
+    interval: 30s
+    rules:
+      - uid: food-ordering-high-latency
+        title: Food Ordering - High API Response Latency
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 300
+              to: 0
+            datasourceUid: prometheus
+            model:
+              expr: histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))
+              instant: true
+              refId: A
+          - refId: B
+            relativeTimeRange:
+              from: 300
+              to: 0
+            datasourceUid: prometheus
+            model:
+              expr: sum(rate(http_server_requests_seconds_count[5m]))
+              instant: true
+              refId: B
+          - refId: C
+            relativeTimeRange:
+              from: 300
+              to: 0
+            datasourceUid: __expr__
+            model:
+              type: math
+              expression: "$A > 1 && $B > 0.01"
+              refId: C
+        noDataState: OK
+        execErrState: OK
+        for: 2m
+        annotations:
+          summary: "95th percentile API response latency exceeded 1s for 2 consecutive minutes"
+          description: "The Food Ordering backend p95 HTTP latency is above 1 second with active request traffic (> 0.01 req/s)."
+        labels:
+          severity: warning
+          service: food-ordering-backend

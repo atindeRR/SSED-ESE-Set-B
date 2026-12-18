@@ -1,0 +1,2 @@
+﻿NAME        STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+mysql-pvc   Bound    pvc-af024a71-2a70-4c8f-b348-7e2e12585ed3   2Gi        RWO            standard       <unset>                 42m

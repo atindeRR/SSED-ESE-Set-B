@@ -1,0 +1,66 @@
+﻿Name:             backend-557c9998db-4hhcq
+Namespace:        food-ordering
+Priority:         0
+Service Account:  default
+Node:             desktop-control-plane/172.24.0.4
+Start Time:       Fri, 18 Dec 2026 14:34:30 +0530
+Labels:           app=backend
+                  pod-template-hash=557c9998db
+Annotations:      <none>
+Status:           Running
+IP:               10.244.0.21
+IPs:
+  IP:           10.244.0.21
+Controlled By:  ReplicaSet/backend-557c9998db
+Containers:
+  backend:
+    Container ID:   containerd://fdafeae41d05b8702e7fa54162766283f809f189eb80845447038cd57cae367e
+    Image:          vanshikaa34/food-ordering-backend:v1
+    Image ID:       docker.io/library/food-ordering-backend@sha256:69e5a6cb29ec4fd23c80b3a4090833bd6a1e74ffe1c2f978bfe2d3314c9ff0fa
+    Port:           8080/TCP (http)
+    Host Port:      0/TCP (http)
+    State:          Running
+      Started:      Fri, 18 Dec 2026 14:34:32 +0530
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     500m
+      memory:  512Mi
+    Requests:
+      cpu:      250m
+      memory:   256Mi
+    Liveness:   http-get http://:8080/health delay=45s timeout=5s period=15s #success=1 #failure=5
+    Readiness:  http-get http://:8080/health delay=25s timeout=5s period=10s #success=1 #failure=5
+    Environment Variables from:
+      food-ordering-config  ConfigMap  Optional: false
+    Environment:
+      SPRING_DATASOURCE_USERNAME:  <set to the key 'MYSQL_USER' in secret 'mysql-secret'>      Optional: false
+      SPRING_DATASOURCE_PASSWORD:  <set to the key 'MYSQL_PASSWORD' in secret 'mysql-secret'>  Optional: false
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-hzwxb (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-hzwxb:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age    From               Message
+  ----    ------     ----   ----               -------
+  Normal  Scheduled  6m32s  default-scheduler  Successfully assigned food-ordering/backend-557c9998db-4hhcq to desktop-control-plane
+  Normal  Pulling    6m30s  kubelet            spec.containers{backend}: Pulling image "vanshikaa34/food-ordering-backend:v1"
+  Normal  Pulled     6m30s  kubelet            spec.containers{backend}: Successfully pulled image "vanshikaa34/food-ordering-backend:v1" in 101ms (201ms including waiting). Image size: 96223027 bytes.
+  Normal  Created    6m30s  kubelet            spec.containers{backend}: Container created
+  Normal  Started    6m30s  kubelet            spec.containers{backend}: Container started

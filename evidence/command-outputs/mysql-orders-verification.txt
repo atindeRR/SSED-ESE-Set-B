@@ -1,0 +1,10 @@
+﻿Tables_in_food
+demo_orders
+persistence_test
+id	order_id	items_json	created_at
+1	FOOD-1797588955030	[{"id":1,"price":249,"name":"Margherita Pizza"}]	2026-12-18 10:15:55
+2	FOOD-1797588958196	[{"id":1,"price":249,"name":"Margherita Pizza"}]	2026-12-18 10:15:58
+3	FOOD-1797588958305	[{"id":1,"price":249,"name":"Margherita Pizza"}]	2026-12-18 10:15:58
+4	FOOD-1797588958398	[{"id":1,"price":249,"name":"Margherita Pizza"}]	2026-12-18 10:15:58
+id	note	created_at
+1	PVC persistence verified before pod restart	2026-12-18 08:49:21

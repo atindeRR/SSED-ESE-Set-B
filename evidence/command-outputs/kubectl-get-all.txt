@@ -1,0 +1,21 @@
+﻿NAME                           READY   STATUS    RESTARTS   AGE
+pod/backend-557c9998db-4hhcq   1/1     Running   0          6m32s
+pod/frontend-97bf9955d-n49g2   1/1     Running   0          6m32s
+pod/mysql-6cbc88dd9-wc56c      1/1     Running   0          21m
+
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+service/backend    ClusterIP   10.96.204.60    <none>        8080/TCP       40m
+service/frontend   NodePort    10.96.121.122   <none>        80:30180/TCP   41m
+service/mysql      ClusterIP   10.96.46.185    <none>        3306/TCP       42m
+
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/backend    1/1     1            1           40m
+deployment.apps/frontend   1/1     1            1           42m
+deployment.apps/mysql      1/1     1            1           42m
+
+NAME                                  DESIRED   CURRENT   READY   AGE
+replicaset.apps/backend-557c9998db    1         1         1       6m32s
+replicaset.apps/backend-69dd645c94    0         0         0       40m
+replicaset.apps/frontend-844f46c96b   0         0         0       42m
+replicaset.apps/frontend-97bf9955d    1         1         1       6m32s
+replicaset.apps/mysql-6cbc88dd9       1         1         1       42m
