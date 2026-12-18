@@ -1,0 +1,78 @@
+Skip to main content
+Grafana
+
+Home
+
+Bookmarks
+
+Starred
+
+Dashboards
+
+Explore
+
+Drilldown
+
+Alerting
+
+Alert rules
+
+Contact points
+
+Notification policies
+
+Silences
+
+Active notifications
+
+Recently deleted
+
+Settings
+
+Connections
+
+Administration
+
+Home
+Alerting
+Food Ordering
+food-ordering-latency
+High HTTP Response Latency
+Search...
+ctrl+k
+High HTTP Response Latency
+Firing
+Evaluation interval
+Every 30s
+Labels
+application
+food-ordering
+severity
+warning
+More
+HTTP p95 latency exceeds 1 second with active traffic
+This alert rule cannot be edited through the UI
+This alert rule has been provisioned, that means it was created by config. Please contact your server admin to update this alert rule.
+Query and conditions
+Instances1
+History
+Details
+Versions
+A
+Prometheus
+5m to now
+View in Explore
+(histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{job="food-ordering-spring"}[5m]))) > bool 1) * (sum(rate(http_server_requests_seconds_count{job="food-ordering-spring"}[5m])) > bool 0.1)
+Table
+(histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{job="food-ordering-spring"}[5m]))) > bool 1) * (sum(rate(http_server_requests_seconds_count{job="food-ordering-spring"}[5m])) > bool 0.1)
+1
+B
+Threshold
+Alert condition
+Input
+A
+Is above
+0.5
+Series 1
+1
+Firing

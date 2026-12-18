@@ -1,0 +1,40 @@
+Skip to main content
+Grafana
+
+Home
+
+Bookmarks
+
+Starred
+
+Dashboards
+
+Explore
+
+Drilldown
+
+Alerting
+
+Connections
+
+Administration
+
+Home
+Dashboards
+Food Ordering
+Food Ordering Application Performance
+Search...
+ctrl+k
+Edit
+Export 
+Share
+Last 15 minutes
+Refresh
+HTTP Request Rate
+HTTP Request Rate
+95th Percentile HTTP Response Latency
+95th Percentile HTTP Response Latency
+HTTP 5xx Response Rate
+HTTP 5xx Response Rate
+Backend Pod Readiness
+1

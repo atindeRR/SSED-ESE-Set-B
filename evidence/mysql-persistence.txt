@@ -1,0 +1,6 @@
+Before Pod UID: 4f03405c-3ea8-4707-a5f6-dd41b8693498
+id	note
+ese-202401100400130	PVC persistence verified across MySQL Pod replacement
+After Pod UID: 7f1297f0-5279-434e-9bc2-9361b4d3d214
+id	note
+ese-202401100400130	PVC persistence verified across MySQL Pod replacement

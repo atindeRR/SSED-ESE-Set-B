@@ -1,0 +1,25 @@
+{
+  "checkedAt": "2026-12-18T08:40:03.217Z",
+  "app": "http://localhost:30080",
+  "menuItems": 3,
+  "order": {
+    "items": [
+      {
+        "id": 1,
+        "name": "Margherita Pizza",
+        "price": 249
+      }
+    ],
+    "message": "Demo order received",
+    "orderId": "FOOD-1797583203095"
+  },
+  "health": "ok",
+  "databaseHealth": "UP",
+  "testEndpoints": "both 404 (disabled)",
+  "scrapeTargets": "both UP",
+  "dashboardPanels": 4,
+  "grafanaDatasource": "OK",
+  "alertState": "inactive",
+  "alertHealth": "ok",
+  "alertDurationSeconds": 120
+}

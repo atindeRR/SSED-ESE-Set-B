@@ -1,0 +1,72 @@
+{
+  "status": "success",
+  "data": {
+    "groups": [
+      {
+        "name": "food-ordering-latency",
+        "file": "Food Ordering",
+        "folderUid": "dg7mnjzqzkqv4d",
+        "rules": [
+          {
+            "state": "firing",
+            "name": "High HTTP Response Latency",
+            "query": "(histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{job=\"food-ordering-spring\"}[5m]))) > bool 1) * (sum(rate(http_server_requests_seconds_count{job=\"food-ordering-spring\"}[5m])) > bool 0.1)",
+            "queriedDatasourceUIDs": [
+              "prometheus"
+            ],
+            "duration": 120,
+            "annotations": {
+              "description": "p95 > 1s and HTTP traffic > 0.1 requests/second for 2 minutes. No requests produces no alert.",
+              "summary": "HTTP p95 latency exceeds 1 second with active traffic"
+            },
+            "activeAt": "2026-12-18T08:29:10Z",
+            "alerts": [
+              {
+                "labels": {
+                  "alertname": "High HTTP Response Latency",
+                  "application": "food-ordering",
+                  "grafana_folder": "Food Ordering",
+                  "severity": "warning"
+                },
+                "annotations": {
+                  "description": "p95 > 1s and HTTP traffic > 0.1 requests/second for 2 minutes. No requests produces no alert.",
+                  "summary": "HTTP p95 latency exceeds 1 second with active traffic"
+                },
+                "state": "Alerting",
+                "activeAt": "2026-12-18T08:29:10Z",
+                "value": "1e+00"
+              }
+            ],
+            "totals": {
+              "alerting": 1
+            },
+            "totalsFiltered": {
+              "alerting": 1
+            },
+            "uid": "food-high-http-latency",
+            "folderUid": "dg7mnjzqzkqv4d",
+            "labels": {
+              "application": "food-ordering",
+              "severity": "warning"
+            },
+            "health": "ok",
+            "type": "alerting",
+            "lastEvaluation": "2026-12-18T08:29:10Z",
+            "evaluationTime": 0.005042796,
+            "isPaused": false,
+            "provenance": "file"
+          }
+        ],
+        "totals": {
+          "firing": 1
+        },
+        "interval": 30,
+        "lastEvaluation": "2026-12-18T08:29:10Z",
+        "evaluationTime": 0.005042796
+      }
+    ],
+    "totals": {
+      "firing": 1
+    }
+  }
+}

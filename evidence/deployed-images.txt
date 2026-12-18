@@ -1,0 +1,12 @@
+
+Deployment         Image                                                         Ready
+----------         -----                                                         -----
+backend            itsapexdanav/food-ordering-backend:exam                           1
+frontend           itsapexdanav/food-ordering-frontend:exam                          1
+grafana            grafana/grafana:12.3.1                                            1
+kube-state-metrics registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.17.0     1
+mysql              mysql:8.4                                                         1
+prometheus         prom/prometheus:v3.5.0                                            1
+
+
+
