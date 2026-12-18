@@ -1,0 +1,93 @@
+﻿{
+    "id":  2,
+    "uid":  "cg7motvfwqpkwb",
+    "orgID":  1,
+    "folderUID":  "dg7motcrr2by8d",
+    "ruleGroup":  "food-ordering-latency-alerts",
+    "title":  "High p95 HTTP Response Latency",
+    "condition":  "C",
+    "data":  [
+                 {
+                     "refId":  "A",
+                     "queryType":  "",
+                     "relativeTimeRange":  {
+                                               "from":  300,
+                                               "to":  0
+                                           },
+                     "datasourceUid":  "prometheus",
+                     "model":  {
+                                   "datasource":  {
+                                                      "type":  "prometheus",
+                                                      "uid":  "prometheus"
+                                                  },
+                                   "editorMode":  "code",
+                                   "expr":  "(histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))) and (sum(rate(http_server_requests_seconds_count[5m])) \u003e 0.05)",
+                                   "instant":  true,
+                                   "intervalMs":  1000,
+                                   "maxDataPoints":  43200,
+                                   "range":  false,
+                                   "refId":  "A"
+                               }
+                 },
+                 {
+                     "refId":  "C",
+                     "queryType":  "",
+                     "relativeTimeRange":  {
+                                               "from":  300,
+                                               "to":  0
+                                           },
+                     "datasourceUid":  "__expr__",
+                     "model":  {
+                                   "conditions":  [
+                                                      {
+                                                          "evaluator":  {
+                                                                            "params":  [
+                                                                                           1
+                                                                                       ],
+                                                                            "type":  "gt"
+                                                                        },
+                                                          "operator":  {
+                                                                           "type":  "and"
+                                                                       },
+                                                          "query":  {
+                                                                        "params":  [
+                                                                                       "A"
+                                                                                   ]
+                                                                    },
+                                                          "reducer":  {
+                                                                          "params":  [
+
+                                                                                     ],
+                                                                          "type":  "last"
+                                                                      },
+                                                          "type":  "query"
+                                                      }
+                                                  ],
+                                   "datasource":  {
+                                                      "type":  "__expr__",
+                                                      "uid":  "__expr__"
+                                                  },
+                                   "expression":  "A",
+                                   "intervalMs":  1000,
+                                   "maxDataPoints":  43200,
+                                   "refId":  "C",
+                                   "type":  "threshold"
+                               }
+                 }
+             ],
+    "updated":  "2026-12-18T08:40:04.935585991Z",
+    "noDataState":  "OK",
+    "execErrState":  "OK",
+    "for":  "2m",
+    "annotations":  {
+                        "description":  "The 95th percentile HTTP response latency on food-ordering backend is above 1s (with minimum traffic \u003e 0.05 req/s to avoid false alerts on zero traffic).",
+                        "summary":  "p95 HTTP response latency exceeded 1 second for 2 consecutive minutes"
+                    },
+    "labels":  {
+                   "service":  "food-ordering-backend",
+                   "severity":  "warning"
+               },
+    "isPaused":  false,
+    "notification_settings":  null,
+    "record":  null
+}
