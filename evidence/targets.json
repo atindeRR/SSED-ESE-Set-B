@@ -1,0 +1,25 @@
+[
+  {
+    "discoveredLabels": {
+      "__address__": "backend.food-ordering.svc:8080",
+      "__metrics_path__": "/actuator/prometheus",
+      "__scheme__": "http",
+      "__scrape_interval__": "15s",
+      "__scrape_timeout__": "10s",
+      "job": "food-ordering-spring"
+    },
+    "labels": {
+      "instance": "backend.food-ordering.svc:8080",
+      "job": "food-ordering-spring"
+    },
+    "scrapePool": "food-ordering-spring",
+    "scrapeUrl": "http://backend.food-ordering.svc:8080/actuator/prometheus",
+    "globalUrl": "http://backend.food-ordering.svc:8080/actuator/prometheus",
+    "lastError": "",
+    "lastScrape": "2026-12-18T08:49:12.525459447Z",
+    "lastScrapeDuration": 0.008201396,
+    "health": "up",
+    "scrapeInterval": "15s",
+    "scrapeTimeout": "10s"
+  }
+]

@@ -1,0 +1,16 @@
+NAME                              READY   STATUS    RESTARTS   AGE     IP            NODE                     NOMINATED NODE   READINESS GATES
+pod/backend-6b5bc98948-xw2nr      1/1     Running   0          15s     10.244.0.13   food-ese-control-plane   <none>           <none>
+pod/frontend-7869b9c4d9-4r2k9     1/1     Running   0          5m12s   10.244.0.8    food-ese-control-plane   <none>           <none>
+pod/grafana-6859b9b897-xnlkq      1/1     Running   0          4m45s   10.244.0.11   food-ese-control-plane   <none>           <none>
+pod/mysql-646dbfdbd4-998qg        1/1     Running   0          5m46s   10.244.0.6    food-ese-control-plane   <none>           <none>
+pod/prometheus-5874966db8-pqhqk   1/1     Running   0          5m      10.244.0.10   food-ese-control-plane   <none>           <none>
+
+NAME                 TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE     SELECTOR
+service/backend      ClusterIP   10.96.83.241    <none>        8080/TCP       5m23s   app=backend
+service/frontend     NodePort    10.96.200.171   <none>        80:30080/TCP   5m12s   app=frontend
+service/grafana      ClusterIP   10.96.81.55     <none>        3000/TCP       5m1s    app=grafana
+service/mysql        ClusterIP   10.96.46.108    <none>        3306/TCP       5m46s   app=mysql
+service/prometheus   ClusterIP   10.96.130.101   <none>        9090/TCP       5m1s    app=prometheus
+
+NAME                               STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE     VOLUMEMODE
+persistentvolumeclaim/mysql-data   Bound    pvc-fd543b95-6718-495f-8fe8-2d3bfb8f141c   1Gi        RWO            standard       <unset>                 5m46s   Filesystem

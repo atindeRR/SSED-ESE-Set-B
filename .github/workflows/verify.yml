@@ -1,0 +1,60 @@
+name: Campus Eats deployment
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths-ignore: ['README.md', 'evidence/**', 'docs/**']
+permissions:
+  contents: read
+  packages: write
+jobs:
+  verify:
+    if: github.repository == 'preeti2428/SSED-ESE-Set-B'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      IMAGE_PREFIX: ghcr.io/preeti2428/ssed-b-
+      TAG: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: helm/kind-action@v1
+        with:
+          cluster_name: food-ese
+      - name: Build and load both images
+        run: |
+          for app in backend frontend; do
+            image="${IMAGE_PREFIX}food-$app:$TAG"
+            docker build --provenance=false --sbom=false --label org.opencontainers.image.source=https://github.com/preeti2428/SSED-ESE-Set-B -t "$image" "$app"
+            kind load docker-image "$image" --name food-ese
+          done
+      - name: Publish images
+        id: publish
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          for app in backend frontend; do
+            image="${IMAGE_PREFIX}food-$app"
+            docker push "$image:$TAG"
+            docker tag "$image:$TAG" "$image:v1"
+            docker push "$image:v1"
+          done
+      - name: Deploy and verify
+        if: "!cancelled()"
+        run: |
+          mkdir -p evidence
+          bash scripts/deploy.sh
+          pip install playwright requests
+          python -m playwright install chromium
+          bash scripts/check.sh
+      - if: always()
+        run: |
+          mkdir -p evidence
+          kubectl get pods,svc,pvc -n food-ordering -o wide | tee evidence/cluster.txt
+          kubectl get events -n food-ordering > evidence/events.txt
+          kubectl logs -n food-ordering deployment/grafana --tail=50 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deployment-evidence
+          path: evidence/
+      - if: steps.publish.outcome != 'success'
+        run: exit 1

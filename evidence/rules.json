@@ -1,0 +1,59 @@
+{
+  "status": "success",
+  "data": {
+    "groups": [
+      {
+        "name": "Food service",
+        "file": "Campus Eats",
+        "folderUid": "ag7mpatjrr37kc",
+        "rules": [
+          {
+            "state": "firing",
+            "name": "Food API p95 over one second",
+            "query": "(histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m]))) and on() (sum(rate(http_server_requests_seconds_count[5m])) >= 0.2)) or vector(0)",
+            "duration": 120,
+            "annotations": {
+              "summary": "HTTP p95 exceeded one second for two minutes."
+            },
+            "activeAt": "2026-12-18T08:48:50Z",
+            "alerts": [
+              {
+                "labels": {
+                  "alertname": "Food API p95 over one second",
+                  "grafana_folder": "Campus Eats"
+                },
+                "annotations": {
+                  "summary": "HTTP p95 exceeded one second for two minutes."
+                },
+                "state": "Alerting",
+                "activeAt": "2026-12-18T08:48:50Z",
+                "value": "1e+00"
+              }
+            ],
+            "totals": {
+              "alerting": 1
+            },
+            "totalsFiltered": {
+              "alerting": 1
+            },
+            "uid": "food-slow",
+            "folderUid": "ag7mpatjrr37kc",
+            "health": "ok",
+            "type": "alerting",
+            "lastEvaluation": "2026-12-18T08:49:20Z",
+            "evaluationTime": 0.003648802
+          }
+        ],
+        "totals": {
+          "firing": 1
+        },
+        "interval": 30,
+        "lastEvaluation": "2026-12-18T08:49:20Z",
+        "evaluationTime": 0.003648802
+      }
+    ],
+    "totals": {
+      "firing": 1
+    }
+  }
+}
