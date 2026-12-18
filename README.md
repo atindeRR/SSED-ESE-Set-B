@@ -1,4 +1,4 @@
-﻿# Campus Eats | SSED Set B
+# Campus Eats | SSED Set B
 
 **Udit Kastwar** · 2400291530199 · CSE (AI & ML) · Section C · AI316B
 
@@ -145,3 +145,5 @@ The browser returned order FOOD-4427d4a6-5833-4ed6-afce-8261fa189a8d; a separate
 The observed values vary with request load and scrape timing. Grafana's scheduler requires an interval that is a multiple of 10 seconds, so the working rule uses 20 seconds. The Windows Python load test was used because WSL's localhost did not reach the Windows forward. All URLs are local port-forwards and require the running cluster.
 
 **Practical PDF:** [Udit_Kastwar_Set_B.pdf](Udit_Kastwar_Set_B.pdf)
+
+**Instructor pull request:** [Set B practical submission #51](https://github.com/atindeRR/SSED-ESE-Set-B/pull/51).
