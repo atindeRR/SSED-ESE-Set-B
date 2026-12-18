@@ -1,0 +1,11 @@
+node_modules/
+dist/
+target/
+.m2/
+.npm-cache/
+.env
+.runtime/
+*.log
+**/secrets.env
+**/secret.generated.yaml
+evidence/private/
