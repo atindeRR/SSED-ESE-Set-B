@@ -24,7 +24,7 @@ This project implements **SSED (AI316B) ESE Set B**:
 ```text
 User Browser
    │
-   ▼  (NodePort :30080 or Ingress /)
+   ▼  (NodePort :30081 or Ingress /)
 ┌──────────────────────────────────────┐
 │ Frontend Pod (NGINX + Angular 18)    │
 │ - Static SPA: /usr/share/nginx/html  │
@@ -41,7 +41,7 @@ User Browser
 └──────────────────▲───────────────────┘
                    │ scrapes backend.food-ordering.svc.cluster.local:8080
 ┌──────────────────┴───────────────────┐       ┌───────────────────────────┐
-│ Prometheus Pod (:9090 / :30090)      │◀──────│ Grafana Pod (:3000/:30300)│
+│ Prometheus Pod (:9090 / :30091)      │◀──────│ Grafana Pod (:3000/:30301)│
 └──────────────────────────────────────┘       │ - Dashboard + Alert Rule  │
                                                └───────────────────────────┘
 ```
@@ -93,11 +93,11 @@ Browsers cannot resolve cluster-internal Kubernetes DNS names such as `backend.f
 │   ├── 03-database-pvc.yaml                # 1Gi ReadWriteOnce PVC for MySQL
 │   ├── 04-database.yaml                    # MySQL Deployment + ClusterIP Service
 │   ├── 05-backend.yaml                     # Backend Deployment + ClusterIP Service + probes
-│   ├── 06-frontend.yaml                    # Frontend Deployment + NodePort Service (30080)
+│   ├── 06-frontend.yaml                    # Frontend Deployment + NodePort Service (30081)
 │   ├── 07-ingress.yaml                     # Optional NGINX Ingress
 │   └── monitoring/
-│       ├── 01-prometheus.yaml              # Prometheus ConfigMap + Deployment + NodePort (30090)
-│       └── 02-grafana.yaml                 # Grafana Deployment + NodePort (30300)
+│       ├── 01-prometheus.yaml              # Prometheus ConfigMap + Deployment + NodePort (30091)
+│       └── 02-grafana.yaml                 # Grafana Deployment + NodePort (30301)
 ├── prometheus/
 │   └── prometheus.yml                      # Scrape config for backend.food-ordering.svc.cluster.local:8080
 ├── grafana/
@@ -235,7 +235,7 @@ kubectl apply -f k8s/07-ingress.yaml
 | ConfigMap | `food-ordering-config` | `MYSQL_HOST=mysql`, `MYSQL_PORT=3306`, `MYSQL_DATABASE=food`, `SERVER_PORT=8080`, `SPRING_DATASOURCE_URL` |
 | Secret | `food-ordering-secret` | `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_ROOT_PASSWORD` |
 | PVC | `mysql-pvc` | `ReadWriteOnce`, `1Gi` using the cluster's default `StorageClass` |
-| Services | `mysql` (`ClusterIP:3306`), `backend` (`ClusterIP:8080`), `frontend` (`NodePort:30080`) | Internal DNS + external NodePort access |
+| Services | `mysql` (`ClusterIP:3306`), `backend` (`ClusterIP:8080`), `frontend` (`NodePort:30081`) | Internal DNS + external NodePort access |
 | Probes | Backend `/health`, MySQL `mysqladmin ping`, Frontend `/` | Liveness and readiness probes configured |
 | Resources | CPU & memory requests/limits | Configured on `mysql`, `backend`, `frontend`, `prometheus`, `grafana` |
 
@@ -254,7 +254,7 @@ kubectl get pods,svc,pvc -n food-ordering
 
 ### Frontend Access URL
 
-- **Docker Desktop / Kind with NodePort:** `http://localhost:30080`
+- **Docker Desktop / Kind with NodePort:** `http://localhost:30081`
 - **Minikube:**
   ```bash
   minikube service frontend -n food-ordering --url
@@ -271,18 +271,18 @@ Through the frontend NGINX proxy (or `kubectl port-forward svc/backend -n food-o
 
 ```bash
 # Health check
-curl http://localhost:30080/health
+curl http://localhost:30081/health
 
 # Menu retrieval
-curl http://localhost:30080/api/menu
+curl http://localhost:30081/api/menu
 
 # Demo order submission
-curl -X POST http://localhost:30080/api/orders \
+curl -X POST http://localhost:30081/api/orders \
   -H "Content-Type: application/json" \
   -d '{"items":[{"id":1,"name":"Margherita Pizza","price":249}]}'
 
 # Prometheus metrics endpoint
-curl http://localhost:30080/actuator/prometheus | head -n 30
+curl http://localhost:30081/actuator/prometheus | head -n 30
 ```
 
 ---
@@ -315,7 +315,7 @@ Deploy Prometheus & Grafana using the helper script:
 
 ### Verify Prometheus Target
 
-Open `http://localhost:30090/targets` (or `kubectl port-forward svc/prometheus -n food-ordering 9090:9090`) and verify `food-ordering-spring` (`http://backend.food-ordering.svc.cluster.local:8080/actuator/prometheus`) shows state **UP**.
+Open `http://localhost:30091/targets` (or `kubectl port-forward svc/prometheus -n food-ordering 9090:9090`) and verify `food-ordering-spring` (`http://backend.food-ordering.svc.cluster.local:8080/actuator/prometheus`) shows state **UP**.
 
 ### Required PromQL Queries & Explanations
 
@@ -348,7 +348,7 @@ Open `http://localhost:30090/targets` (or `kubectl port-forward svc/prometheus -
 
 ### Access Grafana
 
-- URL: `http://localhost:30300` (or `kubectl port-forward svc/grafana -n food-ordering 3000:3000`)
+- URL: `http://localhost:30301` (or `kubectl port-forward svc/grafana -n food-ordering 3000:3000`)
 - Default demo login: `admin` / `admin`
 
 ### Dashboard Import
@@ -408,7 +408,17 @@ kubectl delete -f k8s/ --ignore-not-found
 
 ## 14. Evidence & Screenshots
 
-See [`docs/EVIDENCE_CHECKLIST.md`](docs/EVIDENCE_CHECKLIST.md) for the exact commands, URLs, and filenames under [`docs/screenshots/`](docs/screenshots/) to capture after running the cluster deployment.
+Captured deployment and monitoring evidence is stored in [`docs/screenshots/`](docs/screenshots/) and [`docs/VERIFICATION_OUTPUT.txt`](docs/VERIFICATION_OUTPUT.txt) (checklist in [`docs/EVIDENCE_CHECKLIST.md`](docs/EVIDENCE_CHECKLIST.md)):
+
+- `docs/screenshots/04-frontend-menu.png` — Angular frontend menu loaded
+- `docs/screenshots/05-demo-order-response.png` — Demo order submission confirmation
+- `docs/screenshots/08-prometheus-targets.png` — Prometheus `food-ordering-spring` target `UP`
+- `docs/screenshots/09-promql-request-rate.png` — PromQL HTTP request rate graph
+- `docs/screenshots/10-promql-p95-latency.png` — PromQL 95th percentile latency graph
+- `docs/screenshots/11-promql-5xx-rate.png` — PromQL HTTP 5xx error rate graph
+- `docs/screenshots/12-grafana-dashboard.png` — Grafana **Food Ordering Application Performance** dashboard
+- `docs/screenshots/13-grafana-alert-rule.png` — Grafana **High 95th Percentile HTTP Latency** alert rule
+- `docs/VERIFICATION_OUTPUT.txt` — Captured `kubectl get pods,svc,pvc`, `/health`, `/api/menu`, `/api/orders`, `/actuator/prometheus`, and PromQL API outputs
 
 ---
 
