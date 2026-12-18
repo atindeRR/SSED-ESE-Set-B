@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: backend}
+  template:
+    metadata:
+      labels: {app: backend}
+    spec:
+      initContainers:
+        - name: wait-for-mysql
+          image: mysql:8.4
+          envFrom:
+            - configMapRef: {name: food-config}
+          env:
+            - name: MYSQL_USER
+              valueFrom:
+                secretKeyRef: {name: food-credentials, key: MYSQL_USER}
+            - name: MYSQL_PWD
+              valueFrom:
+                secretKeyRef: {name: food-credentials, key: MYSQL_PASSWORD}
+          command: ["sh", "-c", "until mysql -h$MYSQL_HOST -u$MYSQL_USER -D$MYSQL_DATABASE -e 'SELECT 1'; do sleep 3; done"]
+      containers:
+        - name: backend
+          image: ghcr.io/kartik3311/campus-eats-backend:set-b-v1
+          ports:
+            - {name: http, containerPort: 8080}
+          envFrom:
+            - configMapRef: {name: food-config}
+          env:
+            - name: SPRING_DATASOURCE_URL
+              value: jdbc:mysql://$(MYSQL_HOST):3306/$(MYSQL_DATABASE)
+            - name: SPRING_DATASOURCE_USERNAME
+              valueFrom:
+                secretKeyRef: {name: food-credentials, key: MYSQL_USER}
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: food-credentials, key: MYSQL_PASSWORD}
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {cpu: "1", memory: 512Mi}
+          startupProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 5
+            failureThreshold: 36
+          readinessProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+spec:
+  selector: {app: backend}
+  ports:
+    - {port: 8080, targetPort: http}
