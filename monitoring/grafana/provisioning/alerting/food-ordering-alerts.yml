@@ -1,0 +1,40 @@
+apiVersion: 1
+groups:
+  - orgId: 1
+    name: food-ordering-performance
+    folder: Food Ordering
+    interval: 1m
+    rules:
+      - uid: food-ordering-high-latency
+        title: Food Ordering API high latency
+        condition: C
+        for: 2m
+        noDataState: NoData
+        execErrState: Error
+        annotations:
+          summary: API p95 latency has exceeded one second
+          description: The 5-minute p95 latency for application API routes was above 1 second for 2 minutes while API traffic exceeded 0.1 requests per second.
+        labels:
+          severity: warning
+          service: food-ordering
+        data:
+          - refId: A
+            datasourceUid: prometheus
+            relativeTimeRange: {from: 300, to: 0}
+            model:
+              expr: sum(rate(http_server_requests_seconds_count{uri=~"/api/.*"}[5m]))
+              refId: A
+          - refId: B
+            datasourceUid: prometheus
+            relativeTimeRange: {from: 300, to: 0}
+            model:
+              expr: histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{uri=~"/api/.*"}[5m])))
+              refId: B
+          - refId: C
+            datasourceUid: __expr__
+            relativeTimeRange: {from: 300, to: 0}
+            model:
+              type: math
+              expression: '$A > 0.1 && $B > 1'
+              refId: C
+              datasource: {type: __expr__, uid: __expr__}

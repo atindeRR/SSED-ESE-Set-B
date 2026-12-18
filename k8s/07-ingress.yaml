@@ -1,0 +1,14 @@
+# Optional alternative to the frontend NodePort. Enable an ingress controller first.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: food-ordering
+  namespace: food-ordering
+spec:
+  rules:
+    - host: food-ordering.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend: {service: {name: frontend, port: {number: 80}}}
