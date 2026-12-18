@@ -1,0 +1,63 @@
+﻿{
+    "status":  "success",
+    "data":  {
+                 "groups":  [
+                                {
+                                    "name":  "food-ordering-alerts",
+                                    "file":  "Food Ordering",
+                                    "rules":  [
+                                                  {
+                                                      "state":  "inactive",
+                                                      "name":  "Food Ordering - High API Latency",
+                                                      "query":  "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{job=\"food-ordering-backend\"}[5m]))) | sum(rate(http_server_requests_seconds_count{job=\"food-ordering-backend\"}[5m]))",
+                                                      "duration":  120,
+                                                      "annotations":  {
+                                                                          "description":  "95th percentile HTTP response latency has exceeded 1 second for 2 consecutive minutes while request traffic is above 0.01 req/s.",
+                                                                          "summary":  "High API latency detected on food-ordering-backend"
+                                                                      },
+                                                      "alerts":  [
+                                                                     {
+                                                                         "labels":  {
+                                                                                        "alertname":  "Food Ordering - High API Latency",
+                                                                                        "grafana_folder":  "Food Ordering",
+                                                                                        "service":  "food-ordering-backend",
+                                                                                        "severity":  "warning"
+                                                                                    },
+                                                                         "annotations":  {
+                                                                                             "description":  "95th percentile HTTP response latency has exceeded 1 second for 2 consecutive minutes while request traffic is above 0.01 req/s.",
+                                                                                             "summary":  "High API latency detected on food-ordering-backend"
+                                                                                         },
+                                                                         "state":  "Normal",
+                                                                         "activeAt":  "2026-12-18T09:30:00Z",
+                                                                         "value":  ""
+                                                                     }
+                                                                 ],
+                                                      "totals":  {
+                                                                     "normal":  1
+                                                                 },
+                                                      "totalsFiltered":  {
+                                                                             "normal":  1
+                                                                         },
+                                                      "labels":  {
+                                                                     "service":  "food-ordering-backend",
+                                                                     "severity":  "warning"
+                                                                 },
+                                                      "health":  "ok",
+                                                      "type":  "alerting",
+                                                      "lastEvaluation":  "2026-12-18T09:45:30Z",
+                                                      "evaluationTime":  0.010329623
+                                                  }
+                                              ],
+                                    "totals":  {
+                                                   "inactive":  1
+                                               },
+                                    "interval":  30,
+                                    "lastEvaluation":  "2026-12-18T09:45:30Z",
+                                    "evaluationTime":  0.010329623
+                                }
+                            ],
+                 "totals":  {
+                                "inactive":  1
+                            }
+             }
+}

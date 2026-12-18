@@ -1,0 +1,34 @@
+﻿=== K8s Resources ===
+NAME              STATUS   AGE
+default           Active   21m
+food-ordering     Active   16m
+ingress-nginx     Active   21m
+kube-node-lease   Active   21m
+kube-public       Active   21m
+kube-system       Active   21m
+NAME                             READY   STATUS    RESTARTS   AGE    IP            NODE       NOMINATED NODE   READINESS GATES
+pod/backend-777499c497-c8xtv     1/1     Running   0          8m4s   10.244.0.13   minikube   <none>           <none>
+pod/frontend-68cc6799bf-4dpdf    1/1     Running   0          36s    10.244.0.15   minikube   <none>           <none>
+pod/grafana-5df49fc8db-l4cwt     1/1     Running   0          16m    10.244.0.9    minikube   <none>           <none>
+pod/mysql-557f5c756d-jjqdk       1/1     Running   0          16m    10.244.0.6    minikube   <none>           <none>
+pod/prometheus-99c7d449f-bmwth   1/1     Running   0          16m    10.244.0.10   minikube   <none>           <none>
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                  SELECTOR
+deployment.apps/backend      1/1     1            1           16m   backend      amit7451/food-ordering-backend:1.0.0    app=backend
+deployment.apps/frontend     1/1     1            1           16m   frontend     amit7451/food-ordering-frontend:1.0.0   app=frontend
+deployment.apps/grafana      1/1     1            1           16m   grafana      grafana/grafana:11.3.0                  app=grafana
+deployment.apps/mysql        1/1     1            1           16m   mysql        mysql:8.0                               app=mysql
+deployment.apps/prometheus   1/1     1            1           16m   prometheus   prom/prometheus:v2.55.1                 app=prometheus
+
+NAME                 TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE   SELECTOR
+service/backend      ClusterIP   10.104.47.182   <none>        8080/TCP       16m   app=backend
+service/frontend     NodePort    10.98.47.75     <none>        80:30080/TCP   16m   app=frontend
+service/grafana      ClusterIP   10.106.216.43   <none>        3000/TCP       16m   app=grafana
+service/mysql        ClusterIP   10.107.101.37   <none>        3306/TCP       16m   app=mysql
+service/prometheus   ClusterIP   10.101.227.36   <none>        9090/TCP       16m   app=prometheus
+
+NAME                              STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+persistentvolumeclaim/mysql-pvc   Bound    pvc-b2a823cb-7d57-414a-b140-5557e2b138bb   1Gi        RWO            standard       <unset>                 16m   Filesystem
+
+NAME                                              CLASS   HOSTS                 ADDRESS        PORTS   AGE
+ingress.networking.k8s.io/food-ordering-ingress   nginx   food-ordering.local   192.168.49.2   80      16m

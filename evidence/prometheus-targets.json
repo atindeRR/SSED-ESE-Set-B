@@ -1,0 +1,36 @@
+﻿{
+    "status":  "success",
+    "data":  {
+                 "activeTargets":  [
+                                       {
+                                           "discoveredLabels":  {
+                                                                    "__address__":  "backend:8080",
+                                                                    "__metrics_path__":  "/actuator/prometheus",
+                                                                    "__scheme__":  "http",
+                                                                    "__scrape_interval__":  "15s",
+                                                                    "__scrape_timeout__":  "10s",
+                                                                    "job":  "food-ordering-backend"
+                                                                },
+                                           "labels":  {
+                                                          "instance":  "backend:8080",
+                                                          "job":  "food-ordering-backend"
+                                                      },
+                                           "scrapePool":  "food-ordering-backend",
+                                           "scrapeUrl":  "http://backend:8080/actuator/prometheus",
+                                           "globalUrl":  "http://backend:8080/actuator/prometheus",
+                                           "lastError":  "",
+                                           "lastScrape":  "2026-12-18T09:45:45.705278197Z",
+                                           "lastScrapeDuration":  0.009917205,
+                                           "health":  "up",
+                                           "scrapeInterval":  "15s",
+                                           "scrapeTimeout":  "10s"
+                                       }
+                                   ],
+                 "droppedTargets":  [
+
+                                    ],
+                 "droppedTargetCounts":  {
+                                             "food-ordering-backend":  0
+                                         }
+             }
+}

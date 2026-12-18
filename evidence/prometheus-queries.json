@@ -1,0 +1,67 @@
+﻿{
+    "p95_latency":  {
+                        "status":  "success",
+                        "data":  {
+                                     "resultType":  "vector",
+                                     "result":  [
+                                                    {
+                                                        "metric":  {
+
+                                                                   },
+                                                        "value":  [
+                                                                      1797587151.719,
+                                                                      "0.010360242406967052"
+                                                                  ]
+                                                    }
+                                                ]
+                                 },
+                        "infos":  [
+                                      "PromQL info: input to histogram_quantile needed to be fixed for monotonicity (see https://prometheus.io/docs/prometheus/latest/querying/functions/#histogram_quantile) for metric name \"\" (1:26)"
+                                  ]
+                    },
+    "request_rate":  {
+                         "status":  "success",
+                         "data":  {
+                                      "resultType":  "vector",
+                                      "result":  [
+                                                     {
+                                                         "metric":  {
+
+                                                                    },
+                                                         "value":  [
+                                                                       1797587151.717,
+                                                                       "0.25353226154112407"
+                                                                   ]
+                                                     }
+                                                 ]
+                                  }
+                     },
+    "up":  {
+               "status":  "success",
+               "data":  {
+                            "resultType":  "vector",
+                            "result":  [
+                                           {
+                                               "metric":  {
+                                                              "__name__":  "up",
+                                                              "instance":  "backend:8080",
+                                                              "job":  "food-ordering-backend"
+                                                          },
+                                               "value":  [
+                                                             1797587151.715,
+                                                             "1"
+                                                         ]
+                                           }
+                                       ]
+                        }
+           },
+    "http_5xx_rate":  {
+                          "status":  "success",
+                          "data":  {
+                                       "resultType":  "vector",
+                                       "result":  [
+
+                                                  ]
+                                   }
+                      }
+}

@@ -1,0 +1,21 @@
+﻿
+> food-ordering-ui@1.0.0 typecheck
+> tsc --noEmit -p tsconfig.app.json
+
+
+> food-ordering-ui@1.0.0 build
+> ng build --configuration production
+
+> Building...
+√ Building...
+Initial chunk files   | Names         |  Raw size | Estimated transfer size
+main-E4Z7CQFV.js      | main          | 140.06 kB |                40.00 kB
+polyfills-FFHMD2TL.js | polyfills     |  34.52 kB |                11.28 kB
+styles-OU4BFP7E.css   | styles        |   1.26 kB |               464 bytes
+
+                      | Initial total | 175.84 kB |                51.74 kB
+
+Application bundle generation complete. [2.284 seconds]
+
+Output location: C:\Users\AMIT\.gemini\antigravity\scratch\SSED-ESE-Set-B\frontend\dist\food-ui
+
