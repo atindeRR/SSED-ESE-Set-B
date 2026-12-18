@@ -1,0 +1,7 @@
+target/
+build/
+.git/
+.env
+.env.*
+*.log
+.DS_Store
