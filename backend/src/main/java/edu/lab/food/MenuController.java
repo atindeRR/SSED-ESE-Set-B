@@ -4,7 +4,6 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api")
-@CrossOrigin(origins = "*")
 public class MenuController {
   private final List<Map<String,Object>> menu = new CopyOnWriteArrayList<>(List.of(
     Map.of("id",1,"name","Margherita Pizza","price",249),
@@ -19,5 +18,10 @@ public class MenuController {
 
 @RestController
 class HealthController {
-  @GetMapping("/health") public Map<String,String> health() { return Map.of("status","ok"); }
+  private final org.springframework.jdbc.core.JdbcTemplate jdbc;
+  HealthController(org.springframework.jdbc.core.JdbcTemplate jdbc) { this.jdbc = jdbc; }
+  @GetMapping("/health") public Map<String,String> health() {
+    jdbc.queryForObject("SELECT 1", Integer.class);
+    return Map.of("status","ok");
+  }
 }

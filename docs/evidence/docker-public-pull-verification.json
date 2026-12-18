@@ -1,0 +1,26 @@
+﻿[
+    {
+        "image":  "kunal1sahu/food-frontend:1.0.0",
+        "exitCode":  0,
+        "output":  "docker.io/kunal1sahu/food-frontend:1.0.0",
+        "authentication":  "anonymous, empty Docker config"
+    },
+    {
+        "image":  "kunal1sahu/food-frontend:latest",
+        "exitCode":  0,
+        "output":  "docker.io/kunal1sahu/food-frontend:latest",
+        "authentication":  "anonymous, empty Docker config"
+    },
+    {
+        "image":  "kunal1sahu/food-backend:1.0.0",
+        "exitCode":  0,
+        "output":  "docker.io/kunal1sahu/food-backend:1.0.0",
+        "authentication":  "anonymous, empty Docker config"
+    },
+    {
+        "image":  "kunal1sahu/food-backend:latest",
+        "exitCode":  0,
+        "output":  "docker.io/kunal1sahu/food-backend:latest",
+        "authentication":  "anonymous, empty Docker config"
+    }
+]

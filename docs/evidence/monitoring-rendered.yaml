@@ -1,0 +1,559 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: kube-state-metrics
+  namespace: food-ordering
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: prometheus
+  namespace: food-ordering
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: kube-state-metrics
+  namespace: food-ordering
+rules:
+- apiGroups:
+  - ""
+  resources:
+  - pods
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: prometheus
+  namespace: food-ordering
+rules:
+- apiGroups:
+  - ""
+  resources:
+  - pods
+  - services
+  - endpoints
+  verbs:
+  - get
+  - list
+  - watch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: kube-state-metrics
+  namespace: food-ordering
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: kube-state-metrics
+subjects:
+- kind: ServiceAccount
+  name: kube-state-metrics
+  namespace: food-ordering
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: prometheus
+  namespace: food-ordering
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: prometheus
+subjects:
+- kind: ServiceAccount
+  name: prometheus
+  namespace: food-ordering
+---
+apiVersion: v1
+data:
+  alerts.yaml: |
+    apiVersion: 1
+    groups:
+      - orgId: 1
+        name: food-api-latency
+        folder: Food Ordering
+        interval: 15s
+        rules:
+          - uid: food-api-high-latency
+            title: High Food Ordering API Latency
+            condition: C
+            for: 2m
+            noDataState: OK
+            execErrState: Error
+            annotations:
+              summary: Food Ordering API P95 exceeds 1 second with active traffic
+              description: API-only P95 > 1s and request rate > 0.1 requests/second for 2 minutes.
+            labels:
+              severity: warning
+              application: food-ordering
+            data:
+              - refId: A
+                datasourceUid: prometheus
+                relativeTimeRange: {from: 300, to: 0}
+                model:
+                  refId: A
+                  expr: (histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{job="food-ordering-spring",uri=~"/api/.*"}[5m]))) > bool 1) * (sum(rate(http_server_requests_seconds_count{job="food-ordering-spring",uri=~"/api/.*"}[5m])) > bool 0.1)
+                  instant: true
+                  intervalMs: 15000
+                  maxDataPoints: 43200
+              - refId: C
+                datasourceUid: __expr__
+                relativeTimeRange: {from: 0, to: 0}
+                model:
+                  refId: C
+                  type: threshold
+                  expression: A
+                  conditions:
+                    - evaluator: {type: gt, params: [0.5]}
+                      operator: {type: and}
+                      query: {params: [C]}
+                      reducer: {type: last, params: []}
+                      type: query
+kind: ConfigMap
+metadata:
+  name: grafana-alerts-ktk8fg446m
+  namespace: food-ordering
+---
+apiVersion: v1
+data:
+  dashboard.json: |
+    {
+      "uid": "food-performance",
+      "title": "Food Ordering Application Performance",
+      "schemaVersion": 39,
+      "version": 1,
+      "refresh": "15s",
+      "timezone": "browser",
+      "time": {
+        "from": "now-15m",
+        "to": "now"
+      },
+      "panels": [
+        {
+          "id": 1,
+          "title": "HTTP Request Rate",
+          "type": "timeseries",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "gridPos": {
+            "h": 9,
+            "w": 12,
+            "x": 0,
+            "y": 0
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "expr": "sum(rate(http_server_requests_seconds_count{job=\"food-ordering-spring\",uri=~\"/api/.*\"}[5m]))"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "reqps",
+              "min": 0
+            },
+            "overrides": []
+          },
+          "options": {
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom"
+            },
+            "tooltip": {
+              "mode": "single"
+            }
+          }
+        },
+        {
+          "id": 2,
+          "title": "P95 HTTP Response Latency",
+          "type": "timeseries",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "gridPos": {
+            "h": 9,
+            "w": 12,
+            "x": 12,
+            "y": 0
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "expr": "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{job=\"food-ordering-spring\",uri=~\"/api/.*\"}[5m])))"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "s",
+              "min": 0
+            },
+            "overrides": []
+          },
+          "options": {
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom"
+            },
+            "tooltip": {
+              "mode": "single"
+            }
+          }
+        },
+        {
+          "id": 3,
+          "title": "HTTP 5xx Response Rate",
+          "type": "timeseries",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "gridPos": {
+            "h": 9,
+            "w": 12,
+            "x": 0,
+            "y": 9
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "expr": "sum(rate(http_server_requests_seconds_count{job=\"food-ordering-spring\",uri=~\"/api/.*\",status=~\"5..\"}[5m])) or vector(0)"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "reqps",
+              "min": 0
+            },
+            "overrides": []
+          },
+          "options": {
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom"
+            },
+            "tooltip": {
+              "mode": "single"
+            }
+          }
+        },
+        {
+          "id": 4,
+          "title": "Backend Pod Readiness",
+          "type": "timeseries",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "gridPos": {
+            "h": 9,
+            "w": 12,
+            "x": 12,
+            "y": 9
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "expr": "sum(kube_pod_status_ready{namespace=\"food-ordering\",pod=~\"backend-.*\",condition=\"true\"})"
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "short",
+              "min": 0
+            },
+            "overrides": []
+          },
+          "options": {
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom"
+            },
+            "tooltip": {
+              "mode": "single"
+            }
+          }
+        }
+      ]
+    }
+kind: ConfigMap
+metadata:
+  name: grafana-dashboard-52ch7bk49t
+  namespace: food-ordering
+---
+apiVersion: v1
+data:
+  datasource.yaml: |
+    apiVersion: 1
+    datasources:
+      - name: Prometheus
+        type: prometheus
+        uid: prometheus
+        access: proxy
+        url: http://prometheus:9090
+        isDefault: true
+        editable: false
+kind: ConfigMap
+metadata:
+  name: grafana-datasource-dh8fth4mf7
+  namespace: food-ordering
+---
+apiVersion: v1
+data:
+  dashboards.yaml: |
+    apiVersion: 1
+    providers:
+      - name: food-ordering
+        orgId: 1
+        folder: Food Ordering
+        type: file
+        disableDeletion: true
+        options:
+          path: /var/lib/grafana/dashboards
+kind: ConfigMap
+metadata:
+  name: grafana-provider-dffh8b7mbf
+  namespace: food-ordering
+---
+apiVersion: v1
+data:
+  prometheus.yml: |
+    global:
+      scrape_interval: 15s
+      evaluation_interval: 15s
+    scrape_configs:
+      - job_name: food-ordering-spring
+        metrics_path: /actuator/prometheus
+        kubernetes_sd_configs:
+          - role: pod
+            namespaces:
+              names: [food-ordering]
+        relabel_configs:
+          - source_labels: [__meta_kubernetes_pod_label_app]
+            regex: backend
+            action: keep
+          - source_labels: [__meta_kubernetes_pod_container_port_name]
+            regex: http
+            action: keep
+          - source_labels: [__meta_kubernetes_pod_phase]
+            regex: Running
+            action: keep
+          - source_labels: [__meta_kubernetes_pod_name]
+            target_label: pod
+          - source_labels: [__meta_kubernetes_namespace]
+            target_label: namespace
+      - job_name: kube-state-metrics
+        static_configs:
+          - targets: ['kube-state-metrics:8080']
+kind: ConfigMap
+metadata:
+  name: prometheus-config-ktcfm9572k
+  namespace: food-ordering
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: grafana
+  namespace: food-ordering
+spec:
+  ports:
+  - nodePort: 30300
+    port: 3000
+    targetPort: http
+  selector:
+    app: grafana
+  type: NodePort
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kube-state-metrics
+  namespace: food-ordering
+spec:
+  ports:
+  - port: 8080
+    targetPort: http
+  selector:
+    app: kube-state-metrics
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: prometheus
+  namespace: food-ordering
+spec:
+  ports:
+  - nodePort: 30090
+    port: 9090
+    targetPort: http
+  selector:
+    app: prometheus
+  type: NodePort
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grafana
+  namespace: food-ordering
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: grafana
+  template:
+    metadata:
+      labels:
+        app: grafana
+    spec:
+      containers:
+      - env:
+        - name: GF_SECURITY_ADMIN_USER
+          value: admin
+        - name: GF_SECURITY_ADMIN_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: GF_SECURITY_ADMIN_PASSWORD
+              name: food-secrets
+        - name: GF_USERS_ALLOW_SIGN_UP
+          value: "false"
+        image: grafana/grafana:12.1.1
+        name: grafana
+        ports:
+        - containerPort: 3000
+          name: http
+        readinessProbe:
+          httpGet:
+            path: /api/health
+            port: http
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 50m
+            memory: 64Mi
+        volumeMounts:
+        - mountPath: /etc/grafana/provisioning/datasources
+          name: datasource
+        - mountPath: /etc/grafana/provisioning/dashboards
+          name: provider
+        - mountPath: /var/lib/grafana/dashboards
+          name: dashboard
+        - mountPath: /etc/grafana/provisioning/alerting
+          name: alerts
+        - mountPath: /var/lib/grafana
+          name: data
+      securityContext:
+        fsGroup: 472
+      volumes:
+      - configMap:
+          name: grafana-datasource-dh8fth4mf7
+        name: datasource
+      - configMap:
+          name: grafana-provider-dffh8b7mbf
+        name: provider
+      - configMap:
+          name: grafana-dashboard-52ch7bk49t
+        name: dashboard
+      - configMap:
+          name: grafana-alerts-ktk8fg446m
+        name: alerts
+      - emptyDir: {}
+        name: data
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kube-state-metrics
+  namespace: food-ordering
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kube-state-metrics
+  template:
+    metadata:
+      labels:
+        app: kube-state-metrics
+    spec:
+      containers:
+      - args:
+        - --resources=pods
+        - --namespaces=food-ordering
+        image: registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.16.0
+        name: kube-state-metrics
+        ports:
+        - containerPort: 8080
+          name: http
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 50m
+            memory: 64Mi
+      serviceAccountName: kube-state-metrics
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prometheus
+  namespace: food-ordering
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: prometheus
+  template:
+    metadata:
+      labels:
+        app: prometheus
+    spec:
+      containers:
+      - args:
+        - --config.file=/etc/prometheus/prometheus.yml
+        - --storage.tsdb.path=/prometheus
+        - --storage.tsdb.retention.time=2d
+        image: prom/prometheus:v3.5.0
+        name: prometheus
+        ports:
+        - containerPort: 9090
+          name: http
+        readinessProbe:
+          httpGet:
+            path: /-/ready
+            port: http
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 50m
+            memory: 64Mi
+        volumeMounts:
+        - mountPath: /etc/prometheus
+          name: config
+        - mountPath: /prometheus
+          name: data
+      securityContext:
+        fsGroup: 65534
+      serviceAccountName: prometheus
+      volumes:
+      - configMap:
+          name: prometheus-config-ktcfm9572k
+        name: config
+      - emptyDir: {}
+        name: data

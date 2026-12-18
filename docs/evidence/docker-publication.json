@@ -1,0 +1,38 @@
+﻿[
+    {
+        "repository":  "kunal1sahu/food-frontend",
+        "public":  true,
+        "tag":  "1.0.0",
+        "digest":  "sha256:6b3ada062807ba5fbdfb38def0be9049979099322ae84c526e88672546f31b36",
+        "compressedSizeBytes":  23084172,
+        "repositoryUrl":  "https://hub.docker.com/r/kunal1sahu/food-frontend",
+        "tagUrl":  "https://hub.docker.com/r/kunal1sahu/food-frontend/tags?name=1.0.0"
+    },
+    {
+        "repository":  "kunal1sahu/food-frontend",
+        "public":  true,
+        "tag":  "latest",
+        "digest":  "sha256:6b3ada062807ba5fbdfb38def0be9049979099322ae84c526e88672546f31b36",
+        "compressedSizeBytes":  23084172,
+        "repositoryUrl":  "https://hub.docker.com/r/kunal1sahu/food-frontend",
+        "tagUrl":  "https://hub.docker.com/r/kunal1sahu/food-frontend/tags?name=latest"
+    },
+    {
+        "repository":  "kunal1sahu/food-backend",
+        "public":  true,
+        "tag":  "1.0.0",
+        "digest":  "sha256:74b03415440963a45e57ad3702abd2cd6b1323707278fc371016d437fc149e8f",
+        "compressedSizeBytes":  96218482,
+        "repositoryUrl":  "https://hub.docker.com/r/kunal1sahu/food-backend",
+        "tagUrl":  "https://hub.docker.com/r/kunal1sahu/food-backend/tags?name=1.0.0"
+    },
+    {
+        "repository":  "kunal1sahu/food-backend",
+        "public":  true,
+        "tag":  "latest",
+        "digest":  "sha256:74b03415440963a45e57ad3702abd2cd6b1323707278fc371016d437fc149e8f",
+        "compressedSizeBytes":  96218482,
+        "repositoryUrl":  "https://hub.docker.com/r/kunal1sahu/food-backend",
+        "tagUrl":  "https://hub.docker.com/r/kunal1sahu/food-backend/tags?name=latest"
+    }
+]
