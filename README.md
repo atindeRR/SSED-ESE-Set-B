@@ -208,3 +208,115 @@ Create one Grafana alert rule:
 
 ---
 
+master
+## Examiner Notes
+
+1. Students may use `kube-prometheus-stack` or manually deployed Prometheus and Grafana.
+2. Prometheus must be able to reach the Spring Boot metrics endpoint through a Kubernetes Service or another documented in-cluster target.
+3. Micrometer metric names and labels may vary with application versions and configuration. Accept equivalent working PromQL queries when students document the metrics exposed by their application.
+4. Pod readiness metrics may require kube-state-metrics. If it is not available in the examination cluster, assess the application metrics panels and allow students to document the missing cluster-level exporter.
+5. HPA is not required in this Set B paper.
+6. Use the cluster's default StorageClass for PVC provisioning where available. If dynamic provisioning is unavailable, assess the PVC manifest and documented storage limitation fairly.
+7. Award marks for working, verifiable configurations rather than the mere presence of YAML files.
+
+## Docker Images
+- Backend: https://hub.docker.com/r/183sidd2005/food-backend
+- Frontend: https://hub.docker.com/r/183sidd2005/food-frontend
+
+## Kubernetes Deployment
+Apply manifests using:
+kubectl apply -f k8s/
+
+## Application URLs
+- Frontend: http://localhost:30095
+- Prometheus: http://localhost:30092
+- Grafana: http://localhost:30094
+
+## Grafana Login
+Username: admin
+Password: admin123
+
+## Prometheus Metrics
+/actuator/prometheus
+
+## Grafana Dashboard
+Food Ordering Application Performance
+
+Panels:
+1. HTTP Request Rate
+2. 95th Percentile HTTP Response Latency
+3. HTTP 5xx Response Rate
+4. Backend Availability
+
+## Grafana Alert
+Food Ordering - High HTTP Latency
+Condition: P95 latency greater than 1 second.
+Pending period: 2 minutes.
+Evaluation interval: 1 minute.
+
+## Final Deployment and Monitoring Instructions
+
+### Prerequisites
+- Docker Desktop with Kubernetes enabled
+- kubectl
+- Docker Hub account
+
+### Build and Push Backend Image
+The backend JAR is generated using Maven:
+cd backend
+mvn clean package -DskipTests
+cd ..
+docker build -t 183sidd2005/food-backend:v2 ./backend
+docker push 183sidd2005/food-backend:v2
+
+### Build and Push Frontend Image
+docker build -t 183sidd2005/food-frontend:v1 ./frontend
+docker push 183sidd2005/food-frontend:v1
+
+### Deploy Kubernetes Resources
+kubectl apply -f k8s/
+
+### Monitoring Resources
+kubectl get pods,svc,pvc -n food-ordering
+
+### Port Forwarding
+Run each command in a separate terminal:
+kubectl port-forward -n food-ordering svc/frontend 30095:80
+kubectl port-forward -n food-ordering svc/prometheus 30092:9090
+kubectl port-forward -n food-ordering svc/grafana 30094:3000
+
+### Access URLs
+- Frontend: http://localhost:30095
+- Prometheus: http://localhost:30092
+- Grafana: http://localhost:30094
+
+### Prometheus Metrics
+http://localhost:30095/actuator/prometheus
+
+### PromQL Queries
+See monitoring/promql-queries.md for request rate, P95 latency, and HTTP 5xx queries.
+
+### Grafana
+Dashboard: Food Ordering Application Performance
+
+Panels:
+1. HTTP Request Rate
+2. 95th Percentile HTTP Response Latency
+3. HTTP 5xx Response Rate
+4. Backend Availability
+
+Alert:
+- Name: Food Ordering - High HTTP Latency
+- Condition: P95 latency above 1 second
+- Pending period: 2 minutes
+- Evaluation interval: 1 minute
+- Minimum traffic condition included.
+
+### Evidence
+Store deployment, frontend order, Prometheus target, PromQL, Grafana dashboard and alert screenshots in the screenshots/ directory.
+
+### Docker Hub Images
+- https://hub.docker.com/r/183sidd2005/food-backend
+- https://hub.docker.com/r/183sidd2005/food-frontend
+
+master
