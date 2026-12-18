@@ -6,6 +6,20 @@ Preeti Singh · 202401100400146 · CSE AIML (B)
 
 Angular runs behind Nginx, which proxies /api/ to Spring Boot on port 8080. The API stores each order in MySQL on a 1 Gi persistent volume. The browser never needs cluster DNS. Prometheus scrapes the same API every 15 seconds. Grafana provisions its data source, dashboard and alert from files in [grafana](grafana/).
 
+## Verified results
+
+[Run 50259201306](https://github.com/preeti2428/SSED-ESE-Set-B/actions/runs/50259201306) passed on a temporary Kind cluster. [All five pods were ready](evidence/cluster.txt) and mysql-data was Bound. Both [registry manifests](evidence/registry.txt) returned HTTP 200 to anonymous clients.
+
+| Check | Recorded result |
+| --- | --- |
+| [Menu](evidence/menu.png) and [order confirmation](evidence/order.png) | The [browser response](evidence/order.json) and [MySQL row](evidence/orders.txt) share the same order ID. |
+| [Actuator](evidence/metrics.txt) and [Prometheus target](evidence/targets.png) | The backend target was UP and exposed HTTP histogram buckets. |
+| [Request rate](evidence/query-1.png) | [0.730 requests/s](evidence/query-1.json) |
+| [P95 latency](evidence/query-2.png) | [1.762 seconds](evidence/query-2.json) during the controlled delay |
+| [5xx rate](evidence/query-3.png) | [0 errors/s](evidence/query-3.json) with the zero fallback |
+| [Grafana dashboard](evidence/dashboard.png) | Four panels and [live dashboard export](evidence/dashboard.json) |
+| [Rule and condition](evidence/alert-detail.png) | [Firing](evidence/alert.png) with [healthy evaluation](evidence/rules.json) |
+
 ## Build and deploy
 
 Use Bash with Docker, Kind, kubectl, OpenSSL and a default StorageClass. On Windows use Git Bash with Docker Desktop in Linux container mode. Run from the repository root.

@@ -1,0 +1,76 @@
+LAST SEEN   TYPE      REASON                  OBJECT                             MESSAGE
+5m23s       Normal    Scheduled               pod/backend-6b5bc98948-vf44v       Successfully assigned food-ordering/backend-6b5bc98948-vf44v to food-ese-control-plane
+5m22s       Normal    Pulled                  pod/backend-6b5bc98948-vf44v       Container image "ghcr.io/preeti2428/ssed-b-food-backend:975142b6132e3a6a7a766d6e5b357652a9f59a7b" already present on machine and can be accessed by the pod
+5m22s       Normal    Created                 pod/backend-6b5bc98948-vf44v       Container created
+5m22s       Normal    Started                 pod/backend-6b5bc98948-vf44v       Container started
+5m18s       Warning   Unhealthy               pod/backend-6b5bc98948-vf44v       Startup probe failed: Get "http://10.244.0.7:8080/health": dial tcp 10.244.0.7:8080: connect: connection refused
+4m31s       Normal    Killing                 pod/backend-6b5bc98948-vf44v       Stopping container backend
+4m27s       Warning   Unhealthy               pod/backend-6b5bc98948-vf44v       Readiness probe failed: Get "http://10.244.0.7:8080/health": dial tcp 10.244.0.7:8080: connect: connection refused
+15s         Normal    Scheduled               pod/backend-6b5bc98948-xw2nr       Successfully assigned food-ordering/backend-6b5bc98948-xw2nr to food-ese-control-plane
+15s         Normal    Pulled                  pod/backend-6b5bc98948-xw2nr       Container image "ghcr.io/preeti2428/ssed-b-food-backend:975142b6132e3a6a7a766d6e5b357652a9f59a7b" already present on machine and can be accessed by the pod
+15s         Normal    Created                 pod/backend-6b5bc98948-xw2nr       Container created
+15s         Normal    Started                 pod/backend-6b5bc98948-xw2nr       Container started
+10s         Warning   Unhealthy               pod/backend-6b5bc98948-xw2nr       Startup probe failed: Get "http://10.244.0.13:8080/health": dial tcp 10.244.0.13:8080: connect: connection refused
+5m23s       Normal    SuccessfulCreate        replicaset/backend-6b5bc98948      Created pod: backend-6b5bc98948-vf44v
+4m31s       Normal    SuccessfulDelete        replicaset/backend-6b5bc98948      Deleted pod: backend-6b5bc98948-vf44v
+15s         Normal    SuccessfulCreate        replicaset/backend-6b5bc98948      Created pod: backend-6b5bc98948-xw2nr
+4m26s       Normal    Scheduled               pod/backend-9f4868dcc-7qws7        Successfully assigned food-ordering/backend-9f4868dcc-7qws7 to food-ese-control-plane
+4m26s       Normal    Pulled                  pod/backend-9f4868dcc-7qws7        Container image "ghcr.io/preeti2428/ssed-b-food-backend:975142b6132e3a6a7a766d6e5b357652a9f59a7b" already present on machine and can be accessed by the pod
+4m26s       Normal    Created                 pod/backend-9f4868dcc-7qws7        Container created
+4m26s       Normal    Started                 pod/backend-9f4868dcc-7qws7        Container started
+4m21s       Warning   Unhealthy               pod/backend-9f4868dcc-7qws7        Startup probe failed: Get "http://10.244.0.12:8080/health": dial tcp 10.244.0.12:8080: connect: connection refused
+15s         Normal    Killing                 pod/backend-9f4868dcc-7qws7        Stopping container backend
+4m26s       Normal    SuccessfulCreate        replicaset/backend-9f4868dcc       Created pod: backend-9f4868dcc-7qws7
+15s         Normal    SuccessfulDelete        replicaset/backend-9f4868dcc       Deleted pod: backend-9f4868dcc-7qws7
+15s         Normal    ScalingReplicaSet       deployment/backend                 Scaled up replica set backend-6b5bc98948 from 0 to 1
+4m31s       Normal    ScalingReplicaSet       deployment/backend                 Scaled down replica set backend-6b5bc98948 from 1 to 0
+4m26s       Normal    ScalingReplicaSet       deployment/backend                 Scaled up replica set backend-9f4868dcc from 0 to 1
+15s         Normal    ScalingReplicaSet       deployment/backend                 Scaled down replica set backend-9f4868dcc from 1 to 0
+5m12s       Normal    Scheduled               pod/frontend-7869b9c4d9-4r2k9      Successfully assigned food-ordering/frontend-7869b9c4d9-4r2k9 to food-ese-control-plane
+5m12s       Normal    Pulled                  pod/frontend-7869b9c4d9-4r2k9      Container image "ghcr.io/preeti2428/ssed-b-food-frontend:975142b6132e3a6a7a766d6e5b357652a9f59a7b" already present on machine and can be accessed by the pod
+5m12s       Normal    Created                 pod/frontend-7869b9c4d9-4r2k9      Container created
+5m12s       Normal    Started                 pod/frontend-7869b9c4d9-4r2k9      Container started
+5m12s       Normal    SuccessfulCreate        replicaset/frontend-7869b9c4d9     Created pod: frontend-7869b9c4d9-4r2k9
+5m12s       Normal    ScalingReplicaSet       deployment/frontend                Scaled up replica set frontend-7869b9c4d9 from 0 to 1
+4m45s       Normal    Scheduled               pod/grafana-6859b9b897-xnlkq       Successfully assigned food-ordering/grafana-6859b9b897-xnlkq to food-ese-control-plane
+4m45s       Normal    Pulled                  pod/grafana-6859b9b897-xnlkq       Container image "grafana/grafana:11.6.5" already present on machine and can be accessed by the pod
+4m45s       Normal    Created                 pod/grafana-6859b9b897-xnlkq       Container created
+4m45s       Normal    Started                 pod/grafana-6859b9b897-xnlkq       Container started
+4m44s       Warning   Unhealthy               pod/grafana-6859b9b897-xnlkq       Readiness probe failed: Get "http://10.244.0.11:3000/api/health": dial tcp 10.244.0.11:3000: connect: connection refused
+4m45s       Normal    SuccessfulCreate        replicaset/grafana-6859b9b897      Created pod: grafana-6859b9b897-xnlkq
+5m1s        Normal    Scheduled               pod/grafana-7d955c68d6-45frq       Successfully assigned food-ordering/grafana-7d955c68d6-45frq to food-ese-control-plane
+5m1s        Normal    Pulling                 pod/grafana-7d955c68d6-45frq       Pulling image "grafana/grafana:11.6.5"
+4m56s       Normal    Pulled                  pod/grafana-7d955c68d6-45frq       Successfully pulled image "grafana/grafana:11.6.5" in 5.249s (5.249s including waiting). Image size: 182456057 bytes.
+4m56s       Normal    Created                 pod/grafana-7d955c68d6-45frq       Container created
+4m56s       Normal    Started                 pod/grafana-7d955c68d6-45frq       Container started
+4m46s       Warning   Unhealthy               pod/grafana-7d955c68d6-45frq       Readiness probe failed: Get "http://10.244.0.9:3000/api/health": dial tcp 10.244.0.9:3000: connect: connection refused
+4m52s       Normal    Killing                 pod/grafana-7d955c68d6-45frq       Stopping container grafana
+5m1s        Normal    SuccessfulCreate        replicaset/grafana-7d955c68d6      Created pod: grafana-7d955c68d6-45frq
+4m52s       Normal    SuccessfulDelete        replicaset/grafana-7d955c68d6      Deleted pod: grafana-7d955c68d6-45frq
+5m1s        Normal    ScalingReplicaSet       deployment/grafana                 Scaled up replica set grafana-7d955c68d6 from 0 to 1
+4m52s       Normal    ScalingReplicaSet       deployment/grafana                 Scaled down replica set grafana-7d955c68d6 from 1 to 0
+4m45s       Normal    ScalingReplicaSet       deployment/grafana                 Scaled up replica set grafana-6859b9b897 from 0 to 1
+5m42s       Normal    Scheduled               pod/mysql-646dbfdbd4-998qg         Successfully assigned food-ordering/mysql-646dbfdbd4-998qg to food-ese-control-plane
+5m42s       Normal    Pulling                 pod/mysql-646dbfdbd4-998qg         Pulling image "mysql:8.4"
+5m35s       Normal    Pulled                  pod/mysql-646dbfdbd4-998qg         Successfully pulled image "mysql:8.4" in 6.881s (6.881s including waiting). Image size: 231027187 bytes.
+5m35s       Normal    Created                 pod/mysql-646dbfdbd4-998qg         Container created
+5m35s       Normal    Started                 pod/mysql-646dbfdbd4-998qg         Container started
+5m28s       Warning   Unhealthy               pod/mysql-646dbfdbd4-998qg         Readiness probe failed: dial tcp 10.244.0.6:3306: connect: connection refused
+5m46s       Normal    SuccessfulCreate        replicaset/mysql-646dbfdbd4        Created pod: mysql-646dbfdbd4-998qg
+5m46s       Normal    WaitForFirstConsumer    persistentvolumeclaim/mysql-data   waiting for first consumer to be created before binding
+5m46s       Normal    ExternalProvisioning    persistentvolumeclaim/mysql-data   Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+5m46s       Normal    Provisioning            persistentvolumeclaim/mysql-data   External provisioner is provisioning volume for claim "food-ordering/mysql-data"
+5m43s       Normal    ProvisioningSucceeded   persistentvolumeclaim/mysql-data   Successfully provisioned volume pvc-fd543b95-6718-495f-8fe8-2d3bfb8f141c
+5m46s       Normal    ScalingReplicaSet       deployment/mysql                   Scaled up replica set mysql-646dbfdbd4 from 0 to 1
+5m          Normal    Scheduled               pod/prometheus-5874966db8-pqhqk    Successfully assigned food-ordering/prometheus-5874966db8-pqhqk to food-ese-control-plane
+4m59s       Normal    Pulling                 pod/prometheus-5874966db8-pqhqk    Pulling image "prom/prometheus:v2.55.1"
+4m53s       Normal    Pulled                  pod/prometheus-5874966db8-pqhqk    Successfully pulled image "prom/prometheus:v2.55.1" in 3.102s (6.434s including waiting). Image size: 114286128 bytes.
+4m53s       Normal    Created                 pod/prometheus-5874966db8-pqhqk    Container created
+4m52s       Normal    Started                 pod/prometheus-5874966db8-pqhqk    Container started
+5m          Normal    SuccessfulCreate        replicaset/prometheus-5874966db8   Created pod: prometheus-5874966db8-pqhqk
+5m1s        Normal    Scheduled               pod/prometheus-866d86455f-fdjkm    Successfully assigned food-ordering/prometheus-866d86455f-fdjkm to food-ese-control-plane
+5m1s        Normal    SuccessfulCreate        replicaset/prometheus-866d86455f   Created pod: prometheus-866d86455f-fdjkm
+5m1s        Normal    SuccessfulDelete        replicaset/prometheus-866d86455f   Deleted pod: prometheus-866d86455f-fdjkm
+5m1s        Normal    ScalingReplicaSet       deployment/prometheus              Scaled up replica set prometheus-866d86455f from 0 to 1
+5m1s        Normal    ScalingReplicaSet       deployment/prometheus              Scaled down replica set prometheus-866d86455f from 1 to 0
+5m          Normal    ScalingReplicaSet       deployment/prometheus              Scaled up replica set prometheus-5874966db8 from 0 to 1

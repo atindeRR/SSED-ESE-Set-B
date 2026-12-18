@@ -1,0 +1,2 @@
+ghcr.io/preeti2428/ssed-b-food-frontend:v1   HTTP 200   sha256:b0a6b143d15c991aa593d95a7e23bffcc6cfe799ad0e2bf5f0f02e6254fe7dce
+ghcr.io/preeti2428/ssed-b-food-backend:v1   HTTP 200   sha256:32211b066a469e9ee98d8735e9a57ee9ab77f388656d459d31928a822c945139
