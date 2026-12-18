@@ -1,0 +1,11 @@
+﻿
+shivamsingh2428/food-ordering-backend:latest                                                          c8b1d1c261c6     
+   373MB          122MB        
+shivamsingh2428/food-ordering-backend:v1                                                              c8b1d1c261c6     
+   373MB          122MB        
+shivamsingh2428/food-ordering-frontend:latest                                                         0a231ed858ab     
+  73.9MB           21MB        
+shivamsingh2428/food-ordering-frontend:v1                                                             0a231ed858ab     
+  73.9MB           21MB        
+
+

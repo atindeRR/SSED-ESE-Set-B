@@ -1,0 +1,63 @@
+﻿{
+    "status":  "success",
+    "data":  {
+                 "groups":  [
+                                {
+                                    "name":  "food-ordering-alerts",
+                                    "file":  "Food Ordering",
+                                    "rules":  [
+                                                  {
+                                                      "state":  "pending",
+                                                      "name":  "FoodOrderingHighResponseLatency",
+                                                      "query":  "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m]))) | sum(rate(http_server_requests_seconds_count[5m]))",
+                                                      "duration":  120,
+                                                      "annotations":  {
+                                                                          "description":  "95th percentile HTTP response latency exceeded 1 second for 2 consecutive minutes with active traffic (\u003e0.05 req/s).",
+                                                                          "summary":  "High 95th percentile HTTP response latency (\u003e1s)"
+                                                                      },
+                                                      "alerts":  [
+                                                                     {
+                                                                         "labels":  {
+                                                                                        "alertname":  "FoodOrderingHighResponseLatency",
+                                                                                        "grafana_folder":  "Food Ordering",
+                                                                                        "service":  "food-ordering-backend",
+                                                                                        "severity":  "warning"
+                                                                                    },
+                                                                         "annotations":  {
+                                                                                             "description":  "95th percentile HTTP response latency exceeded 1 second for 2 consecutive minutes with active traffic (\u003e0.05 req/s).",
+                                                                                             "summary":  "High 95th percentile HTTP response latency (\u003e1s)"
+                                                                                         },
+                                                                         "state":  "Pending",
+                                                                         "activeAt":  "2026-12-18T09:06:10Z",
+                                                                         "value":  "1e+00"
+                                                                     }
+                                                                 ],
+                                                      "totals":  {
+                                                                     "pending":  1
+                                                                 },
+                                                      "totalsFiltered":  {
+                                                                             "pending":  1
+                                                                         },
+                                                      "labels":  {
+                                                                     "service":  "food-ordering-backend",
+                                                                     "severity":  "warning"
+                                                                 },
+                                                      "health":  "ok",
+                                                      "type":  "alerting",
+                                                      "lastEvaluation":  "2026-12-18T09:07:10Z",
+                                                      "evaluationTime":  0.040590696
+                                                  }
+                                              ],
+                                    "totals":  {
+                                                   "pending":  1
+                                               },
+                                    "interval":  60,
+                                    "lastEvaluation":  "2026-12-18T09:07:10Z",
+                                    "evaluationTime":  0.040590696
+                                }
+                            ],
+                 "totals":  {
+                                "pending":  1
+                            }
+             }
+}
