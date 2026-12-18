@@ -1,0 +1,47 @@
+﻿=== KUBERNETES RESOURCES (food-ordering) ===
+NAME                              READY   STATUS    RESTARTS   AGE   IP            NODE                    NOMINATED NODE   READINESS GATES
+pod/backend-54745c4676-2d898      1/1     Running   0          13m   10.244.0.19   desktop-control-plane   <none>           <none>
+pod/frontend-864c7fbb87-zbqfp     1/1     Running   0          13m   10.244.0.22   desktop-control-plane   <none>           <none>
+pod/grafana-66d7c7b958-xg4p5      1/1     Running   0          16m   10.244.0.17   desktop-control-plane   <none>           <none>
+pod/mysql-849cbc5fbb-878sg        1/1     Running   0          13m   10.244.0.21   desktop-control-plane   <none>           <none>
+pod/prometheus-698b95b74c-vcggp   1/1     Running   0          13m   10.244.0.20   desktop-control-plane   <none>           <none>
+
+NAME                 TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE   SELECTOR
+service/backend      ClusterIP   10.96.209.124   <none>        8080/TCP         13m   app=backend
+service/frontend     NodePort    10.96.114.98    <none>        80:30081/TCP     13m   app=frontend
+service/grafana      NodePort    10.96.2.103     <none>        3000:30301/TCP   13m   app=grafana
+service/mysql        ClusterIP   10.96.178.180   <none>        3306/TCP         16m   app=mysql
+service/prometheus   NodePort    10.96.229.117   <none>        9090:30091/TCP   13m   app=prometheus
+
+NAME                              STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+persistentvolumeclaim/mysql-pvc   Bound    pvc-26dc8e13-bd47-4c82-8348-ee1b6166da46   1Gi        RWO            standard       <unset>                 16m   Filesystem
+
+=== BACKEND /health ===
+{"status":"ok"}
+
+=== BACKEND /api/menu ===
+[{"price":249,"name":"Margherita Pizza","id":1},{"price":129,"name":"Veg Burger","id":2},{"price":199,"name":"Pasta Alfredo","id":3}]
+
+=== BACKEND POST /api/orders ===
+{"message":"Demo order received","items":[{"id":1,"name":"Margherita Pizza","price":249}],"orderId":"FOOD-1797587280612"}
+
+=== ACTUATOR /actuator/prometheus (sample) ===
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.001"} 0
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.001048576"} 0
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.001398101"} 0
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.001747626"} 0
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.002097151"} 0
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.002446676"} 0
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.002796201"} 0
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.003145726"} 0
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.003495251"} 0
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/actuator/health",le="0.003844776"} 0
+
+=== PROMETHEUS TARGETS ===
+food-ordering-spring | http://backend.food-ordering.svc.cluster.local:8080/actuator/prometheus | up
+prometheus | http://localhost:9090/metrics | up
+
+=== PROMQL QUERIES ===
+sum(rate(http_server_requests_seconds_count[5m])) => {"metric":{},"value":[1797587280.901,"0.24211970538593527"]}
+histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m]))) => {"metric":{},"value":[1797587280.921,"0.008930371137499999"]}
+sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m])) => 
