@@ -1,0 +1,69 @@
+apiVersion: 1
+groups:
+  - orgId: 1
+    name: food-ordering-latency-alerts
+    folder: Food Ordering
+    interval: 30s
+    rules:
+      - uid: food-ordering-high-p95-latency
+        title: High P95 Latency - Food Ordering Backend
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 300
+              to: 0
+            datasourceUid: prometheus
+            model:
+              editorMode: code
+              expr: histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))
+              instant: true
+              intervalMs: 15000
+              maxDataPoints: 43200
+              refId: A
+          - refId: B
+            relativeTimeRange:
+              from: 300
+              to: 0
+            datasourceUid: prometheus
+            model:
+              editorMode: code
+              expr: sum(rate(http_server_requests_seconds_count[5m]))
+              instant: true
+              intervalMs: 15000
+              maxDataPoints: 43200
+              refId: B
+          - refId: C
+            relativeTimeRange:
+              from: 300
+              to: 0
+            datasourceUid: __expr__
+            model:
+              conditions:
+                - evaluator:
+                    params: []
+                    type: gt
+                  operator:
+                    type: and
+                  query:
+                    params:
+                      - C
+                  reducer:
+                    params: []
+                    type: last
+                  type: query
+              datasource:
+                type: __expr__
+                uid: __expr__
+              expression: "$A > 1 && $B > 0.05"
+              refId: C
+              type: math
+        noDataState: OK
+        execErrState: OK
+        for: 2m
+        annotations:
+          summary: "Food Ordering Backend 95th percentile latency exceeded 1s for 2 minutes"
+          description: "P95 HTTP response latency is {{ $values.A.Value | printf \"%.3f\" }}s while request rate is {{ $values.B.Value | printf \"%.3f\" }} req/s."
+        labels:
+          severity: warning
+          service: food-ordering-backend
