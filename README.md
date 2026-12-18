@@ -224,7 +224,8 @@ Create one Grafana alert rule:
 # Submission — Set B: Online Food Ordering on Kubernetes + Monitoring
 
 > Everything above this line is the unchanged exam statement. Everything below is the submission.
-> Student name / roll number: _to be filled in_ · Fork: `github.com/pseud039/SSED-ESE-Set-B`
+> **Student:** Saumya Sharma · **University roll no.:** 202401100400168 · **Branch/section:** 3rd-AIML-C
+> **Fork:** https://github.com/pseud039/SSED-ESE-Set-B · **Report:** `docs/SSED-ESE-SetB-Report-Saumya-Sharma.docx`
 
 ## TL;DR — run it
 
