@@ -1,0 +1,10 @@
+.env
+*.local
+node_modules/
+dist/
+.angular/
+target/
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
