@@ -1,0 +1,9 @@
+﻿apiVersion: v1
+data:
+  prometheus.yml: "global:\r\n  scrape_interval: 15s\r\nscrape_configs:\r\n  - job_name:
+    food-ordering-spring\r\n    metrics_path: /actuator/prometheus\r\n    static_configs:\r\n
+    \     - targets: ['backend:8080']\r\n"
+kind: ConfigMap
+metadata:
+  name: prometheus-config
+  namespace: food-ordering
