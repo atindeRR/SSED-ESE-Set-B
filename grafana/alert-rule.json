@@ -1,0 +1,103 @@
+{
+  "title": "food-latency",
+  "folderUid": "food-monitoring",
+  "interval": 60,
+  "rules": [
+    {
+      "uid": "food-high-latency",
+      "orgID": 1,
+      "folderUID": "food-monitoring",
+      "ruleGroup": "food-latency",
+      "title": "Food Ordering High P95 Latency",
+      "condition": "C",
+      "for": "2m",
+      "noDataState": "OK",
+      "execErrState": "Error",
+      "annotations": {
+        "summary": "P95 API latency exceeds 1 second for 2 minutes"
+      },
+      "labels": {
+        "severity": "warning"
+      },
+      "isPaused": false,
+      "data": [
+        {
+          "refId": "A",
+          "datasourceUid": "prometheus",
+          "relativeTimeRange": {
+            "from": 300,
+            "to": 0
+          },
+          "model": {
+            "refId": "A",
+            "expr": "(histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{uri=~\"/api/menu|/api/orders\"}[5m]))) and on() (sum(rate(http_server_requests_seconds_count{uri=~\"/api/menu|/api/orders\"}[5m])) > 0.1)) or vector(0)",
+            "instant": true,
+            "range": false,
+            "datasource": {
+              "type": "prometheus",
+              "uid": "prometheus"
+            }
+          }
+        },
+        {
+          "refId": "B",
+          "datasourceUid": "__expr__",
+          "relativeTimeRange": {
+            "from": 0,
+            "to": 0
+          },
+          "model": {
+            "refId": "B",
+            "type": "reduce",
+            "expression": "A",
+            "reducer": "last",
+            "datasource": {
+              "type": "__expr__",
+              "uid": "__expr__"
+            }
+          }
+        },
+        {
+          "refId": "C",
+          "datasourceUid": "__expr__",
+          "relativeTimeRange": {
+            "from": 0,
+            "to": 0
+          },
+          "model": {
+            "refId": "C",
+            "type": "threshold",
+            "expression": "B",
+            "datasource": {
+              "type": "__expr__",
+              "uid": "__expr__"
+            },
+            "conditions": [
+              {
+                "evaluator": {
+                  "params": [
+                    1
+                  ],
+                  "type": "gt"
+                },
+                "operator": {
+                  "type": "and"
+                },
+                "query": {
+                  "params": [
+                    "C"
+                  ]
+                },
+                "reducer": {
+                  "params": [],
+                  "type": "last"
+                },
+                "type": "query"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
