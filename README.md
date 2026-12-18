@@ -1,28 +1,65 @@
 # Food Ordering System — SET B ESE SSED (AI316B)
 
-Deployment and monitoring of the supplied Online Food Ordering System (Angular frontend + Spring Boot backend + MySQL) on Kubernetes, with Prometheus metrics and a Grafana dashboard/alert.
+Deployment and monitoring of the supplied Online Food Ordering System (Angular frontend + Spring Boot backend + MySQL) on Kubernetes, with Prometheus metrics, a Grafana dashboard and a p95-latency alert.
 
-> **Status note (real):** This workspace was completed on Windows with no running Docker daemon and no reachable Kubernetes cluster. All source/config/manifests were implemented and statically validated. Live build/push/deploy/Prometheus/Grafana runtime evidence is **BLOCKED** by environment constraints (see `evidence/environment-status.txt`). No screenshots, URLs, or runtime results are fabricated.
+## Student / Repository Identity
 
-## Repository / Starter Verification
+| Field | Value |
+|---|---|
+| Student name | Sakshi Kumari |
+| University roll number | 202401100400163 |
+| Docker Hub username | `gravity0309` |
+| GitHub username | `gravity0309` |
+| Fork | https://github.com/gravity0309/SSED-ESE-Set-B |
+| Instructor repository (upstream) | https://github.com/atindeRR/SSED-ESE-Set-B |
 
-- Exam paper in this repo: `README.md` (Set B paper content was present in the starter; replaced by this project README as the required deliverable). Original paper is preserved in git history (`git show 6a84d00:README.md`).
-- Git remote (`origin`): `https://github.com/gravity0309/SSED-ESE-Set-B.git` (current workspace remote). **Upstream/fork verification is BLOCKED** — no GitHub CLI/auth available in this environment and no explicit instructor/fork identity was provided. Confirm before opening a PR:
-  - If this is the instructor repo, fork it to your GitHub account, set `origin` to your fork, and add `upstream` to the instructor repo.
-  - If this is already your fork, add `upstream` pointing to the verified instructor Set B repository.
-- The paper contains an instruction typo ("fork the official Set A repository"). Treat **Set B** as authoritative and verify the instructor's actual Set B repo URL before PR submission.
+## Runtime Status — VERIFIED (do not clean up)
+
+The deployment is intentionally left running for demonstration.
+
+- Docker Desktop daemon and registry authentication: **working** (hello-world pull and both image pushes succeeded).
+- Kubernetes cluster: **Kind** cluster `ssed-setb`, context `kind-ssed-setb`, node `ssed-setb-control-plane Ready`.
+- Application: `frontend`, `backend` and `mysql` pods **Running 1/1**; PVC `mysql-pvc` **Bound**.
+- Monitoring: `prometheus`, `grafana` and `kube-state-metrics` pods **Running 1/1**; Prometheus targets `food-ordering-backend` and `kube-state-metrics` are **UP**.
+- Grafana alert rule **restored** to the real PromQL expressions after the permitted simulated-metrics firing demo.
+- Full captured output: `evidence/runtime-status.txt`.
+
+### Live URLs
+
+| Component | Verified URL | Notes |
+|---|---|---|
+| Application (frontend) | **http://localhost:30080** | Kind hostPort mapping to frontend NodePort 30080. |
+| Backend API via port-forward | http://127.0.0.1:18080 | Use this, not `localhost:8080` (8080 was occupied by another local process). |
+| Prometheus NodePort | http://localhost:30090 | `/-/ready` returned HTTP 200. |
+| Prometheus via port-forward | http://127.0.0.1:19090 | Used for target/query evidence. |
+| Grafana NodePort | http://localhost:30300 | `/api/health` returned HTTP 200 (Grafana 11.2.0). |
+| Grafana via port-forward | **http://127.0.0.1:13001** | Login `admin` / `admin` (demo credentials). Used for dashboard/alert screenshots. |
+
+### Docker Hub Images
+
+| Image | Tag | Digest | URL |
+|---|---|---|---|
+| Backend | `gravity0309/food-ordering-backend:1.0.0` | `sha256:b4b4462dcb2403dbd71db7ef40d5148a6359092cd5f95077e556d1533f6ea546` | https://hub.docker.com/r/gravity0309/food-ordering-backend |
+| Frontend | `gravity0309/food-ordering-frontend:1.0.0` | `sha256:90d67a7aed526608aebef0462e861e680a32d45aa48a14bb54ef9bc14715a2ce` | https://hub.docker.com/r/gravity0309/food-ordering-frontend |
+
+Prometheus uses `quay.io/prometheus/prometheus:v2.54.1` because the Kind node hit a Docker Hub `429 Too Many Requests` rate limit during image pull. The image was mirrored to `gravity0309/prometheus:v2.54.1` first, but Docker Hub still rate-limited the node, so the official Quay.io image was used and is documented in `k8s/08-monitoring-prometheus.yaml`.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-  U[User Browser] -->|NodePort/Ingress :30080 or :80| FE[Angular Frontend\nNginx container]
-  FE -->|/api/* proxy| BESVC[backend Service\nClusterIP :8080]
-  U -->|/api, /actuator via Ingress| BESVC
-  BESVC --> BE[Spring Boot Backend\n/health, /api/menu, /api/orders\n/actuator/prometheus]
-  BE -->|JDBC via K8s DNS\nmysql.food-ordering.svc.cluster.local:3306| DBSVC[mysql Service\nClusterIP :3306]
-  DBSVC --> DB[(MySQL 8.0)]
-  DB --- PVC[(PVC: mysql-pvc\n1Gi, default StorageClass)]
+  U[Browser] -->|NodePort :30080| FE[Angular Frontend / Nginx]
+  FE -->|/api/* proxy| BESVC[backend Service :8080]
+  U -->|/health, /api, /actuator| BESVC
+  BESVC --> BE[Spring Boot Backend]
+  BE -->|JDBC via K8s DNS| DBSVC[mysql Service :3306]
+  DBSVC --> DB[(MySQL 8.0 + PVC)]
+
+  PROM[Prometheus] -->|scrape /actuator/prometheus| BE
+  KSM[kube-state-metrics] -->|pod metrics| PROM
+  GRAF[Grafana] -->|PromQL| PROM
+  GRAF --> DASH[Dashboard: 4 panels]
+  GRAF --> ALERT[Alert: p95 > 1s for 2m]
 
   subgraph food-ordering namespace
     FE
@@ -30,240 +67,152 @@ flowchart LR
     BE
     DBSVC
     DB
-    PVC
   end
-
-  PROM[Prometheus\n:9090] -->|scrape /actuator/prometheus| BESVC
-  GRAF[Grafana\n:3000] -->|PromQL datasource| PROM
-  GRAF --> DASH[Dashboard: Food Ordering Application Performance]
-  GRAF --> ALERT[Alert: High Backend P95 Latency\np95 > 1s for 2m, min traffic guard]
 
   subgraph monitoring namespace
     PROM
+    KSM
     GRAF
     DASH
     ALERT
   end
 ```
 
-## What Was Implemented (Code/Config)
+## What Was Implemented
 
-### Q1 — Containerization & Kubernetes
-- **Backend Dockerfile** (`backend/Dockerfile`): multi-stage (`maven:3.9.9-eclipse-temurin-17` build -> `eclipse-temurin:17-jre-alpine` runtime), non-root user, healthcheck, dependency caching layer.
-- **Frontend Dockerfile** (`frontend/Dockerfile`): multi-stage (`node:20-alpine` build -> `nginx:1.27-alpine` runtime), handles Angular application-builder output (`dist/food-ui/browser`), SPA serving.
-- **.dockerignore** files: `backend/.dockerignore`, `frontend/.dockerignore`.
-- **Nginx** (`frontend/nginx.conf`): serves Angular SPA (`try_files` fallback), proxies `/api/` to `http://backend:8080/api/` and `/actuator/`.
-- **Spring Boot config** (`backend/src/main/resources/application.properties`): MySQL connection via env vars (`SPRING_DATASOURCE_URL/USERNAME/PASSWORD`), actuator/prometheus exposed, **HTTP histogram buckets enabled** (`management.metrics.distribution.percentiles-histogram.http.server.requests=true`) for `histogram_quantile`.
-- **Kubernetes manifests** (`k8s/`):
-  - `00-namespace.yaml` — `food-ordering` namespace
-  - `01-configmap.yaml` — non-sensitive config (DB host/name/port, app port, datasource URL using K8s DNS `mysql.food-ordering.svc.cluster.local`)
-  - `02-secret.yaml` — **safe demo template** for MySQL credentials (replace before real use)
-  - `03-database-pvc.yaml` — 1Gi PVC (default StorageClass)
-  - `04-database.yaml` — MySQL 8.0 Deployment + ClusterIP Service, PVC mount, probes, resources
-  - `05-backend.yaml` — backend Deployment + ClusterIP Service, env from ConfigMap/Secret, CPU/memory requests+limits, `/health` readiness+liveness probes
-  - `06-frontend.yaml` — frontend Deployment + NodePort Service (`30080`), CPU/memory requests+limits, probes
-  - `07-ingress.yaml` — Ingress for `food-ordering.local` (routes `/`, `/api`, `/actuator`)
-  - `08-monitoring-prometheus.yaml` — monitoring namespace + Prometheus config/deployment/service (NodePort `30090`)
-  - `09-monitoring-grafana.yaml` — Grafana provisioning (datasource/dashboard/alert) + deployment/service (NodePort `30300`)
-  - `10-grafana-dashboard-configmap.yaml` — dashboard JSON ConfigMap
+### Q1 — Containerization and Kubernetes
 
-### Q2 — Metrics, Prometheus, Grafana, Alert
-- **Prometheus scrape config** (`prometheus/prometheus.yml` and in-cluster ConfigMap): scrapes `backend.food-ordering.svc.cluster.local:8080` at `/actuator/prometheus` (job `food-ordering-backend`).
-- **Grafana dashboard** (`grafana/dashboards/food-ordering-dashboard.json`): "Food Ordering Application Performance" with 4 panels (request rate, p95 latency, 5xx rate, backend pod readiness/availability). Units and thresholds included.
-- **Grafana alert rule** (`grafana/alert-rule-high-backend-p95-latency.yaml`, also provisioned in `k8s/09-monitoring-grafana.yaml`): "High Backend P95 Latency" — fires when p95 > 1s for 2 minutes, evaluated every 30s, with minimum-traffic guard `sum(rate(http_server_requests_seconds_count[5m])) > 0.01`.
+- `backend/Dockerfile`: multi-stage Maven build -> JRE 17 runtime, non-root user, healthcheck, dependency layer caching.
+- `frontend/Dockerfile`: multi-stage Node 20 build -> Nginx runtime; handles Angular application-builder output and SPA fallback.
+- `frontend/nginx.conf`: serves the Angular SPA and proxies `/api/` and `/actuator/` to the backend service.
+- `backend/src/main/java/edu/lab/food/MenuController.java`: MySQL-backed order persistence via `JdbcTemplate` (`CREATE TABLE IF NOT EXISTS orders`, `INSERT`, and `GET /api/orders` for verification). The menu remains an in-memory demo catalogue, as supplied.
+- `backend/src/main/resources/application.properties`: MySQL env-var datasource, Actuator health/info/prometheus exposure, HTTP histogram buckets for `histogram_quantile`, and Hikari startup tolerance while MySQL boots.
+- Kubernetes manifests in `k8s/`: namespace, ConfigMap, generated Secret (gitignored), 1Gi PVC, MySQL Deployment/Service, backend Deployment/Service, frontend Deployment/NodePort Service, Ingress, Prometheus, Grafana, dashboard/datasource/alert provisioning, and kube-state-metrics.
+- `kind-config.yaml`: Kind cluster with hostPorts `30080`, `30090`, `30300`. Port `80`/`443` mappings were removed because those host ports were already in use.
+- Real image names replaced in `k8s/05-backend.yaml` and `k8s/06-frontend.yaml`.
 
-## Prerequisites
+### Q2 — Monitoring, Dashboard and Alert
 
-- Docker Desktop / Docker Engine (running)
-- kubectl
-- A Kubernetes cluster (Minikube / Kind / Docker Desktop Kubernetes)
-- (Optional) Ingress controller for `k8s/07-ingress.yaml` (nginx ingress)
-- Docker Hub account (or accessible registry)
-- Node.js/npm and Java/Maven only needed for local (non-Docker) dev builds
+- `prometheus/prometheus.yml` and `k8s/08-monitoring-prometheus.yaml`: scrape jobs for `backend.food-ordering.svc.cluster.local:8080` (`/actuator/prometheus`) and `kube-state-metrics.monitoring.svc.cluster.local:8080`.
+- `grafana/dashboards/food-ordering-dashboard.json`: **Food Ordering Application Performance** dashboard with 4 panels:
+  1. HTTP Request Rate
+  2. 95th Percentile HTTP Response Latency
+  3. HTTP 5xx Response Rate
+  4. Backend Pod Readiness / Availability (using kube-state-metrics)
+- `grafana/alert-rule-high-backend-p95-latency.yaml` and `k8s/09-monitoring-grafana.yaml`: alert **High Backend P95 Latency**, condition `($A > 1) && ($B > 0.01)`, `for: 2m`, evaluated every 30s. The second expression is a minimum-traffic guard.
 
-## Safe Secret Handling (no real secrets in Git)
+## Commands Actually Used
 
-`k8s/02-secret.yaml` contains **demo placeholders only** (same style as `.env.example`). Replace before real deployment. Recommended:
+### Cluster, images and secret
 
-```bash
-kubectl -n food-ordering create secret generic food-ordering-secret \
-  --from-literal=MYSQL_USER=food \
-  --from-literal=MYSQL_PASSWORD='<strong-password>' \
-  --from-literal=MYSQL_ROOT_PASSWORD='<strong-root-password>' \
-  --from-literal=SPRING_DATASOURCE_USERNAME=food \
-  --from-literal=SPRING_DATASOURCE_PASSWORD='<strong-password>' \
-  --dry-run=client -o yaml > k8s/02-secret.generated.yaml
-# Apply the generated file (it is gitignored).
+```powershell
+# Kind cluster
+kind create cluster --config kind-config.yaml --wait=300s
+kubectl config current-context                 # kind-ssed-setb
+
+# Images (built from supplied starter source)
+docker build -t gravity0309/food-ordering-backend:1.0.0 ./backend
+docker build -t gravity0309/food-ordering-frontend:1.0.0 ./frontend
+docker push gravity0309/food-ordering-backend:1.0.0
+docker push gravity0309/food-ordering-frontend:1.0.0
+
+# Secure DB credentials: generated randomly, written only to gitignored
+# k8s/02-secret.generated.yaml and applied to the cluster. No real secret is committed.
 ```
 
-## Q1 — Build, Tag, Push (Docker)
+### Deployment
 
-Replace `DOCKERHUB_USERNAME` with your registry username (e.g. `saksh`). Record the real names/URLs after push.
+```powershell
+kubectl apply -f k8s/00-namespace.yaml -f k8s/01-configmap.yaml `
+  -f k8s/02-secret.generated.yaml -f k8s/03-database-pvc.yaml `
+  -f k8s/04-database.yaml -f k8s/05-backend.yaml `
+  -f k8s/06-frontend.yaml -f k8s/07-ingress.yaml
 
-```bash
-# Backend
-docker build -t DOCKERHUB_USERNAME/food-ordering-backend:1.0.0 ./backend
-docker push DOCKERHUB_USERNAME/food-ordering-backend:1.0.0
+kubectl -n food-ordering rollout status deployment/mysql
+kubectl -n food-ordering rollout status deployment/backend
+kubectl -n food-ordering rollout status deployment/frontend
 
-# Frontend
-docker build -t DOCKERHUB_USERNAME/food-ordering-frontend:1.0.0 ./frontend
-docker push DOCKERHUB_USERNAME/food-ordering-frontend:1.0.0
+kubectl apply -f k8s/08-monitoring-prometheus.yaml `
+  -f k8s/10-grafana-dashboard-configmap.yaml `
+  -f k8s/09-monitoring-grafana.yaml `
+  -f k8s/11-kube-state-metrics.yaml
 ```
 
-Then update image names in `k8s/05-backend.yaml` and `k8s/06-frontend.yaml` (or `kubectl set image ...`).
+To reproduce local access after a restart:
 
-## Q1 — Kubernetes Deployment
-
-```bash
-kubectl apply -f k8s/00-namespace.yaml
-kubectl apply -f k8s/01-configmap.yaml
-kubectl apply -f k8s/02-secret.yaml            # or your generated secret
-kubectl apply -f k8s/03-database-pvc.yaml
-kubectl apply -f k8s/04-database.yaml
-kubectl apply -f k8s/05-backend.yaml
-kubectl apply -f k8s/06-frontend.yaml
-kubectl apply -f k8s/07-ingress.yaml            # requires ingress controller
-
-# Verify
-kubectl get pods -n food-ordering
-kubectl get svc -n food-ordering
-kubectl get pvc -n food-ordering
-kubectl rollout status deployment/mysql -n food-ordering
-kubectl rollout status deployment/backend -n food-ordering
-kubectl rollout status deployment/frontend -n food-ordering
+```powershell
+kubectl port-forward -n food-ordering svc/backend 18080:8080 --address 127.0.0.1
+kubectl port-forward -n monitoring svc/prometheus 19090:9090 --address 127.0.0.1
+kubectl port-forward -n monitoring svc/grafana 13001:3000 --address 127.0.0.1
 ```
 
-### Application Access / Verification
+## Verification Results (real outputs)
 
-```bash
-# NodePort (works on Minikube/Kind/node IP)
-# http://<node-ip>:30080
+| Check | Result | Evidence |
+|---|---|---|
+| Docker builds/pushes | SUCCESS; digests recorded above | `evidence/q1/docker-build-backend.txt`, `docker-build-frontend.txt`, `docker-push-backend.txt`, `docker-push-frontend.txt` |
+| Pods Running/Ready | All 6 pods 1/1 Running | `evidence/q1/pods.txt`, `evidence/q2/monitoring-pods.txt`, `evidence/runtime-status.txt` |
+| Services | backend ClusterIP, frontend NodePort 30080, mysql ClusterIP | `evidence/q1/services.txt` |
+| PVC | `mysql-pvc` Bound, 1Gi, RWO, `standard` | `evidence/q1/pvc.txt` |
+| Health / menu | `/health` = `{"status":"ok"}`; `/api/menu` returned 3 items | `evidence/q1/api-verification.txt` |
+| Demo order + MySQL persistence | Order `FOOD-1797585689063` inserted; verified by `GET /api/orders` and direct `mysql SELECT` | `evidence/q1/api-verification.txt` |
+| Browser UI | 3 menu cards rendered; order confirmation shown | `evidence/q1/frontend-menu.png`, `evidence/q1/frontend-order.png` |
+| Prometheus targets | `food-ordering-backend=up`, `kube-state-metrics=up` | `evidence/q2/prometheus-targets.txt`, `prometheus-targets.png`, `evidence/runtime-status.txt` |
+| Controlled traffic | 300 menu GETs + 60 order POSTs in 6.5s | `evidence/q2/traffic-generation.txt` |
+| PromQL results | rate `1.4696395750842557`; p95 `0.010995149791557187`; 5xx empty (no errors) | `evidence/q2/promql-results.txt`, `q1-request-rate.png`, `q2-p95-latency.png`, `q3-5xx-rate.png` |
+| Dashboard panels | 3 panels show data; 5xx panel shows **No data** because there were no 5xx responses; readiness panel shows `Ready` | `evidence/q2/grafana-dashboard.png`, `grafana-dashboard-panels.txt` |
+| Alert fired | UI showed `Firing | for 2m | High Backend P95 Latency` and `1 firing` | `evidence/q2/grafana-alert-firing.png`, `alert-firing-state.txt`, `alert-simulated-rule.json` |
+| Alert restored | Original PromQL restored; UI shows `Normal`, `1 normal` | `evidence/q2/grafana-alert-restored.png`, `alert-restored-state.txt`, `alert-rules-restored.json` |
 
-# Or port-forward (always works)
-kubectl port-forward -n food-ordering svc/frontend 8081:80
-# Open http://localhost:8081
+### Required PromQL Queries
 
-# API verification (via port-forward to backend or through frontend proxy)
-kubectl port-forward -n food-ordering svc/backend 8080:8080
-curl http://localhost:8080/health
-curl http://localhost:8080/api/menu
-curl -X POST http://localhost:8080/api/orders \
-  -H "Content-Type: application/json" \
-  -d '{"items":[{"id":1,"name":"Margherita Pizza","price":249}]}'
-```
-
-Expected: `/health` returns `{"status":"ok"}` (or UP details), `/api/menu` returns menu JSON, `/api/orders` returns a demo order confirmation with `orderId`.
-
-## Q2 — Monitoring (Prometheus + Grafana)
-
-```bash
-kubectl apply -f k8s/08-monitoring-prometheus.yaml
-kubectl apply -f k8s/10-grafana-dashboard-configmap.yaml
-kubectl apply -f k8s/09-monitoring-grafana.yaml
-
-kubectl get pods -n monitoring
-kubectl rollout status deployment/prometheus -n monitoring
-kubectl rollout status deployment/grafana -n monitoring
-```
-
-Access:
-- Prometheus: `http://<node-ip>:30090` (or `kubectl port-forward -n monitoring svc/prometheus 9090:9090`)
-- Grafana: `http://<node-ip>:30300` (or `kubectl port-forward -n monitoring svc/grafana 3000:3000`, default demo login `admin` / `admin` — change on first real use)
-
-### Prometheus Target Verification
-- Open Prometheus -> **Status > Targets** and confirm `food-ordering-backend` is **UP**.
-- Or: `curl http://localhost:9090/api/v1/targets`
-
-### Metrics Endpoint Verification
-```bash
-curl http://localhost:8080/actuator/prometheus | head
-```
-
-### PromQL Queries (required) + Interpretation
-
-1. **HTTP request rate (req/s, 5m window)**
 ```promql
+# 1. HTTP request rate (req/s)
 sum(rate(http_server_requests_seconds_count[5m]))
-```
-*Interpretation:* Total incoming HTTP request throughput across backend instances over the last 5 minutes. Unit: requests/second.
+# measured: 1.4696395750842557
 
-2. **95th percentile HTTP response latency (seconds)**
-```promql
-histogram_quantile(
-  0.95,
-  sum by (le) (
-    rate(http_server_requests_seconds_bucket[5m])
-  )
-)
-```
-*Interpretation:* 95% of requests completed faster than this value (5m window). Unit: seconds. Requires histogram buckets (enabled via `management.metrics.distribution.percentiles-histogram.http.server.requests=true`). If metric names differ (Micrometer version/config), use the exposed `http_server_requests_seconds_bucket` equivalent shown by `/actuator/prometheus`.
+# 2. 95th percentile HTTP response latency (seconds)
+histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))
+# measured: 0.010995149791557187
 
-3. **HTTP 5xx response rate (req/s)**
-```promql
+# 3. HTTP 5xx response rate (req/s)
 sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))
-```
-*Interpretation:* Rate of server-error responses (HTTP 5xx). Unit: requests/second. Should be near 0 in normal operation.
-
-### Generate Controlled Traffic (for dashboard/alert evidence)
-
-```bash
-# Normal traffic (menu + orders)
-for i in $(seq 1 200); do curl -s http://localhost:8080/api/menu > /dev/null; done
-for i in $(seq 1 50); do curl -s -X POST http://localhost:8080/api/orders \
-  -H "Content-Type: application/json" \
-  -d '{"items":[{"id":1,"name":"Margherita Pizza","price":249}]}' > /dev/null; done
+# measured: empty result because no 5xx responses occurred (expected)
 ```
 
-For alert testing (p95 > 1s for 2m), use a controlled local load against the running service (e.g. add a temporary slow endpoint/test profile, or run load that saturates the pod's CPU limit) and document the method used. **Restore normal behavior after testing** (remove temporary delay/load, redeploy original image).
+## Alert Demonstration — Important Caveat
 
-## Grafana Dashboard
+The normal measured p95 was about **0.011 s**, far below the 1 s threshold. Building a temporary slow backend endpoint was attempted, but the Docker build failed because Maven Central returned `429 Too Many Requests` for `org.slf4j:slf4j-api:2.0.16`. Per the permitted simulated-metrics approach and the instruction not to spend time rebuilding the backend, the alert demonstration was performed by temporarily provisioning the same rule with simulated expressions:
 
-- Name: **Food Ordering Application Performance**
-- Panels: HTTP request rate (time series, req/s), 95th percentile HTTP response latency (time series, seconds, threshold 1s), HTTP 5xx response rate (time series, req/s), Backend Pod readiness/availability (stat; requires `kube-state-metrics`).
-- Export: `grafana/dashboards/food-ordering-dashboard.json`
+- `A = vector(1.5)` (p95 = 1.5 s)
+- `B = vector(0.1)` (request rate = 0.1 req/s, satisfying the minimum-traffic guard)
+- condition unchanged: `($A > 1) && ($B > 0.01)`, `for: 2m`
 
-## Alert Rule
+Grafana showed the rule **Firing for 2m** with `1 firing`, captured in `evidence/q2/grafana-alert-firing.png`. The original ConfigMap was then reapplied and Grafana restarted; the restored rule uses real PromQL again and the UI shows **Normal**. This is explicitly a simulated alert demo, not a fabricated latency measurement.
 
-- Name: **High Backend P95 Latency**
-- Condition: p95 latency > 1 second continuously for 2 minutes
-- Evaluation interval: 30 seconds
-- Minimum-traffic guard: `sum(rate(http_server_requests_seconds_count[5m])) > 0.01 req/s` to avoid false positives when there is no traffic
-- No-data state: OK (no traffic/no data does not page)
-- Config: `grafana/alert-rule-high-backend-p95-latency.yaml` (also provisioned in `k8s/09-monitoring-grafana.yaml`)
+## Known Limitations / Not Tested
 
-## Troubleshooting
+- **Ingress host `food-ordering.local`**: `k8s/07-ingress.yaml` was applied, but no Ingress controller was installed; verification used the frontend NodePort instead. Ingress hostname routing is **NOT TESTED**.
+- **Natural 1 s p95 firing**: **NOT TESTED** because the application is fast and the backend rebuild needed for a slow endpoint was blocked by Maven Central rate limiting. The permitted simulated-metrics demo covers the alert-state requirement.
+- Grafana admin credentials are demo-only and should be changed outside this lab environment.
+- Cleanup was intentionally **not** run; the deployment remains live.
 
-| Symptom | Check |
+## Evidence Index
+
+- `evidence/runtime-status.txt` — final live status of Docker, Kubernetes, endpoints, targets and alert rule.
+- `evidence/environment-status.txt` — historical early environment blockers, superseded by runtime-status.txt.
+- `evidence/q1/` — Docker build/push logs, kubectl apply/rollout/pods/services/PVC, API + direct MySQL proof, frontend screenshots.
+- `evidence/q2/` — monitoring apply/rollout, Prometheus targets and PromQL screenshots/results, traffic generation, kube-state-metrics, Grafana dashboard, firing and restored alert evidence.
+- `DELIVERABLES.md` — criterion-by-criterion status map.
+- `SUBMISSION.md` — student identity, links, checklist and PR description.
+
+## Troubleshooting Notes
+
+| Symptom | Resolution used |
 |---|---|
-| Backend CrashLoopBackOff | `kubectl logs -n food-ordering deploy/backend`; verify MySQL is ready and secret/config values match |
-| MySQL not ready | `kubectl describe pod -n food-ordering -l app=mysql`; PVC bound? `kubectl get pvc -n food-ordering` |
-| Frontend loads but API fails | Check nginx proxy (`/api` -> `backend:8080`), backend service endpoints: `kubectl get endpoints -n food-ordering` |
-| Prometheus target DOWN | Confirm backend service DNS/port, metrics endpoint reachable from Prometheus pod: `kubectl exec -n monitoring deploy/prometheus -- wget -qO- http://backend.food-ordering.svc.cluster.local:8080/actuator/prometheus | head` |
-| No histogram_quantile data | Ensure `percentiles-histogram.http.server.requests=true` is set and traffic has been generated |
-| Grafana dashboard empty | Check datasource URL (`http://prometheus.monitoring.svc.cluster.local:9090`) and Prometheus has scraped data |
-| PVC Pending | No default StorageClass; set `storageClassName` or document limitation (per examiner note #6) |
-
-## Evidence
-
-- `evidence/environment-status.txt` — real environment/tooling/blocker status
-- `evidence/q2/manifest-validation.txt` — real YAML/JSON parse validation output
-- `evidence/q1/` — place real build/push/kubectl/app verification outputs here
-- `evidence/q2/` — place real Prometheus target/query/dashboard/alert evidence here
-
-See `DELIVERABLES.md` and `SUBMISSION.md` for the criterion-to-evidence map and actual status.
-
-## Cleanup
-
-```bash
-kubectl delete -f k8s/09-monitoring-grafana.yaml --ignore-not-found
-kubectl delete -f k8s/10-grafana-dashboard-configmap.yaml --ignore-not-found
-kubectl delete -f k8s/08-monitoring-prometheus.yaml --ignore-not-found
-kubectl delete -f k8s/07-ingress.yaml --ignore-not-found
-kubectl delete -f k8s/06-frontend.yaml --ignore-not-found
-kubectl delete -f k8s/05-backend.yaml --ignore-not-found
-kubectl delete -f k8s/04-database.yaml --ignore-not-found
-kubectl delete -f k8s/03-database-pvc.yaml --ignore-not-found
-kubectl delete -f k8s/02-secret.yaml --ignore-not-found
-kubectl delete -f k8s/01-configmap.yaml --ignore-not-found
-kubectl delete -f k8s/00-namespace.yaml --ignore-not-found
-```
+| `localhost:8080` returned 404 for backend API | Port 8080 was occupied by an unrelated process; used `127.0.0.1:18080` port-forward instead. |
+| Prometheus pod `ImagePullBackOff` | Docker Hub 429 on the Kind node; switched to `quay.io/prometheus/prometheus:v2.54.1`. |
+| Readiness panel showed No data | Deployed kube-state-metrics and added its Prometheus scrape job. |
+| 5xx panel shows No data | Expected: generated traffic produced no server errors. |
+| Grafana port-forward broke after restart | Restarted the port-forward on `127.0.0.1:13001`. |
+| PVC Pending | Kind's `standard` StorageClass (rancher.io/local-path) bound the PVC. |

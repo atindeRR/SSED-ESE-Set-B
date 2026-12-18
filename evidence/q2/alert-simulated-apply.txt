@@ -1,0 +1,1 @@
+configmap/grafana-alert-rules configured

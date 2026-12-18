@@ -1,0 +1,10 @@
+namespace/monitoring created
+configmap/prometheus-config created
+deployment.apps/prometheus created
+service/prometheus created
+configmap/grafana-dashboard-food-ordering created
+configmap/grafana-datasources created
+configmap/grafana-dashboard-provider created
+configmap/grafana-alert-rules created
+deployment.apps/grafana created
+service/grafana created

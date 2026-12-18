@@ -1,4 +1,4 @@
-﻿# Environment / Tooling Status (captured 2026-12-18T13:59:32.0918575+05:30)
+# Environment / Tooling Status (captured 2026-12-18T13:59:32.0918575+05:30)
 OS: Microsoft Windows NT 10.0.26300.0
 PowerShell: 5.1.26100.10248
 Git: git version 2.51.0.windows.1

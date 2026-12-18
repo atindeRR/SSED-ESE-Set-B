@@ -1,0 +1,90 @@
+{
+    "id":  1,
+    "uid":  "high-backend-p95-latency",
+    "orgID":  1,
+    "folderUID":  "cg7mvd8sb24u8b",
+    "ruleGroup":  "food-ordering-alerts",
+    "title":  "High Backend P95 Latency",
+    "condition":  "C",
+    "data":  [
+                 {
+                     "refId":  "A",
+                     "queryType":  "",
+                     "relativeTimeRange":  {
+                                               "from":  300,
+                                               "to":  0
+                                           },
+                     "datasourceUid":  "prometheus",
+                     "model":  {
+                                   "datasource":  {
+                                                      "type":  "prometheus",
+                                                      "uid":  "prometheus"
+                                                  },
+                                   "editorMode":  "code",
+                                   "expr":  "vector(1.5)",
+                                   "instant":  true,
+                                   "intervalMs":  1000,
+                                   "maxDataPoints":  43200,
+                                   "refId":  "A"
+                               }
+                 },
+                 {
+                     "refId":  "B",
+                     "queryType":  "",
+                     "relativeTimeRange":  {
+                                               "from":  300,
+                                               "to":  0
+                                           },
+                     "datasourceUid":  "prometheus",
+                     "model":  {
+                                   "datasource":  {
+                                                      "type":  "prometheus",
+                                                      "uid":  "prometheus"
+                                                  },
+                                   "editorMode":  "code",
+                                   "expr":  "vector(0.1)",
+                                   "instant":  true,
+                                   "intervalMs":  1000,
+                                   "maxDataPoints":  43200,
+                                   "refId":  "B"
+                               }
+                 },
+                 {
+                     "refId":  "C",
+                     "queryType":  "",
+                     "relativeTimeRange":  {
+                                               "from":  0,
+                                               "to":  0
+                                           },
+                     "datasourceUid":  "__expr__",
+                     "model":  {
+                                   "datasource":  {
+                                                      "name":  "Expression",
+                                                      "type":  "__expr__",
+                                                      "uid":  "__expr__"
+                                                  },
+                                   "expression":  "($A \u003e 1) \u0026\u0026 ($B \u003e 0.01)",
+                                   "intervalMs":  1000,
+                                   "maxDataPoints":  43200,
+                                   "refId":  "C",
+                                   "type":  "math"
+                               }
+                 }
+             ],
+    "updated":  "2026-12-18T09:53:22Z",
+    "noDataState":  "OK",
+    "execErrState":  "Error",
+    "for":  "2m",
+    "annotations":  {
+                        "description":  "SIMULATED METRICS DEMO: p95=1.5s, rate=0.1 req/s. Original rule restored after demonstration.",
+                        "summary":  "Backend p95 HTTP latency is above 1 second"
+                    },
+    "labels":  {
+                   "service":  "food-ordering-backend",
+                   "severity":  "warning"
+               },
+    "provenance":  "file",
+    "isPaused":  false,
+    "notification_settings":  null,
+    "record":  null
+}

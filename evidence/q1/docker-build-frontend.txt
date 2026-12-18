@@ -1,0 +1,137 @@
+docker : #0 building with "desktop-linux" instance using docker driver
+At line:1 char:1
++ docker build -t gravity0309/food-ordering-frontend:1.0.0 ./frontend 2 ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (#0 building wit...g docker driver:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 843B done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 1.0s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s 
+done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/nginx:1.27-alpine
+#4 ...
+
+#5 [auth] library/node:pull token for registry-1.docker.io
+#5 DONE 0.0s
+
+#6 [auth] library/nginx:pull token for registry-1.docker.io
+#6 DONE 0.0s
+
+#7 [internal] load metadata for docker.io/library/node:20-alpine
+#7 ...
+
+#4 [internal] load metadata for docker.io/library/nginx:1.27-alpine
+#4 DONE 1.7s
+
+#7 [internal] load metadata for docker.io/library/node:20-alpine
+#7 DONE 1.7s
+
+#8 [internal] load .dockerignore
+#8 transferring context: 138B done
+#8 DONE 0.0s
+
+#9 [stage-1 1/4] FROM 
+docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+#9 resolve docker.io/library/nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10 
+0.0s done
+#9 CACHED
+
+#10 [build 1/6] FROM 
+docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293
+#10 resolve docker.io/library/node:20-alpine@sha256:fb4cd12c85ee03686f6af5362a0b0d56d50c58a04632e6c0fb8363f609372293 
+0.0s done
+#10 DONE 0.0s
+
+#11 [build 2/6] WORKDIR /app
+#11 CACHED
+
+#12 [internal] load build context
+#12 transferring context: 5.10kB done
+#12 DONE 0.0s
+
+#13 [stage-1 2/4] RUN rm -f /etc/nginx/conf.d/default.conf
+#13 ...
+
+#14 [build 3/6] COPY package*.json ./
+#14 DONE 0.0s
+
+#13 [stage-1 2/4] RUN rm -f /etc/nginx/conf.d/default.conf
+#13 DONE 0.2s
+
+#15 [build 4/6] RUN if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit 
+--no-fund; fi
+#15 ...
+
+#16 [stage-1 3/4] COPY nginx.conf /etc/nginx/conf.d/default.conf
+#16 DONE 0.0s
+
+#15 [build 4/6] RUN if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit 
+--no-fund; fi
+#15 66.73 npm warn deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to 
+uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+#15 71.01 npm warn deprecated tar@6.2.1: Old versions of tar are not supported, and contain widely publicized security 
+vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be 
+purchased (at exorbitant rates) by contacting i@izs.me
+#15 72.42 npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized 
+security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be 
+purchased (at exorbitant rates) by contacting i@izs.me
+#15 74.91 npm warn deprecated critters@0.0.24: Ownership of Critters has moved to the Nuxt team, who will be 
+maintaining the project going forward. If you'd like to keep using Critters, please switch to the actively-maintained 
+fork at https://github.com/danielroe/beasties
+#15 86.54 
+#15 86.54 added 850 packages in 1m
+#15 86.54 npm notice
+#15 86.54 npm notice New major version of npm available! 10.8.2 -> 12.2.3
+#15 86.54 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#15 86.54 npm notice To update run: npm install -g npm@12.2.3
+#15 86.54 npm notice
+#15 DONE 87.4s
+
+#17 [build 5/6] COPY . .
+#17 DONE 0.3s
+
+#18 [build 6/6] RUN npm run build -- --configuration=production &&     if [ -d /app/dist/food-ui/browser ]; then cp -r 
+/app/dist/food-ui/browser /tmp/out; else cp -r /app/dist/food-ui /tmp/out; fi
+#18 0.447 
+#18 0.447 > food-ordering-ui@1.0.0 build
+#18 0.447 > ng build --configuration=production
+#18 0.447 
+#18 1.450 Γ¥» Building...
+#18 10.92 Γ£ö Building...
+#18 10.92 Initial chunk files   | Names         |  Raw size | Estimated transfer size
+#18 10.92 main-VFF2U7OI.js      | main          | 137.86 kB |                39.45 kB
+#18 10.92 polyfills-FFHMD2TL.js | polyfills     |  34.52 kB |                11.28 kB
+#18 10.92 styles-Z7NB6MZV.css   | styles        | 479 bytes |               479 bytes
+#18 10.92 
+#18 10.92                       | Initial total | 172.86 kB |                51.21 kB
+#18 10.92 
+#18 10.92 Application bundle generation complete. [9.466 seconds]
+#18 10.92 
+#18 10.92 Output location: /app/dist/food-ui
+#18 10.92 
+#18 DONE 11.0s
+
+#19 [stage-1 4/4] COPY --from=build /tmp/out /usr/share/nginx/html
+#19 DONE 0.1s
+
+#20 exporting to image
+#20 exporting layers
+#20 exporting layers 0.2s done
+#20 exporting manifest sha256:4f3eeb09c0979568ad523364fe33b60c7be5d7668e3f41ea83befbbce336fbb5 0.0s done
+#20 exporting config sha256:719f1aff0675d0d445a801818646da6049dbd28ef093894013219bfe103cec48 0.0s done
+#20 exporting attestation manifest sha256:e978c77c61d54da0b60fd9129bb1472ca90cc71b050ee6e99127616cfdda01ed 0.0s done
+#20 exporting manifest list sha256:90d67a7aed526608aebef0462e861e680a32d45aa48a14bb54ef9bc14715a2ce 0.0s done
+#20 naming to docker.io/gravity0309/food-ordering-frontend:1.0.0
+#20 naming to docker.io/gravity0309/food-ordering-frontend:1.0.0 done
+#20 unpacking to docker.io/gravity0309/food-ordering-frontend:1.0.0 0.1s done
+#20 DONE 0.5s

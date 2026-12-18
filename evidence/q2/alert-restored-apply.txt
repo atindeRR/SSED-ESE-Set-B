@@ -1,0 +1,5 @@
+configmap/grafana-datasources unchanged
+configmap/grafana-dashboard-provider unchanged
+configmap/grafana-alert-rules configured
+deployment.apps/grafana unchanged
+service/grafana unchanged

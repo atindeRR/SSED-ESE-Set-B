@@ -1,0 +1,6 @@
+Captured from Grafana UI at 2026-12-18T09:59:34.439625+00:00
+Dashboard URL: http://127.0.0.1:13001/d/food-ordering-perf/food-ordering-application-performance?refresh=10s
+Panel: HTTP Request Rate | Next: Total request rate
+Panel: 95th Percentile HTTP Response Latency | Next: p95 latency
+Panel: HTTP 5xx Response Rate | Next: No data
+Panel: Backend Pod Readiness / Availability (requires kube-state-metrics) | Next: Ready

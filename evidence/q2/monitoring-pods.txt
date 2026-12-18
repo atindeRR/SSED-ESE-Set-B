@@ -1,0 +1,4 @@
+NAME                         READY   STATUS        RESTARTS   AGE     IP            NODE                      NOMINATED NODE   READINESS GATES
+grafana-7cfdb8fc4f-qv9g4     1/1     Running       0          12m     10.244.0.10   ssed-setb-control-plane   <none>           <none>
+prometheus-8c4958447-mm7xx   1/1     Running       0          30s     10.244.0.12   ssed-setb-control-plane   <none>           <none>
+prometheus-ddd7cf66-thpxp    0/1     Terminating   0          5m54s   10.244.0.11   ssed-setb-control-plane   <none>           <none>

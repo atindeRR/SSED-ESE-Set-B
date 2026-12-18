@@ -1,0 +1,7 @@
+Captured from Grafana UI at 2026-12-18T09:57:45.522180+00:00
+URL: http://127.0.0.1:13001/alerting/list
+Header: State | 1 rule | 1 firing | Grafana | Export rules
+Group: Food Ordering  food-ordering-alerts | 1 firing | 30s
+Rule row: State | Name | Health | Summary | Next evaluation | Actions | Firing | for 2m | High Backend P95 Latency | Provisioned | ok | Backend p95 HTTP latency is above 1 second | in a few seconds | More
+Screenshot: evidence/q2/grafana-alert-firing.png
+Note: Simulated metrics were used for this demonstration (A=vector(1.5), B=vector(0.1)); the original PromQL rule was restored afterward.

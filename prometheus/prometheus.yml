@@ -10,3 +10,7 @@ scrape_configs:
         labels:
           service: 'food-ordering-backend'
           namespace: 'food-ordering'
+
+  - job_name: 'kube-state-metrics'
+    static_configs:
+      - targets: ['kube-state-metrics.monitoring.svc.cluster.local:8080']

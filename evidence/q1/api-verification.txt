@@ -1,0 +1,12 @@
+# Q1 API verification 2026-12-18T14:51:22.1685003+05:30
+HEALTH:
+{"status":"ok"}
+
+MENU:
+[{"price":249,"name":"Margherita Pizza","id":1},{"price":129,"name":"Veg Burger","id":2},{"price":199,"name":"Pasta Alfredo","id":3}]
+ORDER RESPONSE:
+{"message":"Demo order received and persisted","orderId":"FOOD-1797585689063","items":[{"id":1,"name":"Margherita Pizza","price":249}]}
+ORDER HISTORY FROM API:
+{"order_id":"FOOD-1797585689063","items_json":"[{id=1, name=Margherita Pizza, price=249}]","created_at":"2026-12-18T09:21:29.000+00:00"}
+MYSQL DIRECT QUERY:
+mysql: [Warning] Using a password on the command line interface can be insecure. order_id	items_json	created_at FOOD-1797585689063	[{id=1, name=Margherita Pizza, price=249}]	2026-12-18 09:21:29

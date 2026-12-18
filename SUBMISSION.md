@@ -1,102 +1,114 @@
-# SUBMISSION
+# SUBMISSION — SET B ESE SSED (AI316B)
 
-## Identity (REQUIRED — fill before PR/Moodle submission)
+## Identity
 
-- **Name:** TODO (not provided)
-- **University Roll Number:** TODO (not provided)
-- **Course/Set:** SSED (AI316B) — ESE Set B
-- **Task:** Deployment and Monitoring of an Online Food Ordering System
+| Field | Value |
+|---|---|
+| Student name | **Sakshi Kumari** |
+| University roll number | **202401100400163** |
+| Course / Set | SSED (AI316B) — ESE Set B |
+| Task | Deployment and Monitoring of an Online Food Ordering System |
+| Docker Hub username | `gravity0309` |
+| GitHub username | `gravity0309` |
 
-## Repository / PR Status (Actual)
+## Repository Links
 
-- **Current local repo:** `C:\Users\saksh\SSED-ESE-Set-B`
-- **Current `origin`:** `https://github.com/gravity0309/SSED-ESE-Set-B.git` (fetch/push)
-- **Upstream (instructor Set B repo):** NOT VERIFIED. The exam paper contains a typo mentioning "Set A"; verify the correct official Set B instructor repository before forking/PR.
-- **Fork URL:** NOT CONFIRMED / NOT CREATED BY THIS AGENT. (Cannot confirm ownership of `gravity0309` account; no GitHub CLI/auth.)
-- **Pull Request URL:** NOT CREATED. Blockers: no `gh` CLI installed, no GitHub authentication, no confirmed fork/upstream, missing student identity (name/roll no).
-- **PR target (when ready):** verified instructor Set B repository (confirm URL first).
-- **PR source:** your fork `main`/working branch containing this work.
+| Item | URL / Status |
+|---|---|
+| Verified fork (`origin`) | https://github.com/gravity0309/SSED-ESE-Set-B |
+| Verified instructor repo (`upstream`) | https://github.com/atindeRR/SSED-ESE-Set-B |
+| Branch pushed | `master` (fork) |
+| Mandatory Pull Request | **PR_URL_PENDING** |
+| Docker Hub backend | https://hub.docker.com/r/gravity0309/food-ordering-backend |
+| Docker Hub frontend | https://hub.docker.com/r/gravity0309/food-ordering-frontend |
 
-## What Was Completed (Actual)
+Verification performed: `git ls-remote` succeeded for both remotes, and the GitHub fork page shows the `atindeRR/SSED-ESE-Set-B` fork relationship. The unauthenticated GitHub API was rate-limited (403), so git remote verification and the repository HTML were used.
 
-- Reviewed supplied starter (Angular frontend, Spring Boot backend, MySQL config, k8s/prometheus placeholders).
-- Implemented optimized multi-stage Dockerfiles + `.dockerignore` for frontend and backend.
-- Configured Nginx SPA routing and `/api` + `/actuator` proxy to backend.
-- Configured Spring Boot MySQL env-var connection and enabled Actuator/Prometheus + HTTP histogram buckets.
-- Created complete Kubernetes manifests: namespace, configmap, secret (demo template), PVC, MySQL/backend/frontend deployments+services, NodePort + Ingress, resource requests/limits, backend `/health` probes.
-- Created Prometheus scrape config (backend service in `food-ordering` namespace) and in-cluster Prometheus/Grafana manifests.
-- Created Grafana dashboard JSON ("Food Ordering Application Performance") with required panels/queries/units.
-- Created Grafana alert rule ("High Backend P95 Latency", p95 > 1s for 2m, eval 30s, min-traffic guard).
-- Created README, DELIVERABLES mapping, evidence folder, and real environment/validation evidence.
-- Validated all YAML/JSON manifests parse successfully (`evidence/q2/manifest-validation.txt`).
+## Live Deployment URLs (current)
 
-## Not Completed / Blocked (Actual)
+| Component | URL | Verification |
+|---|---|---|
+| Application frontend | **http://localhost:30080** | HTTP 200, 3 menu items rendered, order confirmed |
+| Backend API (port-forward) | http://127.0.0.1:18080/health | `{"status":"ok"}` |
+| Prometheus NodePort | http://localhost:30090 | `/-/ready` HTTP 200 |
+| Prometheus (port-forward) | http://127.0.0.1:19090 | Both scrape targets UP |
+| Grafana NodePort | http://localhost:30300 | `/api/health` HTTP 200, Grafana 11.2.0 |
+| Grafana dashboard/alert UI | **http://127.0.0.1:13001** | Login `admin` / `admin`; dashboard + restored alert state verified |
+| Dashboard direct link | http://127.0.0.1:13001/d/food-ordering-perf/food-ordering-application-performance | 4 panels verified |
+| Alert rules direct link | http://127.0.0.1:13001/alerting/list | Restored rule shows `Normal` |
+
+Cluster: Kind `ssed-setb`, context `kind-ssed-setb`, namespace `food-ordering` plus `monitoring`. **Deployment intentionally left running; no cleanup performed.**
+
+## Completed Work
+
+- [x] Verified Docker daemon and Docker Hub authentication; pulled `hello-world` and pushed both application images.
+- [x] Verified fork and instructor upstream; added `upstream` remote.
+- [x] Created/used available Kubernetes cluster (Kind) because Minikube download was too slow.
+- [x] Built, tagged, tested and pushed backend and frontend images to `gravity0309` Docker Hub.
+- [x] Replaced placeholder image names in Kubernetes manifests.
+- [x] Generated secure random MySQL credentials and applied them from a gitignored generated Secret file.
+- [x] Deployed all application manifests; all rollouts succeeded; pods Running/Ready; PVC Bound.
+- [x] Verified health, menu, demo order and actual MySQL persistence (API + direct SQL); source uses `JdbcTemplate`, not in-memory order storage.
+- [x] Deployed Prometheus/Grafana/kube-state-metrics; both Prometheus targets UP.
+- [x] Generated controlled traffic and captured real outputs for all three PromQL queries.
+- [x] Verified all four dashboard panels; 5xx panel "No data" is expected because no 5xx responses occurred.
+- [x] Demonstrated the p95 alert in Grafana using the permitted simulated-metrics approach (`vector(1.5)` and `vector(0.1)`), observed `Firing | for 2m`, then restored the original real PromQL rule and verified `Normal`.
+- [x] Captured genuine browser screenshots and command outputs for Q1 and Q2.
+- [x] Updated README.md, DELIVERABLES.md and SUBMISSION.md with actual URLs, digests, commands and evidence.
+- [ ] Commit/push and PR URL finalization — see below.
+- [x] Regenerated final ZIP (see below).
+
+## Honest Caveats / Not Tested
 
 | Item | Status | Reason |
 |---|---|---|
-| Docker image builds | BLOCKED | Docker daemon not running; Docker Desktop not installed/found. |
-| Docker Hub/registry push | BLOCKED | No Docker daemon; no registry credentials. |
-| Kubernetes deployment/verification | BLOCKED | No reachable cluster; no minikube/kind with working Docker backend. |
-| Live `/api/menu` and `/api/orders` verification on cluster | BLOCKED | No deployment. |
-| Prometheus target UP screenshot/output | BLOCKED | No running Prometheus/cluster. |
-| PromQL live outputs | BLOCKED | No running Prometheus/cluster. |
-| Grafana dashboard live screenshot | BLOCKED | No running Grafana/cluster. |
-| Alert firing demonstration | BLOCKED | No running Grafana/Prometheus/cluster. |
-| GitHub fork/PR creation | BLOCKED | No gh CLI/auth; fork/upstream not verified; missing identity. |
+| Natural backend p95 > 1s for 2m | NOT TESTED | Measured p95 was ~0.011 s. A slow-endpoint image build was attempted but Maven Central returned `429` for `slf4j-api:2.0.16`; per instruction, backend rebuild was stopped and simulated metrics were used. |
+| Ingress hostname routing (`food-ordering.local`) | NOT TESTED | Ingress manifest applied, but no Ingress controller installed. Frontend NodePort was used and verified instead. |
+| Grafana default credentials | Demo only | `admin`/`admin` used for the lab; change outside this environment. |
 
-## Exact Manual Actions Required
+No screenshots, query results or deployment states were fabricated. The simulated alert is explicitly documented in `README.md`, `DELIVERABLES.md` and `evidence/q2/alert-firing-state.txt`.
 
-1. **Provide identity:** name and university roll number.
-2. **Verify repo:** confirm whether `gravity0309/SSED-ESE-Set-B` is your fork or instructor repo; fork the verified official Set B repo if needed.
-3. **Start Docker Desktop** (or Docker Engine) and confirm `docker ps` works.
-4. **Login to registry:** `docker login` (Docker Hub) and set your username.
-5. **Build/push images** (replace `DOCKERHUB_USERNAME`): see README.
-6. **Update image names** in `k8s/05-backend.yaml` and `k8s/06-frontend.yaml`.
-7. **Create/start a cluster** (Minikube/Kind/Docker Desktop Kubernetes) and ensure `kubectl get nodes` works.
-8. **Deploy Q1 manifests** and capture outputs into `evidence/q1/`:
-   - `kubectl get pods -n food-ordering`
-   - `kubectl get svc -n food-ordering`
-   - `kubectl get pvc -n food-ordering`
-   - `kubectl rollout status ...`
-   - menu/order curl outputs and browser screenshot.
-9. **Deploy monitoring manifests** and capture outputs into `evidence/q2/`:
-   - Prometheus target UP screenshot
-   - 3 PromQL query screenshots/outputs
-   - Grafana dashboard screenshot
-   - alert rule screenshot + firing/Pending/Firing evidence
-10. **Restore normal behavior** after alert test.
-11. **Commit/push to your fork** and create PR to verified instructor Set B repo with name, roll number, deployment details, URL, completed tasks, evidence.
-12. **Submit on Moodle** (only if separately authorized) with fork URL, PR URL, evidence, README.
+## Final ZIP
 
-## PR Description Template (fill in)
+`C:\Users\saksh\SSED-ESE-Set-B\SET_B_Food_Ordering_Final_Submission.zip`
+
+Includes final source, Dockerfiles, Kubernetes manifests, Prometheus/Grafana config, evidence/screenshots and documentation. Excludes `.git`, `node_modules`, `target`, build caches and real/generated secrets.
+
+## Pull Request Description
 
 ```md
 ## Student
-- Name: <YOUR NAME>
-- University Roll Number: <YOUR ROLL NUMBER>
+- Name: Sakshi Kumari
+- University Roll Number: 202401100400163
+- Course/Set: SSED (AI316B) — ESE Set B
 
 ## Deployment Details
-- Cluster: <Minikube/Kind/other>
-- Namespace: food-ordering
-- Backend image: <registry>/food-ordering-backend:1.0.0
-- Frontend image: <registry>/food-ordering-frontend:1.0.0
-- Frontend URL: <NodePort/Ingress/port-forward URL>
+- Cluster: Kind `ssed-setb` (context `kind-ssed-setb`)
+- Namespace: `food-ordering` (monitoring in `monitoring`)
+- Backend image: `gravity0309/food-ordering-backend:1.0.0`
+- Frontend image: `gravity0309/food-ordering-frontend:1.0.0`
+- Application URL: http://localhost:30080
+- Backend API (port-forward): http://127.0.0.1:18080
 
 ## Monitoring
-- Prometheus URL: <url>
-- Grafana URL: <url>
-- Dashboard: Food Ordering Application Performance
-- Alert: High Backend P95 Latency (p95 > 1s for 2m, eval 30s, min traffic guard)
+- Prometheus: http://localhost:30090 / http://127.0.0.1:19090
+- Grafana: http://localhost:30300 / http://127.0.0.1:13001 (admin/admin)
+- Dashboard: Food Ordering Application Performance (4 panels)
+- Alert: High Backend P95 Latency — p95 > 1s for 2m, min-traffic guard
 
 ## Completed Tasks
 - [x] Q1 Dockerfiles + .dockerignore + Nginx SPA/API proxy
-- [x] Q1 Kubernetes manifests (namespace/deployments/services/configmap/secret/PVC/probes/resources/ingress+nodeport)
-- [x] Q2 Actuator + Prometheus scrape config
-- [x] Q2 Grafana dashboard JSON + alert rule
-- [ ] Live build/push evidence (attach)
-- [ ] Live deployment evidence (attach)
-- [ ] Live Prometheus/Grafana evidence (attach)
+- [x] Q1 Kubernetes manifests (namespace/deployments/services/configmap/secret/PVC/probes/resources/ingress+NodePort)
+- [x] Q1 Docker build/push, deployment, health/menu/order and MySQL persistence verification
+- [x] Q2 Actuator + Prometheus scrape config + both targets UP
+- [x] Q2 Grafana dashboard JSON + 4 verified panels
+- [x] Q2 Grafana alert rule; firing demonstrated with permitted simulated metrics and original rule restored
+- [x] Real evidence in `evidence/q1/` and `evidence/q2/`
+
+## Caveats
+- Ingress host routing not tested (no ingress controller); NodePort verified instead.
+- Natural p95 firing not tested because backend rebuild was blocked by Maven Central 429; simulated-metrics demo used and documented.
 
 ## Evidence
-- See `evidence/` and `README.md`
+- See `evidence/runtime-status.txt`, `evidence/q1/**`, `evidence/q2/**`, `README.md`, `DELIVERABLES.md`.
 ```

@@ -24,6 +24,10 @@ data:
             labels:
               service: 'food-ordering-backend'
               namespace: 'food-ordering'
+
+      - job_name: 'kube-state-metrics'
+        static_configs:
+          - targets: ['kube-state-metrics.monitoring.svc.cluster.local:8080']
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -44,7 +48,8 @@ spec:
     spec:
       containers:
         - name: prometheus
-          image: prom/prometheus:v2.54.1
+          # quay.io mirror avoids Docker Hub 429 rate limits from the kind node.
+          image: quay.io/prometheus/prometheus:v2.54.1
           args:
             - '--config.file=/etc/prometheus/prometheus.yml'
             - '--storage.tsdb.path=/prometheus'

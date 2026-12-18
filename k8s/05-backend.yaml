@@ -19,8 +19,7 @@ spec:
     spec:
       containers:
         - name: backend
-          # Replace DOCKERHUB_USERNAME with your Docker Hub username / registry path.
-          image: DOCKERHUB_USERNAME/food-ordering-backend:1.0.0
+          image: gravity0309/food-ordering-backend:1.0.0
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
