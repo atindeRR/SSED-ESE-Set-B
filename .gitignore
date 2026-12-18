@@ -1,0 +1,8 @@
+node_modules/
+dist/
+target/
+.env
+*.log
+.DS_Store
+k8s/02-secret.yaml
+!k8s/02-secret.example.yaml
