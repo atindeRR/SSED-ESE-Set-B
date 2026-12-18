@@ -208,3 +208,76 @@ Create one Grafana alert rule:
 
 ---
 
+## Submission Details, Setup Instructions & Verification
+
+- **Student Name:** Naitik Kukreja
+- **University Roll Number:** 202401100400120
+- **Course / Branch / Section:** B.Tech CSE (AI & ML) — Section B
+- **Forked Repository:** https://github.com/Naitik4141/SSED-ESE-Set-B
+- **Pull Request:** https://github.com/atindeRR/SSED-ESE-Set-B/pull/42
+- **Docker Hub Images (Multi-Arch `linux/amd64`, `linux/arm64`):**
+  - `naitik4141/food-backend:1.0` — https://hub.docker.com/r/naitik4141/food-backend
+  - `naitik4141/food-frontend:1.0` — https://hub.docker.com/r/naitik4141/food-frontend
+
+### Q1 — Containerization, Docker Hub & Kubernetes Deployment (`food-ordering`)
+```bash
+# 1. Build and push multi-stage, multi-arch images (or standard docker build/push)
+docker buildx build --platform linux/amd64,linux/arm64 -t naitik4141/food-backend:1.0 --push ./backend
+docker buildx build --platform linux/amd64,linux/arm64 -t naitik4141/food-frontend:1.0 --push ./frontend
+
+# 2. Deploy Kubernetes resources into the food-ordering namespace
+kubectl apply -f ./k8s/
+kubectl get deployments,pods,svc,pvc,cm,secret,ingress -n food-ordering
+
+# 3. Verify frontend, MySQL DB health, menu retrieval, and demo order submission
+curl -s http://localhost:30080/health
+curl -s http://localhost:30080/actuator/health
+curl -s http://localhost:30080/api/menu
+curl -s -X POST -H 'Content-Type: application/json' \
+  -d '{"items":[{"id":1,"name":"Margherita Pizza","price":249}]}' \
+  http://localhost:30080/api/orders
+```
+
+- **Deployed URLs (Kind `food-cluster`):**
+  - **Frontend UI & API Proxy (`NodePort 30080` / Ingress `food.local`):** `http://localhost:30080`
+  - **Prometheus UI & Targets (`NodePort 30090`):** `http://localhost:30090` (`/targets`)
+  - **Grafana UI (`NodePort 30030`, login `admin` / `admin`):** `http://localhost:30030`
+
+### Q2 — Prometheus Monitoring, PromQL Queries, Dashboard & Alerting (`monitoring`)
+```bash
+# 1. Verify Spring Boot Prometheus metrics endpoint
+curl -s http://localhost:30080/actuator/prometheus | grep -E "^http_server_requests_seconds" | head -n 20
+
+# 2. Deploy Prometheus, kube-state-metrics, and Grafana (with auto-provisioned datasource & dashboard)
+kubectl apply -f ./prometheus/monitoring-k8s.yaml
+kubectl get pods,svc -n monitoring
+
+# 3. Generate controlled slow (>1s) & 5xx test traffic for PromQL / Alert verification
+curl -s "http://localhost:30080/api/menu?delayMs=1350" >/dev/null
+curl -s -X POST -H 'Content-Type: application/json' -d '{"simulateError":true}' http://localhost:30080/api/orders
+```
+
+#### Verified PromQL Queries
+1. **HTTP Request Rate (`0.3554 req/sec` during mixed load):**
+   ```promql
+   sum(rate(http_server_requests_seconds_count[5m]))
+   ```
+   Calculates total per-second HTTP throughput across all Spring Boot endpoints and status codes over a 5-minute window.
+2. **95th Percentile HTTP Response Latency (`1.3454 s` under controlled delay):**
+   ```promql
+   histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))
+   ```
+   Aggregates cumulative Micrometer histogram buckets (`le`) enabled via `management.metrics.distribution.percentiles-histogram.http.server.requests=true` and interpolates the 95th percentile latency.
+3. **HTTP 5xx Response Rate (`0.0748 req/sec` during controlled 500 injection):**
+   ```promql
+   sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))
+   ```
+   Tracks server-side `5xx` error responses per second (`0` under normal traffic; `or vector(0)` in Grafana to display baseline zero).
+
+#### Grafana Dashboard & Latency Alert Rule
+- **Dashboard (`Food Ordering Application Performance`):** Exported at `prometheus/food-ordering-dashboard.json` (4 panels: HTTP Request Rate Over Time, 95th Percentile HTTP Response Latency, HTTP 5xx Response Rate, Backend Pod Availability / Readiness via `kube-state-metrics`).
+- **Alert Rule (`High HTTP 95th Percentile Latency (> 1s)`):** Exported at `prometheus/latency-alert-rule.json` (`for: 2m`, 30s evaluation interval, minimum-traffic guard `and on() (sum(rate(http_server_requests_seconds_count[5m])) > 0.05)` to prevent false alerts when idle; observed live transitioning to `Firing` at `1.33157 s`).
+
+### Evidence Screenshots (`screenshots/`)
+- **Q1:** `Q1_Docker_Images_Hub.png`, `Q1_Kubernetes_Pods.png`, `Q1_Kubernetes_Probes.png`, `Q1_App_Browser.png`, `Q1_API_Orders_Success.png`
+- **Q2:** `Q2_Metrics_Endpoint.png`, `Q2_Prometheus_Targets_UP.png`, `Q2_PromQL_Query_1.png`, `Q2_PromQL_Query_2.png`, `Q2_PromQL_Query_3.png`, `Q2_Grafana_Datasources.png`, `Q2_Grafana_Dashboard.png`, `Q2_Grafana_Alert.png`
