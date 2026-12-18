@@ -18,5 +18,5 @@ done
 export GF_PASS=$(k get secret food-secret -o jsonpath='{.data.GRAFANA_PASSWORD}' | base64 -d)
 sleep 5
 python scripts/check.py
-k exec deploy/mysql -- sh -c 'MYSQL_PWD="$MYSQL_PASSWORD" mysql -ufood food -e "SELECT id,created_at FROM demo_orders ORDER BY created_at DESC LIMIT 5"' | tee evidence/orders.txt
+k exec deploy/mysql -- sh -c 'MYSQL_PWD="$MYSQL_PASSWORD" mysql -h127.0.0.1 -ufood food -e "SELECT id,created_at FROM demo_orders ORDER BY created_at DESC LIMIT 5"' | tee evidence/orders.txt
 grep -F "$(cat evidence/order-id.txt)" evidence/orders.txt

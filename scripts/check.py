@@ -38,6 +38,8 @@ with sync_playwright() as pw:
     metrics = get(api + "/actuator/prometheus").text
     (out / "metrics.txt").write_text(metrics)
     assert "http_server_requests_seconds_bucket" in metrics
+    page.goto(api + "/actuator/prometheus")
+    page.screenshot(path=out / "metrics.png")
 
     # Continuous controlled traffic exceeds the 0.2 requests/s guard.
     start = time.monotonic()
@@ -67,6 +69,9 @@ with sync_playwright() as pw:
     page.goto(graf + "/alerting/list")
     page.wait_for_timeout(6000)
     page.screenshot(path=out / "alert.png")
+    page.goto(graf + "/alerting/grafana/food-slow/view")
+    page.wait_for_timeout(4000)
+    page.screenshot(path=out / "alert-detail.png")
     rules = page.request.get(graf + "/api/prometheus/grafana/api/v1/rules").json()
     save("rules.json", rules)
     assert any(r["state"] == "firing" for g in rules["data"]["groups"] for r in g["rules"]), rules

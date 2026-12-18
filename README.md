@@ -57,7 +57,7 @@ kubectl -n food-ordering port-forward svc/grafana 3000:3000
 ```bash
 curl -fsS http://localhost:8081/api/menu
 curl -fsS -H 'Content-Type: application/json' -d '{"items":[{"id":1,"name":"Margherita Pizza","price":249}]}' http://localhost:8081/api/orders
-kubectl -n food-ordering exec deploy/mysql -- sh -c 'MYSQL_PWD="$MYSQL_PASSWORD" mysql -ufood food -e "SELECT id,created_at FROM demo_orders ORDER BY created_at DESC LIMIT 5"'
+kubectl -n food-ordering exec deploy/mysql -- sh -c 'MYSQL_PWD="$MYSQL_PASSWORD" mysql -h127.0.0.1 -ufood food -e "SELECT id,created_at FROM demo_orders ORDER BY created_at DESC LIMIT 5"'
 kubectl -n food-ordering get secret food-secret -o jsonpath='{.data.GRAFANA_PASSWORD}' | base64 -d
 ```
 
