@@ -1,0 +1,9 @@
+Kubernetes monitoring observations transcribed from screenshots
+Target food-ordering-spring  1/1 UP at http://backend:8080/actuator/prometheus
+Scrape duration             15.513 ms
+Dashboard window            15 minutes
+HTTP request rate           ~0.36 to ~0.78 requests/s
+HTTP p95                    ~8 ms at the end of the window
+HTTP 5xx                    Empty query result. Fallback displayed 0.
+Backend scrape availability 1
+Alert state                 Normal | 30s evaluation | threshold >1s for 2m | minimum 10 requests/min

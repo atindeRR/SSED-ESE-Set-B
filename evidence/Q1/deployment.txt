@@ -1,0 +1,24 @@
+Windows PowerShell deployment observations transcribed from screenshots
+Context docker-desktop | desktop-control-plane Ready | v1.36.1
+Namespace food-ordering | kubectl apply -k . created 17 resources
+
+Pod                              Ready  Status   Restarts
+backend-574c975d79-dr2q2         1/1    Running  0
+frontend-769b95d8dc-js9c4        1/1    Running  0
+grafana-85df497bc8-hxv59         1/1    Running  0
+mysql-7b6d655499-2vt6c           1/1    Running  0
+prometheus-79dcb4d44f-k74mt      1/1    Running  0
+
+ClusterIP Services   backend 8080 | frontend 80 | grafana 3000 | mysql 3306 | prometheus 9090
+PVC mysql-data       Bound | 2Gi | RWO | standard
+Ingress frontend     nginx | food.test | 80 | no address assigned
+Health               UP
+Menu                 Margherita Pizza 249 INR | Veg Burger 129 INR | Pasta Alfredo 199 INR
+Order                Demo order received — FOOD-1797585127467
+
+Docker Desktop and Docker Hub observations (linux/amd64)
+Image                             Local ID      Local size    Manifest prefix   Compressed size
+gauridhingra/food-backend:1.0     811daf474d71  319.28 MB     9d15924aa14d      91.76 MB
+gauridhingra/food-frontend:1.0    6b6bfbe0ff8a   73.86 MB     ade1a4c16f62      20.04 MB
+https://hub.docker.com/r/gauridhingra/food-backend/tags
+https://hub.docker.com/r/gauridhingra/food-frontend/tags
