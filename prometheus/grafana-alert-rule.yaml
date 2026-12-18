@@ -1,0 +1,92 @@
+﻿apiVersion: 1
+
+groups:
+  - orgId: 1
+    name: food-ordering-alerts
+    folder: Food Ordering
+    interval: 1m
+    rules:
+      - uid: food-ordering-high-latency
+        title: Food Ordering High P95 Latency
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 300
+              to: 0
+            datasourceUid: prometheus
+            model:
+              editorMode: code
+              expr: "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m]))) and sum(rate(http_server_requests_seconds_count[5m])) > 0"
+              instant: true
+              intervalMs: 1000
+              legendFormat: p95 latency
+              maxDataPoints: 43200
+              range: false
+              refId: A
+          - refId: B
+            relativeTimeRange:
+              from: 300
+              to: 0
+            datasourceUid: __expr__
+            model:
+              conditions:
+                - evaluator:
+                    params: []
+                    type: gt
+                  operator:
+                    type: and
+                  query:
+                    params:
+                      - B
+                  reducer:
+                    params: []
+                    type: last
+                  type: query
+              datasource:
+                type: __expr__
+                uid: __expr__
+              expression: A
+              intervalMs: 1000
+              maxDataPoints: 43200
+              reducer: last
+              refId: B
+              type: reduce
+          - refId: C
+            relativeTimeRange:
+              from: 300
+              to: 0
+            datasourceUid: __expr__
+            model:
+              conditions:
+                - evaluator:
+                    params:
+                      - 1
+                    type: gt
+                  operator:
+                    type: and
+                  query:
+                    params:
+                      - C
+                  reducer:
+                    params: []
+                    type: last
+                  type: query
+              datasource:
+                type: __expr__
+                uid: __expr__
+              expression: B
+              intervalMs: 1000
+              maxDataPoints: 43200
+              refId: C
+              type: threshold
+        noDataState: OK
+        execErrState: OK
+        for: 2m
+        annotations:
+          summary: "95th percentile HTTP response latency is above 1 second for 2 consecutive minutes."
+          description: "The alert uses a minimum-traffic guard (request rate > 0) and noDataState=OK to avoid false alerts when there are no requests."
+        labels:
+          severity: warning
+          service: food-backend
+        isPaused: false
