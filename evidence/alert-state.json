@@ -1,0 +1,45 @@
+[
+  {
+    "state": "firing",
+    "name": "Food Ordering p95 HTTP latency above 1 second",
+    "query": "(histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{job=\"food-ordering-spring\",uri=~\"/api/.*|/demo/.*\"}[5m]))) and (sum(increase(http_server_requests_seconds_count{job=\"food-ordering-spring\",uri=~\"/api/.*|/demo/.*\"}[5m])) >= 5)) or vector(0)",
+    "queriedDatasourceUIDs": [
+      "food-prometheus"
+    ],
+    "duration": 120,
+    "annotations": {
+      "description": "The five-minute window must contain at least five application requests. Health checks and scrapes are excluded.",
+      "summary": "Food API p95 latency exceeded 1 second for 2 minutes."
+    },
+    "activeAt": "2026-12-18T09:27:10Z",
+    "alerts": [
+      {
+        "labels": {
+          "alertname": "Food Ordering p95 HTTP latency above 1 second",
+          "grafana_folder": "Food Ordering"
+        },
+        "annotations": {
+          "description": "The five-minute window must contain at least five application requests. Health checks and scrapes are excluded.",
+          "summary": "Food API p95 latency exceeded 1 second for 2 minutes."
+        },
+        "state": "Alerting",
+        "activeAt": "2026-12-18T09:27:10Z",
+        "value": "1e+00"
+      }
+    ],
+    "totals": {
+      "alerting": 1
+    },
+    "totalsFiltered": {
+      "alerting": 1
+    },
+    "uid": "food-p95-over-one-second",
+    "folderUid": "dg7msrds3xs74a",
+    "health": "ok",
+    "type": "alerting",
+    "lastEvaluation": "2026-12-18T09:27:10Z",
+    "evaluationTime": 0.003897935,
+    "isPaused": false,
+    "provenance": "file"
+  }
+]

@@ -1,0 +1,68 @@
+name: Verify Set B deployment
+
+on:
+  push:
+    branches: [ese-set-b-submission]
+    paths:
+      - 'backend/**'
+      - 'frontend/**'
+      - 'k8s/**'
+      - 'prometheus/**'
+      - 'scripts/**'
+      - '.github/workflows/verify.yaml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  kind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build application images
+        run: |
+          docker build --provenance=false -t docker.io/abhaypratapsingh07/ssed-set-b-backend:1.0.0 backend &
+          backend_build=$!
+          docker build --provenance=false -t docker.io/abhaypratapsingh07/ssed-set-b-frontend:1.0.0 frontend &
+          frontend_build=$!
+          wait "$backend_build"
+          wait "$frontend_build"
+      - name: Package built images for registry publication
+        run: |
+          mkdir -p image-bundle
+          docker save docker.io/abhaypratapsingh07/ssed-set-b-backend:1.0.0 | gzip -1 > image-bundle/backend.tar.gz
+          docker save docker.io/abhaypratapsingh07/ssed-set-b-frontend:1.0.0 | gzip -1 > image-bundle/frontend.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: application-images
+          path: image-bundle/
+          retention-days: 1
+          compression-level: 0
+      - uses: helm/kind-action@v1
+        with:
+          cluster_name: ssed-food
+      - name: Load application images into Kind
+        run: |
+          kind load docker-image --name ssed-food docker.io/abhaypratapsingh07/ssed-set-b-backend:1.0.0 docker.io/abhaypratapsingh07/ssed-set-b-frontend:1.0.0
+      - name: Deploy application and monitoring
+        shell: pwsh
+        run: ./scripts/deploy.ps1 -RolloutTimeout 3m
+      - name: Exercise application and capture evidence
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ssed-browser" --no-audit --no-fund playwright-core
+          NODE_PATH="$RUNNER_TEMP/ssed-browser/node_modules" bash scripts/verify-deployment.sh
+      - name: Capture cluster diagnostics on failure
+        if: failure()
+        run: |
+          kubectl -n food-ordering get pods,services,pvc -o wide || true
+          kubectl -n food-ordering get events --sort-by=.lastTimestamp || true
+          for name in mysql backend frontend prometheus grafana kube-state-metrics; do
+            kubectl -n food-ordering logs "deployment/$name" --tail=80 || true
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deployment-evidence
+          path: evidence/

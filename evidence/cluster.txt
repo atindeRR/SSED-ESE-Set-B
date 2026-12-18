@@ -1,0 +1,21 @@
+Verification started at 2026-12-18 09:24:44 UTC
+kind-ssed-food
+NAME                                     READY   STATUS    RESTARTS   AGE
+pod/backend-6679d547fb-nhpnt             1/1     Running   0          13s
+pod/frontend-7c7fcfd665-dn4lr            1/1     Running   0          44s
+pod/grafana-59598d747f-5gtkp             1/1     Running   0          43s
+pod/kube-state-metrics-976c69654-lwqfb   1/1     Running   0          43s
+pod/mysql-7756f857c6-twfql               1/1     Running   0          44s
+pod/prometheus-5db54679fc-mvx5n          1/1     Running   0          43s
+
+NAME                         TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+service/backend              ClusterIP   10.96.156.26    <none>        8080/TCP       44s
+service/frontend             NodePort    10.96.25.185    <none>        80:31915/TCP   44s
+service/grafana              ClusterIP   10.96.58.124    <none>        3000/TCP       43s
+service/kube-state-metrics   ClusterIP   10.96.225.176   <none>        8080/TCP       43s
+service/mysql                ClusterIP   10.96.174.194   <none>        3306/TCP       44s
+service/prometheus           ClusterIP   10.96.116.185   <none>        9090/TCP       43s
+
+NAME                               STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/mysql-data   Bound    pvc-12329a8a-28b6-4b0d-92dc-5e830732396e   1Gi        RWO            standard       <unset>                 44s
+Firing observed at 2026-12-18 09:27:13 UTC

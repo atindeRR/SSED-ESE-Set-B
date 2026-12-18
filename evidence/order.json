@@ -1,0 +1,11 @@
+{
+  "orderId": "FOOD-1797585884564",
+  "items": [
+    {
+      "name": "Margherita Pizza",
+      "price": 249,
+      "id": 1
+    }
+  ],
+  "message": "Demo order received"
+}

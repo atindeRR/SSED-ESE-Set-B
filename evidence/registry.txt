@@ -1,0 +1,11 @@
+The GitHub Actions image build completed successfully for both application images.
+Build run: https://github.com/Abhay343372/SSED-ESE-Set-B/actions/runs/50260213362
+
+Docker Hub confirmed these image digests after push:
+docker.io/abhaypratapsingh07/ssed-set-b-frontend:1.0.0
+sha256:2d03d4a877698d4913570d14c9ca8ce43a578817fb5a458f2ce344b01ad1d4e9
+
+docker.io/abhaypratapsingh07/ssed-set-b-backend:1.0.0
+sha256:c8d30f65656197bb3e9fcc94cb0551b3a79d072c4d716b0b4db7e5253f5b85a9
+
+Both digests matched an anonymous Docker Hub manifest lookup.

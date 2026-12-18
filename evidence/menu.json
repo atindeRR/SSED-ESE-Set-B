@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Margherita Pizza",
+    "price": 249,
+    "id": 1
+  },
+  {
+    "name": "Veg Burger",
+    "price": 129,
+    "id": 2
+  },
+  {
+    "name": "Pasta Alfredo",
+    "price": 199,
+    "id": 3
+  }
+]
