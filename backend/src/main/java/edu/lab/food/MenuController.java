@@ -14,10 +14,10 @@ public class MenuController {
   @PostMapping("/orders") public Map<String,Object> order(@RequestBody Map<String,Object> body) {
     return Map.of("message","Demo order received","orderId","FOOD-"+System.currentTimeMillis(),"items",body.getOrDefault("items",List.of()));
   }
-  @GetMapping("/health") public Map<String,String> health() { return Map.of("status","ok"); }
 }
 
 @RestController
 class HealthController {
-  @GetMapping("/health") public Map<String,String> health() { return Map.of("status","ok"); }
+  @GetMapping({"/health", "/api/health"})
+  public Map<String,String> health() { return Map.of("status","ok"); }
 }

@@ -1,0 +1,281 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R 13 0 R] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 5677 >>
+stream
+0.08 0.20 0.34 rg
+0 752 612 40 re f
+BT /F2 9 Tf 1 1 1 rg 54 766 Td (SSED ESE SET B  |  DEPLOYMENT AND MONITORING) Tj ET
+0.10 0.32 0.48 rg
+54 34 504 0.7 re f
+BT /F2 20 Tf 0.08 0.20 0.34 rg 54 735 Td (SSED ESE Set B - Deployment and Monitoring) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 703 Td (Student: ______________________________ | University roll number: ______________________________) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 690 Td (GitHub fork: https://github.com/Vaishnavi2-dot/SSED-ESE-Set-B) Tj ET
+BT /F2 14 Tf 0.05 0.34 0.50 rg 54 670 Td (Project overview) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 649 Td (This project deploys the supplied Online Food Ordering application. Customers can view a sample) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 636 Td (menu and submit a demo order. The Angular single-page frontend sends API requests through Nginx) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 623 Td (to a Spring Boot REST API. Spring Boot connects to MySQL using environment-based connection) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 610 Td (settings. Docker packages the frontend and backend as multi-stage images and Docker Compose runs) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 597 Td (the three services locally. Kubernetes runs the same application as Deployments and Services in) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 584 Td (the food-ordering namespace, with a PersistentVolumeClaim for MySQL. Spring Boot Actuator) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 571 Td (exposes health and Micrometer metrics; Prometheus scrapes the backend, and Grafana presents a) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 558 Td (performance dashboard and evaluates a latency alert.) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 541 Td (Architecture: Angular browser UI -> Nginx reverse proxy -> Spring Boot REST API -> MySQL; Docker) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 528 Td (images -> Docker Compose for local containers and Kubernetes for cluster deployment; Spring Boot) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 515 Td (Actuator/Micrometer -> Prometheus -> Grafana dashboard and alert.) Tj ET
+BT /F2 14 Tf 0.05 0.34 0.50 rg 54 495 Td (Implementation) Tj ET
+0.88 0.93 0.96 rg 54 458 504 19 re f
+BT /F2 8.5 Tf 0.13 0.16 0.19 rg 59 474 Td (Layer) Tj ET
+BT /F2 8.5 Tf 0.13 0.16 0.19 rg 189 474 Td (Implementation) Tj ET
+BT /F1 8.5 Tf 0.13 0.16 0.19 rg 59 455 Td (Frontend) Tj ET
+BT /F1 8.5 Tf 0.13 0.16 0.19 rg 189 455 Td (Angular 18 production build, served by Nginx; /api/ and /actuator/ are) Tj ET
+BT /F1 8.5 Tf 0.13 0.16 0.19 rg 189 444 Td (proxied to the backend service.) Tj ET
+BT /F1 8.5 Tf 0.13 0.16 0.19 rg 59 425 Td (Backend) Tj ET
+BT /F1 8.5 Tf 0.13 0.16 0.19 rg 189 425 Td (Java 17 Spring Boot REST API with Actuator health and Prometheus metrics.) Tj ET
+BT /F1 8.5 Tf 0.13 0.16 0.19 rg 189 414 Td (Database settings are read from environment variables.) Tj ET
+BT /F1 8.5 Tf 0.13 0.16 0.19 rg 59 395 Td (Database) Tj ET
+BT /F1 8.5 Tf 0.13 0.16 0.19 rg 189 395 Td (MySQL 8.4. Docker Compose uses a named volume; Kubernetes uses a 1 GiB) Tj ET
+BT /F1 8.5 Tf 0.13 0.16 0.19 rg 189 384 Td (PersistentVolumeClaim.) Tj ET
+BT /F1 8.5 Tf 0.13 0.16 0.19 rg 59 365 Td (Container registry) Tj ET
+BT /F1 8.5 Tf 0.13 0.16 0.19 rg 189 365 Td (vaishnavirai44/food-ordering-frontend:1.0.0 and) Tj ET
+BT /F1 8.5 Tf 0.13 0.16 0.19 rg 189 354 Td (vaishnavirai44/food-ordering-backend:1.0.1.) Tj ET
+BT /F1 8.5 Tf 0.13 0.16 0.19 rg 59 335 Td (Kubernetes) Tj ET
+BT /F1 8.5 Tf 0.13 0.16 0.19 rg 189 335 Td (Namespace-scoped ConfigMap, Secret, PVC, Deployments, Services, probes,) Tj ET
+BT /F1 8.5 Tf 0.13 0.16 0.19 rg 189 324 Td (resource requests/limits, Prometheus and Grafana.) Tj ET
+BT /F1 8.5 Tf 0.13 0.16 0.19 rg 59 305 Td (Monitoring) Tj ET
+BT /F1 8.5 Tf 0.13 0.16 0.19 rg 189 305 Td (Prometheus scrapes the backend Service. Grafana provisions a Prometheus) Tj ET
+BT /F1 8.5 Tf 0.13 0.16 0.19 rg 189 294 Td (data source, a three-panel dashboard and a p95 latency alert.) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 268 Td (The Kubernetes frontend is exposed as NodePort 30081. The Minikube ssed4 profile had no Ingress) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 255 Td (controller, so no Ingress controller was installed. The active MySQL claim is mysql-data-retry) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 242 Td (\(Bound, 1 GiB\). The earlier mysql-data claim was preserved after an initial MySQL startup ran) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 229 Td (out of memory; no volume was deleted.) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 212 Td (Secrets are supplied locally through ignored .env and generated ignored Kubernetes Secret) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 199 Td (manifests. Do not put actual credentials in tracked files. Set MYSQL_DATABASE, MYSQL_USER,) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 186 Td (MYSQL_PASSWORD, MYSQL_ROOT_PASSWORD, and optionally FRONTEND_PORT in the local .env file.) Tj ET
+BT /F2 14 Tf 0.05 0.34 0.50 rg 54 166 Td (Docker build and Compose instructions) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 145 Td (Run these commands in PowerShell from the repository root. The image tags match the published) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 132 Td (images.) Tj ET
+0.95 0.96 0.97 rg 49 63 514 56 re f
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 108 Td (docker build -t vaishnavirai44/food-ordering-backend:1.0.1 -f) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 97 Td (backend/Dockerfile backend) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 86 Td (docker build -t vaishnavirai44/food-ordering-frontend:1.0.0 -f) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 75 Td (frontend/Dockerfile frontend) Tj ET
+BT /F1 8 Tf 0.35 0.40 0.45 rg 500 20 Td (Page 1) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 5145 >>
+stream
+0.08 0.20 0.34 rg
+0 752 612 40 re f
+BT /F2 9 Tf 1 1 1 rg 54 766 Td (SSED ESE SET B  |  DEPLOYMENT AND MONITORING) Tj ET
+0.10 0.32 0.48 rg
+54 34 504 0.7 re f
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 735 Td (Create .env from .env.example, replace both password values with local secrets, then start the) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 722 Td (Compose stack:) Tj ET
+0.95 0.96 0.97 rg 49 653 514 56 re f
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 698 Td (Copy-Item .env.example .env) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 687 Td (# Edit .env locally before starting.) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 676 Td (docker compose up --build -d) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 665 Td (docker compose ps) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 645 Td (Open the frontend at http://localhost:8088 \(or the configured FRONTEND_PORT\). Stop the three) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 632 Td (Compose services while retaining the MySQL named volume with:) Tj ET
+0.95 0.96 0.97 rg 49 596 514 23 re f
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 608 Td (docker compose stop) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 588 Td (Start them again with docker compose up -d. No docker compose down is needed for the normal) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 575 Td (stop/start workflow.) Tj ET
+BT /F2 11 Tf 0.08 0.20 0.34 rg 54 558 Td (Application endpoints) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 543 Td (Use the frontend origin so Nginx proxies API calls to the backend:) Tj ET
+0.88 0.93 0.96 rg 54 510 504 19 re f
+BT /F2 8.5 Tf 0.13 0.16 0.19 rg 59 526 Td (Method) Tj ET
+BT /F2 8.5 Tf 0.13 0.16 0.19 rg 105 526 Td (URL) Tj ET
+BT /F2 8.5 Tf 0.13 0.16 0.19 rg 335 526 Td (Purpose) Tj ET
+BT /F1 8.5 Tf 0.13 0.16 0.19 rg 59 507 Td (GET) Tj ET
+BT /F1 8.5 Tf 0.13 0.16 0.19 rg 105 507 Td (http://localhost:8088/api/menu) Tj ET
+BT /F1 8.5 Tf 0.13 0.16 0.19 rg 335 507 Td (Retrieve the sample menu.) Tj ET
+BT /F1 8.5 Tf 0.13 0.16 0.19 rg 59 488 Td (POST) Tj ET
+BT /F1 8.5 Tf 0.13 0.16 0.19 rg 105 488 Td (http://localhost:8088/api/orders) Tj ET
+BT /F1 8.5 Tf 0.13 0.16 0.19 rg 335 488 Td (Submit a demo order.) Tj ET
+BT /F1 8.5 Tf 0.13 0.16 0.19 rg 59 469 Td (GET) Tj ET
+BT /F1 8.5 Tf 0.13 0.16 0.19 rg 105 469 Td (http://localhost:8088/health) Tj ET
+BT /F1 8.5 Tf 0.13 0.16 0.19 rg 335 469 Td (Backend health route through the proxy.) Tj ET
+BT /F1 8.5 Tf 0.13 0.16 0.19 rg 59 450 Td (GET) Tj ET
+BT /F1 8.5 Tf 0.13 0.16 0.19 rg 105 450 Td (http://localhost:8088/actuator/health) Tj ET
+BT /F1 8.5 Tf 0.13 0.16 0.19 rg 335 450 Td (Spring Boot Actuator health, including) Tj ET
+BT /F1 8.5 Tf 0.13 0.16 0.19 rg 335 439 Td (database status.) Tj ET
+BT /F1 8.5 Tf 0.13 0.16 0.19 rg 59 420 Td (GET) Tj ET
+BT /F1 8.5 Tf 0.13 0.16 0.19 rg 105 420 Td (http://localhost:8088/actuator/prometheus) Tj ET
+BT /F1 8.5 Tf 0.13 0.16 0.19 rg 335 420 Td (Prometheus-format backend metrics.) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 394 Td (Example order request body:) Tj ET
+0.95 0.96 0.97 rg 49 314 514 67 re f
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 370 Td ({) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 359 Td (  "items": [) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 348 Td (    { "id": 1, "name": "Margherita Pizza", "price": 249 }) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 337 Td (  ]) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 326 Td (}) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 306 Td (Example PowerShell checks:) Tj ET
+0.95 0.96 0.97 rg 49 215 514 78 re f
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 282 Td (Invoke-RestMethod http://localhost:8088/api/menu) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 271 Td (Invoke-RestMethod -Uri http://localhost:8088/api/orders -Method Post) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 260 Td (-ContentType) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 249 Td ('application/json' -Body '{"items":[{"id":1,"name":"Margherita) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 238 Td (Pizza","price":249}]}') Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 227 Td (Invoke-RestMethod http://localhost:8088/actuator/health) Tj ET
+BT /F2 14 Tf 0.05 0.34 0.50 rg 54 204 Td (Kubernetes deployment and access) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 183 Td (The manifests target the existing Minikube profile ssed4; they do not reset or recreate it. From) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 170 Td (the repository root, start/reuse that profile and apply resources in dependency order:) Tj ET
+0.95 0.96 0.97 rg 49 -42 514 199 re f
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 146 Td (minikube start -p ssed4) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 135 Td (kubectl apply -f k8s/00-namespace.yaml) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 124 Td (.\\k8s\\prepare-registry-secret.ps1) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 113 Td (kubectl apply -f k8s/01-configmap.yaml) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 102 Td (.\\k8s\\prepare-secret.ps1) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 91 Td (kubectl apply -f k8s/02-secret.local.yaml) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 80 Td (kubectl apply -f k8s/03-database-pvc.yaml) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 69 Td (kubectl apply -f k8s/04-database.yaml) Tj ET
+BT /F1 8 Tf 0.35 0.40 0.45 rg 500 20 Td (Page 2) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 5520 >>
+stream
+0.08 0.20 0.34 rg
+0 752 612 40 re f
+BT /F2 9 Tf 1 1 1 rg 54 766 Td (SSED ESE SET B  |  DEPLOYMENT AND MONITORING) Tj ET
+0.10 0.32 0.48 rg
+54 34 504 0.7 re f
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 735 Td (kubectl wait --for=jsonpath='{.status.phase}'=Bound pvc/mysql-data-retry -n) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 724 Td (food-ordering) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 713 Td (--timeout=180s) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 702 Td (kubectl rollout status deployment/mysql -n food-ordering --timeout=240s) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 691 Td (kubectl apply -f k8s/05-backend.yaml) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 680 Td (kubectl rollout status deployment/backend -n food-ordering --timeout=240s) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 669 Td (kubectl apply -f k8s/06-frontend.yaml) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 658 Td (kubectl apply -f k8s/07-ingress.yaml) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 647 Td (kubectl rollout status deployment/frontend -n food-ordering --timeout=180s) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 627 Td (The registry helper uses the existing Docker credential helper without printing credentials. The) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 614 Td (database Secret helper reads local .env; generated Secret files are ignored by Git. Apply) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 601 Td (monitoring after the application is ready:) Tj ET
+0.95 0.96 0.97 rg 49 466 514 122 re f
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 577 Td (kubectl apply -f k8s/08-prometheus.yaml) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 566 Td ($dashboard = kubectl create configmap grafana-dashboard -n food-ordering) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 555 Td (--from-file=food-ordering-dashboard.json=grafana/food-ordering-) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 544 Td (dashboard.json) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 533 Td (--dry-run=client -o yaml) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 522 Td ($dashboard | kubectl apply -f -) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 511 Td (kubectl apply -f k8s/09-grafana.yaml) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 500 Td (kubectl rollout status deployment/prometheus -n food-ordering --timeout=240s) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 489 Td (kubectl rollout status deployment/grafana -n food-ordering --timeout=240s) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 478 Td (kubectl get pods,services,pvc -n food-ordering) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 458 Td (For a local browser on Windows, leave each port-forward running in its own terminal:) Tj ET
+0.95 0.96 0.97 rg 49 400 514 45 re f
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 434 Td (kubectl port-forward -n food-ordering svc/frontend 8081:80) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 423 Td (kubectl port-forward -n food-ordering svc/prometheus 9090:9090) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 412 Td (kubectl port-forward -n food-ordering svc/grafana 3000:3000) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 392 Td (Access the application at http://localhost:8081, Prometheus at http://localhost:9090, and) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 379 Td (Grafana at http://localhost:3000. Grafana is configured for anonymous read-only viewing in this) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 366 Td (local lab. For direct NodePort access where the Minikube driver supports it, use minikube) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 353 Td (service frontend -n food-ordering -p ssed4 --url.) Tj ET
+BT /F2 14 Tf 0.05 0.34 0.50 rg 54 333 Td (Prometheus and Grafana) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 312 Td (Prometheus scrapes backend.food-ordering.svc.cluster.local:8080/actuator/prometheus every 15) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 299 Td (seconds. The Spring Boot HTTP request histogram is enabled so the latency quantile query can be) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 286 Td (calculated. The provisioned Grafana dashboard is titled Food Ordering Application Performance) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 273 Td (and includes request rate, p95 latency and HTTP 5xx rate panels. The cluster did not have) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 260 Td (kube-state-metrics, so the optional backend Pod readiness panel is omitted.) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 243 Td (Queries used in Prometheus and Grafana:) Tj ET
+0.95 0.96 0.97 rg 49 207 514 23 re f
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 219 Td (sum\(rate\(http_server_requests_seconds_count[5m]\)\)) Tj ET
+0.95 0.96 0.97 rg 49 169 514 34 re f
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 192 Td (histogram_quantile\(0.95, sum by \(le\)) Tj ET
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 181 Td (\(rate\(http_server_requests_seconds_bucket[5m]\)\)\)) Tj ET
+0.95 0.96 0.97 rg 49 142 514 23 re f
+BT /F3 8.5 Tf 0.10 0.15 0.19 rg 58 154 Td (sum\(rate\(http_server_requests_seconds_count{status=~"5.."}[5m]\)\)) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 134 Td (The Grafana rule Food Ordering p95 latency above 1 second evaluates every minute and uses a) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 121 Td (two-minute pending period. It requires request traffic; no-data is treated as OK. No controlled) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 108 Td (threshold breach was simulated.) Tj ET
+BT /F2 14 Tf 0.05 0.34 0.50 rg 54 88 Td (Verification evidence and limitations) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 67 Td (During the implementation verification, all five application and monitoring Pods were reported) Tj ET
+BT /F1 8 Tf 0.35 0.40 0.45 rg 500 20 Td (Page 3) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 2928 >>
+stream
+0.08 0.20 0.34 rg
+0 752 612 40 re f
+BT /F2 9 Tf 1 1 1 rg 54 766 Td (SSED ESE SET B  |  DEPLOYMENT AND MONITORING) Tj ET
+0.10 0.32 0.48 rg
+54 34 504 0.7 re f
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 735 Td (Ready with zero restarts. Recorded results:) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 62 718 Td (ï The frontend returned HTTP 200; GET /api/menu returned three menu entries.) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 62 705 Td (ï POST /api/orders returned ìDemo order receivedî and an order ID; /actuator/health reported) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 62 692 Td (  UP, including MySQL connectivity.) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 62 679 Td (ï The MySQL PVC was Bound and mounted. Prometheus reported the backend scrape target UP.) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 62 666 Td (ï PromQL returned approximately 0.30 requests/second and 0.035 seconds p95 latency; no 5xx) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 62 653 Td (  series appeared in the queried five-minute window.) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 62 640 Td (ï Grafana health, the provisioned dashboard and the alert rule were checked. The alert was) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 62 627 Td (  not firing because measured latency was below its threshold.) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 614 Td (Current evidence limitation: no genuine application, Kubernetes dashboard, Prometheus, or) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 601 Td (Grafana screenshots were found in the repository. During this documentation pass, the localhost) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 588 Td (ports 8081, 3000, 9090 and 8001 were closed. Windows denied access to) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 575 Td (C:\\Users\\vaish\\.kube\\config, preventing a fresh Kubernetes context/status check. No cluster) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 562 Td (configuration was changed to bypass that access restriction. The verification above is) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 549 Td (identified as the recorded implementation verification, not a fresh check from this) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 536 Td (documentation pass.) Tj ET
+BT /F2 14 Tf 0.05 0.34 0.50 rg 54 516 Td (Repository and submission) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 495 Td (GitHub fork URL: https://github.com/Vaishnavi2-dot/SSED-ESE-Set-B) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 478 Td (The exam question paper remains in the root README.md. Project-specific deployment and) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 465 Td (monitoring instructions are in k8s/README.md; the implementation includes Dockerfiles, Compose) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 452 Td (configuration, Kubernetes manifests, Prometheus configuration and the Grafana dashboard export.) Tj ET
+BT /F1 9.5 Tf 0.13 0.16 0.19 rg 54 439 Td (A pull request URL and screenshots are not included in this report.) Tj ET
+BT /F1 8 Tf 0.35 0.40 0.45 rg 500 20 Td (Page 4) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 12 0 R >>
+endobj
+xref
+0 14
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000141 00000 n 
+0000000238 00000 n 
+0000000340 00000 n 
+0000000435 00000 n 
+0000006164 00000 n 
+0000006310 00000 n 
+0000011507 00000 n 
+0000011653 00000 n 
+0000017226 00000 n 
+0000017374 00000 n 
+0000020355 00000 n 
+trailer
+<< /Size 14 /Root 1 0 R >>
+startxref
+20503
+%%EOF
