@@ -1,0 +1,60 @@
+2026-12-18T09:11:15.6529988Z
+NAME                       STATUS   ROLES           AGE   VERSION
+ssed-set-b-control-plane   Ready    control-plane   12m   v1.33.1
+NAME                                      READY   STATUS    RESTARTS      AGE
+pod/backend-5bddc7648f-57mbc              1/1     Running   1 (83s ago)   113s
+pod/frontend-f9f7f8797-lwfnb              1/1     Running   0             11m
+pod/grafana-55499657d7-ptqnc              1/1     Running   0             4m11s
+pod/kube-state-metrics-6664d75f98-42bxm   1/1     Running   0             11m
+pod/mysql-7b4ff448f7-gzf9f                1/1     Running   0             11m
+pod/prometheus-5d4b4c94fc-f2ljl           1/1     Running   0             11m
+
+NAME                         TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)        AGE
+service/backend              ClusterIP   10.96.24.213   <none>        8080/TCP       11m
+service/frontend             NodePort    10.96.84.94    <none>        80:30080/TCP   11m
+service/grafana              ClusterIP   10.96.65.171   <none>        3000/TCP       11m
+service/kube-state-metrics   ClusterIP   10.96.98.70    <none>        8080/TCP       11m
+service/mysql                ClusterIP   10.96.114.24   <none>        3306/TCP       11m
+service/prometheus           ClusterIP   10.96.92.56    <none>        9090/TCP       11m
+
+NAME                               STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/mysql-data   Bound    pvc-9fea9d74-a0ef-4976-8b5e-83ade52ce7b4   1Gi        RWO            standard       <unset>                 11m
+GET /api/menu
+[
+  {
+    "price": 249,
+    "name": "Margherita Pizza",
+    "id": 1
+  },
+  {
+    "price": 129,
+    "name": "Veg Burger",
+    "id": 2
+  },
+  {
+    "price": 199,
+    "name": "Pasta Alfredo",
+    "id": 3
+  }
+]
+POST /api/orders
+{
+  "items": [
+    {
+      "price": 249,
+      "name": "Margherita Pizza",
+      "id": 1
+    }
+  ],
+  "orderId": "FOOD-1010e599-e636-4464-b578-7f68a6f5dca5",
+  "message": "Demo order received"
+}
+deployment.apps/mysql restarted
+Waiting for deployment "mysql" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "mysql" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "mysql" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "mysql" rollout to finish: 0 of 1 updated replicas are available...
+deployment "mysql" successfully rolled out
+Old MySQL Pod UID e251b6ff-ae77-483c-944a-f457f3c45f89
+New MySQL Pod UID df58dee6-b55a-49e3-87a9-11c0aa5dd155
+Persisted order ID FOOD-1010e599-e636-4464-b578-7f68a6f5dca5

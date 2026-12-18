@@ -1,0 +1,54 @@
+{
+  "state": "inactive",
+  "name": "Food Ordering API p95 latency above 1 second",
+  "query": "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{job=\"food-ordering-spring\",uri=~\"/api/menu|/api/orders\"}[5m]))) and on() (sum(rate(http_server_requests_seconds_count{job=\"food-ordering-spring\",uri=~\"/api/menu|/api/orders\"}[5m])) >= 0.1)",
+  "queriedDatasourceUIDs": [
+    "food-prometheus"
+  ],
+  "duration": 120,
+  "annotations": {
+    "__dashboardUid__": "food-ordering-performance",
+    "__panelId__": "2",
+    "description": "Evaluates menu and order traffic when the last five minutes average at least 0.1 requests per second.",
+    "summary": "Customer API p95 latency is over 1 second for 2 minutes."
+  },
+  "alerts": [
+    {
+      "labels": {
+        "alertname": "Food Ordering API p95 latency above 1 second",
+        "datasource_uid": "food-prometheus",
+        "grafana_folder": "Food Ordering",
+        "ref_id": "A",
+        "severity": "warning"
+      },
+      "annotations": {
+        "__dashboardUid__": "food-ordering-performance",
+        "__panelId__": "2",
+        "datasource_uid": "food-prometheus",
+        "description": "Evaluates menu and order traffic when the last five minutes average at least 0.1 requests per second.",
+        "ref_id": "A",
+        "summary": "Customer API p95 latency is over 1 second for 2 minutes."
+      },
+      "state": "Normal (NoData)",
+      "activeAt": "2026-12-18T09:07:50Z",
+      "value": ""
+    }
+  ],
+  "totals": {
+    "normal": 1
+  },
+  "totalsFiltered": {
+    "normal": 1
+  },
+  "uid": "food-ordering-p95",
+  "folderUid": "ag7mra2j7rta8f",
+  "labels": {
+    "severity": "warning"
+  },
+  "health": "ok",
+  "type": "alerting",
+  "lastEvaluation": "2026-12-18T09:11:50Z",
+  "evaluationTime": 0.398295027,
+  "isPaused": false,
+  "provenance": "file"
+}

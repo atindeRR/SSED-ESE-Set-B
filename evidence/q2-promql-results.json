@@ -1,0 +1,30 @@
+{
+  "request-rate": {
+    "query": "sum(rate(http_server_requests_seconds_count[5m]))",
+    "sample": [
+      1797585526.89,
+      "0.7310344827586207"
+    ]
+  },
+  "p95-latency": {
+    "query": "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))",
+    "sample": [
+      1797585527.918,
+      "2.1315752985595506"
+    ]
+  },
+  "5xx-rate": {
+    "query": "sum(rate(http_server_requests_seconds_count{status=~\"5..\"}[5m]))",
+    "sample": [
+      1797585528.557,
+      "0.020689655172413796"
+    ]
+  },
+  "ready-pods": {
+    "query": "sum(kube_pod_status_ready{namespace=\"food-ordering\",pod=~\"backend-.*\",condition=\"true\"})",
+    "sample": [
+      1797585529.12,
+      "1"
+    ]
+  }
+}

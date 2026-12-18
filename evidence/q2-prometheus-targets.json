@@ -1,0 +1,14 @@
+[
+  {
+    "job": "food-ordering-spring",
+    "scrapeUrl": "http://backend.food-ordering.svc.cluster.local:8080/actuator/prometheus",
+    "health": "up",
+    "lastError": ""
+  },
+  {
+    "job": "kube-state-metrics",
+    "scrapeUrl": "http://kube-state-metrics.food-ordering.svc.cluster.local:8080/metrics",
+    "health": "up",
+    "lastError": ""
+  }
+]

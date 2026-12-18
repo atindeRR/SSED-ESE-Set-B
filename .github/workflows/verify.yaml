@@ -1,0 +1,74 @@
+name: Verify Set B
+on:
+  push:
+    branches: [set-b-implementation]
+    paths-ignore: ['README.md', 'evidence/**']
+  workflow_dispatch:
+
+concurrency:
+  group: set-b-verify-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build and publish versioned images
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          echo "$GITHUB_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          package_owner=$(printf '%s' "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')
+          for component in backend frontend; do
+            image="ghcr.io/${package_owner}/ssed-set-b-${component}:v1.0.0"
+            docker build --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" -t "$image" "./$component"
+            docker push "$image" | tee -a evidence/image-push.txt
+          done
+      - name: Start Kind
+        run: |
+          set -euo pipefail
+          mkdir -p .tools
+          base=https://github.com/kubernetes-sigs/kind/releases/download/v0.29.0
+          curl -fLsS "$base/kind-linux-amd64" -o .tools/kind
+          curl -fLsS "$base/kind-linux-amd64.sha256sum" -o .tools/kind.sha256sum
+          printf '%s  %s\n' "$(awk '{print $1}' .tools/kind.sha256sum)" .tools/kind | sha256sum -c -
+          chmod +x .tools/kind
+          .tools/kind create cluster --name ssed-set-b --config k8s/kind.yaml --kubeconfig .tools/kubeconfig
+      - name: Deploy application and monitoring
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_REPOSITORY_OWNER" != 'Gauravkkaushal' ]; then
+            package_owner=$(printf '%s' "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')
+            sed -i "s|ghcr.io/gauravkkaushal/|ghcr.io/$package_owner/|g" k8s/05-backend.yaml k8s/06-frontend.yaml
+          fi
+          pwsh -File scripts/deploy.ps1 | tee evidence/rollout.txt
+      - name: Capture live verification evidence
+        run: |
+          npm install --prefix .tools --no-audit --no-fund playwright@1.55.0
+          .tools/node_modules/.bin/playwright install --with-deps chromium
+          bash scripts/verify-run.sh
+      - name: Capture Kubernetes diagnostics if a check fails
+        if: failure()
+        run: |
+          k=(kubectl --kubeconfig .tools/kubeconfig -n food-ordering)
+          "${k[@]}" get pods,svc,pvc -o wide || true
+          "${k[@]}" get events --sort-by=.lastTimestamp | tail -40 || true
+          for component in mysql backend grafana; do
+            "${k[@]}" logs "deployment/$component" --tail=80 || true
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: set-b-evidence
+          path: evidence/

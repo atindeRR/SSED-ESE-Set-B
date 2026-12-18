@@ -1,0 +1,45 @@
+The push refers to repository [ghcr.io/gauravkkaushal/ssed-set-b-backend]
+eceb91e28be9: Preparing
+08a335575baf: Preparing
+3363cd16830f: Preparing
+38f6f0d4584e: Preparing
+be55e031db41: Preparing
+8887f729e155: Preparing
+ca472aeda833: Preparing
+8887f729e155: Waiting
+ca472aeda833: Waiting
+be55e031db41: Layer already exists
+3363cd16830f: Layer already exists
+38f6f0d4584e: Layer already exists
+8887f729e155: Layer already exists
+08a335575baf: Pushed
+eceb91e28be9: Pushed
+ca472aeda833: Pushed
+v1.0.0: digest: sha256:6ce216af73c5bac7767b75d90e6fd061308f7a16cc8fbc113e14d70d6f6ac31d size: 1786
+The push refers to repository [ghcr.io/gauravkkaushal/ssed-set-b-frontend]
+fc211a4cf547: Preparing
+004d895504ea: Preparing
+f76f397f2ce6: Preparing
+53c769b49ca0: Preparing
+42608b42cb5e: Preparing
+a3446cc6c821: Preparing
+9e707aa6db47: Preparing
+47a53288c3ef: Preparing
+a2738b08d711: Preparing
+989e799e6349: Preparing
+9e707aa6db47: Waiting
+47a53288c3ef: Waiting
+a2738b08d711: Waiting
+989e799e6349: Waiting
+a3446cc6c821: Waiting
+f76f397f2ce6: Layer already exists
+42608b42cb5e: Layer already exists
+53c769b49ca0: Layer already exists
+9e707aa6db47: Layer already exists
+a3446cc6c821: Layer already exists
+a2738b08d711: Layer already exists
+989e799e6349: Layer already exists
+47a53288c3ef: Layer already exists
+004d895504ea: Pushed
+fc211a4cf547: Pushed
+v1.0.0: digest: sha256:e42e8da0c95575e7833aa0362f7a329f390fe890f324f62269da8f4a93197cec size: 2405

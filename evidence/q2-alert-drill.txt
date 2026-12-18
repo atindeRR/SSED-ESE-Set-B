@@ -1,0 +1,21 @@
+Injected a controlled HTTP 500.
+Delayed orders accepted: 15
+Injected a controlled HTTP 500.
+Delayed orders accepted: 30
+Injected a controlled HTTP 500.
+Delayed orders accepted: 45
+Injected a controlled HTTP 500.
+Delayed orders accepted: 60
+Injected a controlled HTTP 500.
+Delayed orders accepted: 75
+Injected a controlled HTTP 500.
+Delayed orders accepted: 90
+Injected a controlled HTTP 500.
+Delayed orders accepted: 105
+Injected a controlled HTTP 500.
+Delayed orders accepted: 120
+Injected a controlled HTTP 500.
+Delayed orders accepted: 135
+Injected a controlled HTTP 500.
+Total delayed orders accepted: 145
+Verified the temporary trigger was removed. Normal order FOOD-1fb0d3e4-ab58-4b69-8575-8b654557bae2 completed in 960 ms.
