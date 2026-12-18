@@ -1,6 +1,6 @@
 # Campus Eats • Set B rehearsal
 
-**Verified 18 December 2026** — All five Deployments were ready. An order survived MySQL pod replacement. The Prometheus target was UP and Grafana reached Firing. See [the scorecard](REPORT.md), [Word report](REPORT.docx), [live export](evidence/export.json) and [final results](evidence/results.json). Open [the map](roadmap/index.html) locally in Chrome. Checkboxes are for the current practice session.
+**Verified 18 December 2026** — All five Deployments were ready. An order survived MySQL pod replacement. The Prometheus target was UP and Grafana reached Firing. See [the scorecard](REPORT.md), [Word report](REPORT.docx), [live export](evidence/export.json) and [post-migration checks](evidence/dockerhub-results.json). Open [the map](roadmap/index.html) locally in Chrome. Checkboxes are for the current practice session.
 
 ## Quick start on this laptop
 
@@ -32,17 +32,23 @@ docker info
 kind version
 kubectl version --client
 docker ps
-# Only on a fresh host with no local-registry and port 5000 free
-# docker run -d --restart=unless-stopped -p 127.0.0.1:5000:5000 --name local-registry registry:2
-curl -f localhost:5000/v2/
-bash lab/build.sh
+# Optional anonymous pull check. Kubernetes also pulls these images.
+docker pull deepak409665/setb-ui:v1
+docker pull deepak409665/setb-api:v1
 bash lab/cluster.sh
 bash lab/deploy.sh
 bash lab/monitor.sh
 bash lab/forward.sh
 ```
 
-The existing registry was reused. [setb-ui:v1](http://localhost:5000/v2/setb-ui/tags/list) and [setb-api:v1](http://localhost:5000/v2/setb-api/tags/list) are local registry images. Other machines must build and push locally. Use fresh version tags in both the build script and Deployments for later changes. Kind pulls through a registry mapping. Upstream images are pulled directly. The optional Kind preload failed on an absent digest and is omitted. NodePort 30080 is on the Kind node. Use the forwarded frontend port on Windows.
+## Public Docker Hub images
+
+- [Frontend](https://hub.docker.com/r/deepak409665/setb-ui/tags) — `deepak409665/setb-ui:v1`
+- [Backend](https://hub.docker.com/r/deepak409665/setb-api/tags) — `deepak409665/setb-api:v1`
+
+Both tags match the original image digests. The [Docker Hub rollout record](evidence/dockerhub.txt) supersedes the local registry steps in the original rehearsal reports and screenshots. Kind pulls directly from Docker Hub with imagePullPolicy Always. NodePort 30080 is on the Kind node. Use port forwarding for Windows.
+
+To publish a rebuild, run `docker login`, then `DOCKERHUB_USER=yourname VERSION=v2 bash lab/build.sh`. Change both image references in k8s/05-backend.yaml and k8s/06-frontend.yaml to match before deploying. Reviewers can use the published images without rebuilding or signing in.
 
 The deployment script renders the Secret template in memory once. Do not apply the entire k8s directory or commit the rendered Secret. The ignored .lab/kubeconfig selects kind-setb. Keep that file private. MySQL 8.4 uses a 1 GiB standard PVC. Database TLS is disabled for this isolated exercise. The /health endpoint checks the process. A successful insert and SQL read verify database access separately.
 

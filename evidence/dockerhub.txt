@@ -1,0 +1,12 @@
+Fri Dec 18 09:57:58 UTC 2026
+deepak409665/setb-ui:v1
+sha256:3b29f3131560ef4a6e666b0b1a26f4d71caef34bb09481635f7b665008598987
+Image is up to date for sha256:48fdfe13fadc7e1a350da69489641a288c3357d7f97f899b723254a3b20e153c
+deepak409665/setb-api:v1
+sha256:385f5dfeca1d86ea72a5f1543de4675423f7bc53d6c624adc4da6e777d78e848
+Image is up to date for sha256:24b36e4d701a4b34ac3925c00b030d4bba36c37c08c60d59cc2db62f2eb878f6
+NAME                       READY   IMAGE                                ID
+backend-64f44f85cb-6nz2g   true    docker.io/deepak409665/setb-api:v1   docker.io/deepak409665/setb-api@sha256:385f5dfeca1d86ea72a5f1543de4675423f7bc53d6c624adc4da6e777d78e848
+frontend-9fdcb87ff-8694b   true    docker.io/deepak409665/setb-ui:v1    docker.io/deepak409665/setb-ui@sha256:3b29f3131560ef4a6e666b0b1a26f4d71caef34bb09481635f7b665008598987
+16s         Normal   Pulled   pod/backend-64f44f85cb-6nz2g   Successfully pulled image "docker.io/deepak409665/setb-api:v1" in 2.35s (4.865s including waiting). Image size: 135568199 bytes.
+19s         Normal   Pulled   pod/frontend-9fdcb87ff-8694b   Successfully pulled image "docker.io/deepak409665/setb-ui:v1" in 2.562s (2.563s including waiting). Image size: 28865505 bytes.

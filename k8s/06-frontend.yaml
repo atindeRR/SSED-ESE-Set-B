@@ -17,7 +17,8 @@ spec:
     spec:
       containers:
       - name: frontend
-        image: localhost:5000/setb-ui:v1
+        image: docker.io/deepak409665/setb-ui:v1
+        imagePullPolicy: Always
         ports:
         - containerPort: 80
         resources:

@@ -17,7 +17,8 @@ spec:
     spec:
       containers:
       - name: backend
-        image: localhost:5000/setb-api:v1
+        image: docker.io/deepak409665/setb-api:v1
+        imagePullPolicy: Always
         ports:
         - containerPort: 8080
         env:

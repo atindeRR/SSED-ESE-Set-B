@@ -8,8 +8,3 @@ else
 fi
 k get nodes -o wide
 k get storageclass
-if ! docker network inspect kind --format '{{range .Containers}}{{println .Name}}{{end}}' | grep -qx local-registry; then
-  docker network connect kind local-registry
-fi
-docker exec setb-control-plane mkdir -p /etc/containerd/certs.d/localhost:5000
-echo '[host."http://local-registry:5000"]' | docker exec -i setb-control-plane tee /etc/containerd/certs.d/localhost:5000/hosts.toml
