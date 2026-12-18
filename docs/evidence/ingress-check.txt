@@ -1,0 +1,4 @@
+$ curl -s -H 'Host: food-ordering.local' http://localhost/api/menu
+[{"price":249,"name":"Margherita Pizza","id":1},{"price":129,"name":"Veg Burger","id":2},{"price":199,"name":"Pasta Alfredo","id":3}]
+$ curl -s -o /dev/null -w '%{http_code}' -H 'Host: food-ordering.local' http://localhost/
+200

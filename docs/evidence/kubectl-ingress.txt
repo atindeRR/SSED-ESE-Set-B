@@ -1,0 +1,4 @@
+NAME                                       READY   STATUS      RESTARTS   AGE   IP            NODE                          NOMINATED NODE   READINESS GATES
+ingress-nginx-admission-create-r5sst       0/1     Completed   0          35s   10.244.0.14   food-ordering-control-plane   <none>           <none>
+ingress-nginx-admission-patch-pplrk        0/1     Completed   0          35s   10.244.0.15   food-ordering-control-plane   <none>           <none>
+ingress-nginx-controller-5cc579c64-gsd5q   1/1     Running     0          35s   10.244.0.16   food-ordering-control-plane   <none>           <none>

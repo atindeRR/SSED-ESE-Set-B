@@ -1,0 +1,63 @@
+{
+    "status": "success",
+    "data": {
+        "groups": [
+            {
+                "name": "food-ordering-latency-alerts",
+                "file": "Food Ordering Alerts",
+                "rules": [
+                    {
+                        "state": "pending",
+                        "name": "Food Ordering API P95 Latency Above 1s",
+                        "query": "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{job=\"food-ordering-spring\"}[5m]))) and on() (sum(rate(http_server_requests_seconds_count{job=\"food-ordering-spring\"}[5m])) >= 0.05)",
+                        "duration": 120,
+                        "annotations": {
+                            "description": "The 95th percentile HTTP response latency of the Spring Boot backend exceeded 1 second for 2 minutes. The query also requires at least 0.05 requests/second of traffic, so periods with no traffic do not produce false alerts.",
+                            "summary": "P95 HTTP latency for the Online Food Ordering API is above 1 second."
+                        },
+                        "alerts": [
+                            {
+                                "labels": {
+                                    "alertname": "Food Ordering API P95 Latency Above 1s",
+                                    "grafana_folder": "Food Ordering Alerts",
+                                    "service": "food-ordering-backend",
+                                    "severity": "warning"
+                                },
+                                "annotations": {
+                                    "description": "The 95th percentile HTTP response latency of the Spring Boot backend exceeded 1 second for 2 minutes. The query also requires at least 0.05 requests/second of traffic, so periods with no traffic do not produce false alerts.",
+                                    "summary": "P95 HTTP latency for the Online Food Ordering API is above 1 second."
+                                },
+                                "state": "Pending",
+                                "activeAt": "2026-12-18T09:07:40Z",
+                                "value": "1e+00"
+                            }
+                        ],
+                        "totals": {
+                            "pending": 1
+                        },
+                        "totalsFiltered": {
+                            "pending": 1
+                        },
+                        "labels": {
+                            "service": "food-ordering-backend",
+                            "severity": "warning"
+                        },
+                        "health": "ok",
+                        "type": "alerting",
+                        "lastEvaluation": "2026-12-18T09:07:40Z",
+                        "evaluationTime": 0.032137385
+                    }
+                ],
+                "totals": {
+                    "pending": 1
+                },
+                "interval": 30,
+                "lastEvaluation": "2026-12-18T09:07:40Z",
+                "evaluationTime": 0.032137385
+            }
+        ],
+        "totals": {
+            "pending": 1
+        }
+    }
+}

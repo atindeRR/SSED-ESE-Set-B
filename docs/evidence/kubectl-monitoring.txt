@@ -1,0 +1,14 @@
+NAME                                      READY   STATUS    RESTARTS   AGE   IP            NODE                          NOMINATED NODE   READINESS GATES
+pod/grafana-77c4f5c5c5-fl97q              1/1     Running   0          12m   10.244.0.13   food-ordering-control-plane   <none>           <none>
+pod/kube-state-metrics-7c8df5ff46-g24hn   1/1     Running   0          15m   10.244.0.10   food-ordering-control-plane   <none>           <none>
+pod/prometheus-76c749b69-kbzbl            1/1     Running   0          15m   10.244.0.9    food-ordering-control-plane   <none>           <none>
+
+NAME                         TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE   SELECTOR
+service/grafana              NodePort    10.96.31.168    <none>        3000:30300/TCP   14m   app=grafana
+service/kube-state-metrics   ClusterIP   10.96.169.65    <none>        8080/TCP         15m   app=kube-state-metrics
+service/prometheus           NodePort    10.96.134.177   <none>        9090:30090/TCP   15m   app=prometheus
+
+NAME                                 READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS           IMAGES                                                          SELECTOR
+deployment.apps/grafana              1/1     1            1           14m   grafana              grafana/grafana:11.3.1                                          app=grafana
+deployment.apps/kube-state-metrics   1/1     1            1           15m   kube-state-metrics   registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.14.0   app=kube-state-metrics
+deployment.apps/prometheus           1/1     1            1           15m   prometheus           prom/prometheus:v2.55.1                                         app=prometheus

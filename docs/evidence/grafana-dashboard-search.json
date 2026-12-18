@@ -1,0 +1,49 @@
+[
+    {
+        "id": 2,
+        "uid": "ag7mqgjay9fcwe",
+        "title": "Food Ordering",
+        "uri": "db/food-ordering",
+        "url": "/dashboards/f/ag7mqgjay9fcwe/food-ordering",
+        "slug": "",
+        "type": "dash-folder",
+        "tags": [],
+        "isStarred": false,
+        "sortMeta": 0,
+        "isDeleted": false
+    },
+    {
+        "id": 1,
+        "uid": "fg7mqgflz60owd",
+        "title": "Food Ordering Alerts",
+        "uri": "db/food-ordering-alerts",
+        "url": "/dashboards/f/fg7mqgflz60owd/food-ordering-alerts",
+        "slug": "",
+        "type": "dash-folder",
+        "tags": [],
+        "isStarred": false,
+        "sortMeta": 0,
+        "isDeleted": false
+    },
+    {
+        "id": 3,
+        "uid": "food-ordering-performance",
+        "title": "Food Ordering Application Performance",
+        "uri": "db/food-ordering-application-performance",
+        "url": "/d/food-ordering-performance/food-ordering-application-performance",
+        "slug": "",
+        "type": "dash-db",
+        "tags": [
+            "food-ordering",
+            "prometheus",
+            "spring-boot"
+        ],
+        "isStarred": false,
+        "folderId": 2,
+        "folderUid": "ag7mqgjay9fcwe",
+        "folderTitle": "Food Ordering",
+        "folderUrl": "/dashboards/f/ag7mqgjay9fcwe/Food Ordering",
+        "sortMeta": 0,
+        "isDeleted": false
+    }
+]

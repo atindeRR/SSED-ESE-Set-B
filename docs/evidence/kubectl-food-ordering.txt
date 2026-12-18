@@ -1,0 +1,50 @@
+$ kubectl get namespaces
+NAME                 STATUS   AGE
+default              Active   38m
+food-ordering        Active   15m
+ingress-nginx        Active   35s
+kube-node-lease      Active   38m
+kube-public          Active   38m
+kube-system          Active   38m
+local-path-storage   Active   38m
+monitoring           Active   15m
+
+$ kubectl get pods,svc,deploy,pvc,ingress,cm,secret -n food-ordering -o wide
+NAME                            READY   STATUS    RESTARTS   AGE   IP            NODE                          NOMINATED NODE   READINESS GATES
+pod/backend-7df8b74f77-fkhv2    1/1     Running   0          15m   10.244.0.5    food-ordering-control-plane   <none>           <none>
+pod/frontend-57bc989bdf-h52d8   1/1     Running   0          15m   10.244.0.7    food-ordering-control-plane   <none>           <none>
+pod/frontend-57bc989bdf-q9vc5   1/1     Running   0          15m   10.244.0.8    food-ordering-control-plane   <none>           <none>
+pod/mysql-59545c6cc5-p2k5r      1/1     Running   0          15m   10.244.0.12   food-ordering-control-plane   <none>           <none>
+
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE   SELECTOR
+service/backend    ClusterIP   10.96.136.226   <none>        8080/TCP       15m   app=backend
+service/frontend   NodePort    10.96.213.135   <none>        80:30080/TCP   15m   app=frontend
+service/mysql      ClusterIP   10.96.233.144   <none>        3306/TCP       15m   app=mysql
+
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                        SELECTOR
+deployment.apps/backend    1/1     1            1           15m   backend      satyam3120/food-backend:v1    app=backend
+deployment.apps/frontend   2/2     2            2           15m   frontend     satyam3120/food-frontend:v1   app=frontend
+deployment.apps/mysql      1/1     1            1           15m   mysql        mysql:8.4                     app=mysql
+
+NAME                               STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+persistentvolumeclaim/mysql-data   Bound    pvc-d0554ed2-eb09-4b2c-9381-4f97c15def5a   1Gi        RWO            standard       <unset>                 15m   Filesystem
+
+NAME                                              CLASS   HOSTS                 ADDRESS     PORTS   AGE
+ingress.networking.k8s.io/food-ordering-ingress   nginx   food-ordering.local   localhost   80      15m
+
+NAME                         DATA   AGE
+configmap/food-config        7      15m
+configmap/kube-root-ca.crt   1      15m
+
+NAME                  TYPE     DATA   AGE
+secret/mysql-secret   Opaque   5      15m
+
+$ kubectl get pvc -n food-ordering
+NAME         STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+mysql-data   Bound    pvc-d0554ed2-eb09-4b2c-9381-4f97c15def5a   1Gi        RWO            standard       <unset>                 15m
+
+$ kubectl get endpoints -n food-ordering
+NAME       ENDPOINTS                     AGE
+backend    10.244.0.5:8080               15m
+frontend   10.244.0.7:80,10.244.0.8:80   15m
+mysql      10.244.0.12:3306              15m
