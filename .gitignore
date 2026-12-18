@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+
+# Build outputs
+frontend/dist/
+frontend/.angular/
+backend/target/
+
+# Environment & secrets
+.env
+*.env.local
+*kubeconfig*
+*.pem
+*.key
+*.p12
+*.jks
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+*.swp
+
+# Logs & temporary files
+*.log
+npm-debug.log*
+tmp/
+temp/
