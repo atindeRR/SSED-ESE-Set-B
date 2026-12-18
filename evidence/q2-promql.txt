@@ -1,0 +1,31 @@
+# Prometheus (kube-prometheus-stack) at http://localhost:9091 — 2026-12-18T09:24:59Z
+# Scrape target:
+serviceMonitor/food-ordering/food-backend/0 http://10.244.0.15:8080/actuator/prometheus up -
+
+## Query 1 — HTTP request rate (exam, verbatim)
+sum(rate(http_server_requests_seconds_count[5m]))
+   {} => 2.448142585858586
+
+## Query 2 — p95 HTTP response latency (exam, single-line form)
+histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))
+   {} => 0.0017198312143674249
+
+## Query 3 — HTTP 5xx response rate (exam, verbatim; empty = no 5xx yet, see q2-5xx-demo.txt)
+sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))
+  (empty result)
+
+## Extra — Query 3 with "or vector(0)" (dashboard variant: shows 0 instead of No data)
+sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m])) or vector(0)
+   {} => 0
+
+## Extra — request rate by uri and status
+sum by (uri, status) (rate(http_server_requests_seconds_count[5m]))
+   {'status': '200', 'uri': '/api/db-check'} => 0
+   {'status': '200', 'uri': '/api/menu'} => 1.1604875555555556
+   {'status': '200', 'uri': '/health'} => 0.096114
+   {'status': '200', 'uri': '/api/orders'} => 1.1569277777777778
+   {'status': '200', 'uri': '/actuator/prometheus'} => 0.03582422222222222
+
+## Extra — dashboard panel 4: ready backend pods (kube-state-metrics)
+sum(kube_pod_status_ready{namespace="food-ordering",pod=~"backend-.*",condition="true"})
+   {} => 1

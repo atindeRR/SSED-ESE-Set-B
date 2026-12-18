@@ -1,0 +1,30 @@
+== Q1: Kubernetes objects in namespace food-ordering
+PASS  namespace food-ordering exists
+PASS  deployment mysql ready 1/1
+PASS  deployment backend ready 1/1
+PASS  deployment frontend ready 1/1
+PASS  3 pods, all Ready
+PASS  service mysql type ClusterIP
+PASS  service backend type ClusterIP
+PASS  service frontend type NodePort
+PASS  configmap food-config
+PASS  secret mysql-secret
+PASS  pvc mysql-data Bound
+PASS  backend requests/limits set (100m,512Mi)
+PASS  frontend requests/limits set (50m,128Mi)
+PASS  backend livenessProbe on /health
+PASS  backend readinessProbe on /health
+== Q1: application through the frontend (http://localhost:30080)
+PASS  menu returned 3 items
+PASS  demo order accepted: {"orderId":"FOOD-1797587318148","items":[{"id":1}],"message":"Demo order received"}
+PASS  frontend serves Angular index
+PASS  backend reaches MySQL via Service DNS: {"schema":"food","select1":1,"database":"UP"}
+== Q2: metrics
+PASS  http_server_requests_seconds_count exposed
+PASS  http_server_requests_seconds_bucket exposed (histogram on)
+PASS  prometheus targets in food-ordering: 1/1 UP
+PASS  PromQL non-empty (2.711412984126984): sum(rate(http_server_requests_seconds_count[5m]))
+PASS  PromQL non-empty (0.002577407996592209): histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))
+PASS  PromQL non-empty (0): sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m])) or vector(0)
+PASS  PromQL non-empty (1): sum(kube_pod_status_ready{namespace="food-ordering",pod=~"backend-.*",condition="true"})
+== ALL 26 CHECKS PASSED

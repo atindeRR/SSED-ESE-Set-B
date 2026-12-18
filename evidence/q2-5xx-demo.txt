@@ -1,0 +1,16 @@
+$ kubectl -n food-ordering scale deploy/mysql --replicas=0
+deployment.apps/mysql scaled
+# 40 x GET /api/db-check while MySQL is down (status codes):
+503 503 503 503 503 503 503 503 503 503 503 503 503 503 503 503 503 503 503 503 503 503 503 503 503 503 503 503 503 503 503 503 503 503 503 503 503 503 503 503 
+$ kubectl -n food-ordering scale deploy/mysql --replicas=1
+deployment.apps/mysql scaled
+Waiting for deployment "mysql" rollout to finish: 0 of 1 updated replicas are available...
+deployment "mysql" successfully rolled out
+$ curl /api/db-check
+{"database":"UP","schema":"food","select1":1}
+
+## Query 3 (verbatim) after the fault:
+sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))
+   {} => 0.13784000000000002
+## breakdown of 5xx by uri/status:
+   {'status': '503', 'uri': '/api/db-check'} => 0.13787733333333335

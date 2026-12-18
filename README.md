@@ -217,3 +217,195 @@ Create one Grafana alert rule:
 5. HPA is not required in this Set B paper.
 6. Use the cluster's default StorageClass for PVC provisioning where available. If dynamic provisioning is unavailable, assess the PVC manifest and documented storage limitation fairly.
 7. Award marks for working, verifiable configurations rather than the mere presence of YAML files.
+
+---
+---
+
+# Submission — Set B: Online Food Ordering on Kubernetes + Monitoring
+
+> Everything above this line is the unchanged exam statement. Everything below is the submission.
+> Student name / roll number: _to be filled in_ · Fork: `github.com/pseud039/SSED-ESE-Set-B`
+
+## TL;DR — run it
+
+```bash
+# 0. cluster (kind) — maps NodePort 30080 (app) to localhost
+kind create cluster --name food --config kind-config.yaml
+
+# 1. Q1: app (images are public on Docker Hub)
+kubectl apply -f k8s/
+kubectl -n food-ordering rollout status deploy/mysql deploy/backend deploy/frontend
+open http://localhost:30080            # or: kubectl -n food-ordering port-forward svc/frontend 8081:80
+
+# 2. Q2: monitoring (kube-prometheus-stack via Helm + ServiceMonitor + dashboard + alert)
+./scripts/deploy-monitoring.sh
+kubectl -n monitoring port-forward svc/monitoring-grafana 3000:80 &                    # Grafana  admin/admin
+kubectl -n monitoring port-forward svc/monitoring-kube-prometheus-prometheus 9091:9090 &  # Prometheus
+
+# 3. traffic, checks, alert demo
+./scripts/traffic.sh normal 300        # menu + orders, ~4 req/s
+./scripts/verify.sh                    # all acceptance checks, exits non-zero on failure
+./scripts/alert-demo.sh                # p95 > 1s -> Pending -> Firing -> back to Normal
+
+# teardown
+helm -n monitoring uninstall monitoring; kubectl delete ns food-ordering monitoring
+kind delete cluster --name food
+```
+
+## URLs
+
+| What | URL |
+|---|---|
+| Application (frontend, proxies `/api` and `/actuator` to the backend) | http://localhost:30080 (kind NodePort 30080) |
+| Menu API / order API | http://localhost:30080/api/menu · `POST` http://localhost:30080/api/orders |
+| Backend metrics | http://localhost:30080/actuator/prometheus |
+| Grafana (admin / admin) | http://localhost:3000 → *Dashboards → Food Ordering → Food Ordering Application Performance* |
+| Prometheus | http://localhost:9091 (port-forward; 9091 because 9090 was taken by a host Prometheus) |
+| Ingress (only if an Ingress controller is installed) | http://food.localtest.me |
+
+## Docker images (Q1 Part A)
+
+| Image | Registry link |
+|---|---|
+| `pseud039/food-backend:1.0.0` (also `:latest`) | https://hub.docker.com/r/pseud039/food-backend |
+| `pseud039/food-frontend:1.0.0` (also `:latest`) | https://hub.docker.com/r/pseud039/food-frontend |
+
+```bash
+docker build -t pseud039/food-backend:1.0.0  backend/
+docker build -t pseud039/food-frontend:1.0.0 frontend/
+docker push pseud039/food-backend:1.0.0 && docker push pseud039/food-frontend:1.0.0
+```
+
+- **Backend** (`backend/Dockerfile`): stage 1 `maven:3.9-eclipse-temurin-17` builds the jar (dependencies cached in their own layer); stage 2 `eclipse-temurin:17-jre-alpine` runs it as non-root user `app`. No Maven/JDK in the runtime image (96 MB compressed).
+- **Frontend** (`frontend/Dockerfile`): stage 1 `node:20-alpine` runs `ng build --configuration production`; stage 2 `nginx:1.27-alpine` serves `dist/food-ui/browser` with the repo's `nginx.conf`. No Node in the runtime image (21 MB compressed).
+- **MySQL connection via environment variables:** `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD` (read by `application.properties`), set from the ConfigMap and Secret.
+
+## Kubernetes design (Q1 Part B)
+
+| File | Resources | Notes |
+|---|---|---|
+| `k8s/00-namespace.yaml` | Namespace `food-ordering` | |
+| `k8s/01-configmap.yaml` | ConfigMap `food-config` | `DB_HOST`, `DB_PORT`, `DB_NAME`, `SERVER_PORT`, `SPRING_DATASOURCE_URL` (non-sensitive) |
+| `k8s/02-secret.yaml` | Secret `mysql-secret` | `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_ROOT_PASSWORD` — **placeholder values from `.env.example`, not real credentials** |
+| `k8s/03-database-pvc.yaml` | PVC `mysql-data` (1Gi, RWO) | default StorageClass (kind: `standard`, local-path) → Bound |
+| `k8s/04-database.yaml` | Deployment + ClusterIP Service `mysql` | PVC at `/var/lib/mysql`, `Recreate` strategy, `mysqladmin ping` readiness |
+| `k8s/05-backend.yaml` | Deployment + ClusterIP Service `backend` | requests 100m/256Mi, limits 1 CPU/512Mi; startup, readiness and liveness probes on `GET /health`; preStop delay |
+| `k8s/06-frontend.yaml` | Deployment + NodePort Service `frontend` (30080) | requests 50m/32Mi, limits 250m/128Mi |
+| `k8s/07-ingress.yaml` | Ingress `food.localtest.me` → `frontend:80` | needs an Ingress controller (see limitations) |
+
+- **Service DNS:** the backend connects to `jdbc:mysql://mysql.food-ordering.svc.cluster.local:3306/food`. The frontend's nginx proxies to `http://backend:8080`, which is why the Services are named `backend` and `mysql`.
+- **Probes:** `/health` is the exam-required probe endpoint. It does **not** touch MySQL (verified: it stayed healthy while MySQL was scaled to 0). DB connectivity is proven separately by `GET /api/db-check`, which runs `SELECT 1` through the datasource.
+
+## Q1 verification (evidence in `evidence/`)
+
+```text
+$ kubectl get pods -n food-ordering              # mysql, backend, frontend: 1/1 Running, 0 restarts
+$ kubectl get svc  -n food-ordering              # backend ClusterIP 8080, mysql ClusterIP 3306, frontend NodePort 80:30080
+$ kubectl get pvc  -n food-ordering              # mysql-data Bound 1Gi standard
+$ curl -s localhost:30080/api/menu               # 3 items: Margherita Pizza, Veg Burger, Pasta Alfredo
+$ curl -s -X POST localhost:30080/api/orders -H 'content-type: application/json' -d '{"items":[{"id":1}]}'
+{"message":"Demo order received","items":[{"id":1}],"orderId":"FOOD-1797585042281"}
+$ curl -s localhost:30080/api/db-check
+{"database":"UP","select1":1,"schema":"food"}
+```
+
+- **Persistence:** a row written to MySQL survived `kubectl delete pod -l app=mysql` (`evidence/q1-persistence.txt`).
+- **Cold start:** `kubectl delete ns food-ordering` then `kubectl apply -f k8s/` → all Pods Ready in 25 s, 0 restarts, no manual step (`evidence/q1-cold-start.txt`). The backend does not need MySQL to start (the connection pool is lazy), so there is no startup ordering deadlock.
+- **Graceful degradation:** with the backend scaled to 0, the UI is still served (`200`) and `/api/menu` returns `502`, which the Angular error handler turns into a "Backend unavailable" message instead of a blank page (`evidence/q1-graceful-degradation.txt`).
+
+## Q2 — Monitoring
+
+### Part A — Metrics and Prometheus
+
+- Actuator + `micrometer-registry-prometheus` are in `pom.xml`; `management.endpoints.web.exposure.include=health,info,prometheus`.
+- **Source change:** `management.metrics.distribution.percentiles-histogram.http.server.requests=true` in `application.properties`. Without it Spring Boot does not emit `http_server_requests_seconds_bucket`, and Query 2 / the alert would have no data.
+- **Scrape config:** `monitoring/servicemonitor-backend.yaml` (ServiceMonitor selecting Service `backend` port `http`, path `/actuator/prometheus`, every 15s in namespace `food-ordering`). `prometheus/prometheus.yml` is the equivalent standalone config targeting `backend.food-ordering.svc.cluster.local:8080` (`promtool check config` passes).
+- **Target:** `serviceMonitor/food-ordering/food-backend/0  http://<pod-ip>:8080/actuator/prometheus  up` (`evidence/q2-promql.txt`).
+
+### The three PromQL queries (results captured under ~2.4–11 req/s of generated traffic)
+
+| # | Query | Result | What it means |
+|---|---|---|---|
+| 1 | `sum(rate(http_server_requests_seconds_count[5m]))` | `2.45` req/s under normal traffic | Total HTTP requests per second handled by the backend, averaged over the last 5 minutes and summed over all endpoints/status codes. It is the throughput / load indicator. |
+| 2 | `histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))` | `0.0017` s normally; `≈1.7` s during the slow-traffic test | 95% of requests in the last 5 minutes finished faster than this. Buckets from all series are summed per `le` and the 95th percentile is interpolated. It is the user-facing (perceived) latency, and much more sensitive to slow outliers than an average. |
+| 3 | `sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))` | empty (no 5xx) normally; `0.138` errors/s during the fault test | Rate of server-error responses (status 500–599). An empty result means no 5xx happened, not that the query is broken; the dashboard uses `... or vector(0)` to show 0 instead of "No data". |
+
+5xx fault test (`evidence/q2-5xx-demo.txt`): MySQL scaled to 0 → `/api/db-check` returned 40 × `503` → Query 3 = 0.138/s, all `{uri="/api/db-check", status="503"}` → MySQL scaled back to 1 and the backend reconnected on its own.
+
+### Part B — Grafana dashboard "Food Ordering Application Performance"
+
+Data source: Prometheus (`uid: prometheus`, `http://monitoring-kube-prometheus-prometheus.monitoring:9090`). Export: `grafana/food-ordering-dashboard.json` (provisioned from a ConfigMap labelled `grafana_dashboard=1`).
+
+| Panel | Visualization | Query |
+|---|---|---|
+| HTTP request rate (req/s) | Time series, unit req/s | Query 1 |
+| p95 HTTP response latency (user-facing) | Time series, unit seconds, red 1 s threshold line | Query 2 |
+| HTTP 5xx error rate (errors/s) | Time series, unit req/s | Query 3 `or vector(0)` |
+| Backend Pods Ready | Stat (red < 1, green ≥ 1) | `sum(kube_pod_status_ready{namespace="food-ordering",pod=~"backend-.*",condition="true"})` (kube-state-metrics) and `sum(up{namespace="food-ordering",service="backend"})` |
+
+### Part C — Alert rule
+
+File: `grafana/alert-rule.yaml` (Grafana-managed rule, provisioned from a ConfigMap labelled `grafana_alert=1`).
+
+| Setting | Value |
+|---|---|
+| Name | **Food Ordering - p95 HTTP latency above 1s** (folder *Food Ordering*, group `food-ordering-latency`) |
+| Evaluation interval | every **30s** |
+| Condition | p95 latency (Query 2) **> 1 s** |
+| Pending period (`for`) | **2m**: must stay above 1 s for 2 consecutive minutes |
+| Minimum-traffic guard | `... and on() sum(rate(http_server_requests_seconds_count[5m])) > 0.1` |
+| No data / error | `noDataState: OK`, `execErrState: Error` |
+
+**Avoiding false alerts:** with no or very little traffic, `histogram_quantile` is computed from almost no samples (or returns NaN), so one slow request could push "p95" above 1 s. The `and on() ... > 0.1` clause returns an empty result unless traffic is above 0.1 req/s (6 requests/min), and an empty result is treated as **OK** (`noDataState: OK`), so an idle system never fires. The 2-minute pending period filters short spikes.
+
+**Demonstration** (`scripts/alert-demo.sh`, log in `evidence/q2-alert-demo.txt`): normal traffic plus 3 req/s to the demo-only endpoint `/api/slow?ms=1500`:
+
+```text
+14:58:19 >>> starting slow traffic       p95 0.002 s   Normal
+14:58:49                                 p95 1.627 s   Normal   (condition true, next evaluation)
+14:59:20                                 p95 1.685 s   Pending
+15:01:20                                 p95 1.712 s   Firing   (2 min after Pending)
+15:04:20 >>> slow traffic stopped
+15:08:53                                 p95 0.004 s   Firing   (slow requests left the 5m window)
+15:09:23                                 p95 0.001 s   Normal   (resolved on the next evaluation)
+```
+
+Email delivery was not configured (not required). Alertmanager is disabled; alerting is Grafana-managed.
+
+## Source changes (allowed by the exam, rule 7)
+
+1. `application.properties`: latency histogram enabled (required for Query 2 and the alert); `application` metric tag.
+2. `DiagnosticsController.java`: `GET /api/db-check` (SELECT 1, proves MySQL connectivity over Service DNS) and `GET /api/slow?ms=` (demo-only, capped at 5 s, used to trigger the latency alert). Probes still use `/health`.
+3. No change to the menu/order logic or the Angular UI.
+
+## Marking scheme → evidence
+
+| Q | Component | Marks | Evidence |
+|---|---|---:|---|
+| Q1 | Frontend and backend Dockerfiles/builds | 6 | `backend/Dockerfile`, `frontend/Dockerfile`, `evidence/q1-docker-images.txt` |
+| Q1 | Image tagging and registry push | 4 | `evidence/q1-docker-push.txt`, Docker Hub links above |
+| Q1 | Namespace, Deployments and Services | 10 | `k8s/00,04,05,06`, `evidence/q1-get-all.txt`, `evidence/q1-cold-start.txt` |
+| Q1 | ConfigMap and Secret | 4 | `k8s/01,02`, `evidence/q1-config.txt` |
+| Q1 | MySQL PVC and persistence configuration | 4 | `k8s/03,04`, `evidence/q1-pvc.txt`, `evidence/q1-persistence.txt` |
+| Q1 | Ingress/NodePort and application connectivity | 4 | `k8s/06,07`, `evidence/q1-curl.txt`, `evidence/q1-ui-menu.png`, `evidence/q1-ui-order.png` |
+| Q1 | Resource requests/limits and health probes | 4 | `k8s/05,06`, `evidence/q1-describe-backend.txt` |
+| Q1 | Demonstration and deployment evidence | 4 | `evidence/q1-*`, `scripts/verify.sh` output in `evidence/verify.txt` |
+| Q1 | Documentation and submission quality | 4 | this README, PR description |
+| Q2 | Spring Boot Actuator and Prometheus metrics | 6 | `pom.xml`, `application.properties`, `evidence/q1-curl.txt`, `evidence/verify.txt` |
+| Q2 | Prometheus scrape configuration and target verification | 6 | `monitoring/servicemonitor-backend.yaml`, `prometheus/prometheus.yml`, `evidence/q2-promql.txt`, `evidence/q2-prometheus-target.png` |
+| Q2 | Three PromQL queries and interpretation | 8 | table above, `evidence/q2-promql.txt`, `evidence/q2-5xx-demo.txt`, `evidence/q2-query{1,2,3}.png` |
+| Q2 | Grafana data source and dashboard panels | 15 | `grafana/food-ordering-dashboard.json`, `evidence/q2-dashboard.png` |
+| Q2 | Alert rule configuration and demonstration | 10 | `grafana/alert-rule.yaml`, `evidence/q2-alert-rule.png`, `evidence/q2-alert-firing.png`, `evidence/q2-alert-normal.png`, `evidence/q2-alert-demo.txt` |
+| Q2 | Documentation and evidence | 5 | this README (TL;DR + Q2 sections), `scripts/deploy-monitoring.sh` |
+| | **Total** | **100** | |
+
+## Assumptions and limitations
+
+- **Cluster:** kind (single node, Kubernetes v1.37) on a 7.5 GB RAM laptop. `kind-config.yaml` maps NodePort 30080 to localhost.
+- **Ingress:** `k8s/07-ingress.yaml` is valid (server-side dry run passes) but no Ingress controller was installed, to save memory, so the frontend is served through the **NodePort** (allowed by General Instruction 5). To use the Ingress: install ingress-nginx for kind; `kind-config.yaml` already maps port 80 and labels the node `ingress-ready=true`.
+- **Images in kind:** the cluster runs the same images that were pushed to Docker Hub (`kind load docker-image`, `imagePullPolicy: IfNotPresent`). On another cluster they are pulled from Docker Hub.
+- **Secret:** committed with placeholder values from `.env.example`. For real use: `kubectl create secret generic mysql-secret -n food-ordering --from-env-file=.env`.
+- **Monitoring stack:** kube-prometheus-stack trimmed for a small cluster (`monitoring/kube-prometheus-stack-values.yaml`): no Alertmanager, no node-exporter, no default rules. kube-state-metrics is enabled for the Pod-readiness panel.
+- **`/health` does not check MySQL**; DB connectivity is shown with `/api/db-check`.
+- **Orders are not persisted** (starter app behaviour, unchanged). The MySQL PVC is proven with a marker table. `orderId` uses a millisecond timestamp, so two orders in the same millisecond could share an ID.
+- **HPA:** not required in Set B; none added.

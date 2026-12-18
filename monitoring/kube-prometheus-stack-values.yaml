@@ -33,6 +33,8 @@ grafana:
   sidecar:
     datasources:
       uid: prometheus           # dashboard + alert rule reference this datasource UID
+      alertmanager:
+        enabled: false          # Alertmanager is disabled above; alerting is Grafana-managed
     dashboards:
       enabled: true
       label: grafana_dashboard

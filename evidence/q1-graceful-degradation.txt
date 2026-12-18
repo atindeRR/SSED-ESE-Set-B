@@ -1,0 +1,7 @@
+$ kubectl -n food-ordering scale deploy/backend --replicas=0
+deployment.apps/backend scaled
+$ curl -s -o /dev/null -w '%{http_code}' localhost:30080/          # UI still served
+200
+$ curl -s -o /dev/null -w '%{http_code}' localhost:30080/api/menu  # API call fails -> UI error branch
+502
+# frontend/src/main.ts: error: () => this.message='Backend unavailable'

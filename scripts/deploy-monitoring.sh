@@ -15,4 +15,4 @@ kubectl -n monitoring create configmap food-ordering-alert-rule \
   --from-file=food-ordering-alert-rule.yaml=grafana/alert-rule.yaml --dry-run=client -o yaml \
   | kubectl label --local -f - grafana_alert=1 -o yaml | kubectl apply -f -
 echo "Grafana:    http://localhost:3000  (kubectl -n monitoring port-forward svc/monitoring-grafana 3000:80; admin/admin)"
-echo "Prometheus: http://localhost:9090  (kubectl -n monitoring port-forward svc/monitoring-kube-prometheus-prometheus 9090:9090)"
+echo "Prometheus: http://localhost:9091  (kubectl -n monitoring port-forward svc/monitoring-kube-prometheus-prometheus 9091:9090)"

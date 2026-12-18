@@ -51,15 +51,15 @@ menu=$(curl -fsS --max-time 10 "$APP/api/menu") || fail "GET $APP/api/menu faile
 n=$(python3 -c 'import json,sys;print(len(json.loads(sys.argv[1])))' "$menu")
 [ "$n" -ge 1 ] && ok "menu returned $n items" || fail "menu empty"
 order=$(curl -fsS --max-time 10 -X POST "$APP/api/orders" -H 'content-type: application/json' -d '{"items":[{"id":1}]}') || fail "POST order failed"
-echo "$order" | grep -q '"orderId":"FOOD-' && ok "demo order accepted: $order" || fail "unexpected order response: $order"
+grep -q '"orderId":"FOOD-' <<<"$order" && ok "demo order accepted: $order" || fail "unexpected order response: $order"
 curl -fsS --max-time 10 "$APP/" | grep -q '<app-root' && ok "frontend serves Angular index" || fail "frontend index missing"
 db=$(curl -sS --max-time 15 "$APP/api/db-check")
-echo "$db" | grep -q '"database":"UP"' && ok "backend reaches MySQL via Service DNS: $db" || fail "db-check: $db"
+grep -q '"database":"UP"' <<<"$db" && ok "backend reaches MySQL via Service DNS: $db" || fail "db-check: $db"
 
 echo "== Q2: metrics"
 metrics=$(curl -fsS --max-time 10 "$APP/actuator/prometheus") || fail "/actuator/prometheus unreachable"
-echo "$metrics" | grep -q '^http_server_requests_seconds_count' && ok "http_server_requests_seconds_count exposed" || fail "count metric missing"
-echo "$metrics" | grep -q '^http_server_requests_seconds_bucket' && ok "http_server_requests_seconds_bucket exposed (histogram on)" || fail "bucket metric missing"
+grep -q '^http_server_requests_seconds_count' <<<"$metrics" && ok "http_server_requests_seconds_count exposed" || fail "count metric missing"
+grep -q '^http_server_requests_seconds_bucket' <<<"$metrics" && ok "http_server_requests_seconds_bucket exposed (histogram on)" || fail "bucket metric missing"
 
 if kubectl get ns monitoring >/dev/null 2>&1; then
   kubectl -n monitoring port-forward svc/monitoring-kube-prometheus-prometheus $PROM_LOCAL:9090 >/dev/null 2>&1 &
