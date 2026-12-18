@@ -1,0 +1,11 @@
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: food-config
+  namespace: food-ordering
+data:
+  MYSQL_DATABASE: food
+  MYSQL_USER: food
+  SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/food
+  SPRING_DATASOURCE_USERNAME: food
