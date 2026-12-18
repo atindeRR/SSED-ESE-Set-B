@@ -1,5 +1,7 @@
 # SET B — ESE Question Paper SSED (AI316B)
 
+Krrish Kumar | CSE AIML B | 202401100400111
+
 ## Task: Deployment of Fullstack Applications in Kubernetes
 
 | Particular | Details |
@@ -217,3 +219,36 @@ Create one Grafana alert rule:
 5. HPA is not required in this Set B paper.
 6. Use the cluster's default StorageClass for PVC provisioning where available. If dynamic provisioning is unavailable, assess the PVC manifest and documented storage limitation fairly.
 7. Award marks for working, verifiable configurations rather than the mere presence of YAML files.
+
+
+---
+
+# Completed Solution & Verification Summary
+
+- **Student Name:** Divyansh Yadav
+- **University Roll Number:** 202401100400085
+- **Forked Repository:** https://github.com/12-Divyansh/SSED-ESE-Set-B
+- **Docker Hub Images:** `divyansh127/food-backend:1.0.0`, `divyansh127/food-frontend:1.0.0`
+
+See [SUBMISSION.md](./SUBMISSION.md) for full architecture details, build/push/deploy commands, PromQL explanations, verification outputs, and screenshots in [`screenshots/`](./screenshots).
+
+## Quick Start (Kubernetes)
+
+```bash
+kubectl apply -f k8s/
+kubectl rollout status deployment -n food-ordering --timeout=240s
+kubectl get pods,svc,pvc,ingress -n food-ordering
+```
+
+### Port-Forward URLs
+```bash
+kubectl port-forward -n food-ordering svc/frontend 8085:80
+kubectl port-forward -n food-ordering svc/backend 8080:8080
+kubectl port-forward -n food-ordering svc/prometheus 9090:9090
+kubectl port-forward -n food-ordering svc/grafana 3000:3000
+```
+
+- **Frontend (Angular + Nginx):** http://localhost:8085 (NodePort `30080`)
+- **Backend (Spring Boot API & Actuator):** http://localhost:8080 (`/health`, `/api/menu`, `/api/orders`, `/actuator/prometheus`)
+- **Prometheus:** http://localhost:9090 (NodePort `30090`)
+- **Grafana:** http://localhost:3000 (NodePort `30300`, `admin` / `admin`)
