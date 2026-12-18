@@ -1,0 +1,66 @@
+[
+  {
+    "expr": "sum(rate(http_server_requests_seconds_count[5m]))",
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {},
+          "value": [
+            1797582444.785,
+            "0.837542261728395"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "expr": "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))",
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {},
+          "value": [
+            1797582444.797,
+            "1.763204154925615"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "expr": "sum(rate(http_server_requests_seconds_count{status=~\"5..\"}[5m]))",
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {},
+          "value": [
+            1797582444.808,
+            "0.05882755555555555"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "expr": "sum(kube_pod_status_ready{namespace=\"food-ordering\",pod=~\"backend-.*\",condition=\"true\"})",
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {},
+          "value": [
+            1797582444.82,
+            "1"
+          ]
+        }
+      ]
+    }
+  }
+]

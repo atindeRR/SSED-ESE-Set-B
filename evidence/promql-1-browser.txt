@@ -1,0 +1,19 @@
+Prometheus
+
+Query
+Alerts
+Status
+Query
+Alerts
+Status
+sum(rate(http_server_requests_seconds_count[5m]))
+Execute
+Table
+Graph
+Explain
+Evaluation time
+
+Load time: 69ms   Result series: 1
+
+{}	2.8654958209608985
+Add query
