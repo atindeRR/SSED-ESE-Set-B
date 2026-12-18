@@ -1,0 +1,59 @@
+apiVersion: 1
+groups:
+    - orgId: 1
+      name: Food Ordering Evaluation
+      folder: Food Ordering Alerts
+      interval: 1m
+      rules:
+        - uid: cg7nom4p850xsa
+          title: High P95 HTTP Request Latency
+          condition: C
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: cg7nmkxibf9c0d
+              model:
+                editorMode: code
+                expr: "histogram_quantile(\r\n  0.95,\r\n  sum by (le) (\r\n    rate(http_server_requests_seconds_bucket[5m])\r\n  )\r\n)\r\nand on()\r\n(\r\n  sum(rate(http_server_requests_seconds_count[5m])) > 0.1\r\n)"
+                instant: true
+                intervalMs: 1000
+                legendFormat: __auto
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: C
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 1
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          noDataState: NoData
+          execErrState: Error
+          for: 2m
+          annotations:
+            description: P95 HTTP response latency has exceeded 1 second for 2 minutes.
+            summary: High P95 HTTP response latency detected
+          isPaused: false
+          notification_settings:
+            receiver: grafana-default-email

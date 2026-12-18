@@ -208,3 +208,198 @@ Create one Grafana alert rule:
 
 ---
 
+
+---
+
+# Project Implementation and Deployment Guide
+
+## Student Details
+
+- Name: Rohit Parashar
+- Roll Number: 202401100400158
+- Branch: CSE (AI & ML)
+- Section: C
+- GitHub: https://github.com/pie250/SSED-ESE-Set-B
+- Docker Hub: pie250
+
+## Technology Stack
+
+- Frontend: Angular and Nginx
+- Backend: Java Spring Boot
+- Database: MySQL
+- Containerization: Docker
+- Orchestration: Kubernetes
+- Monitoring: Prometheus and Grafana
+- Kubernetes Metrics: kube-state-metrics
+
+## Docker Images
+
+- Backend: pie250/food-backend:v2
+- Frontend: pie250/food-frontend:v1
+
+Registry links:
+
+- https://hub.docker.com/r/pie250/food-backend
+- https://hub.docker.com/r/pie250/food-frontend
+
+## Kubernetes Deployment
+
+Run from the repository root:
+
+```powershell
+kubectl apply -f k8s/00-namespace.yaml
+kubectl apply -f k8s/01-configmap.yaml
+kubectl apply -f k8s/02-secret.yaml
+kubectl apply -f k8s/03-database-pvc.yaml
+kubectl apply -f k8s/04-database.yaml
+kubectl apply -f k8s/05-backend.yaml
+kubectl apply -f k8s/06-frontend.yaml
+```
+
+Verify deployment:
+
+```powershell
+kubectl get pods -n food-ordering
+kubectl get svc -n food-ordering
+kubectl get pvc -n food-ordering
+```
+
+## Application Access
+
+```powershell
+kubectl port-forward service/frontend 8081:80 -n food-ordering
+```
+
+Application URL: http://localhost:8081
+
+Menu API: http://localhost:8081/api/menu
+
+Order API: http://localhost:8081/api/orders
+
+Metrics: http://localhost:8081/actuator/prometheus
+
+The application supports menu retrieval and demo order submission.
+MySQL uses a persistent volume. Demo orders are not stored in MySQL.
+
+## Prometheus Setup
+
+```powershell
+kubectl apply -f monitoring/kube-state-metrics.yaml
+
+kubectl create configmap prometheus-config --from-file=prometheus.yml=monitoring/prometheus.yml -n food-ordering --dry-run=client -o yaml | kubectl apply -f -
+
+kubectl apply -f monitoring/prometheus-deployment.yaml
+
+kubectl port-forward service/prometheus 9091:9090 -n food-ordering
+```
+
+Prometheus URL: http://localhost:9091
+
+Target verification: http://localhost:9091/targets
+
+## Grafana Setup
+
+Create a Grafana secret with your chosen password before deployment.
+
+```powershell
+kubectl create secret generic grafana-secret --from-literal=admin-user=admin --from-literal=admin-password=YOUR_PASSWORD -n food-ordering
+
+kubectl apply -f monitoring/grafana-deployment.yaml
+
+kubectl port-forward service/grafana 3000:3000 -n food-ordering
+```
+
+Grafana URL: http://localhost:3000
+
+Prometheus data source URL: http://prometheus:9090
+
+Data source UID: cg7nmkxibf9c0d
+
+Create the Prometheus data source using the exported
+grafana-datasource.json configuration and preserve its UID.
+Import grafana-dashboard.json into Grafana.
+
+The grafana-alerts.yaml file contains the exported alert rule
+for Grafana file provisioning or manual recreation.
+
+## PromQL Queries
+
+### HTTP Request Rate
+
+```promql
+sum(rate(http_server_requests_seconds_count[5m]))
+```
+
+Measures average HTTP requests per second.
+
+### P95 HTTP Response Latency
+
+```promql
+histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))
+```
+
+Estimates the response time below which 95 percent of requests complete.
+
+### HTTP 5xx Error Rate
+
+```promql
+sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))
+```
+
+Measures server error responses per second.
+
+The dashboard includes a zero-value fallback when the backend
+scrape target is UP and no 5xx series is present.
+
+### Backend Pod Readiness
+
+```promql
+kube_pod_status_ready{namespace="food-ordering",pod=~"backend-.*",condition="true"}
+```
+
+A value of 1 indicates Ready and 0 indicates Not Ready.
+
+## Alert Configuration
+
+- Rule: High P95 HTTP Request Latency
+- Threshold: Greater than 1 second
+- Evaluation interval: 1 minute
+- Pending period: 2 minutes
+- Minimum traffic: Greater than 0.1 requests per second
+- No data state: NoData
+- Execution error state: Error
+
+The minimum traffic condition prevents latency threshold alerts
+from being evaluated on insufficient traffic.
+
+The alert was demonstrated using the simulated PromQL query
+vector(2). Grafana successfully entered the Firing state.
+The actual latency query was restored after the demonstration.
+
+External email delivery was not configured.
+
+## Verification
+
+- Application pods Running and Ready
+- MySQL persistent volume Bound
+- Menu retrieval and demo order submission verified
+- 50 consecutive menu API requests completed successfully
+- Prometheus backend scrape target UP
+- P95 histogram metrics verified
+- Kubernetes pod readiness metrics verified
+- Four Grafana monitoring panels configured
+- Controlled Grafana alert firing demonstrated
+
+## Monitoring Configuration Files
+
+- monitoring/prometheus.yml
+- monitoring/prometheus-deployment.yaml
+- monitoring/kube-state-metrics.yaml
+- monitoring/grafana-deployment.yaml
+- monitoring/grafana-dashboard.json
+- monitoring/grafana-datasource.json
+- monitoring/grafana-alerts.yaml
+
+Grafana and Prometheus use ephemeral storage in this lab.
+Exported configurations are retained for restoration.
+
