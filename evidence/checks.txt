@@ -1,0 +1,5 @@
+sum(rate(http_server_requests_seconds_count[5m])) [{'metric': {}, 'value': [1797582839.013, '0.7455931793047442']}]
+histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m]))) [{'metric': {}, 'value': [1797582839.021, '1.7553129130401892']}]
+sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m])) []
+sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m])) or (0 * sum(rate(http_server_requests_seconds_count[5m]))) [{'metric': {}, 'value': [1797582839.04, '0']}]
+{'backend': True, 'frontend': True, 'grafana': True, 'mysql': True, 'prometheus': True, 'PVC': True, 'menu': True, 'health': True, 'histogram': True, 'target': True, 'queries': True}

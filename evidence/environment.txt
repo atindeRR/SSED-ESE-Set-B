@@ -1,0 +1,9 @@
+$ docker info • kind version • kubectl get nodes
+Docker Engine 29.8.0
+kind v0.33.0 go1.26.7 linux/amd64
+NAME                 STATUS   ROLES           AGE     VERSION
+setb-control-plane   Ready    control-plane   5m45s   v1.37.0
+NAME                 PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
+standard (default)   rancher.io/local-path   Delete          WaitForFirstConsumer   false                  5m29s
+$ docker image ls nginx
+nginx:alpine 25a0ee122bb0
