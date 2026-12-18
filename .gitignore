@@ -1,0 +1,9 @@
+.work/
+*.log
+.env
+*.zip
+node_modules/
+target/
+dist/
+*.secret
+__pycache__/
