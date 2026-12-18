@@ -1,0 +1,77 @@
+﻿{
+    "id":  1,
+    "uid":  "dg7mnlgvize2oe",
+    "orgID":  1,
+    "folderUID":  "food-ordering",
+    "ruleGroup":  "food-ordering-latency",
+    "title":  "High Backend P95 Response Latency",
+    "condition":  "C",
+    "data":  [
+                 {
+                     "refId":  "A",
+                     "queryType":  "",
+                     "relativeTimeRange":  {
+                                               "from":  300,
+                                               "to":  0
+                                           },
+                     "datasourceUid":  "prometheus",
+                     "model":  {
+                                   "expr":  "histogram_quantile(0.95, sum by(le)(rate(http_server_requests_seconds_bucket[5m])))",
+                                   "instant":  true,
+                                   "intervalMs":  1000,
+                                   "maxDataPoints":  43200,
+                                   "range":  false,
+                                   "refId":  "A"
+                               }
+                 },
+                 {
+                     "refId":  "B",
+                     "queryType":  "",
+                     "relativeTimeRange":  {
+                                               "from":  300,
+                                               "to":  0
+                                           },
+                     "datasourceUid":  "prometheus",
+                     "model":  {
+                                   "expr":  "sum(rate(http_server_requests_seconds_count[5m]))",
+                                   "instant":  true,
+                                   "intervalMs":  1000,
+                                   "maxDataPoints":  43200,
+                                   "range":  false,
+                                   "refId":  "B"
+                               }
+                 },
+                 {
+                     "refId":  "C",
+                     "queryType":  "",
+                     "relativeTimeRange":  {
+                                               "from":  300,
+                                               "to":  0
+                                           },
+                     "datasourceUid":  "__expr__",
+                     "model":  {
+                                   "expression":  "$A \u003e 1 \u0026\u0026 $B \u003e 0.05",
+                                   "intervalMs":  1000,
+                                   "maxDataPoints":  43200,
+                                   "refId":  "C",
+                                   "type":  "math"
+                               }
+                 }
+             ],
+    "updated":  "2026-12-18T08:26:15Z",
+    "noDataState":  "OK",
+    "execErrState":  "Alerting",
+    "for":  "2m",
+    "annotations":  {
+                        "description":  "Current P95 latency is {{ $values.A.Value }}s with request rate {{ $values.B.Value }} req/s.",
+                        "summary":  "Backend P95 HTTP response latency exceeded 1s for 2 consecutive minutes (with minimum traffic \u003e 0.05 req/s)."
+                    },
+    "labels":  {
+                   "service":  "food-ordering-backend",
+                   "severity":  "warning"
+               },
+    "provenance":  "api",
+    "isPaused":  false,
+    "notification_settings":  null,
+    "record":  null
+}

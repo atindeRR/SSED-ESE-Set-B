@@ -1,0 +1,12 @@
+﻿
+REPOSITORY                                TAG                   IMAGE ID       SIZE
+amandockercocker/food-ordering-frontend   1.0.0                 66524388e71f   73.9MB
+amandockercocker/food-ordering-frontend   latest                66524388e71f   73.9MB
+amandockercocker/food-ordering-backend    1.0.0                 83499f490bfb   319MB
+amandockercocker/food-ordering-backend    latest                83499f490bfb   319MB
+amandockercocker/frontend                 latest                ed9810e19bf0   93.9MB
+amandockercocker/frontend                 v1                    ed9810e19bf0   93.9MB
+amandockercocker/backend                  latest                e7ad31966e2c   223MB
+amandockercocker/backend                  v1                    e7ad31966e2c   223MB
+
+

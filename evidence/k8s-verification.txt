@@ -1,0 +1,22 @@
+﻿=== KUBERNETES RESOURCES (food-ordering) ===
+NAME                            READY   STATUS    RESTARTS   AGE
+pod/backend-7fcbc87d5b-5mtbh    1/1     Running   0          2m29s
+pod/frontend-7dfc86c6b7-9jrz6   1/1     Running   0          2m29s
+pod/mysql-57cb98f87f-qg5db      1/1     Running   0          2m29s
+
+NAME               TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)        AGE
+service/backend    ClusterIP   10.96.16.160   <none>        8080/TCP       2m29s
+service/frontend   NodePort    10.96.83.184   <none>        80:30080/TCP   2m29s
+service/mysql      ClusterIP   10.96.7.155    <none>        3306/TCP       2m29s
+
+NAME                              STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/mysql-pvc   Bound    pvc-558a2201-fc12-4e53-97f9-b72684dc7510   1Gi        RWO            standard       <unset>                 2m29s
+
+=== KUBERNETES RESOURCES (monitoring) ===
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/grafana-86c7477c6-mwbjk       1/1     Running   0          118s
+pod/prometheus-7786cf4869-xb5db   1/1     Running   0          119s
+
+NAME                 TYPE       CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE
+service/grafana      NodePort   10.96.150.223   <none>        3000:30300/TCP   118s
+service/prometheus   NodePort   10.96.163.238   <none>        9090:30090/TCP   119s
