@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: localhost:5000/food-ordering-backend:1.0.0
+          image: arpit2308/food-ordering-backend:1.0.0
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
