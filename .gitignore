@@ -1,0 +1,16 @@
+# Secrets and credentials
+k8s/02-secret.yaml
+.env
+.env.*
+!.env.example
+.docker/
+.kube/
+
+# Python
+__pycache__/
+*.pyc
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store

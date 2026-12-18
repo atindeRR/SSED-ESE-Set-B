@@ -16,8 +16,3 @@ public class MenuController {
   }
   @GetMapping("/health") public Map<String,String> health() { return Map.of("status","ok"); }
 }
-
-@RestController
-class HealthController {
-  @GetMapping("/health") public Map<String,String> health() { return Map.of("status","ok"); }
-}
