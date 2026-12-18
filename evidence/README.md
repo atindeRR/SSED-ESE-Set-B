@@ -25,7 +25,8 @@ against the local food-exam Kind cluster. Credentials and kubeconfig are exclude
 | Grafana rule name, traffic guard, 2m duration | grafana-alert-rules.json |
 | Actual alert Firing evaluation | grafana-alert-status.json, grafana-alert.png, alert-browser.txt |
 | Controlled slow and expected 500 traffic | traffic.txt |
-| Final disabled-demo state and checks | final-verification.txt |
+| Final disabled-demo state and recovered Normal alert | final-verification.txt, grafana-alert-final-status.json |
+| Verified examiner PR | pull-request.json |
 
 The demo used four workers making bounded 1.5-second slow requests, with
 occasional intentional HTTP 500 responses. These are clearly controlled test

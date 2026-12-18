@@ -231,6 +231,7 @@ instructor repository supplied for this examination.
 
 - Fork: https://github.com/itsapexdanav/SSED-ESE-Set-B
 - Instructor repository: https://github.com/atindeRR/SSED-ESE-Set-B
+- Verified examiner pull request: https://github.com/atindeRR/SSED-ESE-Set-B/pull/15
 - Full requirement mapping and final audit: [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md)
 - PromQL explanation: [docs/PROMQL.md](docs/PROMQL.md)
 - Actual test records and screenshots: [evidence/README.md](evidence/README.md)

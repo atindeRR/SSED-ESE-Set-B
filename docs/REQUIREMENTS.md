@@ -3,7 +3,7 @@
 Authority: the complete original examination text at the start of README.md.
 Student: Nirmal Singh, university roll number 202401100400130.
 Status: application and monitoring execution verified. Runtime evidence is recorded
-in evidence/. GitHub authentication, push/PR and Moodle statuses are audited below.
+in evidence/. Git push and examiner PR are verified. Moodle submission remains with the student.
 
 ## General instructions and scenario
 
@@ -24,13 +24,13 @@ in evidence/. GitHub authentication, push/PR and Moodle statuses are audited bel
 | G8f | README commands and URLs | README.md implementation appendix | Complete: README reproduction commands, URLs and verification |
 | G9 | Fork before cloning (worded Set A in original Set B paper) | origin points to supplied itsapexdanav Set B fork | User-confirmed fork; origin verified; historical fork-before-clone sequence unprovable; Set A wording recorded |
 | G10 | Clone own fork, not instructor repository | Existing local checkout, origin fork URL | Verified: origin is supplied student fork |
-| G11 | Work in own fork | Current checkout | Verified: local checkout origin points to student fork; remote push pending |
-| G12 | Meaningful regular commits and push to fork | Git history | Meaningful local commits created; push pending GitHub authentication |
-| G13 | Mandatory PR to instructor | atindeRR/SSED-ESE-Set-B | INCOMPLETE: mandatory PR pending authenticated GitHub access |
-| G14a | PR name and university roll number | docs/PR-BODY.md | Prepared in docs/PR-BODY.md using user-provided identity |
-| G14b | PR deployment details, application URL, completed task summary | docs/PR-BODY.md | Prepared with actual Kind deployment and localhost URL; PR pending |
+| G11 | Work in own fork | Current checkout | Verified: work committed and pushed to student fork branch ese/nirmal-singh-food-ordering |
+| G12 | Meaningful regular commits and push to fork | Git history | Verified: meaningful commits pushed; remote branch and examiner PR verified |
+| G13 | Mandatory PR to instructor | atindeRR/SSED-ESE-Set-B | Verified: open PR https://github.com/atindeRR/SSED-ESE-Set-B/pull/15 targets atindeRR master from student fork |
+| G14a | PR name and university roll number | docs/PR-BODY.md | Verified: PR description includes Nirmal Singh and 202401100400130 |
+| G14b | PR deployment details, application URL, completed task summary | docs/PR-BODY.md | Verified: PR description includes actual Kind deployment, localhost URL and completed work summary |
 | G15a | Moodle fork URL | docs/SUBMISSION.md | Fork URL documented; student Moodle submission pending |
-| G15b | Moodle PR URL | docs/SUBMISSION.md | INCOMPLETE: valid PR URL not yet available |
+| G15b | Moodle PR URL | docs/SUBMISSION.md | Verified PR URL documented; student Moodle upload pending |
 | G15c | Moodle completed source/configuration | Repository | Source/configuration complete locally; Moodle upload pending |
 | G15d | Moodle screenshots and deployment/monitoring evidence | evidence/ | Real evidence captured; Moodle upload pending |
 | G15e | Moodle README setup, URLs and verification | README.md | README complete; Moodle upload pending |
@@ -86,7 +86,7 @@ in evidence/. GitHub authentication, push/PR and Moodle statuses are audited bel
 | Ingress/NodePort and connectivity | 4 | Frontend Service and menu/order success | Verified: NodePort and real browser/API tests |
 | Resource requests/limits and probes | 4 | Frontend/backend Deployment Pod descriptions | Verified: Pod descriptions and healthy endpoints |
 | Demonstration/deployment evidence | 4 | Screenshots or command output, application URL, menu/order tests | Verified: command output, URLs and genuine screenshots |
-| Documentation and submission quality | 4 | README setup/URLs, requirement audit, valid PR, Moodle package | Documentation/evidence complete; mandatory PR and Moodle remain pending |
+| Documentation and submission quality | 4 | README setup/URLs, requirement audit, valid PR, Moodle package | Verified: complete documentation and mandatory PR; student Moodle upload pending |
 | Expected outcome | - | All three applications deployed, connectivity/configuration/probes/storage working | Verified: working Kubernetes app, connectivity, health and persistent MySQL |
 
 ## Q2 Part A: metrics and Prometheus (20 marks)
@@ -168,14 +168,22 @@ MySQL persistence, all PromQL outputs, real Grafana dashboard export/import,
 four data panels, and the two-minute Grafana latency alert demonstration are
 verified by the mapped evidence. Controlled demo routes are disabled afterward.
 
-Incomplete external submission steps:
-- Git push to the fork and the mandatory PR require GitHub authentication.
-- The PR must be verified and its URL recorded before this examination can be
-  called fully submitted.
-- Moodle upload must be completed by the student with the fork URL, PR URL,
-  source/configuration, README and genuine evidence.
+GitHub submission verified:
+- Fork branch ese/nirmal-singh-food-ordering pushed successfully.
+- Mandatory examiner PR: https://github.com/atindeRR/SSED-ESE-Set-B/pull/15
+- PR contains the required identity, deployment details, application URL and
+  completed-task summary.
+- Runtime recovery evidence confirms the latency rule returned to inactive
+  (Normal) after controlled traffic ended, with demo routes disabled.
+
+Remaining external submission step:
+- The student must upload the fork URL, PR URL, source/configuration, README
+  and genuine evidence on Moodle. Moodle submission has not been performed.
+
+Historical verification limitation:
 - The chronological fork-before-clone instruction cannot be retroactively
-  proved from this checkout; the user reports a fork and origin is correct.
+  proved from this checkout; the user reports a fork, GitHub confirms its
+  instructor parent, and origin is the student fork.
 
 No HPA, public cloud resource, external email delivery or different application
 has been introduced as an examination requirement.

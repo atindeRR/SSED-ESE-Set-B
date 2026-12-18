@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-18T08:36:54.250Z",
+  "checkedAt": "2026-12-18T08:40:03.217Z",
   "app": "http://localhost:30080",
   "menuItems": 3,
   "order": {
@@ -11,7 +11,7 @@
       }
     ],
     "message": "Demo order received",
-    "orderId": "FOOD-1797583013320"
+    "orderId": "FOOD-1797583203095"
   },
   "health": "ok",
   "databaseHealth": "UP",
@@ -19,7 +19,7 @@
   "scrapeTargets": "both UP",
   "dashboardPanels": 4,
   "grafanaDatasource": "OK",
-  "alertState": "firing",
+  "alertState": "inactive",
   "alertHealth": "ok",
   "alertDurationSeconds": 120
 }

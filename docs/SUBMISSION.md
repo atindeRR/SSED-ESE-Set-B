@@ -1,43 +1,38 @@
-﻿# Final submission checklist
+# Final submission checklist
 
 Student: Nirmal Singh — 202401100400130
 
-- [x] Fork URL: https://github.com/itsapexdanav/SSED-ESE-Set-B
-- [x] Source code, Dockerfiles, Kubernetes YAML and monitoring configuration.
-- [x] Both application images pushed and registry digests verified.
-- [x] Running application, persistent MySQL and successful demo orders verified.
-- [x] Actual metrics, Prometheus target UP and all three query results.
-- [x] Four-panel Grafana dashboard, actual JSON export and genuine screenshots.
-- [x] Grafana latency alert configuration and actual Firing demonstration.
-- [x] Complete README setup instructions, local URLs and verification commands.
-- [x] Full requirement-by-requirement audit in REQUIREMENTS.md.
-- [x] PR description includes student name, roll number and deployment details.
-- [ ] Push reviewed commits to the fork (GitHub authentication pending).
-- [ ] Create and verify mandatory PR to atindeRR/SSED-ESE-Set-B, base master.
-- [ ] Record actual PR URL here.
-- [ ] Student uploads fork URL, PR URL, source/configuration, README and
-      screenshots/evidence to Moodle.
+- [x] Fork: https://github.com/itsapexdanav/SSED-ESE-Set-B
+- [x] Reviewed commits pushed to branch ese/nirmal-singh-food-ordering.
+- [x] Mandatory examiner PR created and verified: https://github.com/atindeRR/SSED-ESE-Set-B/pull/15
+- [x] PR targets atindeRR/SSED-ESE-Set-B master from the student's fork.
+- [x] PR description includes name, university roll number, deployment details,
+      application URL and summary of completed tasks.
+- [x] Source, Dockerfiles, Kubernetes YAML and monitoring configuration.
+- [x] Both application images pushed; remote registry manifests verified.
+- [x] Six Pods Running/Ready; persistent MySQL and demo orders verified.
+- [x] Actuator metrics, target UP, three exact queries and real output.
+- [x] Four-panel Grafana dashboard, actual JSON export and screenshots.
+- [x] Grafana latency alert reached Firing after its 2m pending period.
+- [x] Demo routes disabled; alert subsequently returned to Normal.
+- [x] Original README preserved with complete reproduction instructions.
+- [x] Every examination task, marking criterion and deliverable audited.
+- [ ] Student uploads the following complete package to Moodle:
+      fork URL, PR URL, source/configuration, README and genuine evidence.
 
-PR URL: pending GitHub authentication and creation. A compare URL is not a PR.
-
-Application URL: http://localhost:30080
+Application: http://localhost:30080
 Prometheus: http://localhost:19090
 Grafana: http://localhost:13000
 
-These are local deployment addresses, not internet-accessible hosted URLs.
+These are verified local deployment URLs; they require the running cluster
+and port forwards and are not public internet endpoints.
 
-If GitHub integration cannot be connected, authenticate locally and run:
+The source archive can be produced from the final committed revision:
 
 ~~~powershell
-git credential-manager github login --username itsapexdanav --device
-git push -u origin ese/nirmal-singh-food-ordering
+git archive --format=zip --output=.runtime/ESE-Set-B-Nirmal-Singh-202401100400130.zip HEAD
 ~~~
 
-Then create a PR in the instructor repository with base master and head
-itsapexdanav:ese/nirmal-singh-food-ordering, using PR-BODY.md as the description.
-Verify the resulting PR exists and record its actual URL. The examiner requires
-a valid PR; the examination submission remains incomplete until this is done.
-
-Before uploading, exclude .runtime/, .env, node_modules/, .m2/, target/ and
-dist/. Never submit generated passwords, kubeconfig, registry tokens or GitHub
-credentials. All intended evidence is under evidence/.
+The archive includes committed source, configuration, documentation and evidence.
+It excludes ignored passwords, kubeconfig, build caches and runtime tools.
+Do not upload .runtime/secrets.env, .env, kubeconfig or authentication tokens.
