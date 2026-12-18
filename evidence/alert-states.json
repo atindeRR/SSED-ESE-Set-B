@@ -1,0 +1,86 @@
+{
+  "status": "success",
+  "data": {
+    "groups": [
+      {
+        "name": "Campus API",
+        "file": "Food",
+        "folderUid": "eg7muglsinfgge",
+        "rules": [
+          {
+            "state": "inactive",
+            "name": "HTTP p95 exceeds one second with active traffic",
+            "query": "(histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m]))) and (sum(rate(http_server_requests_seconds_count[5m])) >= 1)) or vector(0)",
+            "duration": 120,
+            "alerts": [
+              {
+                "labels": {
+                  "alertname": "HTTP p95 exceeds one second with active traffic",
+                  "grafana_folder": "Food"
+                },
+                "annotations": {},
+                "state": "Normal",
+                "activeAt": "2026-12-18T09:43:20Z",
+                "value": ""
+              }
+            ],
+            "totals": {
+              "normal": 1
+            },
+            "totalsFiltered": {
+              "normal": 1
+            },
+            "uid": "campus-latency",
+            "folderUid": "eg7muglsinfgge",
+            "health": "ok",
+            "type": "alerting",
+            "lastEvaluation": "2026-12-18T09:45:20Z",
+            "evaluationTime": 0.003627135
+          },
+          {
+            "state": "firing",
+            "name": "SIMULATION 1.5 seconds - HTTP p95 exceeds one second with active traffic",
+            "query": "vector(1.5)",
+            "duration": 120,
+            "activeAt": "2026-12-18T09:45:20Z",
+            "alerts": [
+              {
+                "labels": {
+                  "alertname": "SIMULATION 1.5 seconds - HTTP p95 exceeds one second with active traffic",
+                  "grafana_folder": "Food"
+                },
+                "annotations": {},
+                "state": "Alerting",
+                "activeAt": "2026-12-18T09:45:20Z",
+                "value": "1e+00"
+              }
+            ],
+            "totals": {
+              "alerting": 1
+            },
+            "totalsFiltered": {
+              "alerting": 1
+            },
+            "uid": "campus-simulation",
+            "folderUid": "eg7muglsinfgge",
+            "health": "ok",
+            "type": "alerting",
+            "lastEvaluation": "2026-12-18T09:45:20Z",
+            "evaluationTime": 5.003430414
+          }
+        ],
+        "totals": {
+          "firing": 1,
+          "inactive": 1
+        },
+        "interval": 30,
+        "lastEvaluation": "2026-12-18T09:45:20Z",
+        "evaluationTime": 5.003430414
+      }
+    ],
+    "totals": {
+      "firing": 1,
+      "inactive": 1
+    }
+  }
+}

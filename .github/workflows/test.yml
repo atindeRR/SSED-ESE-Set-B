@@ -1,0 +1,41 @@
+name: Campus integration
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: helm/kind-action@v1
+        with:
+          cluster_name: campus
+      - run: |
+          docker pull tyagi12345/food-api@sha256:2f17afebb96df91943c90bb7813fcbb5f286778d2b8810485d4e734916e49f2d
+          docker tag tyagi12345/food-api@sha256:2f17afebb96df91943c90bb7813fcbb5f286778d2b8810485d4e734916e49f2d food-api:v1
+          docker pull tyagi12345/food-ui@sha256:0a3a3910734c196017812aef5a77f6cb0aea200c9dc50656748d7759b3fd99e6
+          docker tag tyagi12345/food-ui@sha256:0a3a3910734c196017812aef5a77f6cb0aea200c9dc50656748d7759b3fd99e6 food-ui:v1
+          kind load docker-image food-ui:v1 food-api:v1 --name campus
+          python3 simulate.py
+          kubectl apply -k .
+          kubectl -n food-ordering rollout status deploy/grafana --timeout=150s
+          kubectl -n food-ordering wait --for=condition=Available deployment --all --timeout=600s
+          python3 -m pip install playwright
+          CAPTURE=1 bash verify.sh
+      - if: always()
+        run: |
+          mkdir -p evidence
+          kubectl -n food-ordering logs deployment/grafana --tail=50 | tee evidence/grafana.log || true
+          kubectl -n food-ordering logs deployment/backend --tail=15 || true
+          kubectl -n food-ordering get pods,svc,pvc -o wide | tee evidence/resources.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: campus-evidence
+          path: evidence
+
+
+
+
+
