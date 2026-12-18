@@ -24,7 +24,7 @@ jobs:
         run: |
           for app in backend frontend; do
             image="${IMAGE_PREFIX}food-$app:$TAG"
-            docker build --label org.opencontainers.image.source=https://github.com/preeti2428/SSED-ESE-Set-B -t "$image" "$app"
+            docker build --provenance=false --sbom=false --label org.opencontainers.image.source=https://github.com/preeti2428/SSED-ESE-Set-B -t "$image" "$app"
             kind load docker-image "$image" --name food-ese
           done
       - name: Publish images

@@ -26,17 +26,17 @@ The script uses your current context. It creates a random Secret once, waits for
 
 ### Registry
 
-[Frontend](https://github.com/users/preeti2428/packages/container/package/food-frontend) and [backend](https://github.com/users/preeti2428/packages/container/package/food-backend) use the v1 tag and a commit SHA tag in CI. To publish independently, authenticate with Docker to your own GHCR namespace first.
+[Frontend](https://github.com/users/preeti2428/packages/container/package/ssed-b-food-frontend) and [backend](https://github.com/users/preeti2428/packages/container/package/ssed-b-food-backend) use the v1 tag and a commit SHA tag in CI. To publish independently, authenticate with Docker to your own GHCR namespace first.
 
 ```bash
 docker login ghcr.io
 for app in backend frontend; do
-  docker tag food-$app:v1 ghcr.io/preeti2428/food-$app:v1
-  docker push ghcr.io/preeti2428/food-$app:v1
+  docker tag food-$app:v1 ghcr.io/preeti2428/ssed-b-food-$app:v1
+  docker push ghcr.io/preeti2428/ssed-b-food-$app:v1
 done
 ```
 
-For a fresh cluster with registry access, replace the local build and load loop with `IMAGE_PREFIX=ghcr.io/preeti2428/ TAG=v1 bash scripts/deploy.sh`. The CI job loads the exact built images into Kind before testing them. Its cluster is temporary.
+For a fresh cluster with registry access, replace the local build and load loop with `IMAGE_PREFIX=ghcr.io/preeti2428/ssed-b- TAG=v1 bash scripts/deploy.sh`. The CI job loads the exact built images into Kind before testing them. Its cluster is temporary.
 
 ## Access and verification
 
@@ -87,7 +87,7 @@ sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))
 
 ### Demonstrate the latency alert
 
-[Food API p95 over one second](grafana/alert.yaml) evaluates every 15 seconds. It requires p95 above 1 second for two continuous minutes and at least 0.2 requests per second over five minutes. Missing or low traffic returns zero. The controlled test enables a Spring profile with a 1.5 second delay on /test/slow, sends requests for 210 seconds and checks the Grafana firing state. The script removes the profile on exit. Allow five minutes for old requests to age out.
+[Food API p95 over one second](grafana/alert.yaml) evaluates every 30 seconds. It requires p95 above 1 second for two continuous minutes and at least 0.2 requests per second over five minutes. Missing or low traffic returns zero. The controlled test enables a Spring profile with a 1.5 second delay on /test/slow, sends requests for 210 seconds and checks the Grafana firing state. The script removes the profile on exit. Allow five minutes for old requests to age out.
 
 Use an isolated test cluster with ports 8080, 8081, 9090 and 3000 free. Stop the manual forwards first.
 
