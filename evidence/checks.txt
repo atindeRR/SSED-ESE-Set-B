@@ -1,0 +1,31 @@
+Local verification | Angular production build and Maven JDK 17 package
+Application bundle generation complete. [16.608 seconds]
+[INFO] BUILD SUCCESS
+Build artifacts were packaged using the runtime stages separately due to storage limits. Full multistage builds remain to be checked.
+MySQL 8.0.36 was imported as a single layer with a named volume.
+Docker running containers
+mysql  food-mysql:8.0.36  Up About a minute
+food-ui  localhost:5000/food-frontend:1.0  Up 3 minutes
+food-api  localhost:5000/food-backend:1.0  Up 3 minutes
+food-registry  registry:2  Up 9 minutes
+http://localhost:5000/v2/food-backend/tags/list
+{"name":"food-backend","tags":["1.0"]}
+http://localhost:5000/v2/food-frontend/tags/list
+{"name":"food-frontend","tags":["1.0"]}
+GET /health
+{"status":"ok"}
+GET /actuator/health via Nginx
+{"status":"UP","groups":["liveness","readiness"]}
+2026-12-18T08:16:00.904Z  INFO 1 --- [nio-8080-exec-3] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@14664ce3
+GET /api/menu via Nginx
+[{"id":1,"price":249,"name":"Margherita Pizza"},{"id":2,"price":129,"name":"Veg Burger"},{"id":3,"price":199,"name":"Pasta Alfredo"}]
+POST /api/orders via Nginx
+{"message":"Demo order received","items":[{"id":1,"name":"Margherita Pizza","price":249}],"orderId":"FOOD-1797581774848"}
+GET /actuator/prometheus extract
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/api/menu",le="1.0"} 164
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/api/menu",le="+Inf"} 164
+http_server_requests_seconds_count{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/api/menu"} 164
+kubectl kustomize . | kubeconform -strict -summary -kubernetes-version 1.31.4
+Summary: 17 resources found parsing stdin - Valid: 17, Invalid: 0, Errors: 0, Skipped: 0
+Kind startup
+ERROR: failed to create cluster: running kind with rootless provider requires setting systemd property "Delegate=yes", see https://kind.sigs.k8s.io/docs/user/rootless/
