@@ -1,0 +1,58 @@
+apiVersion: 1
+groups:
+  - orgId: 1
+    name: food-ordering-latency-alerts
+    folder: Food Ordering Alerts
+    interval: 1m
+    rules:
+      - uid: food-p95-latency-high
+        title: Food Ordering API P95 Latency Above 1s
+        condition: B
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 600
+              to: 0
+            datasourceUid: prometheus
+            model:
+              editorMode: code
+              instant: true
+              intervalMs: 60000
+              maxDataPoints: 43200
+              refId: A
+              expr: >-
+                (histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{job="food-ordering-spring"}[5m]))) and on() (sum(rate(http_server_requests_seconds_count{job="food-ordering-spring"}[5m])) > 0.01)) or on() vector(0)
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              conditions:
+                - evaluator:
+                    params:
+                      - 1
+                    type: gt
+                  operator: and
+                  query:
+                    params:
+                      - B
+                  reducer:
+                    type: last
+                  type: query
+              datasource:
+                type: __expr__
+                uid: __expr__
+              expression: A
+              refId: B
+              type: threshold
+        noDataState: NoData
+        execErrState: Error
+        for: 2m
+        annotations:
+          summary: >-
+            P95 HTTP response latency of the Food Ordering backend is above 1
+            second for 2 consecutive minutes.
+          description: >-
+            The expression only returns data when request traffic is above 0.01
+            requests/sec, so idle periods do not raise false alerts.
+        labels:
+          severity: warning
+          service: food-ordering-backend
