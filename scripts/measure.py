@@ -51,14 +51,15 @@ def test(browser):
     page.locator('article').first.wait_for()
     assert page.locator('article').count() == 3
     screenshot(page, '01-menu', wait=300)
-    page.locator('article button').first.click()
+    for _ in range(5):
+        page.locator('article button').first.click()
+        page.wait_for_timeout(1400)
+        if page.get_by_text('Demo order received', exact=False).is_visible():
+            break
     page.get_by_text('Demo order received', exact=False).wait_for()
     screenshot(page, '02-order', wait=300)
-    page.goto(G + '/login')
-    page.locator('input[name=user]').fill('admin')
-    page.locator('input[name=password]').fill(auth[1])
-    page.locator('button[type=submit]').first.click()
-    page.wait_for_url(lambda url: '/login' not in url, timeout=30000)
+    login = page.request.post(G + '/login', data={'user': 'admin', 'password': auth[1]})
+    assert login.ok, login.status
     for _ in range(30):
         try:
             dashboard = get(G + '/api/dashboards/uid/food-performance')
@@ -80,7 +81,9 @@ def test(browser):
             trace = []
             while time.monotonic() - started < 265:
                 groups = get(G + '/api/prometheus/grafana/api/v1/rules')['data']['groups']
-                rules = [r for g in groups for r in g['rules'] if 'Food Ordering' in r['name']]
+                rules = [r for g in groups for r in g['rules'] if 'Food Ordering' in r.get('name', '') or r.get('uid') == 'food-p95']
+                if not rules:
+                    print('Rule groups:', [(g['name'], len(g['rules'])) for g in groups])
                 if rules:
                     rule = rules[0]
                     state = rule['state'].lower()

@@ -4,6 +4,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 test "$(kubectl config current-context)" = kind-food
 mkdir -p evidence
+tail -n 2 evidence/images.txt > /tmp/food-current-images
+cp /tmp/food-current-images evidence/images.txt
 k(){ kubectl -n food-ordering "$@"; }
 python3 -m venv /tmp/food-tests
 source /tmp/food-tests/bin/activate
@@ -31,7 +33,7 @@ curl -fsS -H 'Content-Type: application/json' -d '{"items":[{"id":1}]}' http://l
 id=$(jq -er .orderId evidence/order.json)
 [[ "$id" =~ ^FOOD-[a-f0-9-]+$ ]]
 row(){
-  k exec deploy/mysql -- sh -c 'MYSQL_PWD="$MYSQL_PASSWORD" mysql -N -u "$MYSQL_USER" "$MYSQL_DATABASE" -e "SELECT id FROM demo_orders"' | grep -Fx "$id"
+  k exec deploy/mysql -- sh -c 'MYSQL_PWD="$MYSQL_PASSWORD" mysql -h 127.0.0.1 -N -u "$MYSQL_USER" "$MYSQL_DATABASE" -e "SELECT id FROM demo_orders"' | grep -Fx "$id"
 }
 {
   echo "Before replacement"
@@ -39,6 +41,7 @@ row(){
   echo "$old"
   row
   k delete pod "$old" --wait=true
+  k rollout status deployment/mysql --timeout=180s
   k wait pod -l app=mysql --for=condition=Ready --timeout=180s
   new=$(k get pod -l app=mysql -o jsonpath='{.items[0].metadata.name}')
   echo "After replacement $new"
