@@ -1,0 +1,23 @@
+# Node / Angular
+node_modules/
+frontend/dist/
+frontend/.angular/
+
+# Java / Maven
+backend/target/
+*.jar
+*.war
+
+# Environment & Secrets
+.env
+
+# IDE & OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Archives
+*.zip
+*.tar.gz
