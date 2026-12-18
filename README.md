@@ -207,4 +207,3 @@ Create one Grafana alert rule:
 | **Total** | **50** |
 
 ---
-
