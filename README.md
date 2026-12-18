@@ -217,3 +217,17 @@ Create one Grafana alert rule:
 5. HPA is not required in this Set B paper.
 6. Use the cluster's default StorageClass for PVC provisioning where available. If dynamic provisioning is unavailable, assess the PVC manifest and documented storage limitation fairly.
 7. Award marks for working, verifiable configurations rather than the mere presence of YAML files.
+
+## Q2: Monitoring, Dashboarding & Alerting
+- **Prometheus:** `http://localhost:9090/targets` (`kubectl port-forward -n food-ordering svc/prometheus 9090:9090`) — Target `backend.food-ordering.svc.cluster.local:8080/actuator/prometheus` is **UP**.
+- **Grafana:** `http://localhost:3000` (`admin` / `admin`, `kubectl port-forward -n food-ordering svc/grafana 3000:3000`)
+
+### PromQL Queries
+1. **HTTP Request Rate:** `sum(rate(http_server_requests_seconds_count[5m]))` — Measures total HTTP requests/sec over 5m.
+2. **P95 HTTP Latency:** `histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))` — Estimates 95th percentile latency in seconds using Micrometer histogram buckets.
+3. **HTTP 5xx Rate:** `sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))` — Tracks server-side 5xx error rate/sec.
+
+### Grafana Dashboard & Alert Rule
+- **Dashboard (`grafana/food-ordering-dashboard.json`):** *Food Ordering Application Performance* with 4 panels (Request Rate, P95 Latency, 5xx Rate, and Backend Availability via `up{job="food-ordering-spring"}`, documented in place of `kube-state-metrics`).
+- **Alert Rule (`grafana/alert-rule.json`):** *High P95 HTTP Response Latency (>1s for 2m)* with `20s` evaluation interval and minimum-traffic guard `and (sum(rate(http_server_requests_seconds_count[5m])) > 0.01)` + `noDataState: OK` to prevent false alerts at zero traffic.
+- **Demo:** Verified transition `inactive -> pending -> firing` using `/api/slow?delayMs=1500`.
