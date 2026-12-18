@@ -1,0 +1,4 @@
+pseud039/food-backend:1.0.0  319MB
+pseud039/food-backend:latest  319MB
+pseud039/food-frontend:1.0.0  73.9MB
+pseud039/food-frontend:latest  73.9MB

@@ -1,0 +1,11 @@
+$ curl -s http://localhost:30080/api/menu
+[{"id":1,"price":249,"name":"Margherita Pizza"},{"id":2,"price":129,"name":"Veg Burger"},{"id":3,"price":199,"name":"Pasta Alfredo"}]
+
+$ curl -s -X POST http://localhost:30080/api/orders -H 'content-type: application/json' -d '{"items":[{"id":1}]}'
+{"message":"Demo order received","items":[{"id":1}],"orderId":"FOOD-1797585042281"}
+
+$ curl -s http://localhost:30080/api/db-check   # backend -> MySQL via Service DNS
+{"database":"UP","select1":1,"schema":"food"}
+
+$ curl -s -o /dev/null -w '%{http_code}' http://localhost:30080/
+200

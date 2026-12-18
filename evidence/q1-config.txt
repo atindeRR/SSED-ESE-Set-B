@@ -1,0 +1,51 @@
+$ kubectl describe configmap food-config -n food-ordering
+Name:         food-config
+Namespace:    food-ordering
+Labels:       <none>
+Annotations:  <none>
+
+Data
+====
+DB_HOST:
+----
+mysql.food-ordering.svc.cluster.local
+
+DB_NAME:
+----
+food
+
+DB_PORT:
+----
+3306
+
+SERVER_PORT:
+----
+8080
+
+SPRING_DATASOURCE_URL:
+----
+jdbc:mysql://mysql.food-ordering.svc.cluster.local:3306/food?allowPublicKeyRetrieval=true&useSSL=false
+
+
+BinaryData
+====
+
+Events:  <none>
+$ kubectl describe secret mysql-secret -n food-ordering   # values not shown
+Name:         mysql-secret
+Namespace:    food-ordering
+Labels:       <none>
+Annotations:  <none>
+
+Type:  Opaque
+
+Data
+====
+MYSQL_PASSWORD:       9 bytes
+MYSQL_ROOT_PASSWORD:  14 bytes
+MYSQL_USER:           4 bytes
+$ kubectl get deploy backend -n food-ordering -o jsonpath env
+SERVER_PORT <- {"configMapKeyRef":{"key":"SERVER_PORT","name":"food-config"}}
+SPRING_DATASOURCE_URL <- {"configMapKeyRef":{"key":"SPRING_DATASOURCE_URL","name":"food-config"}}
+SPRING_DATASOURCE_USERNAME <- {"secretKeyRef":{"key":"MYSQL_USER","name":"mysql-secret"}}
+SPRING_DATASOURCE_PASSWORD <- {"secretKeyRef":{"key":"MYSQL_PASSWORD","name":"mysql-secret"}}

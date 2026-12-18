@@ -1,0 +1,4 @@
+1.0.0: digest: sha256:5ab6dd66bb6cac762ecee1e6dd8be6472f5aef2b15a076f611f36bc0b65c044e size: 856
+latest: digest: sha256:5ab6dd66bb6cac762ecee1e6dd8be6472f5aef2b15a076f611f36bc0b65c044e size: 856
+1.0.0: digest: sha256:b7fcb2510f396ba66481f66d4baa4af568b02806a214b08a5d0dbadc3e9c86f9 size: 856
+latest: digest: sha256:b7fcb2510f396ba66481f66d4baa4af568b02806a214b08a5d0dbadc3e9c86f9 size: 856

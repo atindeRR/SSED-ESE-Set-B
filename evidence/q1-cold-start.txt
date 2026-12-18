@@ -1,0 +1,25 @@
+$ kubectl delete ns food-ordering
+namespace "food-ordering" deleted
+$ kubectl apply -f k8s/
+namespace/food-ordering created
+configmap/food-config created
+secret/mysql-secret created
+persistentvolumeclaim/mysql-data created
+deployment.apps/mysql created
+service/mysql created
+deployment.apps/backend created
+service/backend created
+deployment.apps/frontend created
+service/frontend created
+ingress.networking.k8s.io/frontend created
+Waiting for deployment "mysql" rollout to finish: 0 of 1 updated replicas are available...
+deployment "mysql" successfully rolled out
+deployment "backend" successfully rolled out
+deployment "frontend" successfully rolled out
+all Ready 25s after apply, no manual step
+NAME                       READY   STATUS    RESTARTS   AGE
+backend-76d744ff85-hf8jv   1/1     Running   0          25s
+frontend-5fff7b48b-kwshk   1/1     Running   0          25s
+mysql-98cb574d-szjxp       1/1     Running   0          25s
+restarts: backend-76d744ff85-hf8jv=0 frontend-5fff7b48b-kwshk=0 mysql-98cb574d-szjxp=0 
+{"database":"UP","schema":"food","select1":1}

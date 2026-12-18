@@ -1,0 +1,13 @@
+# 1. write a marker row
+$ mysql: CREATE TABLE persistence_check ...; INSERT ...
+1	written before pod delete	2026-12-18 09:10:43
+
+# 2. delete the MySQL pod (pod/mysql-98cb574d-rxs5b)
+$ kubectl delete pod -l app=mysql -n food-ordering
+pod "mysql-98cb574d-rxs5b" deleted from food-ordering namespace
+
+# 3. new pod: pod/mysql-98cb574d-9l6hw — read the marker back
+1	written before pod delete	2026-12-18 09:10:43
+
+# 4. backend reconnects
+{"database":"UP","select1":1,"schema":"food"}

@@ -1,0 +1,60 @@
+$ kubectl describe deploy backend -n food-ordering
+Name:                   backend
+Namespace:              food-ordering
+CreationTimestamp:      Fri, 18 Dec 2026 14:30:35 +0530
+Labels:                 app=backend
+Annotations:            deployment.kubernetes.io/revision: 3
+Selector:               app=backend
+Replicas:               1 desired | 1 updated | 1 total | 1 available | 0 unavailable
+StrategyType:           RollingUpdate
+MinReadySeconds:        0
+RollingUpdateStrategy:  25% max unavailable, 25% max surge
+Pod Template:
+  Labels:  app=backend
+  Containers:
+   backend:
+    Image:      pseud039/food-backend:1.0.0
+    Port:       8080/TCP (http)
+    Host Port:  0/TCP (http)
+    Limits:
+      cpu:     1
+      memory:  512Mi
+    Requests:
+      cpu:      100m
+      memory:   256Mi
+    Liveness:   http-get http://:http/health delay=0s timeout=2s period=15s successThreshold=1 failureThreshold=3
+    Readiness:  http-get http://:http/health delay=0s timeout=2s period=10s successThreshold=1 failureThreshold=3
+    Startup:    http-get http://:http/health delay=0s timeout=1s period=5s successThreshold=1 failureThreshold=36
+    Environment:
+      SERVER_PORT:                 <set to the key 'SERVER_PORT' of config map 'food-config'>            Optional: false
+      SPRING_DATASOURCE_URL:       <set to the key 'SPRING_DATASOURCE_URL' of config map 'food-config'>  Optional: false
+      SPRING_DATASOURCE_USERNAME:  <set to the key 'MYSQL_USER' in secret 'mysql-secret'>                Optional: false
+      SPRING_DATASOURCE_PASSWORD:  <set to the key 'MYSQL_PASSWORD' in secret 'mysql-secret'>            Optional: false
+    Mounts:                        <none>
+  Volumes:                         <none>
+  Node-Selectors:                  <none>
+  Tolerations:                     <none>
+Conditions:
+  Type           Status  Reason
+  ----           ------  ------
+  Available      True    MinimumReplicasAvailable
+  Progressing    True    NewReplicaSetAvailable
+OldReplicaSets:  backend-5f5ff48fd9 (0/0 replicas created), backend-576f5f4445 (0/0 replicas created)
+NewReplicaSet:   backend-76d744ff85 (1/1 replicas created)
+Events:
+  Type    Reason             Age   From                   Message
+  ----    ------             ----  ----                   -------
+  Normal  ScalingReplicaSet  10m   deployment-controller  Scaled up replica set backend-5f5ff48fd9 from 0 to 1
+  Normal  ScalingReplicaSet  58s   deployment-controller  Scaled up replica set backend-576f5f4445 from 0 to 1
+  Normal  ScalingReplicaSet  47s   deployment-controller  Scaled down replica set backend-5f5ff48fd9 from 1 to 0
+  Normal  ScalingReplicaSet  28s   deployment-controller  Scaled up replica set backend-76d744ff85 from 0 to 1
+  Normal  ScalingReplicaSet  16s   deployment-controller  Scaled down replica set backend-576f5f4445 from 1 to 0
+
+$ kubectl describe deploy frontend -n food-ordering | grep -A3 -E 'Limits|Requests'
+    Limits:
+      cpu:     250m
+      memory:  128Mi
+    Requests:
+      cpu:         50m
+      memory:      32Mi
+    Liveness:      http-get http://:http/ delay=0s timeout=1s period=20s successThreshold=1 failureThreshold=3

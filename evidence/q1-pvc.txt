@@ -1,0 +1,14 @@
+$ kubectl get pvc -n food-ordering
+NAME         STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+mysql-data   Bound    pvc-1793cd83-485f-44e6-b12a-e3774f3d75d9   1Gi        RWO            standard       <unset>                 10m
+
+$ kubectl get pv
+NAME                                       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM                      STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+pvc-1793cd83-485f-44e6-b12a-e3774f3d75d9   1Gi        RWO            Delete           Bound    food-ordering/mysql-data   standard       <unset>                          10m
+
+    Mounts:
+      /var/lib/mysql from data (rw)
+  Volumes:
+   data:
+    Type:          PersistentVolumeClaim (a reference to a PersistentVolumeClaim in the same namespace)
+    ClaimName:     mysql-data

@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: food-backend:1.0.0
+          image: pseud039/food-backend:1.0.0
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
@@ -31,6 +31,9 @@ spec:
           resources:
             requests: {cpu: 100m, memory: 256Mi}
             limits: {cpu: "1", memory: 512Mi}
+          lifecycle:
+            preStop:              # let the Service drop this endpoint before shutdown (no 502s on rollout)
+              exec: {command: ["sleep", "5"]}
           startupProbe:
             httpGet: {path: /health, port: http}
             periodSeconds: 5

@@ -1,0 +1,29 @@
+$ kubectl get pods,svc,pvc,ingress,configmap,secret -n food-ordering -o wide
+NAME                           READY   STATUS    RESTARTS   AGE   IP            NODE                 NOMINATED NODE   READINESS GATES
+pod/backend-76d744ff85-kzjk9   1/1     Running   0          27s   10.244.0.12   food-control-plane   <none>           <none>
+pod/frontend-5fff7b48b-qwz6b   1/1     Running   0          57s   10.244.0.11   food-control-plane   <none>           <none>
+pod/mysql-98cb574d-rxs5b       1/1     Running   0          10m   10.244.0.8    food-control-plane   <none>           <none>
+
+NAME               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE   SELECTOR
+service/backend    ClusterIP   10.96.76.88     <none>        8080/TCP       10m   app=backend
+service/frontend   NodePort    10.96.198.43    <none>        80:30080/TCP   10m   app=frontend
+service/mysql      ClusterIP   10.96.140.114   <none>        3306/TCP       10m   app=mysql
+
+NAME                               STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+persistentvolumeclaim/mysql-data   Bound    pvc-1793cd83-485f-44e6-b12a-e3774f3d75d9   1Gi        RWO            standard       <unset>                 10m   Filesystem
+
+NAME                                 CLASS   HOSTS               ADDRESS   PORTS   AGE
+ingress.networking.k8s.io/frontend   nginx   food.localtest.me             80      10m
+
+NAME                         DATA   AGE
+configmap/food-config        5      10m
+configmap/kube-root-ca.crt   1      10m
+
+NAME                  TYPE     DATA   AGE
+secret/mysql-secret   Opaque   3      10m
+
+$ kubectl get deploy -n food-ordering
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+backend    1/1     1            1           10m
+frontend   1/1     1            1           10m
+mysql      1/1     1            1           10m
