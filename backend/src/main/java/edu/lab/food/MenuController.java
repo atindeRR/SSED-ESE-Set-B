@@ -10,7 +10,10 @@ public class MenuController {
     Map.of("id",1,"name","Margherita Pizza","price",249),
     Map.of("id",2,"name","Veg Burger","price",129),
     Map.of("id",3,"name","Pasta Alfredo","price",199)));
-  @GetMapping("/menu") public List<Map<String,Object>> menu() { return menu; }
+  @GetMapping("/menu") public List<Map<String,Object>> menu(@RequestParam(defaultValue = "0") long delay) throws InterruptedException {
+    if (delay > 0) { Thread.sleep(Math.min(delay, 10000)); }
+    return menu;
+  }
   @PostMapping("/orders") public Map<String,Object> order(@RequestBody Map<String,Object> body) {
     return Map.of("message","Demo order received","orderId","FOOD-"+System.currentTimeMillis(),"items",body.getOrDefault("items",List.of()));
   }
