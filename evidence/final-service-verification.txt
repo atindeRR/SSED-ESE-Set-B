@@ -1,0 +1,6 @@
+Final service verification UTC: 2026-12-18 09:47:13
+Spring Boot /actuator/health: 200 UP
+Frontend /api/menu: 200 items 3
+Prometheus target: [('food-ordering-spring', 'up')]
+Grafana dashboard: 200 Food Ordering Application Performance panels 4
+Grafana alert: [('Food Ordering p95 latency over 1 second', 'inactive', 'ok')]

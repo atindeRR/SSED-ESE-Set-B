@@ -1,0 +1,4 @@
+GET /api/menu
+[{"id":1,"name":"Margherita Pizza","price":249},{"id":2,"name":"Veg Burger","price":129},{"id":3,"name":"Pasta Alfredo","price":199}]
+POST /api/orders
+{"items":[{"id":1,"name":"Margherita Pizza","price":249}],"message":"Demo order received","orderId":"FOOD-1797584273569"}

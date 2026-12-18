@@ -1,0 +1,14 @@
+Spring Boot to MySQL connection verification
+Captured UTC: 2026-12-18 09:17:40
+Backend image: arnavgupta303/food-ordering-backend:1.0.0
+Configured JDBC Service DNS URL: jdbc:mysql://mysql:3306/food
+MySQL Service: mysql port 3306
+Environment sources (values omitted):
+  SPRING_DATASOURCE_URL <- ConfigMap food-config SPRING_DATASOURCE_URL
+  SPRING_DATASOURCE_USERNAME <- Secret mysql-credentials MYSQL_USER
+  SPRING_DATASOURCE_PASSWORD <- Secret mysql-credentials MYSQL_PASSWORD
+Spring Boot Hikari log lines:
+  2026-12-18T09:11:44.600Z  INFO 1 --- [nio-8080-exec-3] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+  2026-12-18T09:11:49.997Z  INFO 1 --- [nio-8080-exec-3] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3b019cb2
+  2026-12-18T09:11:50.008Z  INFO 1 --- [nio-8080-exec-3] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+Conclusion: Hikari added a com.mysql.cj.jdbc.ConnectionImpl and completed pool startup.

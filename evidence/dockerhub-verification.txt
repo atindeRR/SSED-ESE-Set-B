@@ -1,0 +1,15 @@
+Docker Hub verification UTC: 2026-12-18 09:48:02
+
+Image: arnavgupta303/food-ordering-backend:1.0.0
+Name:      docker.io/arnavgupta303/food-ordering-backend:1.0.0
+MediaType: application/vnd.oci.image.index.v1+json
+Digest:    sha256:e567b0e1cd98b3637dbffbcf6b2761a984a265b76a29359d2e583d9a5a4758c0
+
+Unauthenticated Docker Hub tag HTTP: 200
+
+Image: arnavgupta303/food-ordering-frontend:1.0.0
+Name:      docker.io/arnavgupta303/food-ordering-frontend:1.0.0
+MediaType: application/vnd.oci.image.index.v1+json
+Digest:    sha256:e085891f4e09ea20bf8c9ecdfb22b34d587c0e9383a7368f8f42aff4f5fa3865
+
+Unauthenticated Docker Hub tag HTTP: 200

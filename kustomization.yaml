@@ -1,0 +1,35 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - k8s/00-namespace.yaml
+  - k8s/01-configmap.yaml
+  - k8s/02-secret.yaml
+  - k8s/03-database-pvc.yaml
+  - k8s/04-database.yaml
+  - k8s/05-backend.yaml
+  - k8s/06-frontend.yaml
+  - k8s/07-ingress.yaml
+  - k8s/08-monitoring.yaml
+generatorOptions:
+  disableNameSuffixHash: true
+configMapGenerator:
+  - name: prometheus-config
+    namespace: food-ordering
+    files:
+      - prometheus/prometheus.yml
+  - name: grafana-datasource
+    namespace: food-ordering
+    files:
+      - grafana/datasource.yaml
+  - name: grafana-dashboard-provider
+    namespace: food-ordering
+    files:
+      - grafana/dashboard-provider.yaml
+  - name: grafana-dashboard
+    namespace: food-ordering
+    files:
+      - grafana/food-ordering-dashboard.json
+  - name: grafana-alert
+    namespace: food-ordering
+    files:
+      - grafana/latency-alert.yaml

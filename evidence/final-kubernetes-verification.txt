@@ -1,0 +1,30 @@
+Final verification UTC: 2026-12-18 09:46:50
+
+$ kubectl get nodes
+NAME       STATUS   ROLES           AGE   VERSION
+minikube   Ready    control-plane   12h   v1.37.0
+
+$ kubectl get deployments,pods,services,pvc -n food-ordering
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/backend      1/1     1            1           61m
+deployment.apps/frontend     1/1     1            1           61m
+deployment.apps/grafana      1/1     1            1           61m
+deployment.apps/mysql        1/1     1            1           61m
+deployment.apps/prometheus   1/1     1            1           61m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/backend-796c84786b-p8gq6      1/1     Running   0          61m
+pod/frontend-f94bc7968-dwlcs      1/1     Running   0          61m
+pod/grafana-65549589bf-tjnvd      1/1     Running   0          48m
+pod/mysql-7749d9d579-gkmcz        1/1     Running   0          61m
+pod/prometheus-85cf977fd7-m7t9w   1/1     Running   0          61m
+
+NAME                 TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE
+service/backend      ClusterIP   10.111.215.159   <none>        8080/TCP         61m
+service/frontend     NodePort    10.105.15.103    <none>        80:30080/TCP     61m
+service/grafana      NodePort    10.110.67.125    <none>        3000:30030/TCP   61m
+service/mysql        ClusterIP   10.96.51.17      <none>        3306/TCP         61m
+service/prometheus   ClusterIP   10.104.70.231    <none>        9090/TCP         61m
+
+NAME                               STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/mysql-data   Bound    pvc-53b11c44-849b-4f1f-b569-b4367104d236   2Gi        RWO            standard       <unset>                 61m

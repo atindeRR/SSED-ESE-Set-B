@@ -1,0 +1,19 @@
+Verified 2026-12-18 08:55 UTC
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/backend-796c84786b-p8gq6      1/1     Running   0          10m
+pod/frontend-f94bc7968-dwlcs      1/1     Running   0          10m
+pod/grafana-748d59845c-vnmrq      1/1     Running   0          48s
+pod/mysql-7749d9d579-gkmcz        1/1     Running   0          10m
+pod/prometheus-85cf977fd7-m7t9w   1/1     Running   0          10m
+
+NAME                 TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE
+service/backend      ClusterIP   10.111.215.159   <none>        8080/TCP         10m
+service/frontend     NodePort    10.105.15.103    <none>        80:30080/TCP     10m
+service/grafana      NodePort    10.110.67.125    <none>        3000:30030/TCP   10m
+service/mysql        ClusterIP   10.96.51.17      <none>        3306/TCP         10m
+service/prometheus   ClusterIP   10.104.70.231    <none>        9090/TCP         10m
+
+NAME                               STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/mysql-data   Bound    pvc-53b11c44-849b-4f1f-b569-b4367104d236   2Gi        RWO            standard       <unset>                 10m
+NAME       STATUS   ROLES           AGE   VERSION
+minikube   Ready    control-plane   12h   v1.37.0
