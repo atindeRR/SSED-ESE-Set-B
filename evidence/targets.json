@@ -1,0 +1,48 @@
+[
+  {
+    "discoveredLabels": {
+      "__address__": "backend.food-ordering.svc.cluster.local:8080",
+      "__metrics_path__": "/actuator/prometheus",
+      "__scheme__": "http",
+      "__scrape_interval__": "5s",
+      "__scrape_timeout__": "4s",
+      "job": "food-ordering-spring"
+    },
+    "labels": {
+      "instance": "backend.food-ordering.svc.cluster.local:8080",
+      "job": "food-ordering-spring"
+    },
+    "scrapePool": "food-ordering-spring",
+    "scrapeUrl": "http://backend.food-ordering.svc.cluster.local:8080/actuator/prometheus",
+    "globalUrl": "http://backend.food-ordering.svc.cluster.local:8080/actuator/prometheus",
+    "lastError": "",
+    "lastScrape": "2026-12-18T08:29:22.216163479Z",
+    "lastScrapeDuration": 0.007018072,
+    "health": "up",
+    "scrapeInterval": "5s",
+    "scrapeTimeout": "4s"
+  },
+  {
+    "discoveredLabels": {
+      "__address__": "kube-state-metrics.food-ordering.svc.cluster.local:8080",
+      "__metrics_path__": "/metrics",
+      "__scheme__": "http",
+      "__scrape_interval__": "5s",
+      "__scrape_timeout__": "4s",
+      "job": "kube-state-metrics"
+    },
+    "labels": {
+      "instance": "kube-state-metrics.food-ordering.svc.cluster.local:8080",
+      "job": "kube-state-metrics"
+    },
+    "scrapePool": "kube-state-metrics",
+    "scrapeUrl": "http://kube-state-metrics.food-ordering.svc.cluster.local:8080/metrics",
+    "globalUrl": "http://kube-state-metrics.food-ordering.svc.cluster.local:8080/metrics",
+    "lastError": "",
+    "lastScrape": "2026-12-18T08:29:18.461708363Z",
+    "lastScrapeDuration": 0.001099217,
+    "health": "up",
+    "scrapeInterval": "5s",
+    "scrapeTimeout": "4s"
+  }
+]

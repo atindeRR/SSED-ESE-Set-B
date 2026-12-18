@@ -1,20 +1,19 @@
 Before replacement
-mysql-6bc89bc95c-wb9dc
-FOOD-7b5b6d62-498b-45a0-954c-25a81578a65f
-pod "mysql-6bc89bc95c-wb9dc" deleted from food-ordering namespace
-Waiting for deployment "mysql" rollout to finish: 0 of 1 updated replicas are available...
+mysql-6bc89bc95c-j8qp7
+FOOD-4d3729ed-5d80-4c1a-a06d-09c2e2ee0578
+pod "mysql-6bc89bc95c-j8qp7" deleted from food-ordering namespace
 deployment "mysql" successfully rolled out
-pod/mysql-6bc89bc95c-g5mm5 condition met
-After replacement mysql-6bc89bc95c-g5mm5
-FOOD-7b5b6d62-498b-45a0-954c-25a81578a65f
+pod/mysql-6bc89bc95c-lqfbg condition met
+After replacement mysql-6bc89bc95c-lqfbg
+FOOD-4d3729ed-5d80-4c1a-a06d-09c2e2ee0578
 NAME                               STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
-persistentvolumeclaim/mysql-data   Bound    pvc-1e7455f6-3209-4066-a06c-95881f7abec7   1Gi        RWO            standard       <unset>                 55s
+persistentvolumeclaim/mysql-data   Bound    pvc-54962168-d996-4ff0-b583-7c34c28313ab   1Gi        RWO            standard       <unset>                 48s
 
 NAME                                      READY   STATUS    RESTARTS   AGE
-pod/backend-844bd94755-v85w7              1/1     Running   0          23s
-pod/frontend-57d65b4c89-bfn2c             1/1     Running   0          23s
-pod/frontend-57d65b4c89-gxrmq             1/1     Running   0          23s
-pod/grafana-66d8fb79c9-hpxks              1/1     Running   0          53s
-pod/kube-state-metrics-7d6488c88d-84zn5   1/1     Running   0          54s
-pod/mysql-6bc89bc95c-g5mm5                1/1     Running   0          13s
-pod/prometheus-5894dd8c58-kk6wr           1/1     Running   0          53s
+pod/backend-844bd94755-j2zlh              1/1     Running   0          22s
+pod/frontend-57d65b4c89-gz2kh             1/1     Running   0          22s
+pod/frontend-57d65b4c89-th47s             1/1     Running   0          22s
+pod/grafana-66d8fb79c9-dvtt7              1/1     Running   0          46s
+pod/kube-state-metrics-7d6488c88d-skfrj   1/1     Running   0          47s
+pod/mysql-6bc89bc95c-lqfbg                1/1     Running   0          9s
+pod/prometheus-5894dd8c58-9786z           1/1     Running   0          46s

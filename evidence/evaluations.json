@@ -1,0 +1,98 @@
+[
+  {
+    "seconds": 0,
+    "state": "inactive",
+    "health": "ok",
+    "evaluation": "2026-12-18T08:26:50Z"
+  },
+  {
+    "seconds": 10,
+    "state": "inactive",
+    "health": "ok",
+    "evaluation": "2026-12-18T08:27:00Z"
+  },
+  {
+    "seconds": 20,
+    "state": "inactive",
+    "health": "ok",
+    "evaluation": "2026-12-18T08:27:10Z"
+  },
+  {
+    "seconds": 30,
+    "state": "pending",
+    "health": "ok",
+    "evaluation": "2026-12-18T08:27:20Z"
+  },
+  {
+    "seconds": 40,
+    "state": "pending",
+    "health": "ok",
+    "evaluation": "2026-12-18T08:27:30Z"
+  },
+  {
+    "seconds": 50,
+    "state": "pending",
+    "health": "ok",
+    "evaluation": "2026-12-18T08:27:40Z"
+  },
+  {
+    "seconds": 60,
+    "state": "pending",
+    "health": "ok",
+    "evaluation": "2026-12-18T08:27:50Z"
+  },
+  {
+    "seconds": 70,
+    "state": "pending",
+    "health": "ok",
+    "evaluation": "2026-12-18T08:28:00Z"
+  },
+  {
+    "seconds": 80,
+    "state": "pending",
+    "health": "ok",
+    "evaluation": "2026-12-18T08:28:10Z"
+  },
+  {
+    "seconds": 90,
+    "state": "pending",
+    "health": "ok",
+    "evaluation": "2026-12-18T08:28:20Z"
+  },
+  {
+    "seconds": 100,
+    "state": "pending",
+    "health": "ok",
+    "evaluation": "2026-12-18T08:28:30Z"
+  },
+  {
+    "seconds": 110,
+    "state": "pending",
+    "health": "ok",
+    "evaluation": "2026-12-18T08:28:40Z"
+  },
+  {
+    "seconds": 120,
+    "state": "pending",
+    "health": "ok",
+    "evaluation": "2026-12-18T08:28:50Z"
+  },
+  {
+    "seconds": 130,
+    "state": "pending",
+    "health": "ok",
+    "evaluation": "2026-12-18T08:29:00Z"
+  },
+  {
+    "seconds": 140,
+    "state": "pending",
+    "health": "ok",
+    "evaluation": "2026-12-18T08:29:10Z"
+  },
+  {
+    "seconds": 150,
+    "state": "firing",
+    "health": "ok",
+    "evaluation": "2026-12-18T08:29:20Z"
+  }
+]

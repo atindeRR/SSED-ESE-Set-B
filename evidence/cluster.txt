@@ -28,24 +28,25 @@ Waiting for deployment "backend" rollout to finish: 0 of 1 updated replicas are 
 deployment "backend" successfully rolled out
 deployment "frontend" successfully rolled out
 deployment "prometheus" successfully rolled out
+Waiting for deployment "grafana" rollout to finish: 0 of 1 updated replicas are available...
 deployment "grafana" successfully rolled out
 deployment "kube-state-metrics" successfully rolled out
 NAME                                      READY   STATUS    RESTARTS   AGE
-pod/backend-844bd94755-v85w7              1/1     Running   0          7s
-pod/frontend-57d65b4c89-bfn2c             1/1     Running   0          7s
-pod/frontend-57d65b4c89-gxrmq             1/1     Running   0          7s
-pod/grafana-66d8fb79c9-hpxks              1/1     Running   0          37s
-pod/kube-state-metrics-7d6488c88d-84zn5   1/1     Running   0          38s
-pod/mysql-6bc89bc95c-wb9dc                1/1     Running   0          39s
-pod/prometheus-5894dd8c58-kk6wr           1/1     Running   0          37s
+pod/backend-844bd94755-j2zlh              1/1     Running   0          11s
+pod/frontend-57d65b4c89-gz2kh             1/1     Running   0          11s
+pod/frontend-57d65b4c89-th47s             1/1     Running   0          11s
+pod/grafana-66d8fb79c9-dvtt7              1/1     Running   0          35s
+pod/kube-state-metrics-7d6488c88d-skfrj   1/1     Running   0          36s
+pod/mysql-6bc89bc95c-j8qp7                1/1     Running   0          37s
+pod/prometheus-5894dd8c58-9786z           1/1     Running   0          35s
 
 NAME                         TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
-service/backend              ClusterIP   10.96.195.3     <none>        8080/TCP       7s
-service/frontend             NodePort    10.96.116.103   <none>        80:30080/TCP   7s
-service/grafana              ClusterIP   10.96.123.43    <none>        3000/TCP       37s
-service/kube-state-metrics   ClusterIP   10.96.88.240    <none>        8080/TCP       38s
-service/mysql                ClusterIP   10.96.59.158    <none>        3306/TCP       39s
-service/prometheus           ClusterIP   10.96.234.96    <none>        9090/TCP       37s
+service/backend              ClusterIP   10.96.215.7     <none>        8080/TCP       11s
+service/frontend             NodePort    10.96.190.96    <none>        80:30080/TCP   11s
+service/grafana              ClusterIP   10.96.213.211   <none>        3000/TCP       35s
+service/kube-state-metrics   ClusterIP   10.96.109.84    <none>        8080/TCP       36s
+service/mysql                ClusterIP   10.96.4.249     <none>        3306/TCP       37s
+service/prometheus           ClusterIP   10.96.170.71    <none>        9090/TCP       35s
 
 NAME                               STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
-persistentvolumeclaim/mysql-data   Bound    pvc-1e7455f6-3209-4066-a06c-95881f7abec7   1Gi        RWO            standard       <unset>                 39s
+persistentvolumeclaim/mysql-data   Bound    pvc-54962168-d996-4ff0-b583-7c34c28313ab   1Gi        RWO            standard       <unset>                 37s
