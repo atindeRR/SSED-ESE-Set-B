@@ -14,8 +14,16 @@ jobs:
       - run: |
           docker build -t food-ui:v1 frontend
           docker build -t food-api:v1 backend
+          mkdir -p evidence
+          docker cp "$(docker create food-api:v1):/app/app.jar" /tmp/app.jar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: backend-jar
+          path: /tmp/app.jar
+      - run: |
           kind load docker-image food-ui:v1 food-api:v1 --name campus
           kubectl apply -k .
+          kubectl -n food-ordering rollout status deploy/grafana --timeout=150s
           kubectl -n food-ordering wait --for=condition=Available deployment --all --timeout=600s
           python3 -m pip install playwright
           CAPTURE=1 bash verify.sh
@@ -30,5 +38,6 @@ jobs:
         with:
           name: campus-evidence
           path: evidence
+
 
 
