@@ -3,7 +3,7 @@ groups:
   - orgId: 1
     name: Campus Eats API
     folder: Campus Eats
-    interval: 15s
+    interval: 30s
     rules:
       - uid: campus-api-latency
         title: Campus Eats API p95 above one second

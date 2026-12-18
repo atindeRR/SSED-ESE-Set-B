@@ -27,7 +27,20 @@
       "fieldConfig": {
         "defaults": {
           "unit": "reqps",
-          "min": 0
+          "min": 0,
+          "custom": {
+            "lineInterpolation": "linear",
+            "showPoints": "auto",
+            "fillOpacity": 10,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "spanNulls": false,
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "axisPlacement": "auto"
+          }
         },
         "overrides": []
       },
@@ -45,10 +58,16 @@
       ],
       "options": {
         "legend": {
-          "displayMode": "hidden"
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": [
+            "lastNotNull"
+          ],
+          "showLegend": true
         },
         "tooltip": {
-          "mode": "single"
+          "mode": "single",
+          "sort": "none"
         }
       }
     },
@@ -69,7 +88,20 @@
       "fieldConfig": {
         "defaults": {
           "unit": "s",
-          "min": 0
+          "min": 0,
+          "custom": {
+            "lineInterpolation": "linear",
+            "showPoints": "auto",
+            "fillOpacity": 10,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "spanNulls": false,
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "axisPlacement": "auto"
+          }
         },
         "overrides": []
       },
@@ -87,10 +119,16 @@
       ],
       "options": {
         "legend": {
-          "displayMode": "hidden"
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": [
+            "lastNotNull"
+          ],
+          "showLegend": true
         },
         "tooltip": {
-          "mode": "single"
+          "mode": "single",
+          "sort": "none"
         }
       }
     },
@@ -111,7 +149,20 @@
       "fieldConfig": {
         "defaults": {
           "unit": "reqps",
-          "min": 0
+          "min": 0,
+          "custom": {
+            "lineInterpolation": "linear",
+            "showPoints": "auto",
+            "fillOpacity": 10,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "spanNulls": false,
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "axisPlacement": "auto"
+          }
         },
         "overrides": []
       },
@@ -129,10 +180,16 @@
       ],
       "options": {
         "legend": {
-          "displayMode": "hidden"
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": [
+            "lastNotNull"
+          ],
+          "showLegend": true
         },
         "tooltip": {
-          "mode": "single"
+          "mode": "single",
+          "sort": "none"
         }
       }
     },
@@ -153,7 +210,20 @@
       "fieldConfig": {
         "defaults": {
           "unit": "short",
-          "min": 0
+          "min": 0,
+          "custom": {
+            "lineInterpolation": "linear",
+            "showPoints": "auto",
+            "fillOpacity": 10,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "spanNulls": false,
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "axisPlacement": "auto"
+          }
         },
         "overrides": []
       },
@@ -171,10 +241,16 @@
       ],
       "options": {
         "legend": {
-          "displayMode": "hidden"
+          "placement": "bottom",
+          "displayMode": "list",
+          "calcs": [
+            "lastNotNull"
+          ],
+          "showLegend": true
         },
         "tooltip": {
-          "mode": "single"
+          "mode": "single",
+          "sort": "none"
         }
       }
     }
