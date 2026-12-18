@@ -60,6 +60,9 @@ spec:
           image: grafana/grafana:11.6.5
           imagePullPolicy: IfNotPresent
           ports: [{containerPort: 3000}]
+          readinessProbe:
+            httpGet: {path: /api/health, port: 3000}
+            periodSeconds: 3
           env:
             - name: GF_SECURITY_ADMIN_PASSWORD
               valueFrom:

@@ -3,7 +3,7 @@ groups:
   - orgId: 1
     name: Food service
     folder: Campus Eats
-    interval: 15s
+    interval: 30s
     rules:
       - uid: food-slow
         title: Food API p95 over one second
@@ -31,6 +31,12 @@ groups:
             datasourceUid: __expr__
             model:
               datasource: {type: __expr__, uid: __expr__}
-              type: math
-              expression: "$A > 1"
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator: {type: gt, params: [1]}
+                  operator: {type: and}
+                  query: {params: [B]}
+                  reducer: {type: last, params: []}
+                  type: query
               refId: B

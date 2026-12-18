@@ -10,7 +10,7 @@ if ! k get secret food-secret >/dev/null 2>&1; then
       -e "s/\${GRAFANA_PASSWORD}/$(openssl rand -hex 18)/" k8s/02-secret.yaml | k create -f -
 fi
 k apply -f k8s/03-database-pvc.yaml -f k8s/04-database.yaml
-ready() { k rollout status deployment/"$1" --timeout=300s; }
+ready() { k rollout status deployment/"$1" --timeout=150s; }
 ready mysql
 for app in backend frontend; do
   sed "s|food-$app:v1|${IMAGE_PREFIX:-}food-$app:${TAG:-v1}|" k8s/0*-"$app".yaml | k apply -f -
