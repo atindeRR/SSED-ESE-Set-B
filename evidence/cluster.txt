@@ -1,0 +1,20 @@
+kubectl -n food-ordering get pods,svc,pvc
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/backend-697758b6d9-6vvq7      1/1     Running   0          17s
+pod/frontend-7dd7f659b4-jz8kz     1/1     Running   0          6m39s
+pod/grafana-b57c7f76-n7gk5        1/1     Running   0          7m21s
+pod/mysql-87cd7bb-gvgmf           1/1     Running   0          4m34s
+pod/prometheus-6f674c84ff-75xxk   1/1     Running   0          5m29s
+
+NAME                 TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)          AGE
+service/backend      ClusterIP   10.43.84.201   <none>        8080/TCP         7m21s
+service/frontend     NodePort    10.43.152.88   <none>        80:30080/TCP     7m21s
+service/grafana      NodePort    10.43.96.32    <none>        3000:30300/TCP   7m21s
+service/mysql        ClusterIP   10.43.67.104   <none>        3306/TCP         7m21s
+service/prometheus   NodePort    10.43.78.135   <none>        9090:30090/TCP   7m21s
+
+NAME                               STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/mysql-data   Bound    pvc-3d9f8834-5bc0-42f1-8fa4-266a209fe042   1Gi        RWO            local-path     <unset>                 7m21s
+
+Backend health
+{"status":"ok"}

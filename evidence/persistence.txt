@@ -1,0 +1,11 @@
+Before MySQL rollout restart
+NAME                     READY   STATUS    RESTARTS   AGE
+mysql-597958b447-k9jst   1/1     Running   0          20s
+id	created_at
+FOOD-c2e6d1a7-2e68-490d-82c5-5f42101a879e	2026-12-18 09:33:00
+
+After MySQL rollout restart
+NAME                  READY   STATUS    RESTARTS   AGE
+mysql-87cd7bb-gvgmf   1/1     Running   0          2s
+id	created_at
+FOOD-c2e6d1a7-2e68-490d-82c5-5f42101a879e	2026-12-18 09:33:00

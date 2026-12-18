@@ -5,9 +5,9 @@ import { CommonModule } from '@angular/common';
 
 @Component({
  selector: 'app-root', standalone: true, imports: [CommonModule],
- template: `<main><header><h1>Campus Eats</h1><p>Order from the demo menu</p></header>
- <p *ngIf="message">{{message}}</p><section><article *ngFor="let item of menu">
- <h2>{{item.name}}</h2><strong>₹{{item.price}}</strong>
+ template: `<main><header><h1>Campus Kitchen</h1><p>Pick a dish for campus pickup</p></header>
+ <p role="status" *ngIf="message">{{message}}</p><section><article *ngFor="let item of menu">
+ <small>MENU  /  0{{item.id}}</small><h2>{{item.name}}</h2><strong>₹{{item.price}}</strong>
  <button (click)="order(item)">Place demo order</button></article></section></main>`,
 })
 class AppComponent {

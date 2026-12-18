@@ -1,0 +1,38 @@
+[
+  [
+    "sum(rate(http_server_requests_seconds_count[5m]))",
+    [
+      {
+        "metric": {},
+        "value": [
+          1797586557.807,
+          "1.2968049751633988"
+        ]
+      }
+    ]
+  ],
+  [
+    "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))",
+    [
+      {
+        "metric": {},
+        "value": [
+          1797586561.194,
+          "1.766583610319344"
+        ]
+      }
+    ]
+  ],
+  [
+    "sum(rate(http_server_requests_seconds_count{status=~\"5..\"}[5m])) or vector(0)",
+    [
+      {
+        "metric": {},
+        "value": [
+          1797586564.707,
+          "0"
+        ]
+      }
+    ]
+  ]
+]

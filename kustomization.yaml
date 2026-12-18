@@ -1,0 +1,32 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: food-ordering
+resources:
+- k8s/00-namespace.yaml
+- k8s/01-configmap.yaml
+- k8s/03-database-pvc.yaml
+- k8s/04-database.yaml
+- k8s/05-backend.yaml
+- k8s/06-frontend.yaml
+- k8s/08-prometheus.yaml
+- k8s/09-grafana.yaml
+secretGenerator:
+- name: food-secret
+  envs:
+  - k8s/secret.env
+configMapGenerator:
+- name: prom-config
+  files:
+  - prometheus/prometheus.yml
+- name: sources
+  files:
+  - grafana/source.yaml
+- name: providers
+  files:
+  - grafana/provider.yaml
+- name: panels
+  files:
+  - grafana/dashboard.json
+- name: rules
+  files:
+  - grafana/alert.yaml
