@@ -1,0 +1,20 @@
+
+# Java build files
+backend/target/
+*.class
+
+# Angular dependencies and builds
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# Environment secrets
+.env
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db

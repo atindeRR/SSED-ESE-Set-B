@@ -208,3 +208,145 @@ Create one Grafana alert rule:
 
 ---
 
+# Solution & Deployment Guide
+
+## Architecture Overview
+
+- **Frontend (`frontend/`)**: Angular 18 SPA built with Node 20 and served via Nginx (`nginx:1.27-alpine`), proxying `/api/` and `/actuator/` to the backend Kubernetes Service (`http://backend:8080`).
+- **Backend (`backend/`)**: Spring Boot 3.3.5 REST API (Java 17) with Spring Boot Actuator + Micrometer Prometheus registry (`/health`, `/api/menu`, `/api/orders`, `/actuator/prometheus`). Configured via environment variables (`DB_HOST`, `DB_PORT`, `DB_NAME`, `APP_PORT`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`).
+- **Database**: MySQL 8.0 backed by a `1Gi` `PersistentVolumeClaim` (`mysql-pvc`).
+- **Monitoring (`k8s/monitoring/`, `prometheus/`, `grafana/`)**: Prometheus scraping `backend.food-ordering.svc.cluster.local:8080/actuator/prometheus` and `kube-state-metrics`, plus Grafana provisioned with the **Food Ordering Application Performance** dashboard and **High Backend P95 Latency** alert rule.
+
+---
+
+## Q1 — Build, Push, and Deploy on Kubernetes
+
+### 1. Build and Push Docker Images
+
+Replace `<dockerhub-user>` with your Docker Hub username:
+
+```bash
+docker login
+
+# Build multi-stage images
+docker build -t <dockerhub-user>/food-ordering-backend:1.0.0 ./backend
+docker build -t <dockerhub-user>/food-ordering-frontend:1.0.0 ./frontend
+
+# Push to Docker Hub
+docker push <dockerhub-user>/food-ordering-backend:1.0.0
+docker push <dockerhub-user>/food-ordering-frontend:1.0.0
+```
+
+Update the `image:` fields in `k8s/05-backend.yaml` and `k8s/06-frontend.yaml` by replacing `your-dockerhub-username` with `<dockerhub-user>`.
+
+*(If using Minikube without pushing or with local images, you can also run `minikube image load <dockerhub-user>/food-ordering-backend:1.0.0` and `minikube image load <dockerhub-user>/food-ordering-frontend:1.0.0`, though pushing to Docker Hub is required by Q1 Part A.)*
+
+### 2. Apply Application Kubernetes Manifests
+
+```bash
+kubectl apply -f k8s/00-namespace.yaml
+kubectl apply -f k8s/01-configmap.yaml
+kubectl apply -f k8s/02-secret.yaml
+kubectl apply -f k8s/03-database-pvc.yaml
+kubectl apply -f k8s/04-database.yaml
+kubectl apply -f k8s/05-backend.yaml
+kubectl apply -f k8s/06-frontend.yaml
+kubectl apply -f k8s/07-ingress.yaml
+```
+
+### 3. Verify Q1 Deployment
+
+```bash
+kubectl get pods -n food-ordering
+kubectl get svc -n food-ordering
+kubectl get pvc -n food-ordering
+kubectl get ingress -n food-ordering
+```
+
+Access the application:
+- **NodePort (Minikube):** `minikube service frontend -n food-ordering --url` (NodePort `30080`)
+- **NodePort (Kind / Docker Desktop K8s):** `http://localhost:30080`
+- **Ingress (if NGINX Ingress addon is enabled):** `http://localhost/` or `http://<minikube-ip>/`
+- **Port-forward fallback:** `kubectl port-forward -n food-ordering svc/frontend 8081:80` -> `http://localhost:8081`
+
+Test API endpoints:
+```bash
+curl http://localhost:30080/api/menu
+curl -X POST http://localhost:30080/api/orders -H "Content-Type: application/json" -d "{\"items\":[{\"id\":1,\"name\":\"Margherita Pizza\",\"price\":249}]}"
+```
+
+---
+
+## Q2 — Prometheus, Grafana Dashboard, and Alerting
+
+### 1. Deploy Monitoring Stack
+
+```bash
+kubectl apply -f k8s/monitoring/00-namespace.yaml
+kubectl apply -f k8s/monitoring/01-kube-state-metrics.yaml
+kubectl apply -f k8s/monitoring/02-prometheus.yaml
+kubectl apply -f k8s/monitoring/03-grafana.yaml
+kubectl get pods -n monitoring
+```
+
+Access URLs:
+- **Prometheus UI:** `http://localhost:30090` (or `kubectl port-forward -n monitoring svc/prometheus 9090:9090`)
+- **Grafana UI:** `http://localhost:30300` (or `kubectl port-forward -n monitoring svc/grafana 3000:3000`) — default credentials: `admin` / `admin`
+
+Verify Prometheus scrape target:
+- Open Prometheus -> **Status -> Targets** -> verify `food-ordering-spring` (`http://backend.food-ordering.svc.cluster.local:8080/actuator/prometheus`) and `kube-state-metrics` are `UP`.
+
+### 2. PromQL Queries & Explanations
+
+1. **HTTP Request Rate**
+   ```promql
+   sum(rate(http_server_requests_seconds_count[5m]))
+   ```
+   Computes the total per-second rate of HTTP requests across all endpoints and status codes averaged over the last 5 minutes.
+
+2. **95th Percentile HTTP Response Latency**
+   ```promql
+   histogram_quantile(
+     0.95,
+     sum by (le) (
+       rate(http_server_requests_seconds_bucket[5m])
+     )
+   )
+   ```
+   Aggregates the Micrometer histogram bucket rates across all routes by bucket upper bound (`le`) and estimates the 95th percentile response time in seconds (`percentiles-histogram` and SLO buckets are enabled in `backend/src/main/resources/application.properties`).
+
+3. **HTTP 5xx Response Rate**
+   ```promql
+   sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))
+   ```
+   Measures the per-second rate of server error (`5xx`) responses over a 5-minute window. (You can generate test 5xx traffic using `GET /api/simulate-error`.)
+
+### 3. Grafana Dashboard & Alert Rule
+
+- Dashboard JSON export: `grafana/food-ordering-dashboard.json` (auto-provisioned under **Dashboards -> Food Ordering -> Food Ordering Application Performance**).
+- Alert rule configuration: `grafana/alert-rule.yaml` (auto-provisioned under **Alerting -> Alert rules -> High Backend P95 Latency**).
+  - **Condition**: `($A > 1) && ($B > 0.05)` where `A` is p95 latency (`rate(..._bucket[2m])`) and `B` is request rate (`sum(rate(..._count[2m]))`).
+  - **False-alert prevention**: When traffic is idle (`0` requests), `histogram_quantile` evaluates to `NaN` (NoData). Setting `NoDataState = OK` and requiring minimum traffic (`> 0.05 req/s`) prevents false alerts on empty windows or isolated startup/probe requests.
+  - **Evaluation**: Evaluated every `30s`, fires after `2m` pending (`for: 2m`).
+
+#### Controlled Test to Trigger the Latency Alert
+
+Run a 2.5–3 minute loop sending requests with `?delayMs=1500` (1.5s latency) to `/api/menu` so p95 latency exceeds 1s while request rate stays above 0.05 req/s:
+
+```powershell
+# PowerShell (run for ~3 minutes until alert transitions Normal -> Pending -> Firing)
+1..90 | ForEach-Object {
+  Invoke-WebRequest -Uri "http://localhost:30080/api/menu?delayMs=1500" -UseBasicParsing | Out-Null
+  Start-Sleep -Seconds 2
+}
+```
+
+Or in Bash:
+```bash
+for i in $(seq 1 90); do
+  curl -s "http://localhost:30080/api/menu?delayMs=1500" > /dev/null
+  sleep 2
+done
+```
+
+
