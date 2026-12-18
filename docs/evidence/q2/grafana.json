@@ -1,0 +1,135 @@
+﻿{
+    "dashboard":  "Food Ordering Application Performance",
+    "panels":  [
+                   {
+                       "title":  "HTTP Request Rate",
+                       "datasource":  "food-prom",
+                       "unit":  "reqps",
+                       "query":  "sum(rate(http_server_requests_seconds_count{job=\"food-ordering-backend\",uri=~\"/api/(menu|orders|demo/slow)\"}[5m]))",
+                       "sampleCount":  49,
+                       "latest":  [
+                                      1797584190,
+                                      "1.9229824475215282"
+                                  ],
+                       "peak":  1.9264847793666116
+                   },
+                   {
+                       "title":  "95th Percentile HTTP Response Latency",
+                       "datasource":  "food-prom",
+                       "unit":  "s",
+                       "query":  "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{job=\"food-ordering-backend\",uri=~\"/api/(menu|orders|demo/slow)\"}[5m])))",
+                       "sampleCount":  49,
+                       "latest":  [
+                                      1797584190,
+                                      "0.00185636711111111"
+                                  ],
+                       "peak":  1.7750912207
+                   },
+                   {
+                       "title":  "HTTP 5xx Response Rate",
+                       "datasource":  "food-prom",
+                       "unit":  "suffix:errors/s",
+                       "query":  "(sum(rate(http_server_requests_seconds_count{job=\"food-ordering-backend\",uri=~\"/api/(menu|orders|demo/slow)\",status=~\"5..\"}[5m])) or (0 * sum(rate(http_server_requests_seconds_count{job=\"food-ordering-backend\",uri=~\"/api/(menu|orders|demo/slow)\"}[5m])))) and on() (up{job=\"food-ordering-backend\"} == 1)",
+                       "sampleCount":  49,
+                       "latest":  [
+                                      1797584190,
+                                      "0"
+                                  ],
+                       "peak":  0
+                   },
+                   {
+                       "title":  "Backend Scrape Availability",
+                       "datasource":  "food-prom",
+                       "unit":  "short",
+                       "query":  "up{job=\"food-ordering-backend\"}",
+                       "sampleCount":  49,
+                       "latest":  [
+                                      1797584190,
+                                      "1"
+                                  ],
+                       "peak":  1
+                   }
+               ],
+    "rule":  {
+                 "title":  "Food Ordering - High P95 API Latency",
+                 "condition":  "B",
+                 "for":  "2m",
+                 "noDataState":  "NoData",
+                 "execErrState":  "Error",
+                 "labels":  {
+                                "severity":  "warning"
+                            },
+                 "annotations":  {
+                                     "description":  "At least ten estimated requests in five minutes. Inspect the latency dashboard and backend logs.",
+                                     "summary":  "API P95 exceeded one second for two minutes"
+                                 },
+                 "data":  [
+                              {
+                                  "refId":  "A",
+                                  "queryType":  "",
+                                  "relativeTimeRange":  {
+                                                            "from":  300,
+                                                            "to":  0
+                                                        },
+                                  "datasourceUid":  "food-prom",
+                                  "model":  {
+                                                "datasource":  {
+                                                                   "type":  "prometheus",
+                                                                   "uid":  "food-prom"
+                                                               },
+                                                "expr":  "((histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{job=\"food-ordering-backend\",uri=~\"/api/(menu|orders|demo/slow)\"}[5m]))) \u003e bool 1) * (sum(increase(http_server_requests_seconds_count{job=\"food-ordering-backend\",uri=~\"/api/(menu|orders|demo/slow)\"}[5m])) \u003e= bool 10)) and on() (up{job=\"food-ordering-backend\"} == 1)",
+                                                "instant":  true,
+                                                "intervalMs":  15000,
+                                                "maxDataPoints":  43200,
+                                                "range":  false,
+                                                "refId":  "A"
+                                            }
+                              },
+                              {
+                                  "refId":  "B",
+                                  "queryType":  "",
+                                  "relativeTimeRange":  {
+                                                            "from":  0,
+                                                            "to":  0
+                                                        },
+                                  "datasourceUid":  "__expr__",
+                                  "model":  {
+                                                "conditions":  [
+                                                                   {
+                                                                       "evaluator":  {
+                                                                                         "params":  [
+                                                                                                        0
+                                                                                                    ],
+                                                                                         "type":  "gt"
+                                                                                     },
+                                                                       "operator":  {
+                                                                                        "type":  "and"
+                                                                                    },
+                                                                       "query":  {
+                                                                                     "params":  [
+                                                                                                    "B"
+                                                                                                ]
+                                                                                 },
+                                                                       "reducer":  {
+                                                                                       "params":  [
+
+                                                                                                  ],
+                                                                                       "type":  "last"
+                                                                                   },
+                                                                       "type":  "query"
+                                                                   }
+                                                               ],
+                                                "datasource":  {
+                                                                   "type":  "__expr__",
+                                                                   "uid":  "__expr__"
+                                                               },
+                                                "expression":  "A",
+                                                "intervalMs":  1000,
+                                                "maxDataPoints":  43200,
+                                                "refId":  "B",
+                                                "type":  "threshold"
+                                            }
+                              }
+                          ]
+             }
+}

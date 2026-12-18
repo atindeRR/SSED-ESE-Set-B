@@ -1,0 +1,66 @@
+#1 transferring dockerfile: 330B 0.0s done
+#1 DONE 0.1s
+#3 DONE 0.0s
+#4 DONE 0.0s
+#5 DONE 3.9s
+#2 DONE 6.3s
+#6 transferring context: 58B done
+#6 DONE 0.0s
+#7 DONE 0.0s
+76f1851318cc 0.0s done
+#7 transferring context: 5.34kB 0.0s done
+#7 DONE 0.2s
+9fb7c8a5e919d0da68 0.0s done
+#9 DONE 0.4s
+#9 sha256:058186639a0e13695cf575d386b561d639c712f017056171d7015506d2e28e41 2.28kB / 2.28kB 1.2s done
+#9 sha256:a1e961a70542ae8a6ed37edf16f7549e738832a8b879d3b6b9a50752156b195f 128B / 128B 1.3s done
+#9 sha256:0368fd46e3c6d237d81390ff086f93aee216df5cfa814041a491453fb0932a12 3.64MB / 3.64MB 1.7s done
+#9 extracting sha256:0368fd46e3c6d237d81390ff086f93aee216df5cfa814041a491453fb0932a12 0.1s done
+#8 sha256:955067be877db9298a5676257b42553507c2cf1129b9e626033e2d48c33577e7 155B / 155B 0.3s done
+#8 sha256:2d56ad71dc3b91726c3f2ceaa3a5917bddafd133435af8f5b444a4f3e690492b 359B / 359B 0.4s done
+#8 sha256:3fa0bcda0f1da02f4ec2a7978b9d08b534ab12742726582ba3908e70f0329ffc 848B / 848B 0.6s done
+#8 sha256:e778c13590fd085adef1b77b7188d40026e1c681d1b51f982519a3cc79faa4c5 9.17MB / 9.17MB 6.8s done
+#8 sha256:d9815e77b54f33dbcd213d596eeaad209e5255afa9c22666ba991c8c1daf1211 2.28kB / 2.28kB 0.5s done
+#8 sha256:c70eff9bffbbfe89f4317fcbc629c8b55f368a6376f739f347d783caf8d2fe79 160B / 160B 0.5s done
+#9 sha256:78a64b6e9cbceb97623872fe9c892d2bebf2817d26f290c75ea40e66920888f8 16.16MB / 16.16MB 10.9s done
+#9 extracting sha256:78a64b6e9cbceb97623872fe9c892d2bebf2817d26f290c75ea40e66920888f8 0.5s done
+#8 sha256:ddcf5fb2d06ceba3ca7015c4e844c4ff884ef85f4b22be6bde29e1c3a9b5be67 22.54MB / 22.54MB 10.7s done
+#8 sha256:7bbafedfaf521e89144400b08c3dbacde18a658508d1b700f2b98bf123959ebe 22.95MB / 22.95MB 7.7s done
+#8 sha256:d9d352c11bbd3880007953ed6eec1cbace76898828f3434984a0ca60672fdf5a 29.72MB / 29.72MB 12.1s done
+#9 sha256:ef0ba91d7280812f75a3b313b311e60982d193db023ba15fa1b24dbcc92ae764 46.63MB / 46.63MB 24.8s done
+#9 extracting sha256:ef0ba91d7280812f75a3b313b311e60982d193db023ba15fa1b24dbcc92ae764 0.9s done
+#9 extracting sha256:a1e961a70542ae8a6ed37edf16f7549e738832a8b879d3b6b9a50752156b195f 0.0s done
+#9 DONE 26.1s
+#8 extracting sha256:d9d352c11bbd3880007953ed6eec1cbace76898828f3434984a0ca60672fdf5a 0.9s done
+#9 extracting sha256:058186639a0e13695cf575d386b561d639c712f017056171d7015506d2e28e41 0.1s done
+#9 DONE 26.2s
+#8 extracting sha256:7bbafedfaf521e89144400b08c3dbacde18a658508d1b700f2b98bf123959ebe 1.4s done
+#10 DONE 1.3s
+#8 sha256:b61b7669ae30b45ca88696ba9b505614969b7b22fcfbc0131aafe11a21cf6028 144.65MB / 144.65MB 31.5s done
+#8 extracting sha256:b61b7669ae30b45ca88696ba9b505614969b7b22fcfbc0131aafe11a21cf6028 1.7s done
+#8 DONE 43.7s
+#8 extracting sha256:c70eff9bffbbfe89f4317fcbc629c8b55f368a6376f739f347d783caf8d2fe79 0.0s done
+#8 extracting sha256:d9815e77b54f33dbcd213d596eeaad209e5255afa9c22666ba991c8c1daf1211 0.0s done
+#8 extracting sha256:ddcf5fb2d06ceba3ca7015c4e844c4ff884ef85f4b22be6bde29e1c3a9b5be67 0.6s done
+#8 DONE 44.4s
+#8 extracting sha256:e778c13590fd085adef1b77b7188d40026e1c681d1b51f982519a3cc79faa4c5 0.1s done
+#8 DONE 44.5s
+#8 extracting sha256:3fa0bcda0f1da02f4ec2a7978b9d08b534ab12742726582ba3908e70f0329ffc 0.0s done
+#8 extracting sha256:2d56ad71dc3b91726c3f2ceaa3a5917bddafd133435af8f5b444a4f3e690492b 0.0s done
+#8 extracting sha256:955067be877db9298a5676257b42553507c2cf1129b9e626033e2d48c33577e7 0.0s done
+#8 DONE 44.7s
+#11 DONE 10.8s
+#12 DONE 0.2s
+#13 DONE 0.2s
+#14 44.61 [INFO] BUILD SUCCESS
+#14 DONE 45.1s
+#15 DONE 0.2s
+#16 exporting layers 1.1s done
+#16 exporting manifest sha256:feee82da5c1dd3e96c41dfa0ae363303f8e601694cd77722dfa82d1e396976bf 0.0s done
+#16 exporting config sha256:7e745ddd574db3b22ebb2d7a8050791f60efde74547ac6f954f411bdfaa429c0 0.0s done
+#16 exporting attestation manifest sha256:62b3a4fd303f9e74f7ea191ccd70a981de2586284bb82d6c6072f23d860cea54 0.0s done
+#16 exporting manifest list sha256:7a9724884fe66a17c4958e96825051bd62270e1610f900e5e745dde3f7613396 0.0s done
+#16 naming to docker.io/vikasksingh05/food-ordering-backend:v1.0.0 done
+#16 unpacking to docker.io/vikasksingh05/food-ordering-backend:v1.0.0 0.2s done
+#16 DONE 1.5s
+[vikasksingh05/food-ordering-backend:v1.0.0] sha256:7a9724884fe66a17c4958e96825051bd62270e1610f900e5e745dde3f7613396 amd64

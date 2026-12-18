@@ -1,0 +1,50 @@
+name: Set B integration
+on:
+  push:
+    branches: [feat/set-b-kubernetes-monitoring]
+    paths: ['.github/workflows/verify.yml', 'scripts/**', 'monitoring/**', 'k8s/**']
+permissions:
+  contents: read
+jobs:
+  kind:
+    if: github.repository == 'VikasKSingh05/SSED-ESE-Set-B'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v5
+      - name: Create disposable Kubernetes cluster
+        run: |
+          mkdir -p results
+          kind create cluster --name food-set-b --image kindest/node:v1.33.1 --wait 180s
+      - name: Deploy and inspect
+        shell: pwsh
+        run: |
+          ./scripts/deploy.ps1 -Context kind-food-set-b
+          ./scripts/verify.ps1 -Context kind-food-set-b | Tee-Object results/cluster.txt
+      - name: Test application, persistence, metrics and alert transitions
+        shell: pwsh
+        run: |
+          ./scripts/forward.ps1 -Context kind-food-set-b
+          Start-Sleep 5
+          node scripts/check.mjs smoke | Tee-Object results/smoke.txt
+          if ($LASTEXITCODE) {throw "Smoke failed"}
+          ./scripts/persistence.ps1 -Context kind-food-set-b | Tee-Object results/persistence.txt
+          node scripts/check.mjs traffic http://127.0.0.1:8081 60
+          node scripts/check.mjs queries | Tee-Object results/queries.txt
+          if ($LASTEXITCODE) {throw "Queries failed"}
+          # Keep the processes forwarding traffic alive in the same PowerShell session.
+          ./scripts/demo.ps1 -Context kind-food-set-b | Tee-Object results/alert.txt
+          $history=Get-Content results/alert.txt -Raw
+          if ($history -notmatch '(?s)state=pending health=ok.*state=firing health=ok.*recovery.*state=inactive health=ok') {
+            throw 'Missing alert transition or recovery'
+          }
+      - if: failure()
+        run: |
+          kubectl -n food-ordering get pods,pvc,svc
+          kubectl -n food-ordering get events --sort-by=.metadata.creationTimestamp | tail -25
+          kubectl -n food-ordering logs deploy/grafana --tail=100 | grep -E 'provisioning|level=error' || true
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: results
+          path: results

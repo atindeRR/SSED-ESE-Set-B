@@ -1,0 +1,4 @@
+NAME       IMAGE                                         CPU_REQUEST   CPU_LIMIT   MEM_REQUEST   MEM_LIMIT   LIVE      READY
+backend    vikasksingh05/food-ordering-backend:v1.0.0    250m          1           256Mi         768Mi       /health   /health
+frontend   vikasksingh05/food-ordering-frontend:v1.0.0   50m           250m        64Mi          128Mi       /         /
+mysql      mysql:8.4.5                                   200m          1           384Mi         1Gi         <none>    <none>

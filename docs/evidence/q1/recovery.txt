@@ -1,0 +1,25 @@
+http://127.0.0.1:18080/api/demo/slow HTTP 404
+http://127.0.0.1:8081/api/demo/slow HTTP 404
+http://127.0.0.1:8081/actuator/prometheus HTTP 404
+Menu [
+  { name: 'Margherita Pizza', price: 249, id: 1 },
+  { name: 'Veg Burger', price: 129, id: 2 },
+  { name: 'Pasta Alfredo', price: 199, id: 3 }
+]
+Order {
+  orderId: 'FOOD-5a4f8b11-2425-4b09-a2e5-5c7ce01903e2',
+  items: [ { name: 'Margherita Pizza', price: 249, id: 1 } ],
+  message: 'Demo order received'
+}
+400 {}
+400 {"items":[]}
+400 {"items":[{}]}
+400 {"items":[{"id":99}]}
+400 {"items":[{"id":1,"quantity":0}]}
+400 {"items":[{"id":1,"quantity":-1}]}
+400 {
+415 text/plain
+Health { status: 'ok' }
+http_server_requests_seconds_count{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/api/menu"} 1
+http_server_requests_seconds_sum{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/api/menu"} 0.011665186
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/api/menu",le="0.001"} 0

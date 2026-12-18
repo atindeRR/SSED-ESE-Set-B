@@ -1,0 +1,27 @@
+{
+  discoveredLabels: {
+    __address__: 'backend:8080',
+    __metrics_path__: '/actuator/prometheus',
+    __scheme__: 'http',
+    __scrape_interval__: '15s',
+    __scrape_timeout__: '10s',
+    job: 'food-ordering-backend'
+  },
+  labels: { instance: 'backend:8080', job: 'food-ordering-backend' },
+  scrapePool: 'food-ordering-backend',
+  scrapeUrl: 'http://backend:8080/actuator/prometheus',
+  globalUrl: 'http://backend:8080/actuator/prometheus',
+  lastError: '',
+  lastScrape: '2026-12-18T08:47:56.357495397Z',
+  lastScrapeDuration: 0.020490889,
+  health: 'up',
+  scrapeInterval: '15s',
+  scrapeTimeout: '10s'
+}
+sum(rate(http_server_requests_seconds_count[5m])) [{"metric":{},"value":[1797583685.275,"1.1774960788691637"]}]
+histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m]))) [{"metric":{},"value":[1797583685.289,"1.719727186301731"]}]
+sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m])) []
+sum(rate(http_server_requests_seconds_count{job="food-ordering-backend",uri=~"/api/(menu|orders|demo/slow)"}[5m])) [{"metric":{},"value":[1797583685.321,"0.8722736136696135"]}]
+histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{job="food-ordering-backend",uri=~"/api/(menu|orders|demo/slow)"}[5m]))) [{"metric":{},"value":[1797583685.337,"1.7378457146996764"]}]
+(sum(rate(http_server_requests_seconds_count{job="food-ordering-backend",uri=~"/api/(menu|orders|demo/slow)",status=~"5.."}[5m])) or (0 * sum(rate(http_server_requests_seconds_count{job="food-ordering-backend",uri=~"/api/(menu|orders|demo/slow)"}[5m])))) and on() (up{job="food-ordering-backend"} == 1) [{"metric":{},"value":[1797583685.353,"0"]}]
+up{job="food-ordering-backend"} [{"metric":{"__name__":"up","instance":"backend:8080","job":"food-ordering-backend"},"value":[1797583685.36,"1"]}]

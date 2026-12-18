@@ -1,0 +1,48 @@
+NAME                       STATUS   ROLES           AGE   VERSION
+food-set-b-control-plane   Ready    control-plane   21m   v1.33.1
+NAME            STATUS   AGE
+food-ordering   Active   21m
+NAME                             READY   STATUS    RESTARTS   AGE   IP            NODE                       NOMINATED NODE   READINESS GATES
+pod/backend-75486875d5-8rjxr     1/1     Running   0          88s   10.244.0.15   food-set-b-control-plane   <none>           <none>
+pod/frontend-7c79d45d67-ntfsb    1/1     Running   0          17m   10.244.0.9    food-set-b-control-plane   <none>           <none>
+pod/grafana-6f7b64c5dc-j5ldr     1/1     Running   0          15m   10.244.0.12   food-set-b-control-plane   <none>           <none>
+pod/mysql-6c566459d-2qctp        1/1     Running   0          15m   10.244.0.13   food-set-b-control-plane   <none>           <none>
+pod/prometheus-6558dc7db-7qkzq   1/1     Running   0          17m   10.244.0.11   food-set-b-control-plane   <none>           <none>
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                                        SELECTOR
+deployment.apps/backend      1/1     1            1           17m   backend      vikasksingh05/food-ordering-backend:v1.0.0    app=backend
+deployment.apps/frontend     1/1     1            1           17m   frontend     vikasksingh05/food-ordering-frontend:v1.0.0   app=frontend
+deployment.apps/grafana      1/1     1            1           17m   grafana      grafana/grafana:12.1.1                        app=grafana
+deployment.apps/mysql        1/1     1            1           21m   mysql        mysql:8.4.5                                   app=mysql
+deployment.apps/prometheus   1/1     1            1           17m   prometheus   prom/prometheus:v3.5.0                        app=prometheus
+
+NAME                 TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE   SELECTOR
+service/backend      ClusterIP   10.96.143.97    <none>        8080/TCP       17m   app=backend
+service/frontend     NodePort    10.96.158.175   <none>        80:30080/TCP   17m   app=frontend
+service/grafana      ClusterIP   10.96.122.72    <none>        3000/TCP       17m   app=grafana
+service/mysql        ClusterIP   10.96.22.148    <none>        3306/TCP       21m   app=mysql
+service/prometheus   ClusterIP   10.96.17.251    <none>        9090/TCP       17m   app=prometheus
+
+NAME                               STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+persistentvolumeclaim/mysql-data   Bound    pvc-139d839f-97cc-4a5f-9733-6c027be55ef7   1Gi        RWO            standard       <unset>                 21m   Filesystem
+
+NAME                               DATA   AGE
+configmap/alerting-d29b9hg462      1      17m
+configmap/alerting-f87km5b98b      1      16m
+configmap/boards-hhtd794679        1      17m
+configmap/dashboards-gm6fhhgf6c    1      17m
+configmap/datasources-t9d6k2bmmc   1      17m
+configmap/food-config              4      21m
+configmap/kube-root-ca.crt         1      21m
+configmap/scrape-c5k46dg2dt        1      17m
+
+NAME                   TYPE     DATA   AGE
+secret/food-db         Opaque   3      21m
+secret/grafana-admin   Opaque   1      21m
+
+NAME                                              ADDRESSTYPE   PORTS   ENDPOINTS     AGE
+endpointslice.discovery.k8s.io/backend-6g44s      IPv4          8080    10.244.0.15   17m
+endpointslice.discovery.k8s.io/frontend-c9mn9     IPv4          80      10.244.0.9    17m
+endpointslice.discovery.k8s.io/grafana-bxpxb      IPv4          3000    10.244.0.12   17m
+endpointslice.discovery.k8s.io/mysql-rhgjg        IPv4          3306    10.244.0.13   21m
+endpointslice.discovery.k8s.io/prometheus-74h8z   IPv4          9090    10.244.0.11   17m

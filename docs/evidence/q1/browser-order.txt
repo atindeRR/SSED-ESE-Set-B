@@ -1,0 +1,2 @@
+order_id	items	created_at
+FOOD-49508ee4-3684-4d0e-9bc8-153526828944	[{"id": 1, "name": "Margherita Pizza", "price": 249}]	2026-12-18 09:26:17

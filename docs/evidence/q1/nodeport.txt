@@ -1,0 +1,6 @@
+http://172.23.0.2:30080/
+<!doctype html><html lang="en" data-critters-container><head><meta charset="utf-8"><title>Campus Eats</title><base href="/"><style>body{margin:0;background:#fff7ed;color:#292524;font:16px system-ui}</style><link rel="stylesheet" href="styles-Z7NB6MZV.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="styles-Z7NB6MZV.css"></noscript></head><body><app-root></app-root><script src="polyfills-FFHMD2TL.js" type="module"></script><script src="main-VFF2U7OI.js" type="module"></script></body></html>
+http://172.23.0.2:30080/api/menu
+[{"id":1,"name":"Margherita Pizza","price":249},{"id":2,"name":"Veg Burger","price":129},{"id":3,"name":"Pasta Alfredo","price":199}]
+http://172.23.0.2:30080/menu/details
+<!doctype html><html lang="en" data-critters-container><head><meta charset="utf-8"><title>Campus Eats</title><base href="/"><style>body{margin:0;background:#fff7ed;color:#292524;font:16px system-ui}</style><link rel="stylesheet" href="styles-Z7NB6MZV.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="styles-Z7NB6MZV.css"></noscript></head><body><app-root></app-root><script src="polyfills-FFHMD2TL.js" type="module"></script><script src="main-VFF2U7OI.js" type="module"></script></body></html>

@@ -1,0 +1,29 @@
+services:
+  mysql:
+    image: mysql:8.4.5
+    environment:
+      MYSQL_DATABASE: food
+      MYSQL_USER: foodapp
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?required}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?required}
+    volumes:
+      - food-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      interval: 5s
+      retries: 40
+  backend:
+    image: vikasksingh05/food-ordering-backend:v1.0.0
+    depends_on:
+      mysql: {condition: service_healthy}
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/food?allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: foodapp
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD:?required}
+    ports: ["127.0.0.1:18080:8080"]
+  frontend:
+    image: vikasksingh05/food-ordering-frontend:v1.0.0
+    depends_on: [backend]
+    ports: ["127.0.0.1:8081:80"]
+volumes:
+  food-data: {}

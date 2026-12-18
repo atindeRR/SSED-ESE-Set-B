@@ -1,0 +1,14 @@
+.local/
+.env*
+!.env.example
+node_modules/
+target/
+dist/
+.angular/
+*.log
+*.pem
+*.key
+secret.yaml
+.idea/
+.vscode/
+/output/*-source.zip

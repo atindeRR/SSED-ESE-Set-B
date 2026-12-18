@@ -1,0 +1,32 @@
+Before restart
+NAME                    READY   STATUS    RESTARTS   AGE
+mysql-6c566459d-2qctp   1/1     Running   0          57m
+NAME         STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+mysql-data   Bound    pvc-139d839f-97cc-4a5f-9733-6c027be55ef7   1Gi        RWO            standard       <unset>                 62m
+order_id	items	created_at
+FOOD-49508ee4-3684-4d0e-9bc8-153526828944	[{"id": 1, "name": "Margherita Pizza", "price": 249}]	2026-12-18 09:26:17
+deployment.apps/mysql restarted
+No ready MySQL endpoint
+2026-12-18T15:09:58.4216100+05:30 POST /api/orders HTTP 503
+{
+  "message": "Order storage unavailable"
+}
+Waiting for deployment "mysql" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "mysql" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "mysql" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "mysql" rollout to finish: 0 of 1 updated replicas are available...
+deployment "mysql" successfully rolled out
+After restart
+NAME                     READY   STATUS    RESTARTS   AGE
+mysql-5d9cc79649-7pkpl   1/1     Running   0          6s
+NAME         STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+mysql-data   Bound    pvc-139d839f-97cc-4a5f-9733-6c027be55ef7   1Gi        RWO            standard       <unset>                 63m
+order_id	items	created_at
+FOOD-49508ee4-3684-4d0e-9bc8-153526828944	[{"id": 1, "name": "Margherita Pizza", "price": 249}]	2026-12-18 09:26:17
+2026-12-18T15:10:08.3632556+05:30 POST /api/orders HTTP 200 {"orderId":"FOOD-7b93d608-9756-4e77-855a-28b452fcf239","items":[{"id":1,"name":"Margherita Pizza","price":249}],"message":"Demo order received"}
+NAME                         READY   STATUS    RESTARTS   AGE
+backend-75486875d5-8rjxr     1/1     Running   0          43m
+frontend-7c79d45d67-ntfsb    1/1     Running   0          59m
+grafana-6f7b64c5dc-j5ldr     1/1     Running   0          57m
+mysql-5d9cc79649-7pkpl       1/1     Running   0          7s
+prometheus-6558dc7db-7qkzq   1/1     Running   0          59m

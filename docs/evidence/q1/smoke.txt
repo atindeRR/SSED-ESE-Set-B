@@ -1,0 +1,22 @@
+Menu [
+  { price: 249, id: 1, name: 'Margherita Pizza' },
+  { price: 129, id: 2, name: 'Veg Burger' },
+  { price: 199, id: 3, name: 'Pasta Alfredo' }
+]
+Order {
+  orderId: 'FOOD-1b28cac1-a87d-4472-a3f9-5a94097042b9',
+  items: [ { price: 249, id: 1, name: 'Margherita Pizza' } ],
+  message: 'Demo order received'
+}
+400 {}
+400 {"items":[]}
+400 {"items":[{}]}
+400 {"items":[{"id":99}]}
+400 {"items":[{"id":1,"quantity":0}]}
+400 {"items":[{"id":1,"quantity":-1}]}
+400 {
+415 text/plain
+Health { status: 'ok' }
+http_server_requests_seconds_count{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/api/menu"} 1
+http_server_requests_seconds_sum{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/api/menu"} 0.009836123
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/api/menu",le="0.001"} 0

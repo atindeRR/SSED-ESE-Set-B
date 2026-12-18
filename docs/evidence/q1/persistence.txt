@@ -1,0 +1,40 @@
+NAME                     READY   STATUS        RESTARTS   AGE
+mysql-65d779494b-6mz2v   1/1     Running       0          74s
+mysql-65d779494b-z8mdj   0/1     Terminating   0          4m6s
+NAME         STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+mysql-data   Bound    pvc-139d839f-97cc-4a5f-9733-6c027be55ef7   1Gi        RWO            standard       <unset>                 4m7s
+FOOD-b94e161c-5500-49c5-82b8-e7de2fefd6e9	[{"id": 1, "name": "Margherita Pizza", "price": 249}]
+deployment.apps/mysql restarted
+Waiting for deployment "mysql" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "mysql" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "mysql" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "mysql" rollout to finish: 0 of 1 updated replicas are available...
+deployment "mysql" successfully rolled out
+deployment "backend" successfully rolled out
+NAME                    READY   STATUS    RESTARTS   AGE
+mysql-6c566459d-2qctp   1/1     Running   0          7s
+NAME         STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+mysql-data   Bound    pvc-139d839f-97cc-4a5f-9733-6c027be55ef7   1Gi        RWO            standard       <unset>                 5m41s
+FOOD-b94e161c-5500-49c5-82b8-e7de2fefd6e9	[{"id": 1, "name": "Margherita Pizza", "price": 249}]
+Menu [
+  { price: 249, id: 1, name: 'Margherita Pizza' },
+  { price: 129, id: 2, name: 'Veg Burger' },
+  { price: 199, id: 3, name: 'Pasta Alfredo' }
+]
+Order {
+  orderId: 'FOOD-cbe78b70-4914-4514-9f8b-b4f6a35d0276',
+  items: [ { price: 249, id: 1, name: 'Margherita Pizza' } ],
+  message: 'Demo order received'
+}
+400 {}
+400 {"items":[]}
+400 {"items":[{}]}
+400 {"items":[{"id":99}]}
+400 {"items":[{"id":1,"quantity":0}]}
+400 {"items":[{"id":1,"quantity":-1}]}
+400 {
+415 text/plain
+Health { status: 'ok' }
+http_server_requests_seconds_count{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/api/menu"} 3
+http_server_requests_seconds_sum{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/api/menu"} 0.015538023
+http_server_requests_seconds_bucket{error="none",exception="none",method="GET",outcome="SUCCESS",status="200",uri="/api/menu",le="0.001"} 0

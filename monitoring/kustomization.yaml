@@ -1,0 +1,15 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: food-ordering
+resources: [prometheus.yaml, grafana.yaml]
+configMapGenerator:
+  - name: scrape
+    files: [prometheus.yml]
+  - name: datasources
+    files: [datasources.yaml]
+  - name: dashboards
+    files: [dashboards.yaml]
+  - name: alerting
+    files: [alerting.yaml]
+  - name: boards
+    files: [food-ordering-performance.json]

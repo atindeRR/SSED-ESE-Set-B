@@ -1,0 +1,6 @@
+http_server_requests_seconds_count{status="503",uri="/api/orders"}
+{"metric":{"__name__":"http_server_requests_seconds_count","error":"none","exception":"none","instance":"backend:8080","job":"food-ordering-backend","method":"POST","outcome":"SERVER_ERROR","status":"503","uri":"/api/orders"},"value":[1797586854.831,"1"]}
+sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))
+{"metric":{},"value":[1797586855.326,"0"]}
+up{job="food-ordering-backend"}
+{"metric":{"__name__":"up","instance":"backend:8080","job":"food-ordering-backend"},"value":[1797586855.359,"1"]}
