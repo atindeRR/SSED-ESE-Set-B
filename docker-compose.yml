@@ -15,7 +15,7 @@ services:
   backend:
     build:
       context: ./backend
-    image: krishnav2104/food-ordering-backend:v1
+    image: xooxanime/food-ordering-backend:v1
     depends_on:
       mysql:
         condition: service_healthy
@@ -30,7 +30,7 @@ services:
   frontend:
     build:
       context: ./frontend
-    image: krishnav2104/food-ordering-frontend:v1
+    image: xooxanime/food-ordering-frontend:v1
     depends_on:
       - backend
     ports:

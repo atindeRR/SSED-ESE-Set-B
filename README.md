@@ -26,7 +26,7 @@
 - **Frontend:** Angular 18 (`@angular/core`, `@angular/forms`), Nginx `1.27-alpine` reverse proxy
 - **Backend:** Java 17 (`eclipse-temurin:17-jre-alpine`), Spring Boot `3.3.5`, Spring JDBC, Spring Boot Actuator, Micrometer Prometheus Registry
 - **Database:** MySQL `8.0` with `ReadWriteOnce` PersistentVolumeClaim (`1Gi`)
-- **Containerization & Registry:** Docker multi-stage builds, Docker Hub (`krishnav2104`)
+- **Containerization & Registry:** Docker multi-stage builds, Docker Hub (`xooxanime`)
 - **Orchestration:** Kubernetes (`kind-ssed-lab`, v1.32.2, `rancher.io/local-path` default StorageClass `standard`)
 - **Monitoring & Alerting:** Prometheus `v2.55.1`, `kube-state-metrics` `v2.13.0`, Grafana `v11.3.0`
 
@@ -54,7 +54,7 @@ flowchart LR
 ## 5. Prerequisites
 
 - Windows 11 with PowerShell and WSL2 (`Ubuntu` running `kind-ssed-lab` v1.32.2)
-- Docker Desktop / Docker Engine logged into Docker Hub (`krishnav2104`)
+- Docker Desktop / Docker Engine logged into Docker Hub (`xooxanime`)
 - `kubectl` configured for `kind-ssed-lab`
 - Git configured with `origin` (fork) and `upstream` (`atindeRR/SSED-ESE-Set-B`)
 - Python 3.11 (optional, for automated Grafana setup, screenshots, and report generation)
@@ -132,27 +132,27 @@ SSED-ESE-Set-B/
 
 ```powershell
 # Build multi-stage images
-docker build -t krishnav2104/food-ordering-backend:v1 ./backend
-docker build -t krishnav2104/food-ordering-frontend:v1 ./frontend
+docker build -t xooxanime/food-ordering-backend:v1 ./backend
+docker build -t xooxanime/food-ordering-frontend:v1 ./frontend
 
 # Verify local images
-docker images --filter "reference=krishnav2104/food-ordering*"
+docker images --filter "reference=xooxanime/food-ordering*"
 
 # Push images to Docker Hub
-docker push krishnav2104/food-ordering-backend:v1
-docker push krishnav2104/food-ordering-frontend:v1
+docker push xooxanime/food-ordering-backend:v1
+docker push xooxanime/food-ordering-frontend:v1
 
 # Verify remote registry manifests
-docker manifest inspect krishnav2104/food-ordering-backend:v1
-docker manifest inspect krishnav2104/food-ordering-frontend:v1
+docker manifest inspect xooxanime/food-ordering-backend:v1
+docker manifest inspect xooxanime/food-ordering-frontend:v1
 ```
 
 ---
 
 ## 8. Actual Docker Hub Image Links
 
-- **Frontend Image (`krishnav2104/food-ordering-frontend:v1`):** https://hub.docker.com/r/krishnav2104/food-ordering-frontend
-- **Backend Image (`krishnav2104/food-ordering-backend:v1`):** https://hub.docker.com/r/krishnav2104/food-ordering-backend
+- **Frontend Image (`xooxanime/food-ordering-frontend:v1`):** https://hub.docker.com/r/xooxanime/food-ordering-frontend
+- **Backend Image (`xooxanime/food-ordering-backend:v1`):** https://hub.docker.com/r/xooxanime/food-ordering-backend
 
 ---
 

@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: krishnav2104/food-ordering-frontend:v1
+          image: xooxanime/food-ordering-frontend:v1
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 80

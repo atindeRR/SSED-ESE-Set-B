@@ -59,8 +59,8 @@ SCREENSHOT_CAPTIONS = [
 def build_sections(student_name: str, roll_number: str, pr_url: str):
     fork_url = "https://github.com/KRISH2104NA/SSED-ESE-Set-B"
     upstream_url = "https://github.com/atindeRR/SSED-ESE-Set-B"
-    fe_hub = "https://hub.docker.com/r/krishnav2104/food-ordering-frontend"
-    be_hub = "https://hub.docker.com/r/krishnav2104/food-ordering-backend"
+    fe_hub = "https://hub.docker.com/r/xooxanime/food-ordering-frontend"
+    be_hub = "https://hub.docker.com/r/xooxanime/food-ordering-backend"
 
     return {
         "meta": {
@@ -83,7 +83,7 @@ def build_sections(student_name: str, roll_number: str, pr_url: str):
             (
                 "2. Software Requirements & Environment",
                 "• Operating System: Windows 11 with WSL2 (Ubuntu)\n"
-                "• Containerization: Docker Engine / Docker Desktop (v29.x) & Docker Hub (krishnav2104)\n"
+                "• Containerization: Docker Engine / Docker Desktop (v29.x) & Docker Hub (xooxanime)\n"
                 "• Kubernetes Cluster: kind-ssed-lab (Kubernetes v1.32.2, local-path-provisioner default StorageClass 'standard')\n"
                 "• CLI Tools: kubectl v1.36.1 / v1.38.0, Git 2.55.0, Node.js v22.17.0, npm 10.9.2, Python 3.11\n"
                 "• Application Stack: Angular 18, Nginx 1.27 Alpine, Spring Boot 3.3.5 (Java 17), MySQL 8.0\n"
@@ -100,8 +100,8 @@ def build_sections(student_name: str, roll_number: str, pr_url: str):
                 "• Backend (`backend/Dockerfile`): Stage 1 uses `maven:3.9.9-eclipse-temurin-17-alpine` to resolve dependencies offline and package the Spring Boot fat JAR; Stage 2 runs on `eclipse-temurin:17-jre-alpine` as a non-root user (`appuser`) with container-aware JVM memory settings (`-XX:MaxRAMPercentage=75.0`).\n"
                 "• Frontend (`frontend/Dockerfile`): Stage 1 uses `node:20-alpine` to build the Angular 18 production bundle (`dist/food-ui/browser`); Stage 2 uses `nginx:1.27-alpine` with `frontend/nginx.conf` reverse-proxying `/api/`, `/health`, and `/actuator/` to `http://backend:8080`.\n"
                 "• Registry Images:\n"
-                "  - Frontend: `krishnav2104/food-ordering-frontend:v1` (21.03 MB compressed) — " + fe_hub + "\n"
-                "  - Backend: `krishnav2104/food-ordering-backend:v1` (122.69 MB compressed) — " + be_hub + "\n\n"
+                "  - Frontend: `xooxanime/food-ordering-frontend:v1` (21.03 MB compressed) — " + fe_hub + "\n"
+                "  - Backend: `xooxanime/food-ordering-backend:v1` (122.69 MB compressed) — " + be_hub + "\n\n"
                 "4.2 Application Enhancements & MySQL Persistence:\n"
                 "• `MenuController.java` initializes `menu_items` (5 items) and `orders` tables in MySQL via `JdbcTemplate`, implements both `GET /api/orders` and `POST /api/orders`, checks MySQL connectivity (`SELECT 1`) in `/health`, and supports controlled `?delayMs=` and `/api/error-test` parameters for Question 2 testing.\n"
                 "• `application.properties` configures MySQL 8 JDBC connectivity (`useSSL=false&allowPublicKeyRetrieval=true`) via environment variables and enables Micrometer histogram buckets (`management.metrics.distribution.percentiles-histogram.http.server.requests=true`).\n\n"

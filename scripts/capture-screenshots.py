@@ -127,8 +127,8 @@ def capture_batch_1():
 
         # 03-dockerhub-frontend.png & 04-dockerhub-backend.png
         for fname, url in [
-            ("03-dockerhub-frontend.png", "https://hub.docker.com/r/krishnav2104/food-ordering-frontend/tags"),
-            ("04-dockerhub-backend.png", "https://hub.docker.com/r/krishnav2104/food-ordering-backend/tags"),
+            ("03-dockerhub-frontend.png", "https://hub.docker.com/r/xooxanime/food-ordering-frontend/tags"),
+            ("04-dockerhub-backend.png", "https://hub.docker.com/r/xooxanime/food-ordering-backend/tags"),
         ]:
             page.goto(url, wait_until="domcontentloaded", timeout=30000)
             time.sleep(5)
@@ -138,8 +138,8 @@ def capture_batch_1():
         # Terminal screenshots (02, 05..10)
         term_specs = [
             ("02-docker-images.png", "Docker Images",
-             "docker images --filter 'reference=krishnav2104/food-ordering*'",
-             run_ps("docker images --filter 'reference=krishnav2104/food-ordering*'")),
+             "docker images --filter 'reference=xooxanime/food-ordering*'",
+             run_ps("docker images --filter 'reference=xooxanime/food-ordering*'")),
             ("05-kubernetes-namespace.png", "Kubernetes Namespaces",
              "kubectl get namespaces",
              run_ps("kubectl get namespaces")),

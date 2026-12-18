@@ -6,10 +6,10 @@ All checks below were executed against the live Kubernetes cluster (`kind-ssed-l
 
 | Image | Tag | Compressed Size | Registry URL |
 |---|---|---:|---|
-| `krishnav2104/food-ordering-backend` | `v1` | 122.69 MB | https://hub.docker.com/r/krishnav2104/food-ordering-backend |
-| `krishnav2104/food-ordering-frontend` | `v1` | 21.03 MB | https://hub.docker.com/r/krishnav2104/food-ordering-frontend |
+| `xooxanime/food-ordering-backend` | `v1` | 122.69 MB | https://hub.docker.com/r/xooxanime/food-ordering-backend |
+| `xooxanime/food-ordering-frontend` | `v1` | 21.03 MB | https://hub.docker.com/r/xooxanime/food-ordering-frontend |
 
-Verified via `docker manifest inspect` and Docker Hub v2 API (`https://hub.docker.com/v2/repositories/krishnav2104/.../tags/v1`).
+Verified via `docker manifest inspect` and Docker Hub v2 API (`https://hub.docker.com/v2/repositories/xooxanime/.../tags/v1`).
 
 ---
 

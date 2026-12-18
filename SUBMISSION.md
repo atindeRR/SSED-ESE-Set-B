@@ -14,7 +14,7 @@
 | Requirement | Marks | Status | Evidence | File Path |
 |---|---:|---|---|---|
 | Dockerfiles and multi-stage builds | 6 | VERIFIED | Multi-stage Maven+Temurin backend & Node+Nginx frontend built cleanly | `backend/Dockerfile`, `frontend/Dockerfile`, `backend/.dockerignore`, `frontend/.dockerignore` |
-| Image tagging and registry push | 4 | VERIFIED | Pushed & verified `:v1` tags on Docker Hub (`krishnav2104`) | `screenshots/02-docker-images.png`, `screenshots/03-dockerhub-frontend.png`, `screenshots/04-dockerhub-backend.png` |
+| Image tagging and registry push | 4 | VERIFIED | Pushed & verified `:v1` tags on Docker Hub (`xooxanime`) | `screenshots/02-docker-images.png`, `screenshots/03-dockerhub-frontend.png`, `screenshots/04-dockerhub-backend.png` |
 | Namespace, Deployments, and Services | 10 | VERIFIED | `food-ordering` namespace; `mysql`, `backend`, `frontend` Deployments & Services Running/Ready | `k8s/00-namespace.yaml`, `k8s/04-database.yaml`, `k8s/05-backend.yaml`, `k8s/06-frontend.yaml` |
 | ConfigMap and Secret | 4 | VERIFIED | `food-ordering-config` (7 keys) & locally generated `food-ordering-secret` (template only in Git) | `k8s/01-configmap.yaml`, `k8s/02-secret.yaml`, `scripts/generate-k8s-secret.ps1`, `screenshots/10-configmap-secret.png` |
 | MySQL PVC and persistence | 4 | VERIFIED | `mysql-pvc` `Bound` (`1Gi`, `standard` StorageClass); MySQL `menu_items` & `orders` verified | `k8s/03-database-pvc.yaml`, `backend/src/main/java/edu/lab/food/MenuController.java`, `screenshots/09-pvc-bound.png` |
@@ -65,8 +65,8 @@ kubectl port-forward -n monitoring svc/grafana 3003:3000 --address 127.0.0.1
 
 - [x] Forked GitHub Repository URL: https://github.com/xooxanime/SSED-ESE-Set-B
 - [x] Open GitHub Pull Request URL: https://github.com/atindeRR/SSED-ESE-Set-B/pull/58
-- [x] Docker Hub Frontend URL: https://hub.docker.com/r/krishnav2104/food-ordering-frontend
-- [x] Docker Hub Backend URL: https://hub.docker.com/r/krishnav2104/food-ordering-backend
+- [x] Docker Hub Frontend URL: https://hub.docker.com/r/xooxanime/food-ordering-frontend
+- [x] Docker Hub Backend URL: https://hub.docker.com/r/xooxanime/food-ordering-backend
 - [x] Completed source code, Dockerfiles, Kubernetes manifests, Prometheus config, Grafana exports
 - [x] Verified screenshots (`screenshots/01` through `25`)
 - [x] Academic Report (`SSED_ESE_Set_B_Report.docx` and `SSED_ESE_Set_B_Report.pdf`)

@@ -1,0 +1,22 @@
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0">
+  <mirrors>
+    <mirror>
+      <id>huawei-maven-central</id>
+      <name>Huawei Maven Central mirror</name>
+      <url>https://repo.huaweicloud.com/repository/maven/</url>
+      <mirrorOf>*</mirrorOf>
+    </mirror>
+  </mirrors>
+  <profiles>
+    <profile>
+      <id>timeouts</id>
+      <properties>
+        <maven.wagon.httpconnectionManager.ttlSeconds>30</maven.wagon.httpconnectionManager.ttlSeconds>
+        <maven.wagon.http.retryHandler.count>2</maven.wagon.http.retryHandler.count>
+      </properties>
+    </profile>
+  </profiles>
+  <activeProfiles>
+    <activeProfile>timeouts</activeProfile>
+  </activeProfiles>
+</settings>

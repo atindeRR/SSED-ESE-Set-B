@@ -28,7 +28,7 @@ spec:
             - until nc -z mysql 3306; do echo "Waiting for MySQL service..."; sleep 3; done
       containers:
         - name: backend
-          image: krishnav2104/food-ordering-backend:v1
+          image: xooxanime/food-ordering-backend:v1
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
