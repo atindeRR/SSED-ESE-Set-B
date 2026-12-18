@@ -35,4 +35,17 @@ with sync_playwright() as pw:
     snap("rules")
     page.goto(grafana + "/alerting/grafana/campus-latency/view")
     snap("latency")
+    import time
+    for attempt in range(18):
+        result = page.request.get(grafana + "/api/prometheus/grafana/api/v1/rules")
+        if result.ok:
+            states = result.json()
+            (out / "alert-states.json").write_text(json.dumps(states, indent=2))
+            if any("SIMULATION" in rule.get("name", "") and rule.get("state") == "firing"
+                   for group in states["data"]["groups"] for rule in group["rules"]):
+                break
+        time.sleep(10)
+    page.goto(grafana + "/alerting/grafana/campus-simulation/view")
+    snap("simulation")
     browser.close()
+

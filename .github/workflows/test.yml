@@ -22,6 +22,7 @@ jobs:
           path: /tmp/app.jar
       - run: |
           kind load docker-image food-ui:v1 food-api:v1 --name campus
+          python3 simulate.py
           kubectl apply -k .
           kubectl -n food-ordering rollout status deploy/grafana --timeout=150s
           kubectl -n food-ordering wait --for=condition=Available deployment --all --timeout=600s
@@ -38,6 +39,7 @@ jobs:
         with:
           name: campus-evidence
           path: evidence
+
 
 
 
