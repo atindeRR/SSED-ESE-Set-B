@@ -1,0 +1,66 @@
+name: Verify food ordering on Kubernetes
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: ['.github/workflows/verify.yml', 'scripts/verify.sh', 'scripts/evidence.py']
+permissions:
+  contents: read
+  packages: read
+jobs:
+  verify:
+    if: github.repository == 'Prashantjain451/SSED-ESE-Set-B'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install test tools and create a disposable Kubernetes cluster
+        run: |
+          mkdir -p evidence .runtime
+          python3 -m venv .runtime/venv
+          .runtime/venv/bin/pip install -q playwright==1.52.0 requests
+          echo "$PWD/.runtime/venv/bin" >> "$GITHUB_PATH"
+          if ! command -v kind; then
+            curl -fsSL -o .runtime/kind https://kind.sigs.k8s.io/dl/v0.27.0/kind-linux-amd64
+            curl -fsSL https://kind.sigs.k8s.io/dl/v0.27.0/kind-linux-amd64.sha256sum | sed 's|kind-linux-amd64|.runtime/kind|' | sha256sum --check
+            chmod +x .runtime/kind
+            export PATH="$PWD/.runtime:$PATH"
+            echo "$PWD/.runtime" >> "$GITHUB_PATH"
+          fi
+          {
+            echo "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            git log --oneline -6
+            kind version
+            kind create cluster --name food --wait 120s
+            kubectl get nodes
+          } 2>&1 | tee evidence/cluster.txt
+      - name: Pull both published images from GHCR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          for component in backend frontend; do
+            image="ghcr.io/prashantjain451/ai316b-139-food-$component:ese-b"
+            docker pull "$image"
+            docker image inspect --format '{{index .RepoDigests 0}} {{.Size}} bytes' "$image" | tee -a evidence/images.txt
+            kind load docker-image --name food "$image"
+          done
+      - name: Deploy, exercise the UI and verify alerts
+        run: bash scripts/verify.sh
+      - name: Diagnostics on failure
+        if: failure()
+        run: |
+          kubectl get pods,svc,pvc -n food-ordering -o wide || true
+          kubectl get events -n food-ordering --sort-by='.lastTimestamp' | tail -45 || true
+          for d in backend grafana prometheus kube-state-metrics; do
+            kubectl logs -n food-ordering deploy/$d --tail=40 || true
+          done
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: verified-evidence
+          path: evidence/
+          retention-days: 14

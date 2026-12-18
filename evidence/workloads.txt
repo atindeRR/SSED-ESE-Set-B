@@ -1,0 +1,21 @@
+NAME                                  READY   STATUS    RESTARTS   AGE
+backend-598f95969b-t5qr7              1/1     Running   0          61s
+frontend-767d55c64d-6pblp             1/1     Running   0          61s
+grafana-6b869449d6-r4h2f              1/1     Running   0          61s
+kube-state-metrics-7f78d4b658-wdhp7   1/1     Running   0          61s
+mysql-74d6f9967-lbwzw                 1/1     Running   0          6s
+prometheus-689b9c86c5-px79l           1/1     Running   0          61s
+NAME                 TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)        AGE
+backend              ClusterIP   10.96.126.20   <none>        8080/TCP       61s
+frontend             NodePort    10.96.52.157   <none>        80:30080/TCP   61s
+grafana              ClusterIP   10.96.34.198   <none>        3000/TCP       61s
+kube-state-metrics   ClusterIP   10.96.48.84    <none>        8080/TCP       61s
+mysql                ClusterIP   10.96.90.189   <none>        3306/TCP       61s
+prometheus           ClusterIP   10.96.99.124   <none>        9090/TCP       61s
+NAME         STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+mysql-data   Bound    pvc-cd740842-fdbc-43b1-82aa-cb80fd1648b0   1Gi        RWO            standard       <unset>                 61s
+NAME            DATA   AGE
+food-settings   3      61s
+NAME                           TYPE
+grafana-admin-b2g598db7k       Opaque
+mysql-credentials-hgff65tkb5   Opaque

@@ -1,0 +1,44 @@
+name: Publish food images
+on:
+  push:
+    branches: [master]
+    paths: ['frontend/**', 'backend/**', '.github/workflows/images.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  build:
+    if: github.repository == 'Prashantjain451/SSED-ESE-Set-B'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        component: [frontend, backend]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build, push and pull by digest
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          COMPONENT: ${{ matrix.component }}
+        run: |
+          set -euo pipefail
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          image=ghcr.io/prashantjain451/ai316b-139-food-$COMPONENT
+          docker build --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            -t "$image:$GITHUB_SHA" -t "$image:ese-b" "$COMPONENT"
+          {
+            for tag in "$GITHUB_SHA" ese-b; do
+              docker push "$image:$tag" || { sleep 8; docker push "$image:$tag"; }
+            done
+            digest=$(docker inspect --format '{{index .RepoDigests 0}}' "$image:ese-b")
+            docker pull "$digest"
+            docker image ls "$image" --digests
+          } | tee "$COMPONENT.txt"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: registry-${{ matrix.component }}
+          path: ${{ matrix.component }}.txt

@@ -1,0 +1,89 @@
+{
+  "id": 1,
+  "uid": "food-latency",
+  "orgID": 1,
+  "folderUID": "ag7n02todts00f",
+  "ruleGroup": "Food ordering HTTP",
+  "title": "Food ordering p95 above one second",
+  "condition": "B",
+  "data": [
+    {
+      "refId": "A",
+      "queryType": "",
+      "relativeTimeRange": {
+        "from": 300,
+        "to": 0
+      },
+      "datasourceUid": "food-prom",
+      "model": {
+        "datasource": {
+          "type": "prometheus",
+          "uid": "food-prom"
+        },
+        "expr": "(histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m]))) and on() (sum(rate(http_server_requests_seconds_count[5m])) >= 0.5)) or vector(0)",
+        "instant": true,
+        "intervalMs": 5000,
+        "maxDataPoints": 43200,
+        "range": false,
+        "refId": "A"
+      }
+    },
+    {
+      "refId": "B",
+      "queryType": "",
+      "relativeTimeRange": {
+        "from": 0,
+        "to": 0
+      },
+      "datasourceUid": "__expr__",
+      "model": {
+        "conditions": [
+          {
+            "evaluator": {
+              "params": [
+                1
+              ],
+              "type": "gt"
+            },
+            "operator": {
+              "type": "and"
+            },
+            "query": {
+              "params": [
+                "B"
+              ]
+            },
+            "reducer": {
+              "params": [],
+              "type": "last"
+            },
+            "type": "query"
+          }
+        ],
+        "datasource": {
+          "type": "__expr__",
+          "uid": "__expr__"
+        },
+        "expression": "A",
+        "intervalMs": 1000,
+        "maxDataPoints": 43200,
+        "refId": "B",
+        "type": "threshold"
+      }
+    }
+  ],
+  "updated": "2026-12-18T10:46:10Z",
+  "noDataState": "OK",
+  "execErrState": "Error",
+  "for": "2m",
+  "annotations": {
+    "summary": "HTTP p95 exceeds 1 s for two minutes with active traffic"
+  },
+  "labels": {
+    "severity": "warning"
+  },
+  "provenance": "file",
+  "isPaused": false,
+  "notification_settings": null,
+  "record": null
+}

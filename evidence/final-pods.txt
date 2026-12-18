@@ -1,0 +1,8 @@
+NAME                                  READY   STATUS        RESTARTS   AGE
+backend-598f95969b-thwc8              1/1     Running       0          9s
+backend-689b96dcd8-rmmr6              1/1     Terminating   0          3m56s
+frontend-767d55c64d-6pblp             1/1     Running       0          4m58s
+grafana-6b869449d6-r4h2f              1/1     Running       0          4m58s
+kube-state-metrics-7f78d4b658-wdhp7   1/1     Running       0          4m58s
+mysql-74d6f9967-lbwzw                 1/1     Running       0          4m3s
+prometheus-689b9c86c5-px79l           1/1     Running       0          4m58s

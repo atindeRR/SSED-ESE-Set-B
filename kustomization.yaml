@@ -1,0 +1,19 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: food-ordering
+resources:
+  - monitoring/stack.yaml
+  - monitoring/kube-state-metrics.yaml
+configMapGenerator:
+  - name: scrape
+    files: [prometheus/prometheus.yml]
+  - name: grafana-config
+    files:
+      - grafana/datasource.yaml
+      - grafana/provider.yaml
+      - grafana/alert.yaml
+  - name: dashboards
+    files: [grafana/dashboard.json]
+secretGenerator:
+  - name: grafana-admin
+    envs: [monitoring/grafana.env]

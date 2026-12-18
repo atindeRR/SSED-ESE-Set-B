@@ -1,0 +1,54 @@
+[
+  {
+    "panel": "HTTP request rate",
+    "query": "sum(rate(http_server_requests_seconds_count[5m]))",
+    "result": [
+      {
+        "metric": {},
+        "value": [
+          1797591030.158,
+          "1.6398026613965748"
+        ]
+      }
+    ]
+  },
+  {
+    "panel": "95th percentile HTTP response latency",
+    "query": "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))",
+    "result": [
+      {
+        "metric": {},
+        "value": [
+          1797591032.732,
+          "1.7313172962631282"
+        ]
+      }
+    ]
+  },
+  {
+    "panel": "HTTP 5xx response rate",
+    "query": "sum(rate(http_server_requests_seconds_count{status=~\"5..\"}[5m]))",
+    "result": [
+      {
+        "metric": {},
+        "value": [
+          1797591035.183,
+          "0.41895765765765763"
+        ]
+      }
+    ]
+  },
+  {
+    "panel": "Ready backend pods",
+    "query": "sum(kube_pod_status_ready{namespace=\"food-ordering\",pod=~\"backend-.*\",condition=\"true\"})",
+    "result": [
+      {
+        "metric": {},
+        "value": [
+          1797591037.633,
+          "1"
+        ]
+      }
+    ]
+  }
+]

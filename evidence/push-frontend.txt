@@ -1,0 +1,318 @@
+The push refers to repository [ghcr.io/prashantjain451/ai316b-139-food-frontend]
+589002ba0eae: Waiting
+a8ed8ff1eabd: Waiting
+a0ab7b4a27b1: Waiting
+23989ee5bbc8: Waiting
+7bff903f3e4b: Waiting
+bc3bb88a6392: Waiting
+de3f5433cf84: Waiting
+a56f67403765: Waiting
+71198f48506d: Waiting
+7069fe5ce3c2: Waiting
+22ee3e48cf91: Waiting
+4b28009d642c: Waiting
+a0ab7b4a27b1: Waiting
+23989ee5bbc8: Waiting
+7bff903f3e4b: Waiting
+bc3bb88a6392: Waiting
+de3f5433cf84: Waiting
+a56f67403765: Waiting
+71198f48506d: Waiting
+7069fe5ce3c2: Waiting
+22ee3e48cf91: Waiting
+4b28009d642c: Waiting
+589002ba0eae: Waiting
+a8ed8ff1eabd: Waiting
+de3f5433cf84: Waiting
+a56f67403765: Waiting
+71198f48506d: Waiting
+7069fe5ce3c2: Waiting
+22ee3e48cf91: Waiting
+4b28009d642c: Waiting
+589002ba0eae: Waiting
+a8ed8ff1eabd: Waiting
+a0ab7b4a27b1: Waiting
+23989ee5bbc8: Waiting
+7bff903f3e4b: Waiting
+bc3bb88a6392: Waiting
+22ee3e48cf91: Waiting
+4b28009d642c: Waiting
+589002ba0eae: Waiting
+a8ed8ff1eabd: Waiting
+a0ab7b4a27b1: Waiting
+23989ee5bbc8: Waiting
+7bff903f3e4b: Waiting
+bc3bb88a6392: Waiting
+de3f5433cf84: Waiting
+a56f67403765: Waiting
+71198f48506d: Waiting
+7069fe5ce3c2: Waiting
+7bff903f3e4b: Waiting
+bc3bb88a6392: Waiting
+de3f5433cf84: Waiting
+a56f67403765: Waiting
+71198f48506d: Waiting
+7069fe5ce3c2: Waiting
+22ee3e48cf91: Waiting
+4b28009d642c: Waiting
+589002ba0eae: Waiting
+a8ed8ff1eabd: Waiting
+a0ab7b4a27b1: Waiting
+23989ee5bbc8: Waiting
+4b28009d642c: Waiting
+589002ba0eae: Waiting
+bc3bb88a6392: Waiting
+71198f48506d: Waiting
+22ee3e48cf91: Waiting
+22ee3e48cf91: Waiting
+4b28009d642c: Waiting
+bc3bb88a6392: Waiting
+22ee3e48cf91: Waiting
+4b28009d642c: Waiting
+22ee3e48cf91: Waiting
+22ee3e48cf91: Waiting
+a56f67403765: Pushed
+22ee3e48cf91: Waiting
+7bff903f3e4b: Pushed
+de3f5433cf84: Pushed
+22ee3e48cf91: Waiting
+23989ee5bbc8: Pushed
+22ee3e48cf91: Waiting
+7069fe5ce3c2: Pushed
+22ee3e48cf91: Waiting
+bc3bb88a6392: Pushed
+a0ab7b4a27b1: Pushed
+71198f48506d: Pushed
+a8ed8ff1eabd: Pushed
+22ee3e48cf91: Pushed
+4b28009d642c: Pushed
+589002ba0eae: Pushed
+The push refers to repository [ghcr.io/prashantjain451/ai316b-139-food-frontend]
+22ee3e48cf91: Waiting
+de3f5433cf84: Waiting
+bc3bb88a6392: Waiting
+7bff903f3e4b: Waiting
+7069fe5ce3c2: Waiting
+a8ed8ff1eabd: Waiting
+a0ab7b4a27b1: Waiting
+4b28009d642c: Waiting
+71198f48506d: Waiting
+23989ee5bbc8: Waiting
+589002ba0eae: Waiting
+a56f67403765: Waiting
+a0ab7b4a27b1: Waiting
+4b28009d642c: Waiting
+71198f48506d: Waiting
+23989ee5bbc8: Waiting
+589002ba0eae: Waiting
+a56f67403765: Waiting
+22ee3e48cf91: Waiting
+de3f5433cf84: Waiting
+bc3bb88a6392: Waiting
+7bff903f3e4b: Waiting
+7069fe5ce3c2: Waiting
+a8ed8ff1eabd: Waiting
+a8ed8ff1eabd: Waiting
+a0ab7b4a27b1: Waiting
+4b28009d642c: Waiting
+71198f48506d: Waiting
+23989ee5bbc8: Waiting
+589002ba0eae: Waiting
+a56f67403765: Waiting
+22ee3e48cf91: Waiting
+de3f5433cf84: Waiting
+bc3bb88a6392: Waiting
+7bff903f3e4b: Waiting
+7069fe5ce3c2: Waiting
+7069fe5ce3c2: Layer already exists
+a8ed8ff1eabd: Already exists
+a0ab7b4a27b1: Waiting
+4b28009d642c: Layer already exists
+71198f48506d: Layer already exists
+23989ee5bbc8: Layer already exists
+589002ba0eae: Layer already exists
+a56f67403765: Layer already exists
+22ee3e48cf91: Layer already exists
+de3f5433cf84: Layer already exists
+bc3bb88a6392: Layer already exists
+7bff903f3e4b: Waiting
+a0ab7b4a27b1: Layer already exists
+7bff903f3e4b: Layer already exists
+24d85966c53fbaf5e3f935280a8e84b0fb618daa: digest: sha256:91c7f38ed6c31048c563e83bea2f3053b351cb5943c2a2539f822d72062828fc size: 856
+The push refers to repository [ghcr.io/prashantjain451/ai316b-139-food-frontend]
+a56f67403765: Waiting
+4b28009d642c: Waiting
+bc3bb88a6392: Waiting
+de3f5433cf84: Waiting
+7bff903f3e4b: Waiting
+a8ed8ff1eabd: Waiting
+589002ba0eae: Waiting
+a0ab7b4a27b1: Waiting
+7069fe5ce3c2: Waiting
+22ee3e48cf91: Waiting
+23989ee5bbc8: Waiting
+71198f48506d: Waiting
+bc3bb88a6392: Waiting
+de3f5433cf84: Waiting
+7bff903f3e4b: Waiting
+a8ed8ff1eabd: Waiting
+589002ba0eae: Waiting
+a0ab7b4a27b1: Waiting
+7069fe5ce3c2: Waiting
+22ee3e48cf91: Waiting
+23989ee5bbc8: Waiting
+71198f48506d: Waiting
+a56f67403765: Waiting
+4b28009d642c: Waiting
+de3f5433cf84: Waiting
+7bff903f3e4b: Waiting
+a8ed8ff1eabd: Waiting
+589002ba0eae: Waiting
+a0ab7b4a27b1: Waiting
+7069fe5ce3c2: Waiting
+22ee3e48cf91: Waiting
+23989ee5bbc8: Waiting
+71198f48506d: Waiting
+a56f67403765: Waiting
+4b28009d642c: Waiting
+bc3bb88a6392: Waiting
+a8ed8ff1eabd: Waiting
+589002ba0eae: Waiting
+a0ab7b4a27b1: Waiting
+7069fe5ce3c2: Waiting
+22ee3e48cf91: Waiting
+23989ee5bbc8: Waiting
+71198f48506d: Waiting
+a56f67403765: Waiting
+4b28009d642c: Waiting
+bc3bb88a6392: Waiting
+de3f5433cf84: Waiting
+7bff903f3e4b: Waiting
+a0ab7b4a27b1: Waiting
+7069fe5ce3c2: Waiting
+22ee3e48cf91: Waiting
+23989ee5bbc8: Waiting
+71198f48506d: Waiting
+a56f67403765: Waiting
+4b28009d642c: Waiting
+bc3bb88a6392: Waiting
+de3f5433cf84: Waiting
+7bff903f3e4b: Waiting
+a8ed8ff1eabd: Waiting
+589002ba0eae: Waiting
+a8ed8ff1eabd: Waiting
+589002ba0eae: Waiting
+a0ab7b4a27b1: Waiting
+7069fe5ce3c2: Waiting
+22ee3e48cf91: Waiting
+23989ee5bbc8: Waiting
+71198f48506d: Waiting
+a56f67403765: Waiting
+4b28009d642c: Waiting
+bc3bb88a6392: Waiting
+de3f5433cf84: Waiting
+7bff903f3e4b: Waiting
+7bff903f3e4b: Waiting
+a8ed8ff1eabd: Waiting
+589002ba0eae: Waiting
+a0ab7b4a27b1: Waiting
+7069fe5ce3c2: Waiting
+22ee3e48cf91: Waiting
+23989ee5bbc8: Waiting
+71198f48506d: Waiting
+a56f67403765: Waiting
+4b28009d642c: Waiting
+bc3bb88a6392: Waiting
+de3f5433cf84: Waiting
+a0ab7b4a27b1: Waiting
+7069fe5ce3c2: Waiting
+22ee3e48cf91: Waiting
+23989ee5bbc8: Waiting
+71198f48506d: Waiting
+a56f67403765: Waiting
+4b28009d642c: Waiting
+bc3bb88a6392: Waiting
+de3f5433cf84: Waiting
+7bff903f3e4b: Waiting
+a8ed8ff1eabd: Waiting
+589002ba0eae: Waiting
+a56f67403765: Waiting
+4b28009d642c: Waiting
+bc3bb88a6392: Waiting
+de3f5433cf84: Waiting
+7bff903f3e4b: Waiting
+a8ed8ff1eabd: Waiting
+589002ba0eae: Waiting
+a0ab7b4a27b1: Waiting
+7069fe5ce3c2: Waiting
+22ee3e48cf91: Waiting
+23989ee5bbc8: Waiting
+71198f48506d: Waiting
+a8ed8ff1eabd: Waiting
+589002ba0eae: Waiting
+a0ab7b4a27b1: Waiting
+7069fe5ce3c2: Waiting
+22ee3e48cf91: Waiting
+23989ee5bbc8: Waiting
+71198f48506d: Waiting
+a56f67403765: Waiting
+4b28009d642c: Waiting
+bc3bb88a6392: Waiting
+de3f5433cf84: Waiting
+7bff903f3e4b: Waiting
+589002ba0eae: Waiting
+a0ab7b4a27b1: Waiting
+7069fe5ce3c2: Waiting
+22ee3e48cf91: Waiting
+23989ee5bbc8: Waiting
+71198f48506d: Waiting
+a56f67403765: Waiting
+4b28009d642c: Waiting
+bc3bb88a6392: Waiting
+de3f5433cf84: Waiting
+7bff903f3e4b: Waiting
+a8ed8ff1eabd: Waiting
+a8ed8ff1eabd: Waiting
+589002ba0eae: Waiting
+a0ab7b4a27b1: Waiting
+7069fe5ce3c2: Waiting
+22ee3e48cf91: Waiting
+23989ee5bbc8: Waiting
+71198f48506d: Waiting
+a56f67403765: Waiting
+4b28009d642c: Waiting
+bc3bb88a6392: Waiting
+de3f5433cf84: Waiting
+7bff903f3e4b: Waiting
+a8ed8ff1eabd: Already exists
+589002ba0eae: Waiting
+a0ab7b4a27b1: Waiting
+7069fe5ce3c2: Waiting
+22ee3e48cf91: Waiting
+23989ee5bbc8: Layer already exists
+71198f48506d: Waiting
+a56f67403765: Waiting
+4b28009d642c: Waiting
+bc3bb88a6392: Waiting
+de3f5433cf84: Waiting
+7bff903f3e4b: Waiting
+589002ba0eae: Layer already exists
+a0ab7b4a27b1: Layer already exists
+7069fe5ce3c2: Layer already exists
+22ee3e48cf91: Layer already exists
+71198f48506d: Layer already exists
+a56f67403765: Waiting
+4b28009d642c: Layer already exists
+bc3bb88a6392: Layer already exists
+de3f5433cf84: Layer already exists
+7bff903f3e4b: Layer already exists
+a56f67403765: Waiting
+a56f67403765: Layer already exists
+ese-b: digest: sha256:91c7f38ed6c31048c563e83bea2f3053b351cb5943c2a2539f822d72062828fc size: 856
+ghcr.io/prashantjain451/ai316b-139-food-frontend@sha256:91c7f38ed6c31048c563e83bea2f3053b351cb5943c2a2539f822d72062828fc: Pulling from prashantjain451/ai316b-139-food-frontend
+Digest: sha256:91c7f38ed6c31048c563e83bea2f3053b351cb5943c2a2539f822d72062828fc
+Status: Image is up to date for ghcr.io/prashantjain451/ai316b-139-food-frontend@sha256:91c7f38ed6c31048c563e83bea2f3053b351cb5943c2a2539f822d72062828fc
+ghcr.io/prashantjain451/ai316b-139-food-frontend@sha256:91c7f38ed6c31048c563e83bea2f3053b351cb5943c2a2539f822d72062828fc
+REPOSITORY                                         TAG                                        DIGEST                                                                    IMAGE ID       CREATED          SIZE
+ghcr.io/prashantjain451/ai316b-139-food-frontend   24d85966c53fbaf5e3f935280a8e84b0fb618daa   sha256:91c7f38ed6c31048c563e83bea2f3053b351cb5943c2a2539f822d72062828fc   91c7f38ed6c3   16 seconds ago   81.7MB
+ghcr.io/prashantjain451/ai316b-139-food-frontend   ese-b                                      sha256:91c7f38ed6c31048c563e83bea2f3053b351cb5943c2a2539f822d72062828fc   91c7f38ed6c3   16 seconds ago   81.7MB

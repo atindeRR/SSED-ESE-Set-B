@@ -1,0 +1,2 @@
+ghcr.io/prashantjain451/ai316b-139-food-backend@sha256:f1dfe9138cfe4f9815701a24472e4a60c5f6f18a70b0c6a349a7a9905cd4774b 291413352 bytes
+ghcr.io/prashantjain451/ai316b-139-food-frontend@sha256:91c7f38ed6c31048c563e83bea2f3053b351cb5943c2a2539f822d72062828fc 54100992 bytes
