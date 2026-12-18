@@ -208,3 +208,66 @@ Create one Grafana alert rule:
 
 ---
 
+## Examiner Notes
+
+1. Students may use `kube-prometheus-stack` or manually deployed Prometheus and Grafana.
+2. Prometheus must be able to reach the Spring Boot metrics endpoint through a Kubernetes Service or another documented in-cluster target.
+3. Micrometer metric names and labels may vary with application versions and configuration. Accept equivalent working PromQL queries when students document the metrics exposed by their application.
+4. Pod readiness metrics may require kube-state-metrics. If it is not available in the examination cluster, assess the application metrics panels and allow students to document the missing cluster-level exporter.
+5. HPA is not required in this Set B paper.
+6. Use the cluster's default StorageClass for PVC provisioning where available. If dynamic provisioning is unavailable, assess the PVC manifest and documented storage limitation fairly.
+7. Award marks for working, verifiable configurations rather than the mere presence of YAML files.
+
+
+---
+
+## Implementation & Reproduction Guide
+
+### 1. Container Images (Multi-Stage Builds)
+- **Backend ([backend/Dockerfile](backend/Dockerfile)):** Multi-stage Maven (`maven:3.9.9-eclipse-temurin-17-alpine`) → JRE (`eclipse-temurin:17-jre-alpine`), exposing port `8080`.
+- **Frontend ([frontend/Dockerfile](frontend/Dockerfile)):** Multi-stage Node (`node:20-alpine`) Angular production build → Nginx (`nginx:1.27-alpine`) with [frontend/nginx.conf](frontend/nginx.conf) proxying `/api/`, `/actuator/`, and `/health` to `backend:8080`.
+- **Published / Registry Images:**
+  - Docker Hub Frontend: [`visheshaga0089/food-frontend:1.0.0`](https://hub.docker.com/r/visheshaga0089/food-frontend/tags) (`sha256:96f09a3ce662783f892d91ebab0c485b8d94412fdd0b164ca42ee96d5e4776bd`)
+  - Local Cluster Registry: `localhost:5000/food-backend:1.0.0`, `localhost:5000/food-frontend:1.0.0`
+- Build & push to local registry (`localhost:5000`):
+  ```bash
+  docker build -t localhost:5000/food-backend:1.0.0 ./backend
+  docker build -t localhost:5000/food-frontend:1.0.0 ./frontend
+  docker push localhost:5000/food-backend:1.0.0
+  docker push localhost:5000/food-frontend:1.0.0
+  ```
+
+### 2. Kubernetes Deployment (`food-ordering` Namespace)
+Apply all manifests (or run `./scripts/deploy.sh`):
+```bash
+kubectl apply -f k8s/00-namespace.yaml
+kubectl apply -f k8s/01-configmap.yaml
+kubectl apply -f k8s/02-secret.yaml
+kubectl apply -f k8s/03-database-pvc.yaml
+kubectl apply -f k8s/04-database.yaml
+kubectl apply -f k8s/05-backend.yaml
+kubectl apply -f k8s/06-frontend.yaml
+kubectl apply -f k8s/07-ingress.yaml
+```
+- **Access Frontend:** `http://localhost:30080` (NodePort) or `kubectl port-forward -n food-ordering svc/frontend 8081:80`
+- **Verify:**
+  ```bash
+  kubectl get pvc,pods,svc,ingress -n food-ordering
+  curl http://localhost:30080/api/menu
+  curl -X POST http://localhost:30080/api/orders -H "Content-Type: application/json" -d '{"items":[{"id":1,"name":"Margherita Pizza","price":249}]}'
+  ```
+
+### 3. Prometheus, Grafana & Alerting
+- **Prometheus config:** [prometheus/prometheus.yml](prometheus/prometheus.yml) scrapes `backend.food-ordering.svc.cluster.local:8080/actuator/prometheus` and `kube-state-metrics.food-ordering.svc.cluster.local:8080`.
+- **Grafana dashboard JSON:** [monitoring/grafana/dashboards/food-ordering-performance.json](monitoring/grafana/dashboards/food-ordering-performance.json) (*Food Ordering Application Performance*).
+- **Grafana latency alert:** [monitoring/grafana/provisioning/alerting/latency-alert.yml](monitoring/grafana/provisioning/alerting/latency-alert.yml) triggers when P95 HTTP latency `> 1s` for `2m` with minimum-traffic guard (`rate(http_server_requests_seconds_count[2m]) > 0.05`).
+- **Deploy monitoring:**
+  ```bash
+  ./scripts/deploy.sh
+  # Prometheus: http://localhost:30090 | Grafana: http://localhost:30300 (admin/admin)
+  ```
+
+### 4. Verification Evidence & Report
+- **Evidence Index:** [docs/evidence/README.md](docs/evidence/README.md)
+- **Screenshots:** [screenshots/](screenshots)
+- **Practical Report PDF:** [SSED_ESE_Set_B_Practical_Report.pdf](SSED_ESE_Set_B_Practical_Report.pdf)

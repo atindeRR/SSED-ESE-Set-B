@@ -1,0 +1,11 @@
+=== Initial Baseline ===
+{"name":"Food Ordering High P95 Latency","state":"inactive","health":"ok"} (Normal (NoData))
+
+=== Controlled Latency Load (GET /api/menu?delayMs=2000) ===
+T+35s  | RuleState=pending | P95=17.23907650121839 | state=Pending  | activeAt=2026-12-18T11:54:40Z
+T+70s  | RuleState=firing  | P95=4.835659674381341 | state=Alerting | activeAt=2026-12-18T11:56:40Z
+T+110s | RuleState=firing  | P95=3.972844746400003 | state=Alerting | traffic=1.0157 req/s | P95=3.8604s
+T+155s | RuleState=firing  | P95=2.958755246599999 | state=Alerting | traffic=1.0357 req/s | P95=4.5097s
+
+=== Post-Load Recovery ===
+{"name":"Food Ordering High P95 Latency","state":"inactive","health":"ok"}

@@ -1,0 +1,18 @@
+=== /health ===
+{"status":"ok","database":"up"}
+
+=== GET /api/menu ===
+{"value":[{"id":1,"name":"Margherita Pizza","price":249},{"id":2,"name":"Veg Burger","price":129},{"id":3,"name":"Pasta Alfredo","price":199}],"Count":3}
+
+=== POST /api/orders ===
+{"message":"Demo order received","items":[{"id":1,"name":"Margherita Pizza","price":249}],"orderId":"FOOD-1797591383033"}
+
+=== GET /api/orders (before MySQL pod deletion) ===
+{"value":[{"orderId":"FOOD-1797591383033","items":"[{id=1, name=Margherita Pizza, price=249}]","createdAt":"2026-12-18T10:56:23.000+00:00"}],"Count":1}
+
+=== Deleting MySQL Pod to verify PVC persistence ===
+pod "mysql-565776b649-d4m22" deleted from food-ordering namespace
+pod/mysql-565776b649-pp4ms condition met
+
+=== GET /api/orders (after MySQL pod recovery) ===
+{"value":[{"orderId":"FOOD-1797591383033","items":"[{id=1, name=Margherita Pizza, price=249}]","createdAt":"2026-12-18T10:56:23.000+00:00"}],"Count":1}

@@ -1,0 +1,9 @@
+=== Local Registry Catalog (http://127.0.0.1:5000/v2/_catalog) ===
+{"repositories":["food-backend","food-frontend"]}
+- localhost:5000/food-backend:1.0.0
+- localhost:5000/food-frontend:1.0.0
+
+=== Docker Hub Push (visheshaga0089) ===
+$ docker push visheshaga0089/food-frontend:1.0.0
+1.0.0: digest: sha256:96f09a3ce662783f892d91ebab0c485b8d94412fdd0b164ca42ee96d5e4776bd size: 856
+Repository: https://hub.docker.com/r/visheshaga0089/food-frontend/tags

@@ -1,0 +1,22 @@
+$ kubectl get pods,svc,pvc,ingress -n food-ordering
+NAME                                      READY   STATUS    RESTARTS        AGE
+pod/backend-7bf475cd78-44sj5              1/1     Running   0               178m
+pod/frontend-589f576f96-tl2rl             1/1     Running   1 (114m ago)   3h17m
+pod/grafana-f86488f97-wg444               1/1     Running   0               3h17m
+pod/kube-state-metrics-6b7d4dc99f-nw5sd   1/1     Running   0               3h17m
+pod/mysql-565776b649-pp4ms                1/1     Running   0               173m
+pod/prometheus-566679c459-z5jf7           1/1     Running   0               3h17m
+
+NAME                         TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE
+service/backend              ClusterIP   10.96.37.150    <none>        8080/TCP         3h17m
+service/frontend             NodePort    10.96.140.187   <none>        80:30080/TCP     3h17m
+service/grafana              NodePort    10.96.77.206    <none>        3000:30300/TCP   3h17m
+service/kube-state-metrics   ClusterIP   10.96.72.113    <none>        8080/TCP         3h17m
+service/mysql                ClusterIP   10.96.235.35    <none>        3306/TCP         3h17m
+service/prometheus           NodePort    10.96.80.73     <none>        9090:30090/TCP   3h17m
+
+NAME                              STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/mysql-pvc   Bound    pvc-b8216fbe-b9ce-429b-9a28-eb4b34f81609   1Gi        RWO            standard       <unset>                 3h5m
+
+NAME                                     CLASS   HOSTS   ADDRESS   PORTS   AGE
+ingress.networking.k8s.io/food-ingress   nginx   *                 80      3h17m
