@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: food-app-config
+  namespace: food-ordering
+data:
+  MYSQL_HOST: "mysql.food-ordering.svc.cluster.local"
+  MYSQL_PORT: "3306"
+  MYSQL_DATABASE: "food"
+  SERVER_PORT: "8080"
+  SPRING_DATASOURCE_URL: "jdbc:mysql://mysql.food-ordering.svc.cluster.local:3306/food?useSSL=false&allowPublicKeyRetrieval=true"
