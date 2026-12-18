@@ -1,0 +1,9 @@
+# Java build output
+backend/target/
+
+# Angular dependencies and build output
+frontend/node_modules/
+frontend/dist/
+
+# Local environment secrets
+.env

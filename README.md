@@ -208,3 +208,75 @@ Create one Grafana alert rule:
 
 ---
 
+## Examiner Notes
+
+1. Students may use `kube-prometheus-stack` or manually deployed Prometheus and Grafana.
+2. Prometheus must be able to reach the Spring Boot metrics endpoint through a Kubernetes Service or another documented in-cluster target.
+3. Micrometer metric names and labels may vary with application versions and configuration. Accept equivalent working PromQL queries when students document the metrics exposed by their application.
+4. Pod readiness metrics may require kube-state-metrics. If it is not available in the examination cluster, assess the application metrics panels and allow students to document the missing cluster-level exporter.
+5. HPA is not required in this Set B paper.
+6. Use the cluster's default StorageClass for PVC provisioning where available. If dynamic provisioning is unavailable, assess the PVC manifest and documented storage limitation fairly.
+7. Award marks for working, verifiable configurations rather than the mere presence of YAML files.
+
+---
+
+## Completed deployment and monitoring guide
+
+### Local run (Docker Compose)
+
+Requirements: Docker Desktop with Compose. Copy `.env.example` to `.env` and replace the sample values before sharing/deploying.
+
+```bash
+docker compose up --build -d
+```
+
+- Frontend: http://localhost:8081
+- Backend health: http://localhost:8082/health
+- API menu: http://localhost:8082/api/menu
+- Prometheus metrics: http://localhost:8082/actuator/prometheus
+- Prometheus: http://localhost:9090
+- Grafana: http://localhost:3000 (admin / value of `GRAFANA_PASSWORD`)
+
+Place a demo order from the frontend. Check `docker compose ps` and `docker compose logs backend` for runtime evidence.
+
+### Kubernetes deployment
+
+Build images from the repository root. For Minikube, either use `eval $(minikube docker-env)` before building, or push images to your own registry and replace the image names in `k8s/05-backend.yaml` and `k8s/06-frontend.yaml`.
+
+```bash
+docker build --build-arg MAVEN_MIRROR=https://maven.aliyun.com/repository/public -t food-ordering-backend:1.0.1 ./backend
+docker build -t food-ordering-frontend:1.0.0 ./frontend
+kubectl apply -f k8s/
+kubectl rollout status deploy/mysql -n food-ordering
+kubectl rollout status deploy/backend -n food-ordering
+kubectl rollout status deploy/frontend -n food-ordering
+kubectl get pods,svc,pvc -n food-ordering
+kubectl port-forward -n food-ordering svc/frontend 8090:80
+```
+
+Published images: [`dakshsingh01/food-ordering-frontend:latest`](https://hub.docker.com/r/dakshsingh01/food-ordering-frontend) and [`dakshsingh01/food-ordering-backend:1.0.1`](https://hub.docker.com/r/dakshsingh01/food-ordering-backend). The cluster manifests use the local Minikube image tags above; for a fresh cluster, replace those image references with the published Docker Hub names. To publish a rebuild, tag and push with:
+
+```bash
+docker tag food-ordering-frontend:1.0.0 dakshsingh01/food-ordering-frontend:latest
+docker tag food-ordering-backend:1.0.1 dakshsingh01/food-ordering-backend:1.0.1
+docker push dakshsingh01/food-ordering-frontend:latest
+docker push dakshsingh01/food-ordering-backend:1.0.1
+```
+
+Open http://localhost:8090 after starting the port-forward. Without an ingress controller, the frontend NodePort is 30080. Prometheus is deployed in the namespace by `k8s/08-prometheus.yaml`; open its UI with `kubectl port-forward -n food-ordering svc/prometheus 9091:9090`, then visit http://localhost:9091/targets. Grafana's provisioned Prometheus data source uses this forwarded Kubernetes Prometheus endpoint; keep that port-forward running while viewing Grafana. Run `docker login` before pushing; never store registry credentials in the repository.
+
+### Monitoring
+
+Prometheus config is in `prometheus/prometheus.yml`; the in-cluster targets use the backend and kube-state-metrics Service DNS names. `k8s/09-kube-state-metrics.yaml` deploys a namespace-scoped pod metrics exporter with read-only RBAC. The dashboard's backend readiness panel counts ready backend pods. The Compose config is also included for a local run. Import/provision `grafana/dashboards/food-ordering.json` for all four panels. Grafana alert provisioning is in `grafana/provisioning/alerting/food-ordering.yaml`: p95 exceeds 1s for 2m, with request rate >0.1 req/s to suppress idle-traffic false alerts.
+
+PromQL:
+
+```promql
+sum(rate(http_server_requests_seconds_count[5m]))
+histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))
+sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))
+```
+
+The first query is requests per second, the second estimates p95 latency in seconds, and the third is 5xx responses per second. Validate the metrics endpoint, Prometheus **Status → Targets**, panels, and alert evaluation after generating traffic. Screenshots and actual successful deployment evidence must be captured from the target cluster at submission time.
+
+To demonstrate the latency alert, call the menu endpoint with `?delayMs=1500` while generating more than 0.1 requests/second for at least 2 minutes. The delay is capped at 10 seconds and defaults to zero, so ordinary menu requests keep their normal behavior. After the rule's 2-minute pending period, confirm it fires, then stop the slow calls and confirm recovery to Normal.

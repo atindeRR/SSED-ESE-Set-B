@@ -1,0 +1,28 @@
+apiVersion: 1
+groups:
+  - orgId: 1
+    name: food-ordering-latency
+    folder: Food Ordering
+    interval: 30s
+    rules:
+      - uid: food-latency-over-1s
+        title: Food API p95 latency above 1 second
+        condition: C
+        data:
+          - refId: A
+            datasourceUid: food-prometheus
+            relativeTimeRange: {from: 300, to: 0}
+            model: {expr: "histogram_quantile(0.95, sum by (le)(rate(http_server_requests_seconds_bucket[5m])))", refId: A, instant: true}
+          - refId: B
+            datasourceUid: food-prometheus
+            relativeTimeRange: {from: 300, to: 0}
+            model: {expr: "sum(rate(http_server_requests_seconds_count[5m]))", refId: B, instant: true}
+          - refId: C
+            datasourceUid: __expr__
+            relativeTimeRange: {from: 0, to: 0}
+            model: {type: math, expression: "$A > 1 && $B > 0.1", refId: C}
+        for: 2m
+        noDataState: OK
+        execErrState: Error
+        annotations:
+          summary: p95 latency exceeds 1s with meaningful request volume
