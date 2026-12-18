@@ -1,0 +1,72 @@
+{
+  "uid": "high-http-latency",
+  "title": "High HTTP Response Latency",
+  "ruleGroup": "food-ordering-latency-alerts",
+  "folderUID": "food-ordering-alerts",
+  "noDataState": "OK",
+  "execErrState": "OK",
+  "for": "2m",
+  "condition": "C",
+  "labels": {
+    "severity": "warning",
+    "service": "food-ordering-backend",
+    "environment": "kubernetes"
+  },
+  "annotations": {
+    "summary": "High HTTP Response Latency on Food Ordering Backend",
+    "description": "95th percentile HTTP response latency exceeded 1 second for 2 consecutive minutes while traffic rate exceeded 0.25 req/s (minimum traffic guard)."
+  },
+  "data": [
+    {
+      "refId": "A",
+      "queryType": "",
+      "relativeTimeRange": { "from": 300, "to": 0 },
+      "datasourceUid": "prometheus-ds",
+      "model": {
+        "editorMode": "code",
+        "expr": "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[2m])))",
+        "instant": true,
+        "intervalMs": 1000,
+        "maxDataPoints": 43200,
+        "refId": "A"
+      }
+    },
+    {
+      "refId": "B",
+      "queryType": "",
+      "relativeTimeRange": { "from": 300, "to": 0 },
+      "datasourceUid": "prometheus-ds",
+      "model": {
+        "editorMode": "code",
+        "expr": "sum(rate(http_server_requests_seconds_count[2m]))",
+        "instant": true,
+        "intervalMs": 1000,
+        "maxDataPoints": 43200,
+        "refId": "B"
+      }
+    },
+    {
+      "refId": "C",
+      "queryType": "",
+      "relativeTimeRange": { "from": 300, "to": 0 },
+      "datasourceUid": "__expr__",
+      "model": {
+        "conditions": [
+          {
+            "evaluator": { "params": [], "type": "gt" },
+            "operator": { "type": "and" },
+            "query": { "params": ["C"] },
+            "reducer": { "params": [], "type": "last" },
+            "type": "query"
+          }
+        ],
+        "datasource": { "type": "__expr__", "uid": "__expr__" },
+        "expression": "$A > 1 && $B > 0.25",
+        "intervalMs": 1000,
+        "maxDataPoints": 43200,
+        "refId": "C",
+        "type": "math"
+      }
+    }
+  ]
+}
