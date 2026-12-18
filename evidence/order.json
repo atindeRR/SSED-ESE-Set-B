@@ -1,0 +1,14 @@
+{
+  "status": 200,
+  "response": {
+    "orderId": "FOOD-80df9b2b-7f2a-4c3d-8cd5-d1aa592d5803",
+    "items": [
+      {
+        "name": "Margherita Pizza",
+        "price": 249,
+        "id": 1
+      }
+    ],
+    "message": "Demo order received"
+  }
+}

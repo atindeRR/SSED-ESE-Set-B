@@ -1,0 +1,7 @@
+.lab/
+.env
+**/node_modules/
+**/target/
+**/dist/
+*.kubeconfig
+__pycache__/

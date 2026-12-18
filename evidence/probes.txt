@@ -1,0 +1,11 @@
+$ kubectl -n food-ordering describe deploy backend
+    Image:      localhost:5000/setb-api:v1
+    Limits:
+      cpu:     1
+      memory:  640Mi
+    Requests:
+      cpu:      50m
+      memory:   256Mi
+    Liveness:   http-get http://:8080/health delay=0s timeout=3s period=15s #success=1 #failure=3
+    Readiness:  http-get http://:8080/health delay=0s timeout=3s period=5s #success=1 #failure=3
+    Startup:    http-get http://:8080/health delay=0s timeout=3s period=5s #success=1 #failure=48

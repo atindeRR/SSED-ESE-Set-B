@@ -1,0 +1,21 @@
+$ kubectl -n food-ordering get pods,svc,pvc
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/backend-54d88b679f-zdtl4      1/1     Running   0          3m16s
+pod/frontend-666547d88b-xc59c     1/1     Running   0          3m16s
+pod/grafana-7676c5b6dd-gsxpl      1/1     Running   0          53s
+pod/mysql-574d49c487-xgpg7        1/1     Running   0          4m42s
+pod/prometheus-55654fc49f-t5jrj   1/1     Running   0          4m10s
+
+NAME                 TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+service/backend      ClusterIP   10.96.17.32     <none>        8080/TCP       3m16s
+service/frontend     NodePort    10.96.34.66     <none>        80:30080/TCP   3m16s
+service/grafana      ClusterIP   10.96.183.117   <none>        3000/TCP       4m10s
+service/mysql        ClusterIP   10.96.184.33    <none>        3306/TCP       4m42s
+service/prometheus   ClusterIP   10.96.215.28    <none>        9090/TCP       4m10s
+
+NAME                               STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/mysql-data   Bound    pvc-fe617b73-e871-4a62-901e-f97cb280c4ab   1Gi        RWO            standard       <unset>                 4m42s
+NAME      TYPE     DATA   AGE
+db-auth   Opaque   3      4m44s
+NAME          DATA   AGE
+food-config   3      4m46s

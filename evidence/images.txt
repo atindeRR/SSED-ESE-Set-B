@@ -1,0 +1,6 @@
+$ docker push localhost:5000/setb-api:v1
+v1: digest: sha256:385f5dfeca1d86ea72a5f1543de4675423f7bc53d6c624adc4da6e777d78e848 size: 856
+{"name":"setb-api","tags":["v1"]}
+$ docker push localhost:5000/setb-ui:v1
+v1: digest: sha256:3b29f3131560ef4a6e666b0b1a26f4d71caef34bb09481635f7b665008598987 size: 856
+{"name":"setb-ui","tags":["v1"]}

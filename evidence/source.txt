@@ -1,0 +1,10 @@
+$ git remote get-url origin
+https://github.com/deepak409665/SSED-ESE-Set-B.git
+$ git ls-tree --name-only 6a84d00
+.env.example
+README.md
+backend
+docker-compose.yml
+frontend
+k8s
+prometheus

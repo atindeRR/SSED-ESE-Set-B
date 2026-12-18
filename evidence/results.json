@@ -1,0 +1,46 @@
+{
+  "utc": "2026-12-18T08:33:58.060422+00:00",
+  "checks": {
+    "backend": true,
+    "frontend": true,
+    "grafana": true,
+    "mysql": true,
+    "prometheus": true,
+    "PVC": true,
+    "menu": true,
+    "health": true,
+    "histogram": true,
+    "target": true,
+    "queries": true
+  },
+  "queries": {
+    "sum(rate(http_server_requests_seconds_count[5m]))": [
+      {
+        "metric": {},
+        "value": [
+          1797582839.013,
+          "0.7455931793047442"
+        ]
+      }
+    ],
+    "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))": [
+      {
+        "metric": {},
+        "value": [
+          1797582839.021,
+          "1.7553129130401892"
+        ]
+      }
+    ],
+    "sum(rate(http_server_requests_seconds_count{status=~\"5..\"}[5m]))": [],
+    "sum(rate(http_server_requests_seconds_count{status=~\"5..\"}[5m])) or (0 * sum(rate(http_server_requests_seconds_count[5m])))": [
+      {
+        "metric": {},
+        "value": [
+          1797582839.04,
+          "0"
+        ]
+      }
+    ]
+  }
+}
