@@ -1,0 +1,26 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.iml
+
+# Dependencies / builds
+node_modules/
+dist/
+target/
+.angular/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Local secrets (never commit real credentials)
+.env
+.env.*
+!.env.example
+k8s/*secret*.generated.yaml
+k8s/*secret*.local.yaml
+
+# Evidence scratch
+*.tmp
