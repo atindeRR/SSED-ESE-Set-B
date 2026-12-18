@@ -1,0 +1,274 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: prometheus-config
+  namespace: food-ordering
+data:
+  prometheus.yml: "global:\n  scrape_interval: 15s\n  evaluation_interval: 15s\nscrape_configs:\n\
+    \  - job_name: food-ordering-spring\n    metrics_path: /actuator/prometheus\n\
+    \    static_configs:\n      - targets: ['backend.food-ordering.svc.cluster.local:8080']\n"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-datasource
+  namespace: food-ordering
+data:
+  datasource.yaml: "apiVersion: 1\ndatasources:\n- name: Prometheus\n  type: prometheus\n\
+    \  uid: food-prometheus\n  access: proxy\n  url: http://prometheus.food-ordering.svc.cluster.local:9090\n\
+    \  isDefault: true\n  editable: false\n"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-provider
+  namespace: food-ordering
+data:
+  provider.yaml: "apiVersion: 1\nproviders:\n- name: Food Ordering\n  orgId: 1\n \
+    \ folder: Food Ordering\n  type: file\n  disableDeletion: false\n  allowUiUpdates:\
+    \ true\n  options:\n    path: /var/lib/grafana/dashboards\n"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-alert
+  namespace: food-ordering
+data:
+  alert.yaml: "apiVersion: 1\ngroups:\n- orgId: 1\n  name: Food latency\n  folder:\
+    \ Food Ordering\n  interval: 30s\n  rules:\n  - uid: food-p95-latency\n    title:\
+    \ Food API p95 latency above 1 second\n    condition: C\n    data:\n    - refId:\
+    \ A\n      relativeTimeRange:\n        from: 300\n        to: 0\n      datasourceUid:\
+    \ food-prometheus\n      model:\n        refId: A\n        expr: (histogram_quantile(0.95,\
+    \ sum by (le) (rate(http_server_requests_seconds_bucket[5m])))\n          and\
+    \ (sum(rate(http_server_requests_seconds_count[5m])) > 0.1)) or vector(0)\n  \
+    \      instant: true\n        range: false\n        datasource:\n          type:\
+    \ prometheus\n          uid: food-prometheus\n        intervalMs: 15000\n    \
+    \    maxDataPoints: 43200\n    - refId: B\n      relativeTimeRange:\n        from:\
+    \ 0\n        to: 0\n      datasourceUid: __expr__\n      model:\n        refId:\
+    \ B\n        type: reduce\n        expression: A\n        reducer: last\n    \
+    \    datasource:\n          type: __expr__\n          uid: __expr__\n    - refId:\
+    \ C\n      relativeTimeRange:\n        from: 0\n        to: 0\n      datasourceUid:\
+    \ __expr__\n      model:\n        refId: C\n        type: threshold\n        expression:\
+    \ B\n        conditions:\n        - evaluator:\n            type: gt\n       \
+    \     params:\n            - 1\n          operator:\n            type: and\n \
+    \         query:\n            params:\n            - C\n          reducer:\n \
+    \           type: last\n            params: []\n          type: query\n      \
+    \  datasource:\n          type: __expr__\n          uid: __expr__\n    noDataState:\
+    \ OK\n    execErrState: Error\n    for: 2m\n    annotations:\n      summary: Food\
+    \ API p95 exceeds 1 second continuously for 2 minutes with traffic\n        above\
+    \ 0.1 requests/s.\n    labels:\n      severity: warning\n    isPaused: false\n"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-dashboard
+  namespace: food-ordering
+data:
+  dashboard.json: "{\n  \"uid\": \"food-performance\",\n  \"title\": \"Food Ordering\
+    \ Application Performance\",\n  \"schemaVersion\": 39,\n  \"version\": 1,\n  \"\
+    timezone\": \"browser\",\n  \"refresh\": \"10s\",\n  \"time\": {\n    \"from\"\
+    : \"now-15m\",\n    \"to\": \"now\"\n  },\n  \"panels\": [\n    {\n      \"id\"\
+    : 1,\n      \"title\": \"HTTP request rate\",\n      \"description\": \"Requests\
+    \ per second, 5-minute rate.\",\n      \"type\": \"timeseries\",\n      \"datasource\"\
+    : {\n        \"type\": \"prometheus\",\n        \"uid\": \"food-prometheus\"\n\
+    \      },\n      \"gridPos\": {\n        \"x\": 0,\n        \"y\": 0,\n      \
+    \  \"w\": 12,\n        \"h\": 8\n      },\n      \"targets\": [\n        {\n \
+    \         \"refId\": \"A\",\n          \"expr\": \"sum(rate(http_server_requests_seconds_count[5m]))\"\
+    ,\n          \"datasource\": {\n            \"type\": \"prometheus\",\n      \
+    \      \"uid\": \"food-prometheus\"\n          },\n          \"legendFormat\"\
+    : \"HTTP request rate\",\n          \"range\": true\n        }\n      ],\n   \
+    \   \"fieldConfig\": {\n        \"defaults\": {\n          \"unit\": \"reqps\"\
+    ,\n          \"min\": 0\n        },\n        \"overrides\": []\n      },\n   \
+    \   \"options\": {\n        \"legend\": {\n          \"showLegend\": true,\n \
+    \         \"displayMode\": \"list\",\n          \"placement\": \"bottom\"\n  \
+    \      },\n        \"tooltip\": {\n          \"mode\": \"single\"\n        }\n\
+    \      }\n    },\n    {\n      \"id\": 2,\n      \"title\": \"95th percentile\
+    \ HTTP response latency\",\n      \"description\": \"Estimated p95 in seconds\
+    \ from Micrometer histogram buckets.\",\n      \"type\": \"timeseries\",\n   \
+    \   \"datasource\": {\n        \"type\": \"prometheus\",\n        \"uid\": \"\
+    food-prometheus\"\n      },\n      \"gridPos\": {\n        \"x\": 12,\n      \
+    \  \"y\": 0,\n        \"w\": 12,\n        \"h\": 8\n      },\n      \"targets\"\
+    : [\n        {\n          \"refId\": \"A\",\n          \"expr\": \"histogram_quantile(0.95,\
+    \ sum by (le) (rate(http_server_requests_seconds_bucket[5m])))\",\n          \"\
+    datasource\": {\n            \"type\": \"prometheus\",\n            \"uid\": \"\
+    food-prometheus\"\n          },\n          \"legendFormat\": \"95th percentile\
+    \ HTTP response latency\",\n          \"range\": true\n        }\n      ],\n \
+    \     \"fieldConfig\": {\n        \"defaults\": {\n          \"unit\": \"s\",\n\
+    \          \"min\": 0\n        },\n        \"overrides\": []\n      },\n     \
+    \ \"options\": {\n        \"legend\": {\n          \"showLegend\": true,\n   \
+    \       \"displayMode\": \"list\",\n          \"placement\": \"bottom\"\n    \
+    \    },\n        \"tooltip\": {\n          \"mode\": \"single\"\n        }\n \
+    \     }\n    },\n    {\n      \"id\": 3,\n      \"title\": \"HTTP 5xx response\
+    \ rate\",\n      \"description\": \"Server errors per second; zero if no 5xx series\
+    \ exists.\",\n      \"type\": \"timeseries\",\n      \"datasource\": {\n     \
+    \   \"type\": \"prometheus\",\n        \"uid\": \"food-prometheus\"\n      },\n\
+    \      \"gridPos\": {\n        \"x\": 0,\n        \"y\": 8,\n        \"w\": 12,\n\
+    \        \"h\": 8\n      },\n      \"targets\": [\n        {\n          \"refId\"\
+    : \"A\",\n          \"expr\": \"sum(rate(http_server_requests_seconds_count{status=~\\\
+    \"5..\\\"}[5m])) or vector(0)\",\n          \"datasource\": {\n            \"\
+    type\": \"prometheus\",\n            \"uid\": \"food-prometheus\"\n          },\n\
+    \          \"legendFormat\": \"HTTP 5xx response rate\",\n          \"range\"\
+    : true\n        }\n      ],\n      \"fieldConfig\": {\n        \"defaults\": {\n\
+    \          \"unit\": \"reqps\",\n          \"min\": 0\n        },\n        \"\
+    overrides\": []\n      },\n      \"options\": {\n        \"legend\": {\n     \
+    \     \"showLegend\": true,\n          \"displayMode\": \"list\",\n          \"\
+    placement\": \"bottom\"\n        },\n        \"tooltip\": {\n          \"mode\"\
+    : \"single\"\n        }\n      }\n    },\n    {\n      \"id\": 4,\n      \"title\"\
+    : \"Backend scrape availability\",\n      \"description\": \"1 = Prometheus successfully\
+    \ scrapes the backend service; not Kubernetes Pod readiness.\",\n      \"type\"\
+    : \"timeseries\",\n      \"datasource\": {\n        \"type\": \"prometheus\",\n\
+    \        \"uid\": \"food-prometheus\"\n      },\n      \"gridPos\": {\n      \
+    \  \"x\": 12,\n        \"y\": 8,\n        \"w\": 12,\n        \"h\": 8\n     \
+    \ },\n      \"targets\": [\n        {\n          \"refId\": \"A\",\n         \
+    \ \"expr\": \"up{job=\\\"food-ordering-spring\\\"}\",\n          \"datasource\"\
+    : {\n            \"type\": \"prometheus\",\n            \"uid\": \"food-prometheus\"\
+    \n          },\n          \"legendFormat\": \"Backend scrape availability\",\n\
+    \          \"range\": true\n        }\n      ],\n      \"fieldConfig\": {\n  \
+    \      \"defaults\": {\n          \"unit\": \"none\",\n          \"min\": 0\n\
+    \        },\n        \"overrides\": []\n      },\n      \"options\": {\n     \
+    \   \"legend\": {\n          \"showLegend\": true,\n          \"displayMode\"\
+    : \"list\",\n          \"placement\": \"bottom\"\n        },\n        \"tooltip\"\
+    : {\n          \"mode\": \"single\"\n        }\n      }\n    }\n  ]\n}\n"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prometheus
+  namespace: food-ordering
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: prometheus
+  template:
+    metadata:
+      labels:
+        app: prometheus
+    spec:
+      containers:
+      - name: prometheus
+        image: prom/prometheus:v2.55.1
+        args:
+        - --config.file=/etc/prometheus/prometheus.yml
+        - --storage.tsdb.path=/prometheus
+        ports:
+        - containerPort: 9090
+        volumeMounts:
+        - name: prometheus-config
+          mountPath: /etc/prometheus
+          readOnly: true
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: '1'
+            memory: 512Mi
+      volumes:
+      - name: prometheus-config
+        configMap:
+          name: prometheus-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: prometheus
+  namespace: food-ordering
+spec:
+  type: ClusterIP
+  selector:
+    app: prometheus
+  ports:
+  - name: http
+    port: 9090
+    targetPort: 9090
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grafana
+  namespace: food-ordering
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: grafana
+  template:
+    metadata:
+      labels:
+        app: grafana
+    spec:
+      containers:
+      - name: grafana
+        image: grafana/grafana:11.4.0
+        ports:
+        - containerPort: 3000
+        env:
+        - name: GF_SECURITY_ADMIN_USER
+          value: admin
+        - name: GF_SECURITY_ADMIN_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: grafana-auth
+              key: password
+        - name: GF_USERS_ALLOW_SIGN_UP
+          value: 'false'
+        volumeMounts:
+        - name: grafana-datasource
+          mountPath: /etc/grafana/provisioning/datasources
+          readOnly: true
+        - name: grafana-provider
+          mountPath: /etc/grafana/provisioning/dashboards
+          readOnly: true
+        - name: grafana-alert
+          mountPath: /etc/grafana/provisioning/alerting
+          readOnly: true
+        - name: grafana-dashboard
+          mountPath: /var/lib/grafana/dashboards
+          readOnly: true
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: '1'
+            memory: 512Mi
+        readinessProbe:
+          httpGet:
+            path: /api/health
+            port: 3000
+          periodSeconds: 5
+          failureThreshold: 6
+        startupProbe:
+          httpGet:
+            path: /api/health
+            port: 3000
+          periodSeconds: 5
+          failureThreshold: 60
+      volumes:
+      - name: grafana-datasource
+        configMap:
+          name: grafana-datasource
+      - name: grafana-provider
+        configMap:
+          name: grafana-provider
+      - name: grafana-alert
+        configMap:
+          name: grafana-alert
+      - name: grafana-dashboard
+        configMap:
+          name: grafana-dashboard
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: grafana
+  namespace: food-ordering
+spec:
+  type: ClusterIP
+  selector:
+    app: grafana
+  ports:
+  - name: http
+    port: 3000
+    targetPort: 3000

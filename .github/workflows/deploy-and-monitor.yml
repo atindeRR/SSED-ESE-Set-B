@@ -1,0 +1,65 @@
+name: Build, deploy and verify Food Ordering
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set immutable image names
+        run: |
+          prefix="ghcr.io/${GITHUB_REPOSITORY,,}"
+          echo "BACKEND_IMAGE=$prefix-backend:$GITHUB_SHA" >> "$GITHUB_ENV"
+          echo "FRONTEND_IMAGE=$prefix-frontend:$GITHUB_SHA" >> "$GITHUB_ENV"
+      - name: Build both images
+        run: |
+          docker build --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" -t "$BACKEND_IMAGE" backend
+          docker build --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" -t "$FRONTEND_IMAGE" frontend
+      - name: Publish images (record registry failure independently)
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p evidence
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          failed=0
+          docker push "$BACKEND_IMAGE" 2>&1 | tee evidence/backend-push.txt || failed=1
+          docker push "$FRONTEND_IMAGE" 2>&1 | tee evidence/frontend-push.txt || failed=1
+          exit "$failed"
+      - uses: helm/kind-action@v1.12.0
+        with:
+          cluster_name: food-lab
+      - name: Load built images into Kind
+        run: |
+          kind load docker-image --name food-lab "$BACKEND_IMAGE" "$FRONTEND_IMAGE"
+          mkdir -p evidence
+          printf '%s\n%s\n' "$BACKEND_IMAGE" "$FRONTEND_IMAGE" > evidence/images.txt
+      - name: Deploy application and monitoring
+        run: bash scripts/deploy.sh
+      - name: Install browser evidence tooling
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Verify and capture real evidence
+        env:
+          DEMO_ALERT: '1'
+        run: bash scripts/verify.sh
+      - name: Capture cluster diagnostics
+        if: always()
+        run: |
+          mkdir -p evidence
+          kubectl -n food-ordering get pods,svc,pvc -o wide > evidence/kubernetes-final.txt 2>&1 || true
+          kubectl -n food-ordering logs deployment/grafana --tail=200 > evidence/grafana-logs.txt 2>&1 || true
+          kubectl -n food-ordering logs deployment/grafana --previous --tail=200 > evidence/grafana-previous.txt 2>&1 || true
+          kubectl -n food-ordering get events --sort-by=.lastTimestamp > evidence/events.txt 2>&1 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: food-ordering-evidence
+          path: evidence/
+          if-no-files-found: warn
+

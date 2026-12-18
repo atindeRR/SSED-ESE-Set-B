@@ -1,0 +1,10 @@
+.env
+node_modules/
+.angular/
+dist/
+target/
+*.log
+k8s/rendered/
+evidence/*
+!evidence/README.md
+__pycache__/

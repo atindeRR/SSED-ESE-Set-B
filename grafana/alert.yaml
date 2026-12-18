@@ -1,0 +1,75 @@
+apiVersion: 1
+groups:
+- orgId: 1
+  name: Food latency
+  folder: Food Ordering
+  interval: 30s
+  rules:
+  - uid: food-p95-latency
+    title: Food API p95 latency above 1 second
+    condition: C
+    data:
+    - refId: A
+      relativeTimeRange:
+        from: 300
+        to: 0
+      datasourceUid: food-prometheus
+      model:
+        refId: A
+        expr: (histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))
+          and (sum(rate(http_server_requests_seconds_count[5m])) > 0.1)) or vector(0)
+        instant: true
+        range: false
+        datasource:
+          type: prometheus
+          uid: food-prometheus
+        intervalMs: 15000
+        maxDataPoints: 43200
+    - refId: B
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: B
+        type: reduce
+        expression: A
+        reducer: last
+        datasource:
+          type: __expr__
+          uid: __expr__
+    - refId: C
+      relativeTimeRange:
+        from: 0
+        to: 0
+      datasourceUid: __expr__
+      model:
+        refId: C
+        type: threshold
+        expression: B
+        conditions:
+        - evaluator:
+            type: gt
+            params:
+            - 1
+          operator:
+            type: and
+          query:
+            params:
+            - C
+          reducer:
+            type: last
+            params: []
+          type: query
+        datasource:
+          type: __expr__
+          uid: __expr__
+    noDataState: OK
+    execErrState: Error
+    for: 2m
+    annotations:
+      summary: Food API p95 exceeds 1 second continuously for 2 minutes with traffic
+        above 0.1 requests/s.
+    labels:
+      severity: warning
+    isPaused: false
