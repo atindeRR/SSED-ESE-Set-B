@@ -1,0 +1,8 @@
+=== Before MySQL Pod Restart ===
+[{"orderId":"FOOD-1797583755159","customerName":"Shiksha Agarwal","itemsJson":"[{\"id\":1,\"name\":\"Margherita Pizza\",\"price\":249,\"quantity\":1},{\"id\":5,\"name\":\"Cold Coffee\",\"price\":99,\"quantity\":1}]","totalAmount":348,"status":"CONFIRMED","createdAt":"2026-12-18T08:49:15.000+00:00"}]
+=== After MySQL Pod Restart ===
+[{"orderId":"FOOD-1797583755159","customerName":"Shiksha Agarwal","itemsJson":"[{\"id\":1,\"name\":\"Margherita Pizza\",\"price\":249,\"quantity\":1},{\"id\":5,\"name\":\"Cold Coffee\",\"price\":99,\"quantity\":1}]","totalAmount":348,"status":"CONFIRMED","createdAt":"2026-12-18T08:49:15.000+00:00"}]
+NAME                        READY   STATUS    RESTARTS   AGE
+backend-59f7b47579-t8xcj    1/1     Running   0          108s
+frontend-5c488c887d-64rmh   1/1     Running   0          108s
+mysql-67f97498cd-zwxtg      1/1     Running   0          24s

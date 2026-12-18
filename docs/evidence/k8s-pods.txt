@@ -1,0 +1,4 @@
+NAME                        READY   STATUS    RESTARTS   AGE     IP            NODE       NOMINATED NODE   READINESS GATES
+backend-59f7b47579-t8xcj    1/1     Running   0          38s     10.244.0.28   minikube   <none>           <none>
+frontend-5c488c887d-64rmh   1/1     Running   0          38s     10.244.0.29   minikube   <none>           <none>
+mysql-67f97498cd-pnnsl      1/1     Running   0          6m17s   10.244.0.27   minikube   <none>           <none>

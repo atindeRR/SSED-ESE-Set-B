@@ -1,0 +1,20 @@
+[14:23:16] Initial state before latency test:
+[14:23:16] Alert state=inactive, P95=0.05991213147285367s
+[14:23:16] Starting 4 concurrent slow-latency workers (/api/menu?delayMs=1550)...
+[14:23:31] Elapsed=15s | slow_reqs=36 | P95=1.532408220829549s | Alert state=inactive | eval_val=
+[14:23:46] Elapsed=30s | slow_reqs=76 | P95=1.727575085583361s | Alert state=pending | eval_val=1e+00
+[14:23:52] Captured Pending screenshot (30-grafana-alert-pending.png)
+[14:24:07] Elapsed=50s | slow_reqs=128 | P95=1.7546963749294835s | Alert state=pending | eval_val=1e+00
+[14:24:22] Elapsed=65s | slow_reqs=168 | P95=1.7581981877243913s | Alert state=pending | eval_val=1e+00
+[14:24:37] Elapsed=80s | slow_reqs=204 | P95=1.760544410152825s | Alert state=pending | eval_val=1e+00
+[14:24:52] Elapsed=96s | slow_reqs=244 | P95=1.762184093177769s | Alert state=pending | eval_val=1e+00
+[14:25:07] Elapsed=111s | slow_reqs=284 | P95=1.7630177118389347s | Alert state=pending | eval_val=1e+00
+[14:25:22] Elapsed=126s | slow_reqs=320 | P95=1.7641732329216797s | Alert state=pending | eval_val=1e+00
+[14:25:37] Elapsed=141s | slow_reqs=360 | P95=1.7648878069147393s | Alert state=pending | eval_val=1e+00
+[14:25:52] Elapsed=156s | slow_reqs=397 | P95=1.7671110100714371s | Alert state=firing | eval_val=1e+00
+[14:26:02] Captured Firing screenshot (31-grafana-alert-demonstration.png) & updated Dashboard screenshot
+[14:26:03] Stopped slow workers (total slow_reqs=428). Sending fast recovery traffic...
+[14:26:23] Sent 10700 fast requests. Waiting for Prometheus scrape & Grafana evaluation recovery...
+[14:26:38] Recovery check | P95=0.06720917251515962s | Alert state=firing
+[14:26:53] Recovery check | P95=0.06721807033792504s | Alert state=inactive
+[14:26:53] Alert successfully recovered to Normal (inactive)!

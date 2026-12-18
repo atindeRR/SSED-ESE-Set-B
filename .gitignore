@@ -1,0 +1,28 @@
+# OS and IDE files
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Environment & secrets
+.env
+*.pem
+*.key
+k8s/*-secret-local.yaml
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# Backend
+backend/target/
+*.jar
+*.war
+*.class
+
+# Logs & temp
+*.log
+*.tmp
+docs/evidence/*.tmp

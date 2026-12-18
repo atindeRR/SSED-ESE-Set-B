@@ -1,0 +1,64 @@
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/backend-59f7b47579-t8xcj      1/1     Running   0          9m22s
+pod/frontend-5c488c887d-64rmh     1/1     Running   0          9m22s
+pod/grafana-8cf578df9-xm4g7       1/1     Running   0          7m16s
+pod/mysql-67f97498cd-zwxtg        1/1     Running   0          7m58s
+pod/prometheus-7f5c47f8df-922f9   1/1     Running   0          7m16s
+
+NAME                 TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE
+service/backend      ClusterIP   10.110.195.168   <none>        8080/TCP         15m
+service/frontend     NodePort    10.109.22.119    <none>        80:30081/TCP     14m
+service/grafana      NodePort    10.97.101.221    <none>        3000:30301/TCP   7m16s
+service/mysql        ClusterIP   10.103.187.208   <none>        3306/TCP         15m
+service/prometheus   NodePort    10.111.101.153   <none>        9090:30091/TCP   7m16s
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/backend      1/1     1            1           15m
+deployment.apps/frontend     1/1     1            1           15m
+deployment.apps/grafana      1/1     1            1           7m16s
+deployment.apps/mysql        1/1     1            1           15m
+deployment.apps/prometheus   1/1     1            1           7m16s
+
+NAME                                    DESIRED   CURRENT   READY   AGE
+replicaset.apps/backend-589865cdc7      0         0         0       15m
+replicaset.apps/backend-59f7b47579      1         1         1       9m22s
+replicaset.apps/frontend-5c488c887d     1         1         1       9m22s
+replicaset.apps/frontend-7bc64858b8     0         0         0       15m
+replicaset.apps/grafana-8cf578df9       1         1         1       7m16s
+replicaset.apps/mysql-67f97498cd        1         1         1       15m
+replicaset.apps/prometheus-7f5c47f8df   1         1         1       7m16s
+
+NAME                              STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/mysql-pvc   Bound    pvc-fa2da340-1b7c-4df9-acba-5d4a69f50f42   1Gi        RWO            standard       <unset>                 15m
+
+NAME                             DATA   AGE
+configmap/food-ordering-config   7      15m
+configmap/grafana-datasources    1      7m16s
+configmap/kube-root-ca.crt       1      15m
+configmap/prometheus-config      1      7m16s
+
+NAME                  TYPE     DATA   AGE
+secret/mysql-secret   Opaque   3      15m
+
+NAME                                              CLASS   HOSTS   ADDRESS        PORTS   AGE
+ingress.networking.k8s.io/food-ordering-ingress   nginx   *       192.168.49.2   80      15m
+9m7s        Normal    SuccessfulDelete        replicaset/backend-589865cdc7      Deleted pod: backend-589865cdc7-wj4xn
+7m59s       Normal    SuccessfulCreate        replicaset/mysql-67f97498cd        Created pod: mysql-67f97498cd-zwxtg
+7m59s       Normal    Started                 pod/mysql-67f97498cd-zwxtg         Container started
+7m59s       Normal    Scheduled               pod/mysql-67f97498cd-zwxtg         Successfully assigned food-ordering/mysql-67f97498cd-zwxtg to minikube
+7m59s       Normal    Pulled                  pod/mysql-67f97498cd-zwxtg         Container image "mysql:8.4" already present on machine and can be accessed by the pod
+7m59s       Normal    Created                 pod/mysql-67f97498cd-zwxtg         Container created
+7m49s       Warning   Unhealthy               pod/backend-59f7b47579-t8xcj       Liveness probe failed: Get "http://10.244.0.28:8080/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+7m44s       Warning   Unhealthy               pod/backend-59f7b47579-t8xcj       Readiness probe failed: Get "http://10.244.0.28:8080/health": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+7m17s       Normal    SuccessfulCreate        replicaset/grafana-8cf578df9       Created pod: grafana-8cf578df9-xm4g7
+7m17s       Normal    ScalingReplicaSet       deployment/grafana                 Scaled up replica set grafana-8cf578df9 from 0 to 1
+7m17s       Normal    Scheduled               pod/prometheus-7f5c47f8df-922f9    Successfully assigned food-ordering/prometheus-7f5c47f8df-922f9 to minikube
+7m17s       Normal    SuccessfulCreate        replicaset/prometheus-7f5c47f8df   Created pod: prometheus-7f5c47f8df-922f9
+7m17s       Normal    ScalingReplicaSet       deployment/prometheus              Scaled up replica set prometheus-7f5c47f8df from 0 to 1
+7m16s       Normal    Created                 pod/grafana-8cf578df9-xm4g7        Container created
+7m16s       Normal    Pulled                  pod/grafana-8cf578df9-xm4g7        Container image "grafana/grafana:11.3.0" already present on machine and can be accessed by the pod
+7m16s       Normal    Started                 pod/grafana-8cf578df9-xm4g7        Container started
+7m16s       Normal    Scheduled               pod/grafana-8cf578df9-xm4g7        Successfully assigned food-ordering/grafana-8cf578df9-xm4g7 to minikube
+7m16s       Normal    Pulled                  pod/prometheus-7f5c47f8df-922f9    Container image "prom/prometheus:v2.55.1" already present on machine and can be accessed by the pod
+7m16s       Normal    Created                 pod/prometheus-7f5c47f8df-922f9    Container created
+7m16s       Normal    Started                 pod/prometheus-7f5c47f8df-922f9    Container started

@@ -1,0 +1,67 @@
+Name:             backend-59f7b47579-t8xcj
+Namespace:        food-ordering
+Priority:         0
+Service Account:  default
+Node:             minikube/192.168.49.2
+Start Time:       Fri, 18 Dec 2026 14:18:06 +0530
+Labels:           app=backend
+                  pod-template-hash=59f7b47579
+Annotations:      <none>
+Status:           Running
+IP:               10.244.0.28
+IPs:
+  IP:           10.244.0.28
+Controlled By:  ReplicaSet/backend-59f7b47579
+Containers:
+  backend:
+    Container ID:   containerd://79a005dd116524c1d4eb97ca19f5c756074835f3c7a83ca9e60219d6fbda7491
+    Image:          shikshaagrawal/food-ordering-backend:v1
+    Image ID:       docker.io/shikshaagrawal/food-ordering-backend@sha256:71b6ce99d8a376973c58bcd11a1b5333943128451b66461b9bc53fdf1bc9df2d
+    Port:           8080/TCP (http)
+    Host Port:      0/TCP (http)
+    State:          Running
+      Started:      Fri, 18 Dec 2026 14:18:07 +0530
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     500m
+      memory:  512Mi
+    Requests:
+      cpu:      200m
+      memory:   256Mi
+    Liveness:   http-get http://:8080/health delay=30s timeout=3s period=15s successThreshold=1 failureThreshold=3
+    Readiness:  http-get http://:8080/health delay=10s timeout=3s period=10s successThreshold=1 failureThreshold=3
+    Startup:    http-get http://:8080/health delay=15s timeout=3s period=5s successThreshold=1 failureThreshold=24
+    Environment:
+      SERVER_PORT:                 <set to the key 'SERVER_PORT' of config map 'food-ordering-config'>            Optional: false
+      SPRING_DATASOURCE_URL:       <set to the key 'SPRING_DATASOURCE_URL' of config map 'food-ordering-config'>  Optional: false
+      SPRING_SQL_INIT_MODE:        <set to the key 'SPRING_SQL_INIT_MODE' of config map 'food-ordering-config'>   Optional: false
+      SPRING_DATASOURCE_USERNAME:  <set to the key 'MYSQL_USER' in secret 'mysql-secret'>                         Optional: false
+      SPRING_DATASOURCE_PASSWORD:  <set to the key 'MYSQL_PASSWORD' in secret 'mysql-secret'>                     Optional: false
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-8jvst (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-8jvst:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age   From               Message
+  ----    ------     ----  ----               -------
+  Normal  Scheduled  38s   default-scheduler  Successfully assigned food-ordering/backend-59f7b47579-t8xcj to minikube
+  Normal  Pulled     37s   kubelet            spec.containers{backend}: Container image "shikshaagrawal/food-ordering-backend:v1" already present on machine and can be accessed by the pod
+  Normal  Created    37s   kubelet            spec.containers{backend}: Container created
+  Normal  Started    37s   kubelet            spec.containers{backend}: Container started

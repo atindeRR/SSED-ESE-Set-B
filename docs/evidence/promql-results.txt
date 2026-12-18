@@ -1,0 +1,11 @@
+=== Executing Mandatory PromQL Queries ===
+QUERY: up{job="food-ordering-spring"}
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"__name__":"up","instance":"backend.food-ordering.svc.cluster.local:8080","job":"food-ordering-spring","namespace":"food-ordering","service":"backend"},"value":[1797583895.196,"1"]}]}}
+QUERY: sum(rate(http_server_requests_seconds_count[5m]))
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{},"value":[1797583895.216,"0.3081585"]}]}}
+QUERY: histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{},"value":[1797583895.233,"0.027947314460239556"]}]}}
+QUERY: sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))
+{"status":"success","data":{"resultType":"vector","result":[]}}
+QUERY: kube_pod_status_ready{namespace="food-ordering",pod=~"backend-.*",condition="true"}
+{"status":"success","data":{"resultType":"vector","result":[{"metric":{"__name__":"kube_pod_status_ready","condition":"true","instance":"kube-state-metrics.monitoring.svc.cluster.local:8080","job":"kube-state-metrics","namespace":"food-ordering","pod":"backend-59f7b47579-t8xcj","uid":"b145c320-af5f-4b21-bfbb-7109d283fba5"},"value":[1797583895.260,"1"]}]}}

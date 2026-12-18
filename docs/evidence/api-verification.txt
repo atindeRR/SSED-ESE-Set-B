@@ -1,0 +1,57 @@
+=== 1. Frontend Root HTML ===
+HTTP/1.1 200 OK
+Server: nginx/1.27.5
+Date: Fri, 18 Dec 2026 08:49:14 GMT
+Content-Type: text/html
+Content-Length: 609
+Last-Modified: Fri, 18 Dec 2026 08:40:44 GMT
+Connection: keep-alive
+ETag: "6b24f18c-261"
+Accept-Ranges: bytes
+
+<!doctype html><html lang="en" data-critters-container><head><meta charset="utf-8"><title>Campus Eats</title><base href="/"><style>*{box-sizing:border-box}body{margin:0;background:#fff7ed;color:#292524;font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif}</style><link rel="stylesheet" href="styles-BSVQRAYQ.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="styles-BSVQRAYQ.css"></noscript></head><body><app-root></app-root><script src="polyfills-FFHMD2TL.js" type="module"></script><script src="main-K4ZHY3AQ.js" type="module"></script></body></html>
+=== 2. Health via Frontend Proxy ===
+HTTP/1.1 200 
+Server: nginx/1.27.5
+Date: Fri, 18 Dec 2026 08:49:14 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+
+{"status":"ok","database":"up"}
+=== 3. GET /api/menu ===
+HTTP/1.1 200 
+Server: nginx/1.27.5
+Date: Fri, 18 Dec 2026 08:49:15 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+
+[{"id":1,"name":"Margherita Pizza","description":"Classic stone-baked crust with fresh mozzarella & basil","category":"Pizza","price":249},{"id":2,"name":"Veg Burger","description":"Crispy herb patty with cheddar, lettuce & house sauce","category":"Burgers","price":129},{"id":3,"name":"Pasta Alfredo","description":"Creamy parmesan penne tossed with garlic & herbs","category":"Pasta","price":199},{"id":4,"name":"Paneer Tikka Wrap","description":"Char-grilled cottage cheese wrapped with mint mayo","category":"Wraps","price":169},{"id":5,"name":"Cold Coffee","description":"Chilled espresso blend topped with vanilla ice cream","category":"Beverages","price":99}]
+=== 4. POST /api/orders ===
+HTTP/1.1 201 
+Server: nginx/1.27.5
+Date: Fri, 18 Dec 2026 08:49:15 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+
+{"message":"Demo order received","orderId":"FOOD-1797583755159","customerName":"Shiksha Agarwal","totalAmount":348,"status":"CONFIRMED","items":[{"id":1,"name":"Margherita Pizza","price":249,"quantity":1},{"id":5,"name":"Cold Coffee","price":99,"quantity":1}]}
+=== 5. GET /api/orders (verify MySQL persistence) ===
+HTTP/1.1 200 
+Server: nginx/1.27.5
+Date: Fri, 18 Dec 2026 08:49:15 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+
+[{"orderId":"FOOD-1797583755159","customerName":"Shiksha Agarwal","itemsJson":"[{\"id\":1,\"name\":\"Margherita Pizza\",\"price\":249,\"quantity\":1},{\"id\":5,\"name\":\"Cold Coffee\",\"price\":99,\"quantity\":1}]","totalAmount":348,"status":"CONFIRMED","createdAt":"2026-12-18T08:49:15.000+00:00"}]

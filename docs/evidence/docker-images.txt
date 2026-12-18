@@ -1,0 +1,2 @@
+shikshaagrawal/food-ordering-backend:v1                                                               71b6ce99d8a3        557MB          159MB        
+shikshaagrawal/food-ordering-frontend:v1                                                              5c0f65712cbd       76.2MB         21.9MB        

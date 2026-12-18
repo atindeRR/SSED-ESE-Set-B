@@ -1,0 +1,2 @@
+NAME                    CLASS   HOSTS   ADDRESS        PORTS   AGE
+food-ordering-ingress   nginx   *       192.168.49.2   80      6m17s

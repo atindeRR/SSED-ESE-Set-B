@@ -1,0 +1,4 @@
+=== Prometheus Targets ===
+food-ordering-spring http://backend.food-ordering.svc.cluster.local:8080/actuator/prometheus health: up lastScrape: 2026-12-18T08:50:50.47904846Z
+kube-state-metrics http://kube-state-metrics.monitoring.svc.cluster.local:8080/metrics health: up lastScrape: 2026-12-18T08:50:48.55491825Z
+prometheus http://localhost:9090/metrics health: up lastScrape: 2026-12-18T08:50:51.797805085Z
