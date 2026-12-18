@@ -2,5 +2,7 @@ Student Name: Amit Kumar
 University Roll Number: 202401100400030
 Course / Exam: SSED (AI316B) End Semester Examination — Set B
 Task: Deployment and Monitoring of Online Food Ordering System on Kubernetes
-GitHub Account: https://github.com/itsamitashu
+GitHub Fork URL: https://github.com/itsamitashu/SSED-ESE-Set-B
+Pull Request URL: https://github.com/atindeRR/SSED-ESE-Set-B/pull/43
 Upstream Repository: https://github.com/atindeRR/SSED-ESE-Set-B
+Docker Hub Images: itsamitashu/food-backend:1.0, itsamitashu/food-frontend:1.0

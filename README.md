@@ -6,7 +6,7 @@ Deployment and Monitoring of the Online Food Ordering System (Angular + Spring B
 - **Name:** Amit Kumar
 - **University Roll Number:** 202401100400030
 - **GitHub Repository (Fork):** https://github.com/itsamitashu/SSED-ESE-Set-B
-- **Pull Request URL:** *(Pending PR creation to https://github.com/atindeRR/SSED-ESE-Set-B)*
+- **Pull Request URL:** https://github.com/atindeRR/SSED-ESE-Set-B/pull/43
 
 ---
 
