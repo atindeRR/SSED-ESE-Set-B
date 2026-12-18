@@ -1,5 +1,7 @@
 # Campus Eats | Set B
 
+[Assignment fork](https://github.com/garvit-dev07/SSED-ESE-Set-B)
+
 The original assessment is in ASSIGNMENT.md. Run commands in the project root.
 Use Docker Desktop with Linux containers, kubectl, Kind and PowerShell.
 The local lab uses disposable credentials in k8s/02-secret.yaml. Replace them privately before shared use. MySQL initializes users only on the first run with an empty volume.
@@ -18,17 +20,17 @@ kubectl -n food-ordering get pods,svc,pvc,ingress
 
 Use kubectl apply -k . for configuration changes. Kustomize packages the files in grafana/ and prometheus/ as versioned ConfigMaps. With a reused image tag, reload the images and restart the frontend and backend deployments. The cluster needs a default storage class. Expect five ready deployments and a Bound mysql-data claim.
 
-For Docker Hub, create public food-api and food-ui repositories. Run the following after successful builds. Replace ACCOUNT with your username.
+For Docker Hub, create public food-api and food-ui repositories. Run the following after successful builds. The target Docker Hub account is tyagi12345.
 
 ```powershell
 docker login
 foreach ($app in 'food-api','food-ui') {
-  docker tag "${app}:v1" "ACCOUNT/${app}:v1"
-  docker push "ACCOUNT/${app}:v1"
+  docker tag "${app}:v1" "tyagi12345/${app}:v1"
+  docker push "tyagi12345/${app}:v1"
 }
 ```
 
-Registry URL templates are https://hub.docker.com/r/ACCOUNT/food-ui and https://hub.docker.com/r/ACCOUNT/food-api. To deploy from the registry, change image names in k8s/05-backend.yaml and k8s/06-frontend.yaml to the pushed tags and apply with kubectl apply -k .
+Target registry URLs are https://hub.docker.com/r/tyagi12345/food-ui and https://hub.docker.com/r/tyagi12345/food-api. To deploy from the registry, change image names in k8s/05-backend.yaml and k8s/06-frontend.yaml to the pushed tags and apply with kubectl apply -k .
 
 ## Verify
 
@@ -98,3 +100,4 @@ Under Alerting > Alert rules, inspect Food > Campus API. The rule evaluates ever
 Capture ready pods, services, bound storage, menu and order confirmation, metrics, target UP, each query, dashboard and alert states. Include the real registry links, fork URL, PR URL, name, roll number and reachable deployment details. Localhost URLs require port forwarding. Submit the project and evidence on Moodle.
 
 For a local application-only check use Copy-Item .env.example .env on first run and docker compose up --build. Stop port forwards first.
+
