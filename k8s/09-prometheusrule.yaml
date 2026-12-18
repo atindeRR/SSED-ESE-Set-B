@@ -1,0 +1,48 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: food-backend-alerts
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: food-backend.rules
+      rules:
+        - alert: FoodBackendDown
+          expr: |
+            up{namespace="food-ordering",service="backend"} == 0
+            or absent(up{namespace="food-ordering",service="backend"})
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: "Food backend is down"
+            description: "Campus Eats backend target is unavailable."
+
+        - alert: FoodHighLatency
+          expr: |
+            histogram_quantile(0.95,
+              sum by (le) (
+                rate(http_server_requests_seconds_bucket{namespace="food-ordering",service="backend"}[5m])
+              )
+            ) > 1
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: "High response latency"
+            description: "P95 latency exceeds 1 second."
+
+        - alert: FoodHighErrorRate
+          expr: |
+            sum(rate(http_server_requests_seconds_count{namespace="food-ordering",service="backend",status=~"5.."}[5m]))
+            /
+            clamp_min(sum(rate(http_server_requests_seconds_count{namespace="food-ordering",service="backend"}[5m])), 0.000001)
+            > 0.05
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: "High HTTP error rate"
+            description: "HTTP server error rate exceeds 5 percent."
