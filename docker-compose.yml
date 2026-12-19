@@ -1,0 +1,40 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: food-mysql
+    environment:
+      MYSQL_DATABASE: food
+      MYSQL_USER: food
+      MYSQL_PASSWORD: foodpass123
+      MYSQL_ROOT_PASSWORD: rootpass123
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-prootpass123"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    image: food-backend:1.0.0
+    container_name: food-backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/food
+      SPRING_DATASOURCE_USERNAME: food
+      SPRING_DATASOURCE_PASSWORD: foodpass123
+    ports:
+      - "8080:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  frontend:
+    image: food-frontend:1.0.0
+    container_name: food-frontend
+    ports:
+      - "8081:80"
+    depends_on:
+      - backend
+
+volumes:
+  mysql_data:

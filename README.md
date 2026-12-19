@@ -208,3 +208,83 @@ Create one Grafana alert rule:
 
 ---
 
+## Examiner Notes
+
+1. Students may use `kube-prometheus-stack` or manually deployed Prometheus and Grafana.
+2. Prometheus must be able to reach the Spring Boot metrics endpoint through a Kubernetes Service or another documented in-cluster target.
+3. Micrometer metric names and labels may vary with application versions and configuration. Accept equivalent working PromQL queries when students document the metrics exposed by their application.
+4. Pod readiness metrics may require kube-state-metrics. If it is not available in the examination cluster, assess the application metrics panels and allow students to document the missing cluster-level exporter.
+5. HPA is not required in this Set B paper.
+6. Use the cluster's default StorageClass for PVC provisioning where available. If dynamic provisioning is unavailable, assess the PVC manifest and documented storage limitation fairly.
+7. Award marks for working, verifiable configurations rather than the mere presence of YAML files.
+
+---
+
+# Implementation and Deployment Report
+
+## Project: Online Food Ordering System
+
+### Technology Stack
+- Frontend: Angular, Nginx
+- Backend: Java, Spring Boot
+- Database: MySQL 8
+- Containerization: Docker, Docker Compose
+- Orchestration: Kubernetes (kind)
+- Monitoring: Prometheus, Grafana, Spring Boot Actuator, Micrometer
+
+### Docker Images
+- Backend: `vishalbeniwal/food-backend:1.0.1`
+- Frontend: `vishalbeniwal/food-frontend:1.0.0`
+
+### Kubernetes Deployment
+Namespace: `food-ordering`
+
+Resources include:
+- MySQL Deployment, Service and PersistentVolumeClaim
+- Backend Deployment and Service
+- Frontend Deployment and Service
+- ConfigMap and Secret
+- Startup, readiness and liveness probes
+- CPU and memory resource configuration
+
+### Application Verification
+- Frontend: http://localhost:18080
+- Backend health: http://localhost:18081/health
+- Backend Prometheus metrics: http://localhost:18081/actuator/prometheus
+
+The frontend menu API was tested successfully. Backend health returned HTTP 200 and Prometheus HTTP request histogram metrics were verified.
+
+### Monitoring
+Prometheus runs in the `monitoring` namespace and scrapes the backend metrics endpoint.
+
+PromQL queries used:
+
+Request rate:
+`sum(rate(http_server_requests_seconds_count[5m]))`
+
+P95 latency:
+`histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket[5m])))`
+
+HTTP 5xx rate:
+`sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))`
+
+Backend availability:
+`up{job="food-backend"}`
+
+Grafana dashboard: Food Ordering Application Performance
+
+Alert: High P95 Backend Latency
+- Condition: P95 latency greater than 1 second
+- Evaluation duration: 2 minutes
+
+### Local Access
+- Frontend: http://localhost:18080
+- Grafana: http://localhost:13000
+- Prometheus: http://localhost:19090
+
+These URLs require the corresponding Kubernetes port-forward processes to be running.
+
+### Source Repository
+Student fork: https://github.com/VishalBeniwal5911/SSED-ESE-Set-B
+
+Original repository: https://github.com/atindeRR/SSED-ESE-Set-B

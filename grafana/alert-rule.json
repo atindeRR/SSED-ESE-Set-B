@@ -1,0 +1,69 @@
+{
+  "title": "High P95 Backend Latency",
+  "ruleGroup": "food-ordering-alerts",
+  "folderUID": "general",
+  "condition": "B",
+  "data": [
+    {
+      "refId": "A",
+      "relativeTimeRange": {
+        "from": 300,
+        "to": 0
+      },
+      "datasourceUid": "cg7myx1ffhreod",
+      "model": {
+        "expr": "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{uri!=\"/actuator/prometheus\"}[5m]))) and (sum(rate(http_server_requests_seconds_count{uri!=\"/actuator/prometheus\"}[5m])) > 0.1)",
+        "instant": true,
+        "refId": "A"
+      }
+    },
+    {
+      "refId": "B",
+      "relativeTimeRange": {
+        "from": 300,
+        "to": 0
+      },
+      "datasourceUid": "__expr__",
+      "model": {
+        "conditions": [
+          {
+            "evaluator": {
+              "params": [1],
+              "type": "gt"
+            },
+            "operator": {
+              "type": "and"
+            },
+            "query": {
+              "params": ["A"]
+            },
+            "reducer": {
+              "type": "last",
+              "params": []
+            },
+            "type": "query"
+          }
+        ],
+        "datasource": {
+          "type": "__expr__",
+          "uid": "__expr__"
+        },
+        "expression": "A",
+        "refId": "B",
+        "type": "threshold"
+      }
+    }
+  ],
+  "noDataState": "NoData",
+  "execErrState": "Error",
+  "for": "2m",
+  "annotations": {
+    "summary": "Backend p95 latency has exceeded 1 second for 2 minutes.",
+    "description": "Investigate backend performance and request latency."
+  },
+  "labels": {
+    "severity": "warning",
+    "application": "food-ordering"
+  },
+  "isPaused": false
+}
