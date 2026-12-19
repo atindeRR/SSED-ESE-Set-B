@@ -1,0 +1,36 @@
+{
+  "state": "firing",
+  "name": "SIMULATION - 2 second latency",
+  "query": "vector(2)",
+  "duration": 120,
+  "annotations": {
+    "summary": "Synthetic evaluation only"
+  },
+  "activeAt": "2026-12-18T08:50:50Z",
+  "alerts": [
+    {
+      "labels": {
+        "alertname": "SIMULATION - 2 second latency",
+        "grafana_folder": "Operations"
+      },
+      "annotations": {
+        "summary": "Synthetic evaluation only"
+      },
+      "state": "Alerting",
+      "activeAt": "2026-12-18T08:50:50Z",
+      "value": "1e+00"
+    }
+  ],
+  "totals": {
+    "alerting": 1
+  },
+  "totalsFiltered": {
+    "alerting": 1
+  },
+  "uid": "foodsim",
+  "folderUid": "eg7mpg08yw4cga",
+  "health": "ok",
+  "type": "alerting",
+  "lastEvaluation": "2026-12-18T08:50:50Z",
+  "evaluationTime": 0.033236669
+}

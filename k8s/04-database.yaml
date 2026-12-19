@@ -1,0 +1,80 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql
+  labels: &id001
+    app: mysql
+spec:
+  selector: *id001
+  type: ClusterIP
+  ports:
+  - port: 3306
+    targetPort: 3306
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mysql
+  labels: &id001
+    app: mysql
+spec:
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: *id001
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      containers:
+      - name: mysql
+        image: mysql:8.4
+        ports:
+        - containerPort: 3306
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+          limits:
+            cpu: '1'
+            memory: 768Mi
+        startupProbe:
+          exec: &id002
+            command:
+            - sh
+            - -ec
+            - MYSQL_PWD="$MYSQL_PASSWORD" mysql -h127.0.0.1 -u"$MYSQL_USER" "$MYSQL_DATABASE"
+              -e "SELECT 1"
+          periodSeconds: 5
+          failureThreshold: 48
+          timeoutSeconds: 3
+        readinessProbe:
+          exec: *id002
+          timeoutSeconds: 3
+        envFrom:
+        - configMapRef:
+            name: food
+        env:
+        - name: MYSQL_USER
+          valueFrom:
+            secretKeyRef:
+              name: food-auth
+              key: MYSQL_USER
+        - name: MYSQL_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: food-auth
+              key: MYSQL_PASSWORD
+        - name: MYSQL_ROOT_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: food-auth
+              key: MYSQL_ROOT_PASSWORD
+        volumeMounts:
+        - name: mysql
+          mountPath: /var/lib/mysql
+      automountServiceAccountToken: false
+      volumes:
+      - name: mysql
+        persistentVolumeClaim:
+          claimName: mysql

@@ -1,0 +1,67 @@
+name: Campus Eats CI
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build both images
+        run: |
+          docker build -t food-backend:ci backend
+          docker build -t food-frontend:ci frontend
+      - name: Test MySQL, Spring Boot and Angular through Nginx
+        run: |
+          set -euo pipefail
+          docker network create food-ci
+          password=$(openssl rand -hex 24)
+          docker run -d --network food-ci --name mysql -e MYSQL_RANDOM_ROOT_PASSWORD=yes \
+            -e MYSQL_DATABASE=food -e MYSQL_USER=food -e MYSQL_PASSWORD="$password" mysql:8.4
+          docker run -d --network food-ci --name backend -p 127.0.0.1:8080:8080 \
+            -e 'SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/food?allowPublicKeyRetrieval=true&useSSL=false' \
+            -e SPRING_DATASOURCE_USERNAME=food -e SPRING_DATASOURCE_PASSWORD="$password" food-backend:ci
+          docker run -d --network food-ci --name frontend -p 127.0.0.1:8081:80 food-frontend:ci
+          curl -fsS --retry 40 --retry-delay 3 --retry-all-errors --max-time 10 http://127.0.0.1:8080/actuator/health -o health.json
+          jq -e '.status=="UP"' health.json
+          curl -fsS http://127.0.0.1:8080/health | jq -e '.status=="ok"'
+          url=http://127.0.0.1:8081
+          curl -fsS "$url/" | grep 'app-root'
+          curl -fsS "$url/api/menu" | jq -e 'length > 0 and .[0].name != null'
+          curl -fsS -H 'Content-Type: application/json' -d '{"items":[{"id":1}]}' "$url/api/orders" | jq -e '.orderId|startswith("FOOD-")'
+          curl -fsS "$url/actuator/prometheus" -o metrics.txt
+          grep '^jvm_memory_used_bytes' metrics.txt
+      - name: Show application logs on failure
+        if: failure()
+        run: |
+          docker logs --tail 80 backend || true
+          docker logs --tail 40 frontend || true
+      - name: Publish tested images to Docker Hub
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+        env:
+          HUB_USER: ${{ secrets.DOCKERHUB_USERNAME || 'ashutoshshukla9335' }}
+          HUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$HUB_TOKEN" ]]; then
+            echo "::error::DOCKERHUB_TOKEN is missing or empty. Add it as a repository Actions secret."
+            exit 1
+          fi
+          printf '%s' "$HUB_TOKEN" | docker login -u "$HUB_USER" --password-stdin
+          trap 'docker logout' EXIT
+          for image in food-backend food-frontend; do
+            tag="$HUB_USER/$image:$GITHUB_SHA"
+            docker tag "$image:ci" "$tag"
+            docker push "$tag"
+            echo "Published $tag" >> "$GITHUB_STEP_SUMMARY"
+          done

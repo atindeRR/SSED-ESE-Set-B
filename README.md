@@ -208,3 +208,64 @@ Create one Grafana alert rule:
 
 ---
 
+## Examiner Notes
+
+1. Students may use `kube-prometheus-stack` or manually deployed Prometheus and Grafana.
+2. Prometheus must be able to reach the Spring Boot metrics endpoint through a Kubernetes Service or another documented in-cluster target.
+3. Micrometer metric names and labels may vary with application versions and configuration. Accept equivalent working PromQL queries when students document the metrics exposed by their application.
+4. Pod readiness metrics may require kube-state-metrics. If it is not available in the examination cluster, assess the application metrics panels and allow students to document the missing cluster-level exporter.
+5. HPA is not required in this Set B paper.
+6. Use the cluster's default StorageClass for PVC provisioning where available. If dynamic provisioning is unavailable, assess the PVC manifest and documented storage limitation fairly.
+7. Award marks for working, verifiable configurations rather than the mere presence of YAML files.
+
+---
+
+## Local implementation on Windows 11
+
+Start Docker Desktop with Ubuntu WSL2 integration. In PowerShell at the repository root run
+
+```powershell
+wsl.exe -d Ubuntu -- bash scripts/deploy.sh
+```
+
+The launcher uses Ubuntu and the dedicated Docker profile `food-setb`. It waits for MySQL, Spring, Angular, Prometheus and Grafana, then runs the checks in `scripts/verify.sh`. Read `reports/ports` for actual loopback URLs if a preferred port is occupied.
+
+| Interface | Default laptop URL |
+|---|---|
+| Campus Eats | http://127.0.0.1:8088 |
+| Spring | http://127.0.0.1:8089/health |
+| Targets | http://127.0.0.1:9090/targets |
+| Dashboard | http://127.0.0.1:3002/d/food/food-ordering-application-performance |
+| Rules | http://127.0.0.1:3002/alerting/list |
+
+Both [frontend](https://hub.docker.com/r/ashutoshshukla9335/food-frontend/tags) and [backend](https://hub.docker.com/r/ashutoshshukla9335/food-backend/tags) use tag `eb72645670fba23ab23b7db3c2bb92465bcde1cf` from [Campus Eats CI](https://github.com/Shukla2341/SSED-ESE-Set-B/actions/runs/50256156120). CI builds on master pushes, tests through Nginx with MySQL, then publishes SHA tags. No local builds are needed.
+
+### Reproducing monitoring
+
+The deployment mounts prometheus/prometheus.yml and the files in grafana/ as ConfigMaps. Open the Prometheus query page and paste the three Q2 expressions above or copy them from prometheus/queries.json. Wait for two scrapes after traffic starts.
+
+1. The five-minute counter rate sums requests per second across routes, including probes.
+2. The histogram rate retains cumulative bucket boundaries (le). Interpolation estimates the time in seconds within which 95% of requests completed.
+3. The status matcher selects 500–599 responses per second. With no matching series the raw result can be empty. The dashboard uses a zero fallback. Check scrape availability alongside it.
+
+Grafana evaluates P95 every 30 seconds with a minimum five-minute rate of 0.1 requests/s. Above one second continuously for two minutes triggers the rule. Low traffic and absent data are treated as normal. Query errors use Error. The fourth panel uses up, which measures scrape success and cannot report individual Pod readiness. Run `scripts/demo.sh` to temporarily evaluate a separate simulated two-second series and record the states. The real rule stays active.
+
+### Verify the deployment
+
+Run these commands from the repository root in Ubuntu.
+
+```bash
+kubectl --context food-setb -n food-ordering get pods,deploy,svc,pvc
+scripts/verify.sh
+cat reports/summary.txt
+```
+
+Open Campus Eats and click **Place demo order**. Look for a confirmation containing `FOOD-`. The controller returns a demo ID without storing orders. The verifier checks MySQL independently and submits one intentionally invalid order to generate a 5xx sample.
+
+Sign in to Grafana as `admin`. Copy the generated password from Ubuntu with the command below and clear the clipboard after login.
+
+```bash
+kubectl --context food-setb -n food-ordering get secret food-auth -o jsonpath='{.data.GF_SECURITY_ADMIN_PASSWORD}' | base64 -d | clip.exe
+```
+
+See [screenshots](screenshots/) and [verification results](evidence/). To pause the lab, run `scripts/stop-port-forward.sh` followed by `minikube stop -p food-setb`. Restart with the PowerShell command above.

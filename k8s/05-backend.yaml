@@ -1,0 +1,70 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+  labels: &id001
+    app: backend
+spec:
+  selector: *id001
+  type: ClusterIP
+  ports:
+  - port: 8080
+    targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  labels: &id001
+    app: backend
+spec:
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: *id001
+  template:
+    metadata:
+      labels: *id001
+    spec:
+      containers:
+      - name: backend
+        image: ashutoshshukla9335/food-backend:eb72645670fba23ab23b7db3c2bb92465bcde1cf
+        ports:
+        - containerPort: 8080
+        resources:
+          requests:
+            cpu: 100m
+            memory: 213Mi
+          limits:
+            cpu: '1'
+            memory: 640Mi
+        startupProbe:
+          httpGet: &id002
+            path: /health
+            port: 8080
+          periodSeconds: 5
+          failureThreshold: 48
+          timeoutSeconds: 3
+        readinessProbe:
+          httpGet: *id002
+          timeoutSeconds: 3
+        livenessProbe:
+          httpGet: *id002
+          timeoutSeconds: 3
+        envFrom:
+        - configMapRef:
+            name: food
+        env:
+        - name: SPRING_DATASOURCE_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: food-auth
+              key: MYSQL_USER
+        - name: SPRING_DATASOURCE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: food-auth
+              key: MYSQL_PASSWORD
+        - name: SPRING_DATASOURCE_URL
+          value: jdbc:mysql://$(DB_HOST):3306/$(MYSQL_DATABASE)?allowPublicKeyRetrieval=true&useSSL=false
+      automountServiceAccountToken: false

@@ -1,0 +1,2 @@
+NAME        STATUS   ROLES           AGE     VERSION
+food-setb   Ready    control-plane   8m42s   v1.37.0

@@ -1,0 +1,6 @@
+NAME                         READY   STATUS    RESTARTS   AGE
+backend-6b5bc9c486-k8fdx     1/1     Running   0          2m35s
+frontend-96c786d6f-hwd4x     1/1     Running   0          2m13s
+grafana-fcb476775-cwljz      1/1     Running   0          119s
+mysql-5b4f5f47b-xxjdj        1/1     Running   0          3m8s
+prometheus-95dd7ff8d-676gb   1/1     Running   0          2m5s

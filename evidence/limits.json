@@ -1,0 +1,144 @@
+[
+  {
+    "name": "backend",
+    "image": "ashutoshshukla9335/food-backend:eb72645670fba23ab23b7db3c2bb92465bcde1cf",
+    "resources": {
+      "limits": {
+        "cpu": "1",
+        "memory": "640Mi"
+      },
+      "requests": {
+        "cpu": "100m",
+        "memory": "213Mi"
+      }
+    },
+    "livenessProbe": {
+      "failureThreshold": 3,
+      "httpGet": {
+        "path": "/health",
+        "port": 8080,
+        "scheme": "HTTP"
+      },
+      "periodSeconds": 10,
+      "successThreshold": 1,
+      "timeoutSeconds": 3
+    },
+    "readinessProbe": {
+      "failureThreshold": 3,
+      "httpGet": {
+        "path": "/health",
+        "port": 8080,
+        "scheme": "HTTP"
+      },
+      "periodSeconds": 10,
+      "successThreshold": 1,
+      "timeoutSeconds": 3
+    }
+  },
+  {
+    "name": "frontend",
+    "image": "ashutoshshukla9335/food-frontend:eb72645670fba23ab23b7db3c2bb92465bcde1cf",
+    "resources": {
+      "limits": {
+        "cpu": "1",
+        "memory": "96Mi"
+      },
+      "requests": {
+        "cpu": "20m",
+        "memory": "32Mi"
+      }
+    },
+    "livenessProbe": null,
+    "readinessProbe": {
+      "failureThreshold": 3,
+      "httpGet": {
+        "path": "/",
+        "port": 80,
+        "scheme": "HTTP"
+      },
+      "periodSeconds": 10,
+      "successThreshold": 1,
+      "timeoutSeconds": 3
+    }
+  },
+  {
+    "name": "grafana",
+    "image": "grafana/grafana:11.6.0",
+    "resources": {
+      "limits": {
+        "cpu": "1",
+        "memory": "384Mi"
+      },
+      "requests": {
+        "cpu": "50m",
+        "memory": "128Mi"
+      }
+    },
+    "livenessProbe": null,
+    "readinessProbe": {
+      "failureThreshold": 3,
+      "httpGet": {
+        "path": "/api/health",
+        "port": 3000,
+        "scheme": "HTTP"
+      },
+      "periodSeconds": 10,
+      "successThreshold": 1,
+      "timeoutSeconds": 3
+    }
+  },
+  {
+    "name": "mysql",
+    "image": "mysql:8.4",
+    "resources": {
+      "limits": {
+        "cpu": "1",
+        "memory": "768Mi"
+      },
+      "requests": {
+        "cpu": "100m",
+        "memory": "256Mi"
+      }
+    },
+    "livenessProbe": null,
+    "readinessProbe": {
+      "exec": {
+        "command": [
+          "sh",
+          "-ec",
+          "MYSQL_PWD=\"$MYSQL_PASSWORD\" mysql -h127.0.0.1 -u\"$MYSQL_USER\" \"$MYSQL_DATABASE\" -e \"SELECT 1\""
+        ]
+      },
+      "failureThreshold": 3,
+      "periodSeconds": 10,
+      "successThreshold": 1,
+      "timeoutSeconds": 3
+    }
+  },
+  {
+    "name": "prometheus",
+    "image": "prom/prometheus:v3.5.0",
+    "resources": {
+      "limits": {
+        "cpu": "1",
+        "memory": "384Mi"
+      },
+      "requests": {
+        "cpu": "50m",
+        "memory": "128Mi"
+      }
+    },
+    "livenessProbe": null,
+    "readinessProbe": {
+      "failureThreshold": 3,
+      "httpGet": {
+        "path": "/-/ready",
+        "port": 9090,
+        "scheme": "HTTP"
+      },
+      "periodSeconds": 10,
+      "successThreshold": 1,
+      "timeoutSeconds": 3
+    }
+  }
+]
