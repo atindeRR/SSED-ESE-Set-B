@@ -1,0 +1,53 @@
+﻿apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: food-ordering-prometheus
+  namespace: food-ordering
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: food-ordering-prometheus
+  template:
+    metadata:
+      labels:
+        app: food-ordering-prometheus
+    spec:
+      containers:
+        - name: prometheus
+          image: prom/prometheus:v2.55.1
+          args:
+            - --config.file=/etc/prometheus/prometheus.yml
+            - --storage.tsdb.path=/prometheus
+            - --web.enable-lifecycle
+          ports:
+            - name: web
+              containerPort: 9090
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          volumeMounts:
+            - name: config
+              mountPath: /etc/prometheus
+              readOnly: true
+      volumes:
+        - name: config
+          configMap:
+            name: food-ordering-prometheus-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: food-ordering-prometheus
+  namespace: food-ordering
+spec:
+  selector:
+    app: food-ordering-prometheus
+  ports:
+    - name: web
+      port: 9090
+      targetPort: 9090

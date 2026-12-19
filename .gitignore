@@ -1,0 +1,23 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Java / Maven
+**/target/
+*.class
+
+# Angular / Node
+**/node_modules/
+**/dist/
+**/.angular/
+
+# IDE and OS
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db

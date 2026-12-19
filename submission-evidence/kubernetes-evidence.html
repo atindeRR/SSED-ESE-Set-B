@@ -1,0 +1,33 @@
+﻿<html><head><meta charset="utf-8"></head><body style="font-family:Arial;padding:24px"><h1>Food Ordering - Kubernetes Evidence</h1><h2>Pods, Services and PVC</h2><pre>NAME                                            READY   STATUS    RESTARTS   AGE
+pod/backend-74fc8d4c75-h7swb                    1/1     Running   0          102m
+pod/backend-74fc8d4c75-mzmj7                    1/1     Running   0          103m
+pod/food-ordering-prometheus-6d67cbdb94-s92jb   1/1     Running   0          8h
+pod/frontend-9794f648f-89tbm                    1/1     Running   0          172m
+pod/frontend-9794f648f-x5wlh                    1/1     Running   0          172m
+pod/mysql-64d86b9856-bwzkv                      1/1     Running   0          8h
+
+NAME                               TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+service/backend                    ClusterIP   10.96.46.121    &lt;none&gt;        8080/TCP       8h
+service/food-ordering-prometheus   ClusterIP   10.96.157.228   &lt;none&gt;        9090/TCP       8h
+service/frontend                   NodePort    10.96.96.230    &lt;none&gt;        80:30081/TCP   8h
+service/mysql                      ClusterIP   10.96.165.98    &lt;none&gt;        3306/TCP       8h
+
+NAME                              STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/mysql-pvc   Bound    pvc-7ea17352-2021-4d12-97e5-7ed12affe24b   2Gi        RWO            standard       &lt;unset&gt;                 8h
+</pre><h2>ConfigMap (actual)</h2><pre>apiVersion: v1
+data:
+  APP_PORT: &quot;8080&quot;
+  DB_HOST: mysql
+  DB_NAME: food
+  DB_PORT: &quot;3306&quot;
+kind: ConfigMap
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {&quot;apiVersion&quot;:&quot;v1&quot;,&quot;data&quot;:{&quot;APP_PORT&quot;:&quot;8080&quot;,&quot;DB_HOST&quot;:&quot;mysql&quot;,&quot;DB_NAME&quot;:&quot;food&quot;,&quot;DB_PORT&quot;:&quot;3306&quot;},&quot;kind&quot;:&quot;ConfigMap&quot;,&quot;metadata&quot;:{&quot;annotations&quot;:{},&quot;name&quot;:&quot;food-ordering-config&quot;,&quot;namespace&quot;:&quot;food-ordering&quot;}}
+  creationTimestamp: &quot;2026-12-18T09:18:20Z&quot;
+  name: food-ordering-config
+  namespace: food-ordering
+  resourceVersion: &quot;23821&quot;
+  uid: f09e3348-d4ca-48e2-9f6d-95eacff2122e
+</pre><h2>Secret (values masked; keys present)</h2><pre>kubectl get secret ... -o jsonpath .data returned key/value payload with keys. Screenshot capture should use this view only with values masked.</pre></body></html>

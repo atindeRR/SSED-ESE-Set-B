@@ -1,0 +1,28 @@
+﻿<html><head><meta charset="utf-8"></head><body style="font-family:Arial;padding:24px"><h1>Dockerfiles - Multi-stage builds</h1><h2>backend/Dockerfile</h2><pre>FROM maven:3.9.9-eclipse-temurin-17 AS build
+WORKDIR /workspace
+COPY pom.xml .
+RUN mvn -B -DskipTests dependency:go-offline
+COPY src ./src
+RUN mvn -B -DskipTests package
+
+FROM eclipse-temurin:17-jre
+WORKDIR /app
+COPY --from=build /workspace/target/food-api-1.0.0.jar app.jar
+EXPOSE 8080
+USER 10001
+ENTRYPOINT [&quot;java&quot;, &quot;-jar&quot;, &quot;app.jar&quot;]
+</pre><h2>frontend/Dockerfile</h2><pre># Build the Angular 18 static bundle.
+FROM node:20-alpine AS build
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+COPY . .
+RUN npm run build
+
+# Serve static files; nginx.conf proxies API and actuator paths to backend.
+FROM nginx:1.27-alpine
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/dist/food-ui/browser /usr/share/nginx/html
+EXPOSE 80
+HEALTHCHECK --interval=30s --timeout=3s --start-period=10s CMD wget -q -O /dev/null http://127.0.0.1/ || exit 1
+</pre></body></html>
