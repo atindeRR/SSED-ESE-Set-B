@@ -1,0 +1,25 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Maven / Java build artifacts
+backend/target/
+*.jar
+*.war
+*.class
+
+# Node / Angular build artifacts
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# IDE and OS files
+.vscode/
+.idea/
+*.iml
+*.log
+.DS_Store
+Thumbs.db
